@@ -112,13 +112,11 @@ def validate_agent_pack(root: Path) -> None:
     assert "do not" in read(root / "docs/execution-continuity.md").lower(), (
         "Continuity guide must preserve restrictions"
     )
-    # The orchestrator overlay ships in a later Agent Pack release; check it once present.
-    overlay = root / "templates/execution/orchestrator.md"
-    if overlay.exists():
-        assert "agent-orchestration.md" in read(overlay), "Orchestrator overlay must link the framework pattern"
-        assert 'orchestrator: "templates/execution/orchestrator.md"' in manifest, (
-            "Missing manifest role reference: orchestrator"
-        )
+    overlay = read(root / "templates/execution/orchestrator.md")
+    assert "agent-orchestration.md" in overlay, "Orchestrator overlay must link the framework pattern"
+    assert 'orchestrator: "templates/execution/orchestrator.md"' in manifest, (
+        "Missing manifest role reference: orchestrator"
+    )
 
 
 def main() -> None:
