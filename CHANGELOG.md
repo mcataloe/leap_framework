@@ -2,6 +2,13 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Versioning and release workflow
+
+- `scripts/release.py` (standard library only): `current`, `candidate [--next minor|patch|major]`, `release [--date]`, `tag`, `notes`, `check`, and `selftest`. A release drops the candidate suffix and rolls every unreleased CHANGELOG section into one `## X.Y.Z - DATE` section.
+- `VERSION.md` now records the current version (`0.2.0-candidate.1`) and status in machine-readable lines; tags use `leap-framework-vX.Y.Z`. The stale Agent Pack version there is replaced by a link to the pack's manifest.
+- `.github/workflows/prepare-release.yml`: a manual workflow that bumps the candidate or prepares a release, runs every check, and opens a PR. `.github/workflows/publish-release.yml`: when a release PR merges, creates the tag and a GitHub Release from the CHANGELOG section. `check.yml` runs `release.py check` and `selftest`.
+- `docs/maintainer/releasing.md`: versioning rules and the release steps. `AGENTS.md`: bump the candidate with every behavior change; no hand-made tags.
+
 ## Unreleased - Orchestrator pattern: open agent counts, resume, tracker lifecycle, current branches
 
 Four rules found while applying the orchestrator pattern. All additive.

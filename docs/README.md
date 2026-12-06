@@ -59,6 +59,7 @@ Operational Prompts are indexed in [`../prompts/README.md`](../prompts/README.md
 | [`maintainer/framework-doc-governance.md`](maintainer/framework-doc-governance.md) | Framework documentation governance |
 | [`maintainer/project-documentation-migration.md`](maintainer/project-documentation-migration.md) | Classifying and migrating legacy `Layer` docs |
 | [`maintainer/release-history.md`](maintainer/release-history.md) | Release-notes policy |
+| [`maintainer/releasing.md`](maintainer/releasing.md) | Versions, candidate bumps, and the release workflow |
 
 Examples in [`examples/`](examples/) and [`../examples/`](../examples/) are illustrative, not source truth.
 

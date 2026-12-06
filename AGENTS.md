@@ -127,6 +127,7 @@ Report files changed, scope deviations, checks run with results, checks not run 
 - `skills/leap/`: the optional native LEAP navigator Skill
 - `examples/`, `schemas/`: example artifacts and permissive metadata schemas
 - `tests/`: dependency-free validation scripts and routing evaluation cases
+- `scripts/release.py`: version bumps and releases ([Releasing](docs/maintainer/releasing.md))
 
 ## Commands
 
@@ -134,9 +135,12 @@ Report files changed, scope deviations, checks run with results, checks not run 
 python3 tests/check_framework.py                       # links, anchors, LEAP Core budget
 python3 tests/check_framework.py --agent-pack ../leap_agent_pack   # plus Core drift vs the pack
 python3 tests/validate_semantic_router.py --agent-pack ../leap_agent_pack
+python3 tests/validate_execution_roles.py --agent-pack ../leap_agent_pack
+python3 scripts/release.py check                       # version records
+python3 scripts/release.py candidate                   # once per behavior change
 ```
 
-Both scripts use only the Python standard library. CI runs them on every push and pull request.
+These scripts use only the Python standard library. CI runs the checks and the release selftest on every push and pull request.
 
 ## Project rules
 
@@ -144,7 +148,7 @@ Both scripts use only the Python standard library. CI runs them on every push an
 - Keep `docs/leap-core.md` under 650 words. A new Core rule must name the real failure it prevents.
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
-- Record every behavior change in `CHANGELOG.md`.
+- Record every behavior change in `CHANGELOG.md` and bump the candidate version with `scripts/release.py candidate`.
 
 ## Project stop conditions
 
@@ -156,7 +160,7 @@ Both scripts use only the Python standard library. CI runs them on every push an
 
 - Default branch is `main`. Use focused commits and one PR per repository.
 - Keep framework and Agent Pack commits separate. When distributable guidance changes, open the matching Agent Pack PR and merge the framework first.
-- Do not create release tags unless asked.
+- Do not create tags or releases by hand. Releases go through the Prepare release workflow and a merged release PR ([Releasing](docs/maintainer/releasing.md)).
 
 <!-- LEAP_PROJECT_SECTION_END -->
 
