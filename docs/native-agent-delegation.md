@@ -50,11 +50,11 @@ These are *hints*, not mandatory model assignments. Increase effort when ambigui
 
 When multi-agent work is used, any agent (coordinator, implementor, reviewer, or an [orchestrator](agent-orchestration.md)) may start helper subagents when it judges them necessary and worth their cost. The decision gate above still applies to each helper.
 
-- **Setting:** `helper-subagents` is `auto` (the agent decides), `read-only` (helpers may only read), or `off`. `max-helpers-per-agent` caps concurrent helpers per agent. Defaults and where they are set: [orchestrator settings](agent-orchestration.md#settings).
+- **Setting:** `helper-subagents` is `auto` (the agent decides), `read-only` (helpers may only read), or `off`. `max-helpers-per-agent` caps concurrent helpers per agent; it accepts `none` and defaults to it. Defaults and where they are set: [orchestrator settings](agent-orchestration.md#settings).
 - **Writes:** helpers are read-only by default. A helper may write only to files no other agent owns, or in its own worktree; its parent integrates the result.
 - **Independence:** a reviewer's helpers receive the artifact and evidence, never the implementor's reasoning.
 - **Depth:** runtimes may limit how deep subagents can nest. Start role agents from one coordinating agent (flat dispatch) so role helpers stay within the limit. If the limit is reached, the agent does the work itself or sequentially; it never routes around the limit. Runtime-specific limits belong in the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) adapters.
-- **Cost:** helpers multiply sessions. Count them in the concurrency and budget ceiling below.
+- **Cost:** helpers multiply sessions. Agent counts are open by default: the orchestrator pattern caps work items, not agents, and its optional agent caps default to `none`. The runtime's own concurrency ceiling still applies; when it is hit, wait or work sequentially and report it. Count helpers in the concurrency and budget ceiling below.
 
 ## Agent-ready execution handoff addition
 
