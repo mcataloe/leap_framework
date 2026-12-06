@@ -15,7 +15,7 @@ New to LEAP? Read [Start Here](docs/00_start_here.md).
 
 | Tier | Loaded | Contents |
 |---|---|---|
-| 0 | Always | [LEAP Core](docs/leap-core.md) and the repository's `AGENTS.md` project section |
+| 0 | Always | [LEAP Core](docs/leap-core.md), the constants of a [program profile](docs/program-profile.md) when one exists, and the repository's `AGENTS.md` project section |
 | 1 | On demand | [Quick LEAP Brief](docs/user/quick-leap-brief.md), [Recon Lite](templates/leap-recon-lite-template.md), [Validation/Handoff](prompts/leap-validation-standard.md) |
 | 2 | When the work needs it | [Charter](docs/leap-charter.md), [Recon](prompts/leap-recon-standard.md), [LEAP Prompt](prompts/leap-prompt-standard.md), [LHS](docs/leap-lhs.md), [Cleanup](docs/repository-cleanup.md), [Skills](docs/leap-skills.md), [Execution routing](docs/execution-routing.md), [Project documentation model](docs/project-documentation-model.md) |
 

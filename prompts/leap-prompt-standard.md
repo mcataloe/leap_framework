@@ -301,6 +301,8 @@ Build Unit scope and the Prompt permission ceiling stay authoritative. Required 
 - Expected result:
 - Verification evidence to report:
 - Cross-Initiative or cross-Domain regression checks:
+- Regression tests that must fail on the base revision, and how to show it:
+- Program constants in scope and their checks (when a program profile exists):
 ```
 
 ## 13. Stop Conditions

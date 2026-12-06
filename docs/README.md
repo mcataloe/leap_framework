@@ -15,7 +15,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 
 | Tier | Load when | Documents |
 |---|---|---|
-| 0 | Always (via `AGENTS.md`) | [`leap-core.md`](leap-core.md) |
+| 0 | Always (via `AGENTS.md`) | [`leap-core.md`](leap-core.md); a program's constants when it has a [`program profile`](program-profile.md) |
 | 1 | Most non-trivial tasks | [`user/quick-leap-brief.md`](user/quick-leap-brief.md), [`../templates/leap-recon-lite-template.md`](../templates/leap-recon-lite-template.md), [`../prompts/leap-validation-standard.md`](../prompts/leap-validation-standard.md), [`../templates/leap-pull-request-template.md`](../templates/leap-pull-request-template.md) |
 | 2 | When the work calls for it | Everything below |
 
@@ -24,6 +24,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | Document | Purpose |
 |---|---|
 | [`leap-core.md`](leap-core.md) | The always-loaded rule set (under 650 words) |
+| [`program-profile.md`](program-profile.md) | Optional tier above repositories: program constants (never relaxed) and defaults (overridable with a record) |
 | [`leap.md`](leap.md) | Framework reference: lifecycle, source truth, risk, Prompt behavior |
 | [`leap-charter.md`](leap-charter.md) | Greenfield and Brownfield Charter |
 | [`leap-lhs.md`](leap-lhs.md) | LHS stage format for staged implementation |

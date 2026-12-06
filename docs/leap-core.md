@@ -6,7 +6,7 @@ The [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) embeds the te
 
 | Load tier | Contents | When |
 |---|---|---|
-| 0 | LEAP Core plus the repository section of `AGENTS.md` | Always |
+| 0 | LEAP Core, the constants of a [program profile](program-profile.md) when one exists, and the repository section of `AGENTS.md` | Always |
 | 1 | [Quick LEAP Brief](user/quick-leap-brief.md), [Recon Lite](../templates/leap-recon-lite-template.md), [Validation](../prompts/leap-validation-standard.md) | On demand |
 | 2 | [Charter](leap-charter.md), [Recon](../prompts/leap-recon-standard.md), [Prompt](../prompts/leap-prompt-standard.md), [LHS](leap-lhs.md), [Cleanup](repository-cleanup.md), [Dependency Recon](dependency-contract-recon.md), [Skills](leap-skills.md), [Execution routing](execution-routing.md), [Delivery estimation](team-delivery-estimation.md), [Project documentation model](project-documentation-model.md) | When the work needs them |
 
@@ -24,7 +24,7 @@ LEAP keeps agent-assisted work grounded in repository evidence, bounded in scope
 4. This LEAP Core.
 5. Existing code, tests, docs, and conventions.
 
-When instructions conflict, prefer the more specific, current, and safer one.
+Lower layers may add or tighten rules. None relaxes a hard stop, honest verification, or a program constant (https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md); only the profile's owner changes a constant. Otherwise prefer the more specific, current, and safer instruction.
 
 ## Inspect first; ask only what matters
 

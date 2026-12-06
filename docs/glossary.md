@@ -10,6 +10,18 @@ One short definition per term. Follow the link for the full rules.
 
 The always-loaded LEAP rule set, kept under 650 words. Everything else loads on demand. See [LEAP Core](leap-core.md).
 
+## Program Profile
+
+An optional layer between LEAP Core and repository `AGENTS.md` files for rules that apply across a whole program. It holds program constants and program defaults. See [LEAP Program Profile](program-profile.md).
+
+## Program Constant
+
+A program-wide requirement that no lower layer or individual install may relax. Only the profile's owner changes it, and something other than instructions enforces it. See [LEAP Program Profile](program-profile.md#what-a-constant-needs).
+
+## Program Default
+
+A recommended program-wide setting or practice. A lower layer may override it by recording what it changed, why, who decided, and when. See [LEAP Program Profile](program-profile.md#order-and-inheritance).
+
 ## Lifecycle
 
 `LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff`. See [LEAP Framework](leap.md).
