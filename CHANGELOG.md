@@ -2,14 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## Unreleased - Versioning and release workflow
+## 0.2.0 - 2026-12-06
+
+### Versioning and release workflow
 
 - `scripts/release.py` (standard library only): `current`, `candidate [--next minor|patch|major]`, `release [--date]`, `tag`, `notes`, `check`, and `selftest`. A release drops the candidate suffix and rolls every unreleased CHANGELOG section into one `## X.Y.Z - DATE` section.
 - `VERSION.md` now records the current version (`0.2.0-candidate.1`) and status in machine-readable lines; tags use `leap-framework-vX.Y.Z`. The stale Agent Pack version there is replaced by a link to the pack's manifest.
 - `.github/workflows/prepare-release.yml`: a manual workflow that bumps the candidate or prepares a release, runs every check, and opens a PR. `.github/workflows/publish-release.yml`: when a release PR merges, creates the tag and a GitHub Release from the CHANGELOG section. `check.yml` runs `release.py check` and `selftest`.
 - `docs/maintainer/releasing.md`: versioning rules and the release steps. `AGENTS.md`: bump the candidate with every behavior change; no hand-made tags.
 
-## Unreleased - Orchestrator pattern: open agent counts, resume, tracker lifecycle, current branches
+### Orchestrator pattern: open agent counts, resume, tracker lifecycle, current branches
 
 Four rules found while applying the orchestrator pattern. All additive.
 
@@ -19,11 +21,11 @@ Four rules found while applying the orchestrator pattern. All additive.
 - **Keep active branches current.** After any landing, each active work item merges the base branch at its next phase boundary, and the orchestrator re-checks its claims against what landed before its next gate.
 - `tests/orchestration-cases.json`: O27–O30, one per rule (30 in total, all `not_tested`), and matching validator markers.
 
-## Unreleased - Orchestrator pattern revisions
+### Orchestrator pattern revisions
 
 Findings from applying the orchestrator pattern to a project without a PR flow.
 
-### Added
+#### Added
 
 - `docs/agent-orchestration.md`:
   - `landing: local` for repositories with no PR flow. The orchestrator merges approved head commits into the local base branch in a proposed order, re-testing each; it requires `approval-signal: orchestrator`. Publishing (the push of the base branch) is always the user's own step in this mode, and landing and publishing stay separate whenever a push to the base branch deploys.
@@ -33,22 +35,22 @@ Findings from applying the orchestrator pattern to a project without a PR flow.
 - `docs/glossary.md`: Intake List and Plan Gate.
 - `tests/orchestration-cases.json`: 11 more scenarios (O16–O26; 26 in total, all `not_tested`), and new `intake` and `gates` scenario categories in the validator.
 
-### Changed
+#### Changed
 
 - Parking: pushing the branch is required whenever a shared remote exists, PR or not; the handoff goes in a draft PR, or in the committed handoff file linked from the tracker. Without a shared remote, keep the local copy and skip cleanup. Without a local secret scanner or substitute, the agent reviews the diff, reports the scan as not run, and the push needs the user's explicit approval.
 - Overlap claims also cover shared number sequences (migration numbers, decision and backlog IDs) and shared runtime resources (ports, a single browser or device, development databases).
 - `docs/agent-execution-roles.md`: scanners that run only in CI are reported as pending, leaving the work Partially verified; a local substitute is reported as a substitute.
 
-## Unreleased - Orchestrator pattern
+### Orchestrator pattern
 
-### Added
+#### Added
 
 - `docs/agent-orchestration.md`: an optional, opt-in pattern in which one orchestrator agent is the user's single point of contact and runs several work items in parallel, each through its own architect, implementor and reviewer. Covers flat dispatch and handoff routing through durable state, decision requests, waiting and parking (tracker record, secret scan, pushed branch, draft PR handoff, guarded local cleanup), parallel limits, overlap claims, base-branch resolution, landing with approval bound to the head commit, notifications without project content off the machine, and a settings table with precedence (program constants, repository `AGENTS.md`, personal `.leap/local.md`, confirmed session changes). One agent remains the default.
 - `Run LEAP Orchestrator` in the command catalog (`docs/semantic-routing.md`), the workflow chooser, the native LEAP Skill menu, and four routing cases (`orchestrate` route, E47–E50).
 - `tests/orchestration-cases.json`: 15 expected scenarios, all `not_tested`. `tests/validate_execution_roles.py` validates them and the pattern's required markers, and, with `--agent-pack`, requires the Agent Pack's orchestrator overlay (shipped in Agent Pack 0.2.0-candidate.4) and its context-manifest entry.
 - Glossary entries: Orchestrator, Work Item, Decision Request, Park.
 
-### Changed
+#### Changed
 
 - `docs/agent-execution-roles.md`: an optional Orchestrator row in the responsibility contract. The reviewer checks behavior against the story's acceptance criteria and settled decisions as well as the plan (a story/plan mismatch goes to the coordinator as a question), checks consistency with existing patterns, and runs a security pass in parallel: scanners on every review plus a deep read-only review, reported by scope and method, with blocking findings waivable only by a human.
 - `docs/native-agent-delegation.md`: "Helpers at every level": any agent may start helpers under the `helper-subagents` and `max-helpers-per-agent` settings; helpers are read-only by default; reviewer helpers never see the implementor's reasoning; flat dispatch keeps helpers within runtime nesting limits.
@@ -56,51 +58,51 @@ Findings from applying the orchestrator pattern to a project without a PR flow.
 
 LEAP Core is unchanged.
 
-## Unreleased - Program profile and inheritance
+### Program profile and inheritance
 
-### Added
+#### Added
 
 - `docs/program-profile.md`: an optional layer between LEAP Core and repository `AGENTS.md` files for program-wide rules. Constants are enforced and never relaxed by a lower layer; only the profile's owner changes them. Defaults are recommended, and a lower layer overrides one only by recording what, why, who and when. Covers what a constant needs, enforcement, where the profile lives, a synthetic example, and anti-patterns. Glossary entries for Program Profile, Program Constant and Program Default.
 
-### Changed
+#### Changed
 
 - LEAP Core, Instruction priority: lower layers may add or tighten rules, but none relaxes a hard stop, honest verification, or a program constant. This replaces the bare "prefer the more specific" tie-break, which let a closer-scoped file weaken a hard stop or a program-wide requirement by being more specific. Needs the matching Agent Pack change: the Core text sync, and the repository template's "Rules in this file take precedence over LEAP Core" sentence.
 - Load tier 0 includes a program profile's constants when one exists (`docs/leap-core.md`, `docs/README.md`, `README.md`).
 - `prompts/leap-validation-standard.md`: required checks 9 (regression tests shown failing on the base revision) and 10 (program constants in the diff's scope, with their checks).
 - `prompts/leap-prompt-standard.md` section 12: fields for base-failing regression tests and program constants in scope.
 
-## Unreleased - Discovery choice layout
+### Discovery choice layout
 
-### Changed
+#### Changed
 
 - `docs/user/leap-discovery.md` "Presenting choices" adds a layout for Markdown output: bold question, indented lettered options with a blank line between them, the `Recommended:` and `Would reverse it:` paragraphs in an italic quote block after the options, and a horizontal rule between questions. Plain-text output keeps the same order. The example now uses this layout.
 - `tests/validate_semantic_router.py` also checks for the `Would reverse it:` line.
 
-## Unreleased - Discovery choice format and pre-return QA pass
+### Discovery choice format and pre-return QA pass
 
-### Added
+#### Added
 
 - `docs/user/leap-discovery.md`: "Presenting choices". Discovery questions list neutral lettered options, then a `Recommended:` line after that question's options, limited to that question's domain, with the consideration that would reverse it. This keeps the agent's view from anchoring the user's decision.
 - `docs/user/leap-discovery.md`: "Pre-return QA pass". Every question round and the final brief are checked for evidence, materiality, choice format, Known/Assumed/Unknown separation and boundaries before they are returned. It does not replace a required independent review.
 - `tests/validate_semantic_router.py` checks that the Discovery doc keeps the Materiality Gate link, the choice format and the QA pass.
 
-### Changed
+#### Changed
 
 - `docs/user/leap-discovery.md` step 4 applies the Materiality Gate to every question and links it; the brief is now step 7.
 - `docs/semantic-routing.md` points to the Discovery doc for the choice format and QA pass.
 
-## Unreleased - LEAP Core reconciliation with execution roles, delegation, and estimation
+### LEAP Core reconciliation with execution roles, delegation, and estimation
 
 The execution role, delegation, and estimation work merged to `main` through `f61cf30` (2026-11-10, #20–#26) is reconciled with LEAP Core below: it keeps its content and is adapted to LEAP Core's load tiers and define-once rule.
 
-### Added
+#### Added
 
 - `docs/agent-execution-roles.md`: optional architect, implementor, reviewer, and human-approver responsibilities, context packet, and minimum durable handoff. Expected scenarios in `tests/execution-role-cases.json` (all `not_tested`), evaluation guide `tests/EXECUTION_ROLE_EVALUATION.md`, and static validator `tests/validate_execution_roles.py` (run in CI).
 - `docs/native-agent-delegation.md`: optional native multi-agent delegation policy, linked from `docs/execution-routing.md` section 11.
 - `docs/team-delivery-estimation.md`: advisory effort and delivery estimates with the work tracker as source of record, plus synthetic cases in `tests/team-delivery-estimation-cases.md`. Load tier 2, with one pointer in the Charter doc.
 - "Native Codex / Claude routing acceptance (outstanding)" section in `docs/semantic-routing.md`.
 
-### Changed
+#### Changed
 
 - `VERSION.md` and `docs/maintainer/release-history.md` no longer claim a `0.1.9` release: tag `leap-v0.1.9` does not exist. The verified published prereleases are `v0.1.10-alpha` and `v.0.1.11-alpha`.
 - `tests/check_framework.py` runs on Python 3.9.
@@ -110,21 +112,21 @@ The execution role, delegation, and estimation work merged to `main` through `f6
 - The copy-ready Quick LEAP Brief again stops on missing required files, an archived doc as the only source, impossible acceptance criteria, and billing or sensitive data, and preserves compatibility by default.
 - `tests/validate_semantic_router.py --agent-pack` always requires `manifests/latest.json` and validates `template-inventory.json` and `compatibility.json` when the pack ships them.
 
-### Condensed
+#### Condensed
 
 - Estimation paragraphs repeated across the Charter standard and template, the Prompt standard, `docs/project-documentation-model.md`, and `docs/execution-routing.md` are removed. `docs/team-delivery-estimation.md` keeps the full doctrine; it is reached from LEAP Core's load tiers, `docs/leap-charter.md`, and a one-line trigger in the Prompt standard's preflight.
 - The fill-in execution role block in the Prompt template is replaced by one paragraph pointing to `docs/agent-execution-roles.md`.
 - Routing pointers in entry-point docs and the Phase 0 wording are rewritten in LEAP Core's style.
 
-### Pending
+#### Pending
 
 - The LEAP Agent Pack (https://github.com/mcataloe/leap_agent_pack) does not yet embed the current LEAP Core. Until it does, the non-blocking CI step `check_framework.py --agent-pack` reports the global and combined templates as out of sync, and `AGENTS.md` and `VERSION.md` refer to Agent Pack `0.2.0-candidate.2`, which that change will publish.
 
-## Unreleased - LEAP Core and ceremony reduction
+### LEAP Core and ceremony reduction
 
 Goal: keep developers and teams on track with sufficient guardrails and without ceremony. Most guardrail value comes from a short always-loaded rule set plus enforced checks, not from long output formats.
 
-### Added
+#### Added
 
 - `docs/leap-core.md`: the always-loaded rule set (under 650 words). It covers inspect first, the Materiality Gate with No Gate, order of truth, the lightest-workflow ladder with command routing, scope, hard stops with approvers, the four verification states, and handoff. Agent Pack templates embed it verbatim.
 - `prompts/leap-validation-standard.md`: a Validation/Handoff standard with a diff-against-scope check, non-goal and acceptance checks, checks run and not run, stop conditions, one verification state, and a decision. It backs the existing `Run LEAP Validation` command.
@@ -133,7 +135,7 @@ Goal: keep developers and teams on track with sufficient guardrails and without 
 - `Failed` verification state in `docs/execution-routing.md`.
 - `tests/check_framework.py` and a CI workflow: links, anchors, LEAP Core budget and sync with `AGENTS.md` and the Agent Pack, and a define-once guard for the planning hierarchy block.
 
-### Changed
+#### Changed
 
 - The planning hierarchy (Mission to Build Unit; Roadmap, Domain, Architecture) is optional. Prompts and briefs link the team's work item and use the full model only when the project already does. The hierarchy is defined in `docs/project-documentation-model.md`; other files link to it instead of restating it.
 - Repeated lifecycle, hierarchy, and `Layer` deprecation boilerplate is replaced with links across docs, Prompts, and templates.
@@ -145,68 +147,68 @@ Goal: keep developers and teams on track with sufficient guardrails and without 
 - Corrected stale references claiming the Phase 0 compatibility stubs still exist.
 - Reconciled draft PR #19 (semantic routing, Discovery, Pressure Test, native `leap` Skill) and dropped its one-time QA handoff record.
 
-### Removed
+#### Removed
 
 - `docs/user/leap-for-humans.md` and `docs/reference/README.md` (merged into `docs/00_start_here.md` and `docs/README.md`).
 - `docs/user/when-not-to-use-leap.md` (merged into `docs/user/which-leap-workflow.md`).
 - `docs/agent-profiles.md` (merged into `docs/execution-routing.md#8-current-provider-profiles`).
 - `docs/maintainer/semantic-routing-qa-handoff.md` (from draft PR #19).
 
-## Unreleased - Materiality Gate and Charter QA corrections
+### Materiality Gate and Charter QA corrections
 
-### Added (semantic routing, proposed)
+#### Added (semantic routing, proposed)
 
 - Added optional semantic workflow routing, help, Discovery and Pressure Test contracts; canonical LEAP SKILL.md and native metadata alignment.
 - Added reproducible routing evaluation specifications and a dependency-free static contract validator.
 
 
-### Fixed
+#### Fixed
 
 - Clarified independent, composable materiality, discoverability, assumability, and blocker classifications, including the STOP-before-INSPECT routing precedence.
 - Added the missing STOP decision and hard-blocker disclosure fields to Charter Materiality Check output.
 - Corrected the No Gate copy-ready Charter request so safely assumable material unknowns do not trigger unnecessary questions, while unsafe assumptions and hard blockers cannot bypass checkpoints.
 - Corrected duplicate workflow numbering in the Charter request template without changing lifecycle stages or existing paths.
 
-## Unreleased - Capability- and cost-aware execution routing
+### Capability- and cost-aware execution routing
 
-### Added
+#### Added
 
 - Added `docs/execution-routing.md` as canonical execution-surface routing doctrine.
 - Added the Execution Environment Profile for onboarding-time capability, context, cost, quota, permission, and escalation configuration.
 - Added E0-E4 capability classes for Reasoning, Remote Mutation, Execution Environment, Agentic Environment, and Human Gate.
 - Added explicit verification states: `Implemented — execution unverified`, `Partially verified`, and `Execution verified`.
 
-### Changed
+#### Changed
 
 - Required agent/tool selection to follow required confidence, validation, capability, and permission analysis rather than precede it.
 - Established least-cost eligible execution surface selection while prohibiting cost optimization from weakening Definition of Done.
 - Updated Recon, Prompt generation, templates, onboarding, governance, glossary, and repository guidance to support surface escalation and bounded handoffs.
 - Kept provider-specific product names, credits, quotas, subscriptions, and pricing as environment configuration instead of framework architecture.
 
-## Unreleased - Repository Cleanup workflow
+### Repository Cleanup workflow
 
-### Added
+#### Added
 
 - Added `Run LEAP Cleanup` as a specialized Governance workflow for repository artifact decommissioning.
 - Added the cleanup contract, operational Prompt, compact request template, cleanup modes, decommission-set schema, approval gate, and effective-status rules.
 
-### Changed
+#### Changed
 
 - Routed approved cleanup execution through LEAP Refactor Prompt and existing Validation/Handoff behavior instead of adding a lifecycle phase.
 - Required authority, dependency, consumer, public-path, and canonical-replacement evidence before decommissioning.
 - Defined cleanup modes as `archive-only`, `controlled-migration`, and `destructive-cutover`, separate from Agent Execution Mode.
 - Established Git history as the default archive for destructive cutovers and required structural, semantic, and behavioral validation where relevant.
 
-## Unreleased - First-class LEAP Skills
+### First-class LEAP Skills
 
-### Added
+#### Added
 
 - Added `docs/leap-skills.md` as the canonical reference for reusable execution capabilities.
 - Added `templates/leap-skill-template.md` for portable Skill Contract definitions.
 - Added Capability / Skill Review to Recon after Build Unit boundaries are clear enough.
 - Added Skill source, loading method, permission fit, required/optional status, and Skill-specific verification to agent handoffs.
 
-### Changed
+#### Changed
 
 - Defined the Build Unit / Skill boundary: Build Units define **what** bounded implementation responsibility is delivered; Skills define reusable **how** for specialized execution.
 - Kept Skills outside the Mission / Strategic Outcome / Initiative / Delivery Unit / Build Unit hierarchy and outside the LEAP lifecycle phase model.
@@ -215,20 +217,20 @@ Goal: keep developers and teams on track with sufficient guardrails and without 
 - Added progressive disclosure guidance so deep Skill references load only when relevant.
 - Updated canonical framework doctrine, glossary, navigation, entry points, and release metadata.
 
-### Deferred
+#### Deferred
 
 - Did not add a mandatory Skill registry, automatic Skill discovery service, self-modifying framework loop, or new persisted continuity store. These remain evidence-gated follow-up areas.
 
-## Unreleased - Parallel-capable project documentation
+### Parallel-capable project documentation
 
-### Added
+#### Added
 
 - Added `docs/project-documentation-model.md` as the canonical project documentation hierarchy.
 - Added `docs/maintainer/project-documentation-migration.md` for semantic reconciliation of legacy Layer documents.
 - Added Strategic Outcome, Initiative, Delivery Unit, Roadmap, Domain, Architecture, Planning Boundary Review, and cross-Initiative / cross-Domain concepts.
 - Added examples for parallel Initiatives and collapsed Delivery Units.
 
-### Changed
+#### Changed
 
 - Established the preferred traceability model:
 
@@ -251,22 +253,22 @@ Goal: keep developers and teams on track with sufficient guardrails and without 
 - Marked generic project-planning `Layer` as legacy-compatible and deprecated as the preferred planning level.
 - Updated canonical docs, Charter, Recon, Prompt, Governance, templates, examples, navigation, user guidance, and repository `AGENTS.md`.
 
-### Compatibility
+#### Compatibility
 
 - Preserved the LEAP name, Layered House Standard, LEAP LHS, qualified Architecture Layers, public documentation paths, Phase 0 compatibility stubs, and existing downstream Layer documents pending reconciliation.
 - Agent Pack alignment is versioned separately in the Agent Pack repository.
 
-## Unreleased - Baseline Freshness Check
+### Baseline Freshness Check
 
 - Added Baseline Freshness Check as Recon preflight behavior.
 - Added optional `leap.baseline.yaml` example and schema.
 - Clarified that Charter is not required before every Recon.
 
-## Unreleased - Project setup instructions
+### Project setup instructions
 
 - Added full ChatGPT Project Instructions and LEAP command coverage to project setup guidance.
 
-## Unreleased - Materiality Gate
+### Materiality Gate
 
 - Added Materiality Gate guidance for inspect-first, question, and assumption discipline.
 - Formalized the shared `INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE` decision model.
@@ -275,25 +277,25 @@ Goal: keep developers and teams on track with sufficient guardrails and without 
 - Made clarification recursive but bounded, with zero questions as a valid and common outcome and no arbitrary minimum question count.
 - Aligned Charter, Recon, Prompt generation, request templates, workflow guidance, glossary, and ChatGPT Project setup instructions with the shared behavior.
 
-## Unreleased - Dependency & Contract Recon
+### Dependency & Contract Recon
 
 - Added Dependency & Contract Recon, dependency-register guidance, example, schema, risk classification, and read-only provider evidence rules.
 
-## Unreleased - Dedicated LEAP Agent Pack repository
+### Dedicated LEAP Agent Pack repository
 
 - Moved distributable `AGENTS.md` template ownership to the separate Agent Pack repository.
 - Added docs-domain routing and Agent Pack update guidance.
 
-## Unreleased - LEAP Prompt taxonomy and LHS clarification
+### LEAP Prompt taxonomy and LHS clarification
 
 - Clarified that LHS is a structured LEAP Prompt format rather than a lifecycle phase.
 - Standardized the lifecycle as `LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff`.
 
-## Unreleased - LEAP Charter and Brownfield reconciliation
+### LEAP Charter and Brownfield reconciliation
 
 - Added canonical Charter doctrine, Greenfield and Brownfield modes, migration maps, archive guidance, and compatibility stubs for older Phase 0 paths.
 
-## LEAP v0.1.9 - Repository canonicalization and Prompt flattening
+### LEAP v0.1.9 - Repository canonicalization and Prompt flattening
 
 - Established canonical current framework files and flattened operational Prompts.
 - Older version detail remains in Git history, release notes, and tags.
