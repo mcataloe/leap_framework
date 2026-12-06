@@ -23,7 +23,7 @@ Start it with `Run LEAP Orchestrator` ([Semantic routing](semantic-routing.md)).
 
 | Level | Agent | Responsibility |
 |---|---|---|
-| 1 | Orchestrator | Intake, scheduling, parallel limits, overlap checks, the question and approval queue, landing, parking, notifications |
+| 1 | Orchestrator | Intake, scheduling, parallel limits, overlap checks, project gates, the question and approval queue, landing, parking, notifications |
 | 2 | Architect, implementor, reviewer (one of each per work item) | The responsibilities in [Agent Execution Roles](agent-execution-roles.md#responsibility-contract); the architect is the coordinator for one work item |
 | 2 or below | Helpers | Optional subagents any agent may start; see [Helpers at every level](native-agent-delegation.md#helpers-at-every-level) |
 
@@ -31,21 +31,43 @@ A **work item** is usually one tracker issue. It maps to a LEAP Delivery Unit an
 
 The orchestrator starts every role agent itself (flat dispatch). A role agent does not start the next role: it returns a handoff to the orchestrator. Flat dispatch keeps the orchestrator aware of every active agent and keeps role helpers within runtime nesting limits.
 
+## Intake
+
+The user approves which work items run and in what order.
+
+1. The orchestrator proposes an **intake list**: the ready work items, ranked by `intake-ranking` (a priority source, then a tie-break). The default ranks by the tracker's own priority or rank order, then oldest first.
+2. The user approves the list, and may reorder it, add to it, or remove items.
+3. The orchestrator fills free slots from the approved list, in order. It starts nothing that is not on the approved list.
+4. When new work becomes ready, or the priority source changes the order, the orchestrator proposes an updated list. It never reorders or extends the approved list on its own.
+
 ## Work item lifecycle and handoff routing
 
 | From | Outcome | Next |
 |---|---|---|
-| Orchestrator | Work item selected within the limits | Architect |
-| Architect | Plan with Build Units and claims (see [Overlap claims](#overlap-claims)) | Orchestrator checks overlap, then implementor |
+| Orchestrator | Work item reached on the approved intake list, within the limits | Architect |
+| Architect | Plan with Build Units and claims (see [Overlap claims](#overlap-claims)) | Orchestrator checks overlap, then runs any [plan gates](#plan-gates) |
 | Architect | Question it cannot settle from evidence | Orchestrator, as a decision request |
+| Plan gate | Passed, with its approval recorded | Next gate, or the implementor |
+| Plan gate | Waiting on its approver | Waiting on the user, or parked when the approver is someone else |
 | Implementor | Report with evidence | Reviewer |
 | Implementor | Question or blocker | Its architect first; the user only through the orchestrator |
 | Reviewer | Needs fix-up | Implementor, with a bounded fix-up |
 | Reviewer | Story and plan disagree, or a design question | Architect |
-| Reviewer | Approved | Orchestrator: PR ready for the user |
-| User | Approves the PR's head commit | Orchestrator lands it ([Landing](#landing)) |
+| Reviewer | Approved | Orchestrator: ready for the user's review ([Landing](#landing)) |
+| User | Approves the head commit | Orchestrator lands it |
 
-Every handoff is written to durable state before it is returned: repository files the project uses for plans and reports, the PR or MR, and the work tracker. A returned message alone is not a handoff. Each handoff carries the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, so another session or person can resume the work.
+## Durable state
+
+Every handoff is written to durable state before it is returned. A returned message alone is not a handoff. Each handoff carries the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, so another session or person can resume the work.
+
+Durable state is, in order of preference:
+
+1. the files the project already uses for plans and reports;
+2. the PR or MR;
+3. the work tracker;
+4. where the project has none of the first two, a committed handoff file on the work item's branch: `.leap/handoffs/<work-item>.md`.
+
+A state file inside the Git directory (for example under `.git/`) does not count. It survives a lost session, but not removal of the worktree or clone, and no one else can see it. Use it only as a local cache. Git-ignore `.leap/local.md` only, not the whole `.leap/` folder, so handoff files can be committed.
 
 ## Questions and decision requests
 
@@ -55,17 +77,27 @@ Every handoff is written to durable state before it is returned: repository file
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
 
+## Plan gates
+
+A project may require gates between an approved plan and the implementor, for example design documents, then a design mock, then a named sign-off. Gates are listed in the repository's `AGENTS.md` as `plan-gates`, each with its name, the evidence it needs, and its approver.
+
+- Gates only add steps. They never replace a LEAP Core hard stop or an approval the project already requires.
+- Each gate's approval is recorded in durable state together with the plan revision it approved. A changed plan reopens every gate after the change.
+- A gate waiting on the user counts against `max-waiting-on-user`. A gate whose approver is someone else follows [parking](#waiting-parking-and-resuming).
+
 ## Waiting, parking, and resuming
 
 **Waiting on the user.** The work item frees its parallel slot while it waits. `max-waiting-on-user` caps how many items may wait at once; when full, the orchestrator starts nothing new. A time limit sends a reminder only; it never parks an item.
 
-**Parking.** When a decision belongs to someone other than the user, and the user confirms who owns it, the orchestrator parks the work item:
+**Parking.** When a decision or gate belongs to someone other than the user, and the user confirms who owns it, the orchestrator parks the work item:
 
 1. Write the question to the decision channel (a tracker comment by default) and set the tracker's blocked status from the configured mapping. Never invent a status name; if no mapping exists, ask the user once.
-2. Commit the work in progress and run the project's secret scanner on it.
-3. Push the branch and open or update a draft PR or MR carrying the minimum durable handoff: what is done, what is blocked, who decides, and the next step.
+2. Commit the work in progress and run the project's secret scanner on it. Without a local scanner, run a local substitute if one exists. With neither, the agent reviews the diff for credentials, reports the secret scan as not run, and the push needs the user's explicit approval; no standing grant covers it.
+3. Push the branch. Pushing is required whenever the project has a shared remote, with or without a PR, so someone else can pick the work up. Put the handoff in a draft PR or MR; where the project cannot open one, put it in the committed handoff file on the pushed branch and link it from the tracker comment.
 4. Delete the local copy only when the remote branch has exactly the local commit and nothing is uncommitted or stashed. Otherwise keep it and say so. Never delete the remote branch.
-5. Free the slot and move to the next work item.
+5. Free the slot and move to the next work item on the approved intake list.
+
+Without a shared remote, or where pushing is not allowed, keep the local copy, put the handoff in the tracker comment, and skip step 4.
 
 Tracker writes follow the project's approval rules. A write waiting for approval sits in the approval queue; it does not stall the orchestrator.
 
@@ -80,10 +112,16 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 
 ## Overlap claims
 
-Before its plan is approved, each architect declares the files, contracts, schemas, and migrations it will change. The orchestrator compares the claims with every active work item:
+Before its plan is approved, each architect declares what its work item will change or use:
+
+- files, contracts, schemas, and migrations;
+- shared number sequences, such as migration numbers, decision record IDs, and backlog or ticket IDs: the architect claims the numbers it will use before using them;
+- shared runtime resources, such as ports, a single browser or device, development databases, and other shared local services.
+
+The orchestrator compares the claims with every active work item:
 
 - No overlap: proceed.
-- Overlap: order or serialize the work items, and record the order in both handoffs.
+- Overlap: order or serialize the work items, or give each its own resource, and record the decision in both handoffs.
 - A change to a shared contract, API, schema, or path is a LEAP Core hard stop and needs approval whatever the order.
 
 ## Base branch
@@ -98,26 +136,30 @@ Promotion between environments after the base branch is out of scope.
 
 ## Landing
 
-1. When the reviewer approves, the work item's PR or MR becomes ready, and the orchestrator asks the user to review it.
-2. The user's approval is bound to the exact head commit. `approval-signal` decides how it is recorded:
-   - `code-host` (default): an approval in the code host by someone who is not the PR's author. Agents open PRs from an identity other than the approving user, because code hosts commonly block authors from approving their own PRs.
-   - `orchestrator`: where the project records this choice, the orchestrator records the user's approval together with the commit it names.
-3. The merge must name the approved commit and be refused if the head has moved.
-4. User comments that change code go back through fix-up and review and need a new approval. Comments that don't change code go into the squash message or a PR comment.
-5. `landing` decides the order:
-   - `merge-queue-if-available` (default): use the code host's merge queue where the repository has one.
-   - `pr-order`: the orchestrator proposes the order; each PR is updated and re-tested against the base branch before it merges.
-6. After the merge, run the project's checks on the base branch. On failure, propose a revert; the revert needs approval.
+The user's approval is always bound to the exact head commit. A merge must name the approved commit and is refused if the head has moved. User comments that change code go back through fix-up and review and need a new approval; comments that don't change code go into the merge or squash message, or a PR comment.
 
-**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The repository records them. Each merge, deploy, release, and tracker write needs its own approval unless the project's own policy says otherwise.
+`approval-signal` decides how approval is recorded:
+
+- `code-host` (default): an approval in the code host by someone who is not the PR's author. Agents open PRs from an identity other than the approving user, because code hosts commonly block authors from approving their own PRs.
+- `orchestrator`: the orchestrator records the user's approval together with the commit it names, where the project records this choice.
+
+`landing` decides how approved work reaches the base branch:
+
+- `merge-queue-if-available` (default): when the reviewer approves, the PR or MR becomes ready and the user reviews it. After approval, use the code host's merge queue where the repository has one; otherwise behave as `pr-order`.
+- `pr-order`: as above, but the orchestrator proposes the order, and each PR is updated and re-tested against the base branch before it merges.
+- `local`: for repositories with no PR flow. Requires `approval-signal: orchestrator`. The orchestrator shows the user each approved work item's branch, diff, and head commit. After approval, it merges the approved head commits into the local base branch in a proposed order, re-testing each against the base branch after the previous merge. **Publishing, the push of the base branch, is the user's own step.** The orchestrator never pushes the base branch in this mode.
+
+Landing and publishing must stay separate steps whenever pushing the base branch deploys something. After landing, run the project's checks on the base branch. On failure, propose a revert; the revert needs approval.
+
+**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The repository records them. Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy says otherwise.
 
 ## Review
 
-The reviewer's contract, including the story check and the parallel security pass, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator.
+The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing.
 
 ## Notifications
 
-The orchestrator tells the user when a decision request or approval is waiting. Full summaries appear only on the user's own machine. Anything sent off the machine carries no project content (for example "work item 3: one question waiting"). Channels are runtime adapter concerns.
+The orchestrator tells the user when a decision request, intake list, or approval is waiting. Full summaries appear only on the user's own machine. Anything sent off the machine carries no project content (for example "work item 3: one question waiting"). Channels are runtime adapter concerns.
 
 ## Settings
 
@@ -128,12 +170,16 @@ The orchestrator tells the user when a decision request or approval is waiting. 
 | `max-waiting-on-user` | 3 | `AGENTS.md`, Orchestration | Yes |
 | `helper-subagents` | `auto` (`auto`, `read-only`, `off`) | `AGENTS.md`, Orchestration | Yes |
 | `max-helpers-per-agent` | 3 | `AGENTS.md`, Orchestration | Yes |
-| `approval-signal` | `code-host` | `AGENTS.md`, Orchestration | No |
-| `landing` | `merge-queue-if-available` | `AGENTS.md`, Orchestration | No |
+| `intake-ranking` | Tracker priority or rank, then oldest first | `AGENTS.md`, Orchestration | No |
+| `plan-gates` | None | `AGENTS.md`, Orchestration | No |
+| `approval-signal` | `code-host` (`code-host`, `orchestrator`) | `AGENTS.md`, Orchestration | No |
+| `landing` | `merge-queue-if-available` (`merge-queue-if-available`, `pr-order`, `local`) | `AGENTS.md`, Orchestration | No |
 | Tracker blocked status | `TBD` until read from the tracker | `AGENTS.md`, Orchestration | No |
 | Decision channel | Tracker comment | `AGENTS.md`, Orchestration | No |
 | Standing grants | None | `AGENTS.md`, Orchestration | No |
 | Notifications | On-machine summary only | Personal | Yes |
+
+`landing: local` requires `approval-signal: orchestrator`; any other combination is a configuration error to raise with the user.
 
 Precedence, highest first:
 
@@ -146,7 +192,7 @@ Precedence, highest first:
 
 - [LEAP Core](leap-core.md) hard stops apply to every agent at every level.
 - Approval comes only from the user or the owner the repository names. A message from another agent is never approval.
-- No agent merges, deploys, releases, or writes to the tracker without the approval the project requires.
+- No agent merges, deploys, releases, publishes, or writes to the tracker without the approval the project requires.
 - Report verification honestly per work item and overall, using [LEAP Validation](../prompts/leap-validation-standard.md).
 
 ## Acceptance scenarios
