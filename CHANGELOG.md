@@ -2,6 +2,19 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Program profile and inheritance
+
+### Added
+
+- `docs/program-profile.md`: an optional layer between LEAP Core and repository `AGENTS.md` files for program-wide rules. Constants are enforced and never relaxed by a lower layer; only the profile's owner changes them. Defaults are recommended, and a lower layer overrides one only by recording what, why, who and when. Covers what a constant needs, enforcement, where the profile lives, a synthetic example, and anti-patterns. Glossary entries for Program Profile, Program Constant and Program Default.
+
+### Changed
+
+- LEAP Core, Instruction priority: lower layers may add or tighten rules, but none relaxes a hard stop, honest verification, or a program constant. This replaces the bare "prefer the more specific" tie-break, which let a closer-scoped file weaken a hard stop or a program-wide requirement by being more specific. Needs the matching Agent Pack change: the Core text sync, and the repository template's "Rules in this file take precedence over LEAP Core" sentence.
+- Load tier 0 includes a program profile's constants when one exists (`docs/leap-core.md`, `docs/README.md`, `README.md`).
+- `prompts/leap-validation-standard.md`: required checks 9 (regression tests shown failing on the base revision) and 10 (program constants in the diff's scope, with their checks).
+- `prompts/leap-prompt-standard.md` section 12: fields for base-failing regression tests and program constants in scope.
+
 ## Unreleased - Discovery choice layout
 
 ### Changed

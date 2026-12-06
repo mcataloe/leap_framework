@@ -3,7 +3,7 @@ LEAP_FRAMEWORK_REPO_AGENTS:
   purpose: repo-specific guidance for maintaining the LEAP Framework repository
   source_repo: https://github.com/mcataloe/leap_framework
   agent_pack_repo: https://github.com/mcataloe/leap_agent_pack
-  agent_pack_template: combined 0.2.0-candidate.2
+  agent_pack_template: combined 0.2.0-candidate.3
   distributable_template: false
 END_LEAP_FRAMEWORK_REPO_AGENTS
 -->
@@ -30,7 +30,7 @@ LEAP keeps agent-assisted work grounded in repository evidence, bounded in scope
 4. This LEAP Core.
 5. Existing code, tests, docs, and conventions.
 
-When instructions conflict, prefer the more specific, current, and safer one.
+Lower layers may add or tighten rules. None relaxes a hard stop, honest verification, or a program constant (https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md); only the profile's owner changes a constant. Otherwise prefer the more specific, current, and safer instruction.
 
 ## Inspect first; ask only what matters
 

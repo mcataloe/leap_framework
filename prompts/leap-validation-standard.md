@@ -29,6 +29,8 @@ Perform each check against evidence, not memory of the implementation.
 6. **Stop conditions.** List any stop condition that fired during implementation and how it was resolved, or confirm none fired. Flag any stop condition that should have fired but did not.
 7. **Hard-stop areas.** Confirm no unapproved dependency, migration, auth, security, data, destructive, or public-contract change is present in the diff.
 8. **Docs and source truth.** Confirm required documentation updates were made, or list them as follow-up.
+9. **Regression evidence.** For a bug fix, show the regression test failing on the base revision and passing on the change. A regression test never run against the base proves only that it passes.
+10. **Program constants.** When the project has a [program profile](../docs/program-profile.md), list each constant whose scope the diff touches with its check and result. A constant check that did not run goes under Checks Not Run.
 
 ## Verification state
 
