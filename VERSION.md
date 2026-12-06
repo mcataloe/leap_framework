@@ -1,7 +1,7 @@
 # LEAP Version
 
-Current version: 0.2.0-candidate.1
-Status: unreleased candidate; no release tag
+Current version: 0.2.0
+Status: released; tag leap-framework-v0.2.0
 
 Releases are Git tags named `leap-framework-vX.Y.Z`, each with a GitHub Release. Between releases, every behavior change bumps the candidate suffix (`0.2.0-candidate.1`, `.2`, and so on). [CHANGELOG.md](CHANGELOG.md) records the changes; how to bump and release is in [Releasing](docs/maintainer/releasing.md). Active files do not use versioned filenames.
 
