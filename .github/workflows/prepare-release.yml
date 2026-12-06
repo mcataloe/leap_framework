@@ -1,0 +1,72 @@
+name: Prepare release
+
+# Opens a PR that bumps the candidate version or turns the candidate into a release.
+# Merging a release PR triggers publish-release.yml. See docs/maintainer/releasing.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "candidate: bump the candidate; release: turn the candidate into a release"
+        type: choice
+        options: [release, candidate]
+        default: release
+      next:
+        description: "Only when the current version is a release: which part the first candidate bumps"
+        type: choice
+        options: [minor, patch, major]
+        default: minor
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Change the version
+        env:
+          ACTION: ${{ inputs.action }}
+          NEXT: ${{ inputs.next }}
+        run: |
+          if [ "$ACTION" = "release" ]; then
+            python3 -B scripts/release.py release
+          elif [ "$(python3 -B scripts/release.py tag)" = "" ]; then
+            python3 -B scripts/release.py candidate
+          else
+            python3 -B scripts/release.py candidate --next "$NEXT"
+          fi
+      # PRs opened with the workflow token don't start other workflows, so check here.
+      - run: python3 -B scripts/release.py check
+      - run: python3 -B tests/check_framework.py
+      - run: python3 -B tests/validate_semantic_router.py
+      - run: python3 -B tests/validate_execution_roles.py
+      - name: Open the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          version="$(python3 -B scripts/release.py current)"
+          tag="$(python3 -B scripts/release.py tag)"
+          branch="release/${version}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "chore(release): ${version}"
+          git push origin "$branch"
+          if [ -n "$tag" ]; then
+            { printf 'Release %s. Merging this PR creates the tag `%s` and its GitHub Release.\n\n' "$version" "$tag"
+              python3 -B scripts/release.py notes; } > "$RUNNER_TEMP/body.md"
+          else
+            printf 'Bumps the candidate version to %s. No tag is created for a candidate.\n' "$version" > "$RUNNER_TEMP/body.md"
+          fi
+          gh pr create --base "$BASE" --head "$branch" --title "chore(release): ${version}" --body-file "$RUNNER_TEMP/body.md"

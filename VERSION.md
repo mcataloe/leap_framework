@@ -1,29 +1,16 @@
 # LEAP Version
 
-LEAP releases are Git tags. [CHANGELOG.md](CHANGELOG.md) records current and unreleased changes; use Git history and tags for older detail. Active files do not use versioned filenames.
+Current version: 0.2.0-candidate.1
+Status: unreleased candidate; no release tag
+
+Releases are Git tags named `leap-framework-vX.Y.Z`, each with a GitHub Release. Between releases, every behavior change bumps the candidate suffix (`0.2.0-candidate.1`, `.2`, and so on). [CHANGELOG.md](CHANGELOG.md) records the changes; how to bump and release is in [Releasing](docs/maintainer/releasing.md). Active files do not use versioned filenames.
 
 ## Framework release provenance (checked 2026-11-19)
 
 Earlier docs recorded baseline `0.1.9` with tag `leap-v0.1.9`. No such tag exists in either repository, so do not describe `0.1.9` as a published release.
 
-The verified published GitHub prereleases are `v0.1.10-alpha` and `v.0.1.11-alpha` (both 2026-05-29), in https://github.com/mcataloe/leap_framework. No stable release tag exists. Everything since then is unreleased; choosing the next release identity is a maintainer decision.
+The verified published GitHub prereleases are `v0.1.10-alpha` and `v.0.1.11-alpha` (both 2026-05-29), in https://github.com/mcataloe/leap_framework. No stable release tag exists before `0.2.0`, the first release under the `leap-framework-v` tag format.
 
-```text
-Previously documented baseline: 0.1.9 (no matching tag)
-Latest verified published prerelease: v.0.1.11-alpha
-Current branch: unreleased changes
-Next release version/tag: not established
-```
+## Agent Pack
 
-Unreleased additions are listed in [CHANGELOG.md](CHANGELOG.md). The documentation map is [docs/README.md](docs/README.md).
-
-## Current Agent Pack
-
-```text
-Version: 0.2.0-candidate.3 (unreleased; no tag)
-Repository: https://github.com/mcataloe/leap_agent_pack
-Manifest: manifests/latest.json
-Update policy: manual review
-```
-
-Agent Pack templates embed [LEAP Core](docs/leap-core.md) verbatim. Version identity for templates belongs in Agent Pack metadata and its manifest, not in framework filenames. Tag the Agent Pack only after `scripts/check_pack.py --framework` passes.
+The Agent Pack is versioned independently. Its current version is in its [manifest](https://github.com/mcataloe/leap_agent_pack/blob/main/manifests/latest.json); its templates embed [LEAP Core](docs/leap-core.md) verbatim. Tag the Agent Pack only after `scripts/check_pack.py --framework` passes.

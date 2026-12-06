@@ -19,6 +19,8 @@ jobs:
       - run: python3 tests/validate_semantic_router.py
       # Framework contract only; pass --agent-pack locally to check the pack's templates/execution/.
       - run: python3 tests/validate_execution_roles.py
+      - run: python3 -B scripts/release.py check
+      - run: python3 -B scripts/release.py selftest
       # The framework merges first; the Agent Pack CI enforces LEAP Core sync.
       # This step reports drift against the pack's main branch without blocking.
       - uses: actions/checkout@v4

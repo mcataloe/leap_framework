@@ -18,7 +18,7 @@ Published release notes, when present
 
 ## Current release provenance
 
-See [`VERSION.md`](../../VERSION.md) for the verified tags and published prereleases. The previously documented `leap-v0.1.9` tag does not exist, so do not advertise `0.1.9` as a release. Current changes are unreleased; the next release identity is a maintainer decision.
+See [`VERSION.md`](../../VERSION.md) for the verified tags and published prereleases. The previously documented `leap-v0.1.9` tag does not exist, so do not advertise `0.1.9` as a release. Releases from `0.2.0` on are tagged `leap-framework-vX.Y.Z` and made as [Releasing](releasing.md) describes.
 
 ```text
 Canonical framework document: docs/leap.md
