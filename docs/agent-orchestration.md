@@ -40,6 +40,8 @@ The user approves which work items run and in what order.
 3. The orchestrator fills free slots from the approved list, in order. It starts nothing that is not on the approved list.
 4. When new work becomes ready, or the priority source changes the order, the orchestrator proposes an updated list. It never reorders or extends the approved list on its own.
 
+**Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. If it finds any, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
+
 ## Work item lifecycle and handoff routing
 
 | From | Outcome | Next |
@@ -105,10 +107,13 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 
 ## Parallel limits
 
+The pattern caps work items, not agents.
+
 - `max-active-work-items` caps work items in progress. Parked items do not count.
 - `max-waiting-on-user` caps work items waiting on the user.
 - When either limit is full, the orchestrator starts no new work item.
-- Helper limits are separate ([Helpers at every level](native-agent-delegation.md#helpers-at-every-level)).
+- Agent counts are open by default. `max-helpers-per-agent`, `max-agents-per-work-item`, and `max-agents-per-session` are optional caps that default to `none` ([Helpers at every level](native-agent-delegation.md#helpers-at-every-level)).
+- The runtime's own concurrency ceiling still applies. When it is hit, agents wait or work sequentially, and the orchestrator reports it.
 
 ## Overlap claims
 
@@ -151,7 +156,29 @@ The user's approval is always bound to the exact head commit. A merge must name 
 
 Landing and publishing must stay separate steps whenever pushing the base branch deploys something. After landing, run the project's checks on the base branch. On failure, propose a revert; the revert needs approval.
 
-**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The repository records them. Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy says otherwise.
+**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The repository records them. Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy or a [tracker approval bundle](#tracker-updates) says otherwise.
+
+## Keeping active branches current
+
+After any landing, each active work item merges the base branch into its own branch at its next phase boundary (between Build Units, or before its handoff to the next role) and runs its checks. The orchestrator re-checks that work item's claims against what landed before its next gate: a plan gate, review, or landing. A merge conflict, a failed check, or a claim that now overlaps goes back to the work item's architect. Parked work items catch up when they resume.
+
+## Tracker updates
+
+The project maps the tracker statuses the orchestrator moves a work item through. Read them from the tracker's workflow; never invent a status name, and ask the user once if a mapping is missing.
+
+| Status | When |
+|---|---|
+| `started` | The architect starts the work item |
+| `ready-for-review` | The reviewer approves and the work is ready for the user |
+| `done` | The work item lands |
+| `blocked` | The work item is parked |
+
+Each tracker write needs its own approval, unless the project records a bundle in `tracker-approval-bundles`:
+
+- `intake-start`: approving the intake list approves each listed item's `started` move.
+- `landing-close`: approving a landing approves that item's `done` move.
+
+Bundles cover status moves only. Comments, including the parking question, still follow the project's approval rules.
 
 ## Review
 
@@ -169,12 +196,15 @@ The orchestrator tells the user when a decision request, intake list, or approva
 | `max-active-work-items` | 3 | `AGENTS.md`, Orchestration | Yes |
 | `max-waiting-on-user` | 3 | `AGENTS.md`, Orchestration | Yes |
 | `helper-subagents` | `auto` (`auto`, `read-only`, `off`) | `AGENTS.md`, Orchestration | Yes |
-| `max-helpers-per-agent` | 3 | `AGENTS.md`, Orchestration | Yes |
+| `max-helpers-per-agent` | `none` | `AGENTS.md`, Orchestration | Yes |
+| `max-agents-per-work-item` | `none` | `AGENTS.md`, Orchestration | Yes |
+| `max-agents-per-session` | `none` | `AGENTS.md`, Orchestration | Yes |
 | `intake-ranking` | Tracker priority or rank, then oldest first | `AGENTS.md`, Orchestration | No |
 | `plan-gates` | None | `AGENTS.md`, Orchestration | No |
 | `approval-signal` | `code-host` (`code-host`, `orchestrator`) | `AGENTS.md`, Orchestration | No |
 | `landing` | `merge-queue-if-available` (`merge-queue-if-available`, `pr-order`, `local`) | `AGENTS.md`, Orchestration | No |
-| Tracker blocked status | `TBD` until read from the tracker | `AGENTS.md`, Orchestration | No |
+| Tracker statuses (`started`, `ready-for-review`, `done`, `blocked`) | `TBD` until read from the tracker | `AGENTS.md`, Orchestration | No |
+| `tracker-approval-bundles` | `none` (`intake-start`, `landing-close`) | `AGENTS.md`, Orchestration | No |
 | Decision channel | Tracker comment | `AGENTS.md`, Orchestration | No |
 | Standing grants | None | `AGENTS.md`, Orchestration | No |
 | Notifications | On-machine summary only | Personal | Yes |
