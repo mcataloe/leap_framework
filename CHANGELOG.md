@@ -8,7 +8,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 - `docs/agent-orchestration.md`: an optional, opt-in pattern in which one orchestrator agent is the user's single point of contact and runs several work items in parallel, each through its own architect, implementor and reviewer. Covers flat dispatch and handoff routing through durable state, decision requests, waiting and parking (tracker record, secret scan, pushed branch, draft PR handoff, guarded local cleanup), parallel limits, overlap claims, base-branch resolution, landing with approval bound to the head commit, notifications without project content off the machine, and a settings table with precedence (program constants, repository `AGENTS.md`, personal `.leap/local.md`, confirmed session changes). One agent remains the default.
 - `Run LEAP Orchestrator` in the command catalog (`docs/semantic-routing.md`), the workflow chooser, the native LEAP Skill menu, and four routing cases (`orchestrate` route, E47–E50).
-- `tests/orchestration-cases.json`: 15 expected scenarios, all `not_tested`. `tests/validate_execution_roles.py` validates them and the pattern's required markers, and checks the Agent Pack's orchestrator overlay once it ships.
+- `tests/orchestration-cases.json`: 15 expected scenarios, all `not_tested`. `tests/validate_execution_roles.py` validates them and the pattern's required markers, and, with `--agent-pack`, requires the Agent Pack's orchestrator overlay (shipped in Agent Pack 0.2.0-candidate.4) and its context-manifest entry.
 - Glossary entries: Orchestrator, Work Item, Decision Request, Park.
 
 ### Changed
