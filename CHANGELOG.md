@@ -2,6 +2,23 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Orchestrator pattern
+
+### Added
+
+- `docs/agent-orchestration.md`: an optional, opt-in pattern in which one orchestrator agent is the user's single point of contact and runs several work items in parallel, each through its own architect, implementor and reviewer. Covers flat dispatch and handoff routing through durable state, decision requests, waiting and parking (tracker record, secret scan, pushed branch, draft PR handoff, guarded local cleanup), parallel limits, overlap claims, base-branch resolution, landing with approval bound to the head commit, notifications without project content off the machine, and a settings table with precedence (program constants, repository `AGENTS.md`, personal `.leap/local.md`, confirmed session changes). One agent remains the default.
+- `Run LEAP Orchestrator` in the command catalog (`docs/semantic-routing.md`), the workflow chooser, the native LEAP Skill menu, and four routing cases (`orchestrate` route, E47–E50).
+- `tests/orchestration-cases.json`: 15 expected scenarios, all `not_tested`. `tests/validate_execution_roles.py` validates them and the pattern's required markers, and checks the Agent Pack's orchestrator overlay once it ships.
+- Glossary entries: Orchestrator, Work Item, Decision Request, Park.
+
+### Changed
+
+- `docs/agent-execution-roles.md`: an optional Orchestrator row in the responsibility contract. The reviewer checks behavior against the story's acceptance criteria and settled decisions as well as the plan (a story/plan mismatch goes to the coordinator as a question), checks consistency with existing patterns, and runs a security pass in parallel: scanners on every review plus a deep read-only review, reported by scope and method, with blocking findings waivable only by a human.
+- `docs/native-agent-delegation.md`: "Helpers at every level": any agent may start helpers under the `helper-subagents` and `max-helpers-per-agent` settings; helpers are read-only by default; reviewer helpers never see the implementor's reasoning; flat dispatch keeps helpers within runtime nesting limits.
+- Links from `docs/README.md`, `docs/execution-routing.md` section 11, and the Prompt template's "Execution roles".
+
+LEAP Core is unchanged.
+
 ## Unreleased - Program profile and inheritance
 
 ### Added

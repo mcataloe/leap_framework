@@ -232,4 +232,4 @@ The selected Agent / Tool is an execution decision derived from requirements, no
 
 ## 11. Optional native multi-agent delegation
 
-For independently bounded work, see [Native Multi-Agent Delegation Policy](native-agent-delegation.md). It adds dependency, ownership, model and effort selection, and integration rules to surface routing; it does not change the lifecycle, permissions, or Definition of Done.
+For independently bounded work, see [Native Multi-Agent Delegation Policy](native-agent-delegation.md). It adds dependency, ownership, model and effort selection, and integration rules to surface routing; it does not change the lifecycle, permissions, or Definition of Done. To run several work items in parallel behind one point of contact, see the optional [LEAP Orchestrator Pattern](agent-orchestration.md).

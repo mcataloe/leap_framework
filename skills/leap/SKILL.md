@@ -18,7 +18,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
 ## Router
 
 1. Honor the explicit user workflow first, subject to permissions and hard blockers.
-2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Governance, Cleanup, Validation and Handoff. Explain Quick Brief and No Gate as optional variant/modifier.
+2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Governance, Cleanup, Validation and Handoff. Explain Quick Brief and No Gate as optional variant/modifier.
 3. Without explicit command, classify by intent:
    - Understand domain, actors and relationships -> Discovery.
    - Test a candidate idea, risks and alternatives -> Pressure Test.

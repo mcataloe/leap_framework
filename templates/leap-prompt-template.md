@@ -136,7 +136,7 @@ The Build Unit remains the delivery boundary. Prompt constraints and permissions
 
 ## Execution roles, when relevant
 
-Only for multi-agent work, a required independent review, or a cross-session continuation: name the coordinator, implementor write boundaries, reviewer, and human approver in section 3, and use the context packet and handoff from [Agent Execution Roles and Handoffs](../docs/agent-execution-roles.md). Omit for single-agent work. Roles grant no authority beyond this Prompt, and an independent review that cannot be performed stays outstanding.
+Only for multi-agent work, a required independent review, or a cross-session continuation: name the coordinator, implementor write boundaries, reviewer, and human approver in section 3, and use the context packet and handoff from [Agent Execution Roles and Handoffs](../docs/agent-execution-roles.md). Omit for single-agent work. Roles grant no authority beyond this Prompt, and an independent review that cannot be performed stays outstanding. For several work items run in parallel through one point of contact, see the [LEAP Orchestrator Pattern](../docs/agent-orchestration.md).
 
 ## Strategic and delivery rules
 
