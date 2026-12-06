@@ -151,4 +151,4 @@ Precedence, highest first:
 
 ## Acceptance scenarios
 
-Expected behavior is specified in `tests/orchestration-cases.json`. Every case is `not_tested` until a real agent session records what happened. Static checks cannot establish delegation, parallelism, approval binding, or stop behavior.
+Expected behavior is specified in [`tests/orchestration-cases.json`](../tests/orchestration-cases.json). Every case is `not_tested` until a real agent session records what happened. Static checks cannot establish delegation, parallelism, approval binding, or stop behavior.

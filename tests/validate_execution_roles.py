@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static LEAP execution-role contract checks.
+"""Static LEAP execution-role and orchestrator-pattern contract checks.
 
 Usage:
     python tests/validate_execution_roles.py
@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_MODES = {"single", "coordination", "review", "handoff", "safety", "evidence", "learning"}
+ORCHESTRATION_MODES = {"limits", "overlap", "parking", "landing", "review", "runtime", "safety"}
 REQUIRED_CASE_FIELDS = {
     "id", "mode", "setup", "action", "expected", "disallowed",
     "evidence_to_record", "observed_status",
@@ -43,14 +44,18 @@ def validate_framework() -> int:
     for path, target in linked.items():
         assert target in read(path), f"Missing optional role reference: {path}"
 
-    payload = json.loads(read(ROOT / "tests/execution-role-cases.json"))
+    return validate_cases("tests/execution-role-cases.json", "docs/agent-execution-roles.md", REQUIRED_MODES)
+
+
+def validate_cases(path: str, contract: str, modes: set) -> int:
+    payload = json.loads(read(ROOT / path))
     assert payload["version"] == 1
-    assert payload["source_contract"] == "docs/agent-execution-roles.md"
+    assert payload["source_contract"] == contract
     cases = payload["cases"]
-    assert len(cases) >= 12, "Insufficient behavioral scenario coverage"
+    assert len(cases) >= 12, f"Insufficient behavioral scenario coverage: {path}"
     ids = [case["id"] for case in cases]
-    assert len(ids) == len(set(ids)), "Duplicate behavioral case id"
-    assert REQUIRED_MODES <= {case["mode"] for case in cases}, "Missing role scenario category"
+    assert len(ids) == len(set(ids)), f"Duplicate behavioral case id: {path}"
+    assert modes <= {case["mode"] for case in cases}, f"Missing scenario category: {path}"
     for case in cases:
         assert REQUIRED_CASE_FIELDS <= set(case), f"Malformed scenario: {case.get('id')}"
         assert all(isinstance(case[k], str) and case[k].strip()
@@ -61,6 +66,26 @@ def validate_framework() -> int:
             "Evaluation specifications must not claim observed runtime passes"
         )
     return len(cases)
+
+
+def validate_orchestration() -> int:
+    doc = read(ROOT / "docs/agent-orchestration.md")
+    for marker in (
+        "LEAP_DOC_METADATA:", "opt-in", "Run LEAP Orchestrator", "flat dispatch",
+        "minimum durable handoff", "max-active-work-items", "max-waiting-on-user",
+        "approval-signal", "head commit", "never delete the remote branch",
+        "no project content", "never approval", "not_tested",
+    ):
+        assert marker.lower() in doc.lower(), f"Missing orchestrator contract marker: {marker}"
+    linked = {
+        ROOT / "docs/agent-execution-roles.md": "agent-orchestration.md",
+        ROOT / "docs/native-agent-delegation.md": "agent-orchestration.md",
+        ROOT / "docs/semantic-routing.md": "agent-orchestration.md",
+        ROOT / "docs/README.md": "agent-orchestration.md",
+    }
+    for path, target in linked.items():
+        assert target in read(path), f"Missing orchestrator reference: {path}"
+    return validate_cases("tests/orchestration-cases.json", "docs/agent-orchestration.md", ORCHESTRATION_MODES)
 
 
 def validate_agent_pack(root: Path) -> None:
@@ -87,6 +112,13 @@ def validate_agent_pack(root: Path) -> None:
     assert "do not" in read(root / "docs/execution-continuity.md").lower(), (
         "Continuity guide must preserve restrictions"
     )
+    # The orchestrator overlay ships in a later Agent Pack release; check it once present.
+    overlay = root / "templates/execution/orchestrator.md"
+    if overlay.exists():
+        assert "agent-orchestration.md" in read(overlay), "Orchestrator overlay must link the framework pattern"
+        assert 'orchestrator: "templates/execution/orchestrator.md"' in manifest, (
+            "Missing manifest role reference: orchestrator"
+        )
 
 
 def main() -> None:
@@ -95,6 +127,8 @@ def main() -> None:
     args = parser.parse_args()
     case_count = validate_framework()
     print(f"Framework role contract static checks: PASS ({case_count} expected cases)")
+    orchestration_count = validate_orchestration()
+    print(f"Framework orchestrator contract static checks: PASS ({orchestration_count} expected cases)")
     if args.agent_pack:
         validate_agent_pack(args.agent_pack.resolve())
         print("Agent Pack optional template static checks: PASS")
