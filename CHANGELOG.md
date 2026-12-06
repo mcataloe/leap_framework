@@ -2,6 +2,26 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Orchestrator pattern revisions
+
+Findings from applying the orchestrator pattern to a project without a PR flow.
+
+### Added
+
+- `docs/agent-orchestration.md`:
+  - `landing: local` for repositories with no PR flow. The orchestrator merges approved head commits into the local base branch in a proposed order, re-testing each; it requires `approval-signal: orchestrator`. Publishing (the push of the base branch) is always the user's own step in this mode, and landing and publishing stay separate whenever a push to the base branch deploys.
+  - Intake: the user approves a ranked intake list (`intake-ranking`: priority source, then tie-break; default tracker priority or rank, then oldest first), and slots fill only from that list.
+  - Plan gates: project-defined gates between an approved plan and the implementor (`plan-gates`, each with evidence and approver). They only add steps; a changed plan reopens them.
+  - Durable state: a fallback handoff file, `.leap/handoffs/<work-item>.md`, committed on the work item's branch for projects with no plan-file or PR convention. A state file in the Git directory does not count.
+- `docs/glossary.md`: Intake List and Plan Gate.
+- `tests/orchestration-cases.json`: 11 more scenarios (O16–O26; 26 in total, all `not_tested`), and new `intake` and `gates` scenario categories in the validator.
+
+### Changed
+
+- Parking: pushing the branch is required whenever a shared remote exists, PR or not; the handoff goes in a draft PR, or in the committed handoff file linked from the tracker. Without a shared remote, keep the local copy and skip cleanup. Without a local secret scanner or substitute, the agent reviews the diff, reports the scan as not run, and the push needs the user's explicit approval.
+- Overlap claims also cover shared number sequences (migration numbers, decision and backlog IDs) and shared runtime resources (ports, a single browser or device, development databases).
+- `docs/agent-execution-roles.md`: scanners that run only in CI are reported as pending, leaving the work Partially verified; a local substitute is reported as a substitute.
+
 ## Unreleased - Orchestrator pattern
 
 ### Added
