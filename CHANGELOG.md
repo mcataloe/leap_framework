@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Orchestrator pattern: open agent counts, resume, tracker lifecycle, current branches
+
+Four rules found while applying the orchestrator pattern. All additive.
+
+- **Agent counts are open by default.** The pattern caps work items, not agents. `max-helpers-per-agent` accepts `none` and now defaults to it (was 3). New optional `max-agents-per-work-item` and `max-agents-per-session`, default `none`, both personally overridable. The runtime's own concurrency ceiling still applies, and hitting it is reported (`docs/agent-orchestration.md`, `docs/native-agent-delegation.md`).
+- **Resume before starting.** Before starting an item from the intake list, the orchestrator looks for existing durable state (handoff file on any branch, a branch named for it, an open PR or MR, tracker status and comments, an existing worktree or clone) and resumes it after the stale-handoff check, never starting a second one.
+- **Tracker lifecycle mapping and bundled approvals.** Projects map `started`, `ready-for-review`, `done`, and `blocked`. `tracker-approval-bundles` (default `none`) may record that approving the intake list approves each item's start move (`intake-start`) and approving a landing approves its close move (`landing-close`); otherwise each tracker write needs its own approval.
+- **Keep active branches current.** After any landing, each active work item merges the base branch at its next phase boundary, and the orchestrator re-checks its claims against what landed before its next gate.
+- `tests/orchestration-cases.json`: O27–O30, one per rule (30 in total, all `not_tested`), and matching validator markers.
+
 ## Unreleased - Orchestrator pattern revisions
 
 Findings from applying the orchestrator pattern to a project without a PR flow.
