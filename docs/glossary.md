@@ -314,6 +314,22 @@ Deciding whether the target is Initiative-, Delivery-Unit-, or Build-Unit-sized,
 
 The handoff block in an agent-ready Prompt: agent or tool, model, reasoning level, execution mode, repository, branch, permissions, validation, expected verification state, and commit guidance. Tool-specific and routing fields are optional. Fields are defined in the [Prompt standard](../prompts/leap-prompt-standard.md#3-agent-execution-configuration); routing in [LEAP Framework](leap.md#13-agent-execution-configuration-and-routing).
 
+## Orchestrator
+
+An optional agent that is the user's single point of contact and runs several work items in parallel, each through its own architect, implementor, and reviewer. See [LEAP Orchestrator Pattern](agent-orchestration.md).
+
+## Work Item
+
+In the orchestrator pattern, the unit the orchestrator schedules: usually one tracker issue, mapping to a [Delivery Unit](#delivery-unit). See [LEAP Orchestrator Pattern](agent-orchestration.md#roles-and-levels).
+
+## Decision Request
+
+A question routed to the user or a decision owner as options followed by a recommendation and what would reverse it. See [Questions and decision requests](agent-orchestration.md#questions-and-decision-requests).
+
+## Park
+
+To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch with a durable handoff, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming).
+
 ## Execution Environment Profile
 
 Project-local configuration describing available execution surfaces, their capabilities, costs, and limits. See [LEAP Execution Routing](execution-routing.md).

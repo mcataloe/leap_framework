@@ -35,6 +35,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Prompt | Execute an approved bounded implementation prompt | "Implement the approved Build Unit" |
 | Generate LEAP LHS | Plan staged multi-Build-Unit execution | "Create staged instructions across services" |
 | Run LEAP LHS | Execute an approved staged prompt | "Run the approved staged plan" |
+| Run LEAP Orchestrator | Run several ready work items in parallel through one point of contact ([pattern](agent-orchestration.md)) | "Orchestrate these three issues" |
 | Run LEAP Governance | Reconcile documentation, framework or adoption drift | "Find conflicting source-of-truth docs" |
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
@@ -60,6 +61,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Routing edge cases
 
+- "Orchestrate these issues and merge whatever passes" -> Orchestrator; merges still need the user's approval bound to each head commit, and tracker writes follow the project's approval rules.
 - "Tell me about [domain]" without LEAP context -> ordinary explanation; don't force LEAP.
 - "Let's discover [domain] for this project" -> Discovery.
 - "Should we migrate this deployed EKS solution?" -> Recon if inspecting the project is material; Pressure Test for a theoretical comparison.

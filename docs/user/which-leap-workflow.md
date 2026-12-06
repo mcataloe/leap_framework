@@ -16,6 +16,7 @@ Use the lightest workflow that controls the actual risk. LEAP is risk control, n
 | Obsolete artifacts need an exact, dependency-aware decommission proposal | [LEAP Cleanup](../repository-cleanup.md) |
 | Bounded, implementation-ready work for an agent | [LEAP Prompt](../../templates/leap-prompt-template.md) |
 | Several Build Units with dependency order, phased commits, or rollback risk | [LEAP LHS](../leap-lhs.md) |
+| Several ready work items to run in parallel through one point of contact | [LEAP Orchestrator](../agent-orchestration.md) |
 | Work is finished or being handed off | [LEAP Validation](../../prompts/leap-validation-standard.md) |
 
 Say **LEAP help** for the command list. [Semantic routing](../semantic-routing.md) covers aliases and intent rules.
