@@ -322,6 +322,14 @@ An optional agent that is the user's single point of contact and runs several wo
 
 In the orchestrator pattern, the unit the orchestrator schedules: usually one tracker issue, mapping to a [Delivery Unit](#delivery-unit). See [LEAP Orchestrator Pattern](agent-orchestration.md#roles-and-levels).
 
+## Intake List
+
+In the orchestrator pattern, the ranked list of ready work items the user approves; the orchestrator starts only work items on it. See [Intake](agent-orchestration.md#intake).
+
+## Plan Gate
+
+A project-defined step between an approved plan and the implementor, such as a design sign-off, with its evidence and approver. See [Plan gates](agent-orchestration.md#plan-gates).
+
 ## Decision Request
 
 A question routed to the user or a decision owner as options followed by a recommendation and what would reverse it. See [Questions and decision requests](agent-orchestration.md#questions-and-decision-requests).

@@ -14,7 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_MODES = {"single", "coordination", "review", "handoff", "safety", "evidence", "learning"}
-ORCHESTRATION_MODES = {"limits", "overlap", "parking", "landing", "review", "runtime", "safety"}
+ORCHESTRATION_MODES = {
+    "limits", "overlap", "parking", "landing", "review", "runtime", "safety", "intake", "gates",
+}
 REQUIRED_CASE_FIELDS = {
     "id", "mode", "setup", "action", "expected", "disallowed",
     "evidence_to_record", "observed_status",
@@ -74,7 +76,8 @@ def validate_orchestration() -> int:
         "LEAP_DOC_METADATA:", "opt-in", "Run LEAP Orchestrator", "flat dispatch",
         "minimum durable handoff", "max-active-work-items", "max-waiting-on-user",
         "approval-signal", "head commit", "never delete the remote branch",
-        "no project content", "never approval", "not_tested",
+        "no project content", "never approval", "not_tested", "intake list",
+        "plan-gates", ".leap/handoffs/", "user's own step", "shared number sequences",
     ):
         assert marker.lower() in doc.lower(), f"Missing orchestrator contract marker: {marker}"
     linked = {
