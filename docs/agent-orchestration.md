@@ -78,6 +78,7 @@ A state file inside the Git directory (for example under `.git/`) does not count
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
+- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits, so the overlapping questions are decided together.
 
 ## Plan gates
 
@@ -85,6 +86,7 @@ A project may require gates between an approved plan and the implementor, for ex
 
 - Gates only add steps. They never replace a LEAP Core hard stop or an approval the project already requires.
 - Each gate's approval is recorded in durable state together with the plan revision it approved. A changed plan reopens every gate after the change.
+- An approval request names its plan revision and lists each gate and hard stop it covers, and each it leaves open. An approval covers only what its request named: a gate the request did not name stays open, and the implementor does not start.
 - A gate waiting on the user counts against `max-waiting-on-user`. A gate whose approver is someone else follows [parking](#waiting-parking-and-resuming).
 
 ## Waiting, parking, and resuming
@@ -120,7 +122,7 @@ The pattern caps work items, not agents.
 Before its plan is approved, each architect declares what its work item will change or use:
 
 - files, contracts, schemas, and migrations;
-- shared number sequences, such as migration numbers, decision record IDs, and backlog or ticket IDs: the architect claims the numbers it will use before using them;
+- shared number sequences, such as migration numbers, decision record IDs, backlog or ticket IDs, and version or changelog rows in shared files: the architect claims the numbers it will use before using them;
 - shared runtime resources, such as ports, a single browser or device, development databases, and other shared local services.
 
 The orchestrator compares the claims with every active work item:
@@ -178,7 +180,7 @@ Each tracker write needs its own approval, unless the project records a bundle i
 - `intake-start`: approving the intake list approves each listed item's `started` move.
 - `landing-close`: approving a landing approves that item's `done` move.
 
-Bundles cover status moves only. Comments, including the parking question, still follow the project's approval rules.
+Bundles cover status moves, plus a comment only when the repository records its fixed template next to the bundle, with nothing but identifiers and links filled in. Any other comment, including the parking question, still follows the project's approval rules.
 
 ## Review
 

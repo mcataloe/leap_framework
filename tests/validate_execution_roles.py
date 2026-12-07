@@ -79,7 +79,8 @@ def validate_orchestration() -> int:
         "no project content", "never approval", "not_tested", "intake list",
         "plan-gates", ".leap/handoffs/", "user's own step", "shared number sequences",
         "caps work items, not agents", "max-agents-per-session", "Resume before starting",
-        "tracker-approval-bundles", "phase boundary",
+        "tracker-approval-bundles", "phase boundary", "covers only what its request named",
+        "go out in rounds", "fixed template",
     ):
         assert marker.lower() in doc.lower(), f"Missing orchestrator contract marker: {marker}"
     linked = {
