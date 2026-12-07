@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Approval scope, decision rounds, template comments
+
+From the orchestrator trial of 2026-12-06. Version `0.3.0-candidate.1`.
+
+- `docs/agent-orchestration.md`, Plan gates: an approval request names its plan revision and lists each gate and hard stop it covers and leaves open. An approval covers only what its request named; an unnamed gate stays open and the implementor does not start.
+- Questions and decision requests: decision requests go out in rounds. A round holds every request waiting when the orchestrator stops; it waits for a slow work item only when claims overlap.
+- Overlap claims: shared number sequences include version or changelog rows in shared files.
+- Tracker updates: `tracker-approval-bundles` may cover a comment only when the repository records its fixed template beside the bundle (identifiers and links filled in only). Free-text comments still need their own approval. O29 updated to match.
+- `tests/orchestration-cases.json`: O31 (plan approval that doesn't name the sign-off gate), O32 and O33 (round timing); 33 cases, all `not_tested`.
+
 ## 0.2.0 - 2026-12-06
 
 ### Versioning and release workflow
