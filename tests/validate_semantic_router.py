@@ -18,7 +18,7 @@ REQUIRED = {
     "help", "discovery", "pressure-test", "charter", "recon", "recon-lite",
     "prompt-generate", "prompt-execute", "lhs-generate", "lhs-execute",
     "governance", "cleanup", "validation", "handoff", "ordinary", "stop",
-    "orchestrate",
+    "orchestrate", "team-read",
 }
 REQUIRED_FIELDS = {
     "id", "input", "expected_route", "mode", "mutation_policy",
@@ -62,7 +62,7 @@ def validate():
     for term in (
         "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "Run LEAP Recon",
         "Generate LEAP Prompt", "Run LEAP Cleanup", "Run LEAP Validation",
-        "Run LEAP Handoff", "Run LEAP Orchestrator", "Materiality Gate"
+        "Run LEAP Handoff", "Run LEAP Orchestrator", "Run LEAP Team Read", "Materiality Gate"
     ):
         assert term in router, f"Missing router catalog entry: {term}"
     assert (ROOT / "docs/user/leap-discovery.md").is_file()

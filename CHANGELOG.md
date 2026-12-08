@@ -9,7 +9,7 @@ Version `0.3.0-candidate.3`.
 - `docs/team-read.md`: new advisory workflow, **Run LEAP Team Read**. It builds a private, cited model of a team: official versus observed structure, a decision map rated Written / Stated / Practiced / Gray, friction-episode timelines, person cards, the requester's position and rules of engagement. Hard boundaries: private to the requester, not for employment decisions, work behavior only, no clinical language, approved sources only. An optional working-style layer uses the five broad trait dimensions as work tendencies, Low confidence by default from text, each with a falsifier.
 - `templates/leap-team-read-template.md`: request and output template with a pre-return QA checklist.
 - `docs/semantic-routing.md`: catalog row, alias and two routing edge cases (including a STOP for performance-review use). `docs/user/which-leap-workflow.md` and `docs/README.md`: pointers.
-- Not yet covered by `tests/semantic-routing-cases.json`; native routing for the new command is unverified.
+- `tests/semantic-routing-cases.json`: E51 to E56 cover the explicit command, alias, two semantic routes, and two safety STOPs (performance-review use; posting the output). `tests/validate_semantic_router.py` requires the `team-read` route and catalog entry. `docs/semantic-routing.md` now cites 56 scenarios (it said 46 before; the file already held 50). Native routing for the new command is unverified.
 
 ## Unreleased - Approval scope, decision rounds, template comments
 
