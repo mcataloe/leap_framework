@@ -2,6 +2,15 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - LEAP Team Read
+
+Version `0.3.0-candidate.3`.
+
+- `docs/team-read.md`: new advisory workflow, **Run LEAP Team Read**. It builds a private, cited model of a team: official versus observed structure, a decision map rated Written / Stated / Practiced / Gray, friction-episode timelines, person cards, the requester's position and rules of engagement. Hard boundaries: private to the requester, not for employment decisions, work behavior only, no clinical language, approved sources only. An optional working-style layer uses the five broad trait dimensions as work tendencies, Low confidence by default from text, each with a falsifier.
+- `templates/leap-team-read-template.md`: request and output template with a pre-return QA checklist.
+- `docs/semantic-routing.md`: catalog row, alias and two routing edge cases (including a STOP for performance-review use). `docs/user/which-leap-workflow.md` and `docs/README.md`: pointers.
+- Not yet covered by `tests/semantic-routing-cases.json`; native routing for the new command is unverified.
+
 ## Unreleased - Approval scope, decision rounds, template comments
 
 From the orchestrator trial of 2026-12-06. Version `0.3.0-candidate.1`; the Discovery question cap followed in `0.3.0-candidate.2`.

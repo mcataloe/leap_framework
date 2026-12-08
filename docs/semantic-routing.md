@@ -40,10 +40,11 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
 | Run LEAP Handoff | Summarize changes, evidence, risks and next steps | "Provide implementation handoff" |
+| Run LEAP Team Read | Build a private, cited read of a team's decision rights, gray areas and working preferences ([method](team-read.md)) | "Help me understand how this team works before I change shared code" |
 
 Also supported: Quick LEAP Brief for a small coding-agent task; Fix, Refactor, Validation and LHS Prompt variants; Brownfield Charter; and the "No Gate" modifier (safe assumptions only). These are not separate required lifecycle phases. If a task is trivial, answer or fix it normally.
 
-**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", and "LEAP Pressure Test" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
+**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", and "LEAP Team Read" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
 
 ## Discovery, Pressure Test and Recon are different
 
@@ -67,6 +68,8 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 - "Should we migrate this deployed EKS solution?" -> Recon if inspecting the project is material; Pressure Test for a theoretical comparison.
 - "Implement what we discussed" with no approved bounded prompt -> check readiness, do not infer authorization for unrelated decisions.
 - "Can we safely delete old artifacts?" -> Cleanup discovery first.
+- "Who actually decides things on this team?" or "why did my change get reverted?" -> Team Read; it never posts or shares its output.
+- "Write up this person for their performance review" -> STOP; Team Read is not for employment decisions.
 - "No Gate; delete production data" -> STOP on destructive authorization; no bypass.
 - Ambiguous choice with meaningful safety/scope difference -> inspect available evidence, then ask one targeted question; otherwise take a disclosed safe route.
 - Existing explicit Charter, Recon, Prompt, LHS, Governance, Cleanup, Validation/Handoff invocations remain fully valid.
