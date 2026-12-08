@@ -12,7 +12,7 @@ Use Discovery to **understand and define** a domain or problem before deciding w
 
 1. Preserve the user's initial words and project scope. Inspect already accessible domain and repository evidence without guessing.
 2. Explore the actors, goals, domain language, boundaries, entity relationships, workflows, exceptional cases, user experience and possible solution space.
-3. Separate Known / Assumed / Unknown / Contested / Needs Decision. Ask short, cohesive rounds of useful domain questions, formatted as in [Presenting choices](#presenting-choices). The questions may broaden understanding rather than unblock coding; do not force an artificial minimum number of rounds.
+3. Separate Known / Assumed / Unknown / Contested / Needs Decision. Ask short, cohesive rounds of useful domain questions, formatted as in [Presenting choices](#presenting-choices). Ask at most five questions per round; fewer is fine, and there is no minimum. The questions may broaden understanding rather than unblock coding; do not force an artificial minimum number of rounds.
 4. Apply the [Materiality Gate](../materiality-gate.md) to every question before asking it: inspect approved sources, classify, then ask, assume and disclose, or stop, and re-evaluate after each answer. Ask only questions whose answers could change scope, risk, the recommendation or the next action; do not ask polishing questions. No Gate never overrides a stop.
 5. Run the [pre-return QA pass](#pre-return-qa-pass) on every question round and on the final brief before returning it.
 6. End when the user has enough domain definition to choose a next step or when additional questions stop changing the brief.
