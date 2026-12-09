@@ -136,15 +136,38 @@ class SharedReleaseTests(unittest.TestCase):
         replace = Path.replace
 
         def fail_second_write(path, target):
-            if path.name == "updated-1":
-                raise OSError("simulated write failure")
+            if target == second:
+                raise OSError("simulated blocked destination")
             return replace(path, target)
 
         with patch.object(Path, "replace", fail_second_write):
-            with self.assertRaisesRegex(OSError, "simulated write failure"):
+            with self.assertRaisesRegex(OSError, "simulated blocked destination"):
                 apply_records({first: "updated first", second: "updated second"}, staging)
         self.assertEqual(first.read_text(), "first original")
         self.assertEqual(second.read_text(), "second original")
+        self.assertFalse((staging / "pending").exists())
+
+    def test_rollback_continues_if_one_changed_record_cannot_be_restored(self):
+        tool = runpy.run_path(str(ROOT / "scripts/release.py"))
+        staging = self.workspace / "staging"
+        staging.mkdir()
+        paths = [self.workspace / name for name in ("first", "second", "third")]
+        for path in paths:
+            path.write_text("original", encoding="utf-8")
+        replace = Path.replace
+
+        def fail_update_and_one_restore(path, target):
+            if path.name == "updated-2" or (path.name == "restore" and target == paths[1]):
+                raise OSError("simulated blocked destination")
+            return replace(path, target)
+
+        with patch.object(Path, "replace", fail_update_and_one_restore):
+            with self.assertRaisesRegex(tool["RecoveryError"], r"could not restore (?:.*[/\\])?second"):
+                tool["apply_records"]({path: "updated" for path in paths}, staging)
+        self.assertEqual([path.read_text(encoding="utf-8") for path in paths],
+                         ["original", "updated", "original"])
+        self.assertTrue((staging / "pending").is_file())
+        self.assertEqual((staging / "original-1").read_text(encoding="utf-8"), "original")
 
     def test_interrupt_after_replacing_record_restores_originals(self):
         change_version = runpy.run_path(str(ROOT / "scripts/release.py"))["change_version"]

@@ -248,16 +248,23 @@ def apply_records(records: dict[Path, str], staging: Path) -> None:
     attempted = []
     try:
         for path, original, updated in staged:
-            attempted.append((path, original))
+            attempted.append((path, original, updated))
             updated.replace(path)
     except (OSError, KeyboardInterrupt):
-        for path, original in reversed(attempted):
+        restore_failures = []
+        for path, original, updated in reversed(attempted):
+            # A failed rename leaves the staged source in place and the target untouched.
+            if updated.exists():
+                continue
             try:
                 restore = staging / "restore"
                 shutil.copy2(original, restore)
                 restore.replace(path)
             except (OSError, KeyboardInterrupt) as error:
-                raise RecoveryError(f"could not restore {path}; inspect backups in {staging}") from error
+                restore_failures.append((path, error))
+        if restore_failures:
+            names = ", ".join(path.relative_to(root).as_posix() for path, _ in restore_failures)
+            raise RecoveryError(f"could not restore {names}; inspect backups in {staging}") from restore_failures[0][1]
         pending.unlink()
         raise
     pending.unlink()

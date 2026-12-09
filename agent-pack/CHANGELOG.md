@@ -2,6 +2,8 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.8 - Unreleased
+
 ## 0.3.0-candidate.7 - Unreleased
 
 ## 0.3.0-candidate.6 - Unreleased

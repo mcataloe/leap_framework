@@ -6,7 +6,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 - Install bundled templates from `agent-pack/` in a pinned Framework checkout. The bundled manifest records that directory in `packagePath` and keeps its file entries relative to the pack.
 - Added upgrade and rollback steps for projects pinned to the standalone Agent Pack.
-- Release updates reject linked records and retain recovery files if an interrupted update cannot be restored.
+- Release updates reject linked records, restore changed files independently after a write failure, and retain recovery files if a restore is blocked.
 
 ## Unreleased - Shared release version
 
