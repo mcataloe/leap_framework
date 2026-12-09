@@ -2,6 +2,8 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.7 - Unreleased
+
 ## 0.3.0-candidate.6 - Unreleased
 
 - The bundled manifest records its location within the Framework checkout. The [upgrade guide](docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack) covers existing standalone installs and rollback.

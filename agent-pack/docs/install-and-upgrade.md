@@ -20,7 +20,7 @@ Upgrades are manual. Never overwrite project guidance automatically.
 
 1. Read the version in the downstream file's metadata comment and compare it with [`manifests/latest.json`](../manifests/latest.json). Check `breakingChanges` there.
 2. Replace everything between the managed markers with the current template's managed section.
-3. Keep the project section and local overrides. If the project section is long, move generic content out (LEAP Core now covers it) and keep only repository-specific facts and rules.
+3. Keep the project section and local overrides intact. Review any cleanup of project guidance as a separate change.
 4. Copy the template's `source`, `version`, and `last_updated` metadata. Keep your `local_modification_notes`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 

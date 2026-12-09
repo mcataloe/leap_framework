@@ -21,13 +21,16 @@ import datetime as dt
 import json
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+from os import stat_result
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK_DIR = "agent-pack"
+LOCK_DIR = ".leap-release.lock"
 TAG_PREFIX = "leap-framework-v"
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-candidate\.(\d+))?$")
 RELEASED_HEADING = re.compile(r"^## \d+\.\d+\.\d+ - \d{4}-\d{2}-\d{2}\s*$")
@@ -75,8 +78,31 @@ def version_file(root: Path) -> Path:
     return root / "VERSION.md"
 
 
+def record_stat(root: Path, path: Path) -> stat_result:
+    if path == root or not path.is_relative_to(root) or ".." in path.relative_to(root).parts:
+        fail(f"{path}: release record must be inside the checkout")
+    relative = path.relative_to(root)
+    current_path = root
+    for index, part in enumerate(relative.parts, start=1):
+        current_path /= part
+        info = current_path.lstat()
+        leaf = index == len(relative.parts)
+        expected_type = stat.S_ISREG if leaf else stat.S_ISDIR
+        reparse = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        if reparse or not expected_type(info.st_mode):
+            fail(f"{current_path}: release records require regular files and unlinked directories")
+    if info.st_nlink > 1:
+        fail(f"{path}: release record has multiple hard links")
+    return info
+
+
+def read_record(root: Path, path: Path) -> str:
+    record_stat(root, path)
+    return path.read_text(encoding="utf-8")
+
+
 def current(root: Path) -> str:
-    match = re.search(r"^Current version: (\S+)$", version_file(root).read_text(encoding="utf-8"), re.M)
+    match = re.search(r"^Current version: (\S+)$", read_record(root, version_file(root)), re.M)
     if not match:
         fail("VERSION.md has no 'Current version:' line")
     parse(match.group(1))
@@ -109,7 +135,7 @@ def replace_field(text: str, prefix: str, value: str, path: Path) -> str:
 
 def version_record(root: Path, version: str, date: str) -> str:
     path = version_file(root)
-    text = path.read_text(encoding="utf-8")
+    text = read_record(root, path)
     for prefix, value in (
         ("Current version: ", version),
         ("Status: ", status_for(version)),
@@ -122,7 +148,8 @@ def version_record(root: Path, version: str, date: str) -> str:
 def pack_records(root: Path, version: str, date: str) -> dict[Path, str]:
     pack = root / PACK_DIR
     manifest = pack / "manifests/latest.json"
-    text = manifest.read_text(encoding="utf-8")
+    readme = pack / "README.md"
+    text = read_record(root, manifest)
     template_entries = [entry for entry in json.loads(text)["files"] if entry.get("template")]
     for key, value in (
         ("version", version),
@@ -135,9 +162,9 @@ def pack_records(root: Path, version: str, date: str) -> dict[Path, str]:
 
     for entry in template_entries:
         path = pack / entry["path"]
-        if not path.resolve().is_relative_to(pack.resolve()) or path in records:
+        if not path.is_relative_to(pack) or path in records or path in (readme, changelog(pack)):
             fail(f"{manifest}: invalid template path {entry['path']!r}")
-        text = path.read_text(encoding="utf-8")
+        text = read_record(root, path)
         before, begin, rest = text.partition("LEAP_AGENT_PACK_TEMPLATE:\n")
         header, end, after = rest.partition("END_LEAP_AGENT_PACK_TEMPLATE")
         if not begin or not end:
@@ -146,10 +173,9 @@ def pack_records(root: Path, version: str, date: str) -> dict[Path, str]:
         header = replace_field(header, "  last_updated: ", date, path)
         records[path] = before + begin + header + end + after
 
-    readme = pack / "README.md"
     label = "unreleased; no tag" if parse(version)[3] is not None else status_for(version)
     records[readme] = replace_field(
-        readme.read_text(encoding="utf-8"), "Agent Pack: ", f"{version} ({label})", readme
+        read_record(root, readme), "Agent Pack: ", f"{version} ({label})", readme
     )
     return records
 
@@ -198,7 +224,15 @@ class RecoveryError(OSError):
 
 
 def apply_records(records: dict[Path, str], staging: Path) -> None:
-    paths = [path.relative_to(staging.parent).as_posix() for path in records]
+    root = staging.parent
+    identities = set()
+    for path in records:
+        info = record_stat(root, path)
+        identity = (info.st_dev, info.st_ino)
+        if info.st_ino and identity in identities:
+            fail(f"{path}: duplicate release record")
+        identities.add(identity)
+    paths = [path.relative_to(root).as_posix() for path in records]
     (staging / "records.json").write_text(json.dumps(paths, indent=2) + "\n", encoding="utf-8")
     staged = []
     for index, (path, text) in enumerate(records.items()):
@@ -209,37 +243,42 @@ def apply_records(records: dict[Path, str], staging: Path) -> None:
         shutil.copymode(path, updated)
         staged.append((path, original, updated))
 
-    changed = []
+    pending = staging / "pending"
+    pending.touch(exist_ok=False)
+    attempted = []
     try:
         for path, original, updated in staged:
+            attempted.append((path, original))
             updated.replace(path)
-            changed.append((path, original))
     except (OSError, KeyboardInterrupt):
-        for path, original in reversed(changed):
+        for path, original in reversed(attempted):
             try:
-                original.replace(path)
-            except OSError as error:
+                restore = staging / "restore"
+                shutil.copy2(original, restore)
+                restore.replace(path)
+            except (OSError, KeyboardInterrupt) as error:
                 raise RecoveryError(f"could not restore {path}; inspect backups in {staging}") from error
+        pending.unlink()
         raise
+    pending.unlink()
 
 
 def change_version(root: Path, date: str, *, kind: str | None = None, release: bool = False) -> str:
     validate_date(date)
-    staging = root / ".leap-release.lock"
+    staging = root / LOCK_DIR
     try:
         staging.mkdir()
     except FileExistsError:
         fail(f"release update already in progress or interrupted; inspect {staging}")
-    keep_recovery = False
     try:
         version = release_of(current(root)) if release else next_candidate(current(root), kind)
         records = pack_records(root, version, date)
         pack_log = changelog(root / PACK_DIR)
         if release:
             for path in (changelog(root), pack_log):
-                records[path] = roll_up(path.read_text(encoding="utf-8"), version, date)
+                records[path] = roll_up(read_record(root, path), version, date)
         else:
-            text = pack_log.read_text(encoding="utf-8")
+            text = read_record(root, pack_log)
             start = text.find("\n## ")
             if start == -1:
                 fail(f"{pack_log}: no changelog sections")
@@ -249,15 +288,15 @@ def change_version(root: Path, date: str, *, kind: str | None = None, release: b
         records[version_file(root)] = version_record(root, version, date)
         apply_records(records, staging)
         return version
-    except RecoveryError:
-        keep_recovery = True
-        raise
     finally:
-        if not keep_recovery:
+        # Leave originals and their path map in place until update or rollback completes.
+        if not (staging / "pending").exists():
             shutil.rmtree(staging)
 
 
 def cmd_check(root: Path) -> str:
+    if (root / LOCK_DIR).exists():
+        fail(f"release update already in progress or interrupted; inspect {root / LOCK_DIR}")
     version = current(root)
     path = version_file(root)
     text = path.read_text(encoding="utf-8")

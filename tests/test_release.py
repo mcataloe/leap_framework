@@ -104,6 +104,27 @@ class SharedReleaseTests(unittest.TestCase):
         self.assertTrue(lock.is_dir())
         self.assertEqual(self.snapshot(self.checkout), before)
 
+    def test_rejects_linked_release_records(self):
+        for relative in ("agent-pack/manifests", "agent-pack/README.md"):
+            with self.subTest(record=relative):
+                original = self.checkout / relative
+                saved = original.with_name(original.name + "-saved")
+                original.rename(saved)
+                try:
+                    original.symlink_to(saved, target_is_directory=saved.is_dir())
+                except OSError as error:
+                    self.skipTest(f"symlinks are unavailable: {error}")
+                before = self.snapshot(self.checkout)
+                try:
+                    result = self.invoke("candidate", "--next", "patch")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("require regular files and unlinked directories", result.stderr)
+                    self.assertEqual(self.snapshot(self.checkout), before)
+                    self.assertTrue(original.is_symlink())
+                finally:
+                    original.unlink()
+                    saved.rename(original)
+
     def test_update_rolls_back_when_replacing_a_record_fails(self):
         apply_records = runpy.run_path(str(ROOT / "scripts/release.py"))["apply_records"]
         staging = self.workspace / "staging"
@@ -124,3 +145,42 @@ class SharedReleaseTests(unittest.TestCase):
                 apply_records({first: "updated first", second: "updated second"}, staging)
         self.assertEqual(first.read_text(), "first original")
         self.assertEqual(second.read_text(), "second original")
+
+    def test_interrupt_after_replacing_record_restores_originals(self):
+        change_version = runpy.run_path(str(ROOT / "scripts/release.py"))["change_version"]
+        before = self.snapshot(self.checkout)
+        replace = Path.replace
+
+        def interrupt_after_update(path, target):
+            result = replace(path, target)
+            if path.name == "updated-1":
+                raise KeyboardInterrupt()
+            return result
+
+        with patch.object(Path, "replace", interrupt_after_update), self.assertRaises(KeyboardInterrupt):
+            change_version(self.checkout, "2000-01-01", kind="patch")
+        self.assertEqual(self.snapshot(self.checkout), before)
+        self.assertFalse((self.checkout / ".leap-release.lock").exists())
+
+    def test_interrupt_during_rollback_retains_recovery_files(self):
+        tool = runpy.run_path(str(ROOT / "scripts/release.py"))
+        manifest = self.checkout / "agent-pack/manifests/latest.json"
+        before = manifest.read_bytes()
+        replace = Path.replace
+
+        def interrupt_recovery(path, target):
+            if path.name == "updated-1":
+                raise OSError("simulated write failure")
+            if path.name == "restore":
+                raise KeyboardInterrupt()
+            return replace(path, target)
+
+        with patch.object(Path, "replace", interrupt_recovery):
+            with self.assertRaisesRegex(tool["RecoveryError"], "inspect backups"):
+                tool["change_version"](self.checkout, "2000-01-01", kind="patch")
+        journal = self.checkout / ".leap-release.lock"
+        paths = json.loads((journal / "records.json").read_text(encoding="utf-8"))
+        self.assertTrue((journal / "pending").is_file())
+        self.assertEqual(paths[0], "agent-pack/manifests/latest.json")
+        self.assertEqual((journal / "original-0").read_bytes(), before)
+        self.assertTrue(all((journal / f"original-{i}").is_file() for i in range(len(paths))))

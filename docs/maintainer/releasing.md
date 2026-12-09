@@ -31,6 +31,8 @@ Choosing `candidate` in step 1 opens a PR that only bumps the candidate, for whe
 
 The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned on: https://github.com/mcataloe/leap_framework/settings/actions. PRs opened by the workflow's token don't start other workflows, so the Prepare release workflow runs every check itself before opening the PR.
 
+If a local update stops and leaves `.leap-release.lock/`, confirm the release command has exited. Check the saved originals against their destinations using `records.json` in that directory. Restore or reconcile the affected files before removing the recovery directory, then run `python3 -B scripts/release.py check`.
+
 ## Agent Pack
 
 The bundled command at `agent-pack/scripts/release.py` delegates to the shared tool. Use `scripts/release.py notes VERSION --agent-pack` to read the pack's notes for a specific version. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) keeps its independent release history and tags.
