@@ -10,22 +10,23 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: framework
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: framework
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 tests/check_framework.py
-      - run: python3 tests/validate_semantic_router.py
-      # Framework contract only; pass --agent-pack locally to check the pack's templates/execution/.
-      - run: python3 tests/validate_execution_roles.py
-      - run: python3 -B scripts/release.py check
-      - run: python3 -B scripts/release.py selftest
+      - run: python3 -B scripts/check.py
+      - run: python3 -B -m unittest discover -s tests
       # The framework merges first; the Agent Pack CI enforces LEAP Core sync.
       # This step reports drift against the pack's main branch without blocking.
       - uses: actions/checkout@v4
         with:
           repository: mcataloe/leap_agent_pack
           path: _agent_pack
-      - run: python3 tests/check_framework.py --agent-pack _agent_pack
+      - run: python3 -B tests/check_framework.py --agent-pack ../_agent_pack
         continue-on-error: true

@@ -53,7 +53,7 @@ Do not add a mandatory Skills phase to the [LEAP lifecycle](leap.md#2-lifecycle)
 
 ## Native LEAP entry point
 
-The canonical optional routing Skill lives at [skills/leap/SKILL.md](../skills/leap/SKILL.md). It provides workflow help and intent classification without replacing the canonical procedures. See [Semantic Workflow Routing](semantic-routing.md) for explicit command precedence and safeguards. Project installations are distributed through the separately versioned LEAP Agent Pack; do not duplicate manually maintained Skill bodies.
+The canonical optional routing Skill lives at [skills/leap/SKILL.md](../skills/leap/SKILL.md). It provides workflow help and intent classification without replacing the canonical procedures. See [Semantic Workflow Routing](semantic-routing.md) for explicit command precedence and safeguards. The [Agent Pack installation guide](../agent-pack/docs/skills-installation.md) uses that same source for project installs.
 
 ## Portable Skill model
 

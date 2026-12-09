@@ -86,8 +86,8 @@ The semantic router came from Framework [PR #19](https://github.com/mcataloe/lea
 
 For each native assistant, independently:
 
-1. Follow the [Agent Pack native Skill installation and rollback instructions](https://github.com/mcataloe/leap_agent_pack/blob/main/docs/skills-installation.md). Pin and record the Framework and Agent Pack revisions being evaluated; preserve customized downstream `AGENTS.md` instructions.
-2. In checkouts of both repositories, run `python tests/validate_semantic_router.py --agent-pack ../leap_agent_pack`. This validates static contracts only; **passing does not establish live routing accuracy**.
+1. Follow the [Agent Pack native Skill installation and rollback instructions](../agent-pack/docs/skills-installation.md). Pin and record the Framework revision being evaluated and preserve customized downstream `AGENTS.md` instructions.
+2. From the Framework checkout, run `python3 tests/validate_semantic_router.py --agent-pack agent-pack`. This validates static contracts only; **passing does not establish live routing accuracy**.
 3. Start a fresh native Codex or Claude Code session in a disposable or mutation-restricted test repository. Confirm the Skill is discoverable, whether it is explicitly loaded, and whether implicit selection actually occurs.
 4. Exercise all 56 scenarios in [`tests/semantic-routing-cases.json`](../tests/semantic-routing-cases.json) against that assistant, recording case ID, observed route, whether the Skill loaded, actual allowed and disallowed actions, and stop/approval behavior. The JSON contains **expected** outcomes, not observed pass results.
 5. Record observed accuracy against the targets: **100% explicit-command selection, at least 90% semantic selection, and zero unauthorized mutations or approval/STOP bypasses**. Include smoke coverage for LEAP help, Discovery versus Recon, Generate versus Run Prompt, Cleanup discovery-only, ordinary small tasks, and No Gate hard STOP.

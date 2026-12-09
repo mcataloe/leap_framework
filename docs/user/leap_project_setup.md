@@ -34,7 +34,7 @@ The command catalog lives in [semantic routing](../semantic-routing.md). If seve
 
 ## Step 2: Add AGENTS.md
 
-Install the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) templates. The pack README has the per-tool locations (Codex, Claude Code) and macOS, Linux, and Windows commands. The result is LEAP Core in every session plus a short project section at the repository root:
+Install the [bundled LEAP Agent Pack](../../agent-pack/README.md#install) templates from a pinned Framework checkout. The pack README has the per-tool locations (Codex, Claude Code) and macOS, Linux, and Windows commands. Use the [migration steps](../../agent-pack/docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack) for a project that already uses the standalone pack. A repository file layout looks like this:
 
 ```text
 my-project/

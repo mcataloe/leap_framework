@@ -2,6 +2,22 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Bundled Agent Pack adoption
+
+- Install bundled templates from `agent-pack/` in a pinned Framework checkout. The bundled manifest records that directory in `packagePath` and keeps its file entries relative to the pack.
+- Added upgrade and rollback steps for projects pinned to the standalone Agent Pack.
+- Release updates reject linked records, restore changed files independently after a write failure, and retain recovery files if a restore is blocked.
+
+## Unreleased - Shared release version
+
+- The Framework release tool updates the bundled Agent Pack's version metadata from `VERSION.md`. The original standalone tag and candidate history stay in their respective repositories and changelogs.
+- The bundled pack release command delegates to the shared tool. Future bundled releases use the Framework tag and publish both changelog entries.
+
+## Unreleased - Consolidated validation
+
+- Run `python3 -B scripts/check.py` to validate the Framework and bundled Agent Pack, including their version records and release self-tests.
+- CI runs the combined validation and regression cases for LEAP Core drift and template metadata. The standalone Agent Pack drift check remains advisory.
+
 ## Unreleased - LEAP Team Read
 
 Version `0.3.0-candidate.3`.

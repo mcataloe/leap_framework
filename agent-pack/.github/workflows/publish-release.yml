@@ -1,0 +1,47 @@
+name: Publish release
+
+# After a release PR merges, creates the tag and GitHub Release for the version in manifests/latest.json.
+# Does nothing for a candidate version or when the tag already exists.
+
+on:
+  push:
+    branches: [main]
+    paths: [manifests/latest.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Decide
+        id: decide
+        run: |
+          tag="$(python3 -B scripts/release.py tag)"
+          if [ -z "$tag" ]; then
+            echo "Candidate version; nothing to publish."
+          elif git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null; then
+            echo "Tag ${tag} already exists; nothing to publish."
+            tag=""
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+      - if: steps.decide.outputs.tag != ''
+        run: |
+          python3 -B scripts/release.py check
+          python3 -B scripts/check_pack.py
+      - if: steps.decide.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.decide.outputs.tag }}
+        run: |
+          python3 -B scripts/release.py notes > notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
