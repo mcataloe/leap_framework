@@ -30,7 +30,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
    - Verify work -> Validation; report completion -> Handoff.
    - Understand who decides what on a team, privately -> Team Read (never for employment decisions).
    - Tiny obvious task -> ordinary response without formal LEAP ceremony.
-4. Follow the canonical source at https://github.com/mcataloe/leap_framework/blob/main/docs/semantic-routing.md and the corresponding current Framework operational prompt when accessible. If not accessible, disclose the limitation and proceed only within the known, safe boundary.
+4. Use the pinned [semantic router](../../docs/semantic-routing.md) and its matching Framework prompts from this checkout or plugin bundle. If those local references are unavailable in a standalone Skill installation, use the Framework revision recorded by the project or ask which revision governs the task. If the reference cannot be loaded, disclose the limitation and stay within the known, safe boundary.
 5. Consult project AGENTS.md, source truth, existing branch/worktree, and current approved scope before recommending implementation. Never invent external tool permissions.
 
 ## Hard boundaries

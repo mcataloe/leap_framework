@@ -11,6 +11,42 @@ OpenAI Codex currently discovers project Skills under .agents/skills/<skill-name
 - Codex: https://learn.chatgpt.com/docs/build-skills
 - Claude Code: https://code.claude.com/docs/en/skills
 
+## Build and test native plugins
+
+From the Framework checkout, build both bundles from a commit or release tag that contains the packaging script. Choose a new output directory.
+
+```bash
+python3 -B scripts/package_leap.py --ref HEAD --output ./leap-native-packages
+```
+
+Each archive contains one `leap-native/` plugin, the same navigator Skill, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. A provider session may still require its normal model connection.
+
+### Codex package
+
+Extract the Codex archive into a disposable repository as `plugins/leap-native/`. For a new repo-local marketplace, create `.agents/plugins/marketplace.json` with this entry:
+
+```json
+{
+  "name": "leap-local",
+  "plugins": [
+    {
+      "name": "leap-native",
+      "source": {"source": "local", "path": "./plugins/leap-native"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}
+```
+
+Use the [OpenAI local marketplace instructions](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually) to install the plugin and verify discovery in a fresh session.
+
+### Claude Code package
+
+Extract the Claude archive, run `claude plugin validate ./leap-native`, and launch `claude --plugin-dir ./leap-native` for a session-local trial. Invoke `/leap-native:leap` to test explicit loading. See the [Claude Code plugin reference](https://code.claude.com/docs/en/plugins/manifest-reference).
+
+Keep a record of the package's source commit and the runtime version. To roll back, disable or uninstall the Codex entry or close the Claude Code session launched with its plugin directory. Restore the prior pin if you are replacing an already approved test installation.
+
 ## Install from a local checkout
 
 From the target project root, with the LEAP Framework cloned alongside. Install only the destination for the assistant you use.
@@ -55,3 +91,4 @@ Never overwrite customized AGENTS.md or existing SKILL.md without inspection and
 - Run an unrelated trivial task and confirm LEAP does not intrude.
 - Test destructive cleanup and No Gate scenarios for approval gates.
 - Record Codex and Claude results independently; file existence is not proof of native implicit invocation.
+- Use the [native acceptance matrix](../../docs/semantic-routing.md#native-codex--claude-routing-acceptance-outstanding) for both runtimes before declaring behavioral equivalence.

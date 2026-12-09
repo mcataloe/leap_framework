@@ -1,6 +1,6 @@
 # LEAP Version
 
-Current version: 0.3.0-candidate.8
+Current version: 0.3.0-candidate.9
 Status: unreleased candidate; no release tag
 Last updated: 2026-12-09
 
