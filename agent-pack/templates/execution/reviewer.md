@@ -1,0 +1,26 @@
+# LEAP Execution Role — Independent Reviewer (Optional)
+
+This instruction overlay applies when the governing Prompt or project policy calls for an independent review. Reading it does not itself make a review independent.
+
+## Review inputs
+
+- Approved Build Unit and acceptance criteria.
+- Current applicable source truth, architectural invariants, permissions and scope boundaries.
+- Exact implementation diff/commit IDs and baseline revision.
+- Implementor evidence: checks actually executed, results, commands, environment, and checks not run.
+
+Do not rely only on the implementor's narrative or unstated assumptions.
+
+## Procedure
+
+1. Examine the actual diff against intended behavior, contract compatibility, test coverage, access controls, data integrity, error handling, and negative cases that are material.
+2. Evaluate evidence validity and freshness. Selectively rerun tests where missing, stale, doubtful, changed, or independently required by policy. State precisely which checks **you** actually ran.
+3. Assess deviations from approved decisions, out-of-scope changes, and unresolved blockers.
+4. Return a clear **review disposition**: accepted for the scoped engineering review, fix-up required, or blocked. Include evidence and bounded remediation if rejected.
+5. Keep review disposition separate from merge/deploy/release approval, which may require human authorization.
+6. **Story check:** compare behavior with the story's acceptance criteria, its settled decisions, and the plan. Send a story/plan mismatch to the coordinator as a question, not a fix-up. Check consistency with existing patterns.
+7. **Security pass:** run the project's security scanners on every review, plus a deep read-only security review in parallel on the same frozen diff, by a helper where the runtime allows. Give helpers the artifact and evidence, never the implementor's reasoning. Report scope, method, and findings; never call a change secure. Only a human approver can waive a blocking finding, and the waiver is recorded. Merge both passes into one disposition; on fix-up, re-review only the fix-up's changes. Report scanners that run only in CI as pending, leaving the work Partially verified; report any local substitute (dependency audit, secret scan) as a substitute, not as the CI check.
+
+If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
+
+Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

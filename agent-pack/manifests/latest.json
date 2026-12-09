@@ -1,0 +1,34 @@
+{
+  "name": "leap-agent-pack",
+  "repository": "https://github.com/mcataloe/leap_agent_pack",
+  "version": "0.3.0-candidate.1",
+  "status": "unreleased candidate; no release tag",
+  "lastUpdated": "2026-12-07",
+  "compatibleLeapFramework": ">=0.1.0 <1.0.0",
+  "leapCore": "https://github.com/mcataloe/leap_framework/blob/main/docs/leap-core.md",
+  "canonicalFrameworkSkill": "https://github.com/mcataloe/leap_framework/blob/main/skills/leap/SKILL.md",
+  "files": [
+    {"path": "templates/separated/global/AGENTS.md", "template": "global", "kind": "agents"},
+    {"path": "templates/separated/global/AGENTS_Population_Prompt.md", "kind": "prompt"},
+    {"path": "templates/separated/repo/AGENTS.md", "template": "repo", "kind": "agents"},
+    {"path": "templates/separated/repo/AGENTS_Population_Prompt.md", "kind": "prompt"},
+    {"path": "templates/combined/AGENTS.md", "template": "combined", "kind": "agents"},
+    {"path": "templates/combined/AGENTS_Population_Prompt.md", "kind": "prompt"},
+    {"path": "templates/skills/project-skill-starter/SKILL.md", "kind": "skill", "optional": true},
+    {"path": "templates/skills/Project_Skill_Population_Prompt.md", "kind": "prompt", "optional": true},
+    {"path": "templates/execution/orchestrator.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/architect.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/implementor.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/reviewer.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/context-manifest.example.yaml", "kind": "execution", "optional": true},
+    {"path": "templates/execution/active-handoff.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/implementation-report.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/independent-review.md", "kind": "execution", "optional": true},
+    {"path": "templates/execution/lesson-candidate.md", "kind": "execution", "optional": true},
+    {"path": "examples/repo-AGENTS.example.md", "template": "repo-example", "kind": "example"}
+  ],
+  "breakingChanges": [
+    "0.2.0-candidate.2: combined template markers renamed from LEAP_MASTER_GLOBAL_SECTION_* / LEAP_MASTER_REPO_SECTION_* to LEAP_MANAGED_SECTION_* / LEAP_PROJECT_SECTION_*.",
+    "0.2.0-candidate.2: managed sections replaced by LEAP Core; repository template reduced to project-specific slots. See docs/install-and-upgrade.md."
+  ]
+}

@@ -27,6 +27,7 @@ HIERARCHY_ALLOWED = {
     "docs/project-documentation-model.md",
     "docs/maintainer/project-documentation-migration.md",
     "CHANGELOG.md",
+    "agent-pack/CHANGELOG.md",  # Preserved Agent Pack release history.
 }
 HIERARCHY_BLOCK = re.compile(r"Strategic Outcome\s*\n\s*(?:↓|->)", re.M)
 CORE_MARKERS = re.compile(r"<!-- LEAP_CORE_TEXT_BEGIN -->(.*?)<!-- LEAP_CORE_TEXT_END -->", re.S)
