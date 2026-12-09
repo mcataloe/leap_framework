@@ -13,8 +13,6 @@ CHECKS = (
     ("agent-pack/scripts/check_pack.py", "--framework", "."),
     ("scripts/release.py", "check"),
     ("scripts/release.py", "selftest"),
-    ("agent-pack/scripts/release.py", "check"),
-    ("agent-pack/scripts/release.py", "selftest"),
 )
 
 

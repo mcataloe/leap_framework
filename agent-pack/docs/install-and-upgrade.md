@@ -88,19 +88,6 @@ Keep the project section under about 800 words. Rules that are still `TBD` after
 
 ## Versioning
 
-The pack uses semantic versioning, independent of the framework.
+The bundled pack follows the [Framework release process](../../docs/maintainer/releasing.md) and uses Framework release tags. The bundled `scripts/release.py` command delegates to the Framework tool and updates its manifest, template metadata, README, and changelog from the shared release version. From `agent-pack/`, run `python3 scripts/check_pack.py --framework ..` to validate the pack against the Framework.
 
-- **Patch:** wording, links, and non-behavioral fixes.
-- **Minor:** backward-compatible behavior, fields, or templates.
-- **Major:** breaking marker, structure, compatibility, or behavior changes.
-
-Every behavior change before a release bumps the candidate suffix (`0.2.0-candidate.2`, `.3`, and so on), so a downstream file can tell which revision it has. Tags use `leap-agent-pack-vX.Y.Z`. Do not call a version released until its tag exists.
-
-Change the version only with `scripts/release.py` (standard library only):
-
-- **Every behavior change:** run `python3 scripts/release.py candidate` in the same PR, then write the change under the `## X.Y.Z-candidate.N - Unreleased` heading it adds. It updates the manifest, template metadata, and README together. After a release, the first candidate also needs `--next patch`, `--next minor`, or `--next major`.
-- **Releasing:** in GitHub, open **Actions → Prepare release → Run workflow** (https://github.com/mcataloe/leap_agent_pack/actions/workflows/prepare-release.yml) and choose `release`. It drops the candidate suffix, rolls every unreleased CHANGELOG section into one `## X.Y.Z - DATE` section, runs the checks, and opens a release PR. Merging that PR runs **Publish release**, which creates the tag and a GitHub Release from the CHANGELOG section. Release the framework first when both change, and set `compatibleLeapFramework` in the manifest if the compatible range changed.
-- The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned on: https://github.com/mcataloe/leap_agent_pack/settings/actions.
-- `python3 scripts/release.py check` confirms the manifest status, README line, and CHANGELOG heading agree with the version.
-
-Before tagging, run `python3 scripts/check_pack.py --framework ../leap_framework`. It checks markers, metadata versions and dates against the manifest, manifest-to-file consistency, links, size budgets, and LEAP Core drift.
+The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) keeps its earlier release history and `leap-agent-pack-vX.Y.Z` tags. Use the standalone checkout when working with those historical versions.

@@ -2,6 +2,8 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.5 - Unreleased
+
 ## 0.3.0-candidate.1 - Unreleased
 
 Not breaking. From the orchestrator trial of 2026-12-06; follows framework 0.3.0-candidate.1.

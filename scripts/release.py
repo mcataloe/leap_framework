@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""LEAP Framework version and release tool. Standard library only.
+"""Release tool for the LEAP Framework and bundled Agent Pack.
 
   python3 scripts/release.py current            print the current version
-  python3 scripts/release.py candidate [--next minor|patch|major]
+  python3 scripts/release.py candidate [--next minor|patch|major] [--date YYYY-MM-DD]
                                                  bump to the next candidate
   python3 scripts/release.py release [--date YYYY-MM-DD]
                                                  turn the candidate into a release
   python3 scripts/release.py tag                print the release tag, or nothing for a candidate
-  python3 scripts/release.py notes [VERSION]    print the CHANGELOG section for a release
+  python3 scripts/release.py notes [VERSION] [--agent-pack]
+                                                 print one component's release notes
   python3 scripts/release.py check              check version records are consistent
   python3 scripts/release.py selftest           run candidate and release on a scratch copy
 
-The version lives in VERSION.md ("Current version:"). A release rolls every
-unreleased CHANGELOG section into one "## X.Y.Z - DATE" section.
+VERSION.md supplies the version and date for both components.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import shutil
 import subprocess
@@ -26,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PACK_DIR = "agent-pack"
 TAG_PREFIX = "leap-framework-v"
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-candidate\.(\d+))?$")
 RELEASED_HEADING = re.compile(r"^## \d+\.\d+\.\d+ - \d{4}-\d{2}-\d{2}\s*$")
@@ -81,14 +83,75 @@ def current(root: Path) -> str:
     return match.group(1)
 
 
-def write_version(root: Path, version: str) -> None:
+def status_for(version: str) -> str:
+    if parse(version)[3] is None:
+        return f"released; tag {TAG_PREFIX}{version}"
+    return CANDIDATE_STATUS
+
+
+def validate_date(date: str) -> str:
+    try:
+        if dt.date.fromisoformat(date).isoformat() == date:
+            return date
+    except ValueError:
+        pass
+    fail(f"--date must be a calendar date in YYYY-MM-DD format, got {date!r}")
+
+
+def replace_field(text: str, prefix: str, value: str, path: Path) -> str:
+    text, count = re.subn(
+        rf"^{re.escape(prefix)}[^\r\n]*$", lambda _: prefix + value, text, flags=re.M
+    )
+    if count != 1:
+        fail(f"{path}: expected one {prefix.strip()!r} field")
+    return text
+
+
+def version_record(root: Path, version: str, date: str) -> str:
     path = version_file(root)
     text = path.read_text(encoding="utf-8")
-    final = parse(version)[3] is None
-    status = f"released; tag {TAG_PREFIX}{version}" if final else CANDIDATE_STATUS
-    text = re.sub(r"^Current version: \S+$", f"Current version: {version}", text, count=1, flags=re.M)
-    text = re.sub(r"^Status: .*$", f"Status: {status}", text, count=1, flags=re.M)
-    path.write_text(text, encoding="utf-8")
+    for prefix, value in (
+        ("Current version: ", version),
+        ("Status: ", status_for(version)),
+        ("Last updated: ", date),
+    ):
+        text = replace_field(text, prefix, value, path)
+    return text
+
+
+def pack_records(root: Path, version: str, date: str) -> dict[Path, str]:
+    pack = root / PACK_DIR
+    manifest = pack / "manifests/latest.json"
+    text = manifest.read_text(encoding="utf-8")
+    template_entries = [entry for entry in json.loads(text)["files"] if entry.get("template")]
+    for key, value in (
+        ("version", version),
+        ("lastUpdated", date),
+        ("status", status_for(version)),
+    ):
+        suffix = "," if re.search(rf'^  "{key}": .*,$', text, re.M) else ""
+        text = replace_field(text, f'  "{key}": ', json.dumps(value) + suffix, manifest)
+    records = {manifest: text}
+
+    for entry in template_entries:
+        path = pack / entry["path"]
+        if not path.resolve().is_relative_to(pack.resolve()) or path in records:
+            fail(f"{manifest}: invalid template path {entry['path']!r}")
+        text = path.read_text(encoding="utf-8")
+        before, begin, rest = text.partition("LEAP_AGENT_PACK_TEMPLATE:\n")
+        header, end, after = rest.partition("END_LEAP_AGENT_PACK_TEMPLATE")
+        if not begin or not end:
+            fail(f"{path}: missing template metadata")
+        header = replace_field(header, "  version: ", version, path)
+        header = replace_field(header, "  last_updated: ", date, path)
+        records[path] = before + begin + header + end + after
+
+    readme = pack / "README.md"
+    label = "unreleased; no tag" if parse(version)[3] is not None else status_for(version)
+    records[readme] = replace_field(
+        readme.read_text(encoding="utf-8"), "Agent Pack: ", f"{version} ({label})", readme
+    )
+    return records
 
 
 # --- CHANGELOG ---------------------------------------------------------------
@@ -130,29 +193,93 @@ def notes(root: Path, version: str) -> str:
 
 # --- commands ----------------------------------------------------------------
 
-def cmd_candidate(root: Path, kind: str | None) -> str:
-    version = next_candidate(current(root), kind)
-    write_version(root, version)
-    return version
+class RecoveryError(OSError):
+    """A write failed and its recovery files must be kept."""
 
 
-def cmd_release(root: Path, date: str) -> str:
-    version = release_of(current(root))
-    path = changelog(root)
-    path.write_text(roll_up(path.read_text(encoding="utf-8"), version, date), encoding="utf-8")
-    write_version(root, version)
-    return version
+def apply_records(records: dict[Path, str], staging: Path) -> None:
+    paths = [path.relative_to(staging.parent).as_posix() for path in records]
+    (staging / "records.json").write_text(json.dumps(paths, indent=2) + "\n", encoding="utf-8")
+    staged = []
+    for index, (path, text) in enumerate(records.items()):
+        original = staging / f"original-{index}"
+        updated = staging / f"updated-{index}"
+        shutil.copy2(path, original)
+        updated.write_bytes(text.encode("utf-8"))
+        shutil.copymode(path, updated)
+        staged.append((path, original, updated))
+
+    changed = []
+    try:
+        for path, original, updated in staged:
+            updated.replace(path)
+            changed.append((path, original))
+    except (OSError, KeyboardInterrupt):
+        for path, original in reversed(changed):
+            try:
+                original.replace(path)
+            except OSError as error:
+                raise RecoveryError(f"could not restore {path}; inspect backups in {staging}") from error
+        raise
+
+
+def change_version(root: Path, date: str, *, kind: str | None = None, release: bool = False) -> str:
+    validate_date(date)
+    staging = root / ".leap-release.lock"
+    try:
+        staging.mkdir()
+    except FileExistsError:
+        fail(f"release update already in progress or interrupted; inspect {staging}")
+    keep_recovery = False
+    try:
+        version = release_of(current(root)) if release else next_candidate(current(root), kind)
+        records = pack_records(root, version, date)
+        pack_log = changelog(root / PACK_DIR)
+        if release:
+            for path in (changelog(root), pack_log):
+                records[path] = roll_up(path.read_text(encoding="utf-8"), version, date)
+        else:
+            text = pack_log.read_text(encoding="utf-8")
+            start = text.find("\n## ")
+            if start == -1:
+                fail(f"{pack_log}: no changelog sections")
+            heading = f"## {version} - Unreleased"
+            if heading not in text.splitlines():
+                records[pack_log] = text[:start + 1] + f"{heading}\n\n" + text[start + 1:]
+        records[version_file(root)] = version_record(root, version, date)
+        apply_records(records, staging)
+        return version
+    except RecoveryError:
+        keep_recovery = True
+        raise
+    finally:
+        if not keep_recovery:
+            shutil.rmtree(staging)
 
 
 def cmd_check(root: Path) -> str:
     version = current(root)
-    text = version_file(root).read_text(encoding="utf-8")
+    path = version_file(root)
+    text = path.read_text(encoding="utf-8")
+    updated = re.search(r"^Last updated: (\S+)$", text, re.M)
+    if not updated:
+        fail("VERSION.md has no 'Last updated:' line")
+    date = validate_date(updated.group(1))
     final = parse(version)[3] is None
-    expected = f"released; tag {TAG_PREFIX}{version}" if final else CANDIDATE_STATUS
-    if f"Status: {expected}" not in text:
-        fail(f"VERSION.md status does not match {version}: expected 'Status: {expected}'")
+    if text != version_record(root, version, date):
+        fail(f"VERSION.md status does not match {version}")
+    for path, expected in pack_records(root, version, date).items():
+        if path.read_text(encoding="utf-8") != expected:
+            fail(f"{path.relative_to(root)}: version metadata differs from VERSION.md")
+    pack = root / PACK_DIR
+    heading = f"## {version} - {date if final else 'Unreleased'}"
+    if heading not in changelog(pack).read_text(encoding="utf-8").splitlines():
+        fail(f"{PACK_DIR}/CHANGELOG.md: missing {heading!r}")
     if final:
+        if heading not in changelog(root).read_text(encoding="utf-8").splitlines():
+            fail(f"CHANGELOG.md: missing {heading!r}")
         notes(root, version)
+        notes(pack, version)
     return version
 
 
@@ -166,24 +293,46 @@ def cmd_selftest() -> None:
             out = subprocess.run([sys.executable, "-B", str(script), *args], cwd=copy,
                                  capture_output=True, text=True)
             if out.returncode:
-                fail(f"selftest: {' '.join(args)} failed: {out.stderr.strip()}")
+                fail(f"selftest: {' '.join(args)} failed: {out.stdout.strip()} {out.stderr.strip()}")
             return out.stdout.strip()
 
         start = run("current")
-        bumped = run("candidate", "--next", "minor")
+        bumped = run("candidate", "--next", "minor", "--date", "2000-01-01")
         if bumped == start:
             fail("selftest: candidate did not change the version")
+        run("check")
+        if run("tag"):
+            fail("selftest: candidate has a release tag")
+        path = changelog(copy)
+        text = path.read_text(encoding="utf-8")
+        section_start = text.find("\n## ")
+        if section_start == -1:
+            fail("selftest: Framework changelog has no sections")
+        introduction = text[:section_start + 1]
+        existing_sections = text[section_start + 1:]
+        path.write_text(
+            introduction + "## Unreleased - Release self-test\n\nScratch release notes.\n\n" + existing_sections,
+            encoding="utf-8",
+        )
         released = run("release", "--date", "2000-01-01")
         if run("tag") != f"{TAG_PREFIX}{released}":
             fail("selftest: tag does not match the release")
         run("check")
         if not run("notes", released):
             fail("selftest: release notes are empty")
-        after = run("candidate", "--next", "patch")
+        # Each release includes the separately recorded Agent Pack changes.
+        if not run("notes", released, "--agent-pack"):
+            fail("selftest: Agent Pack release notes are empty")
+        after = run("candidate", "--next", "patch", "--date", "2000-01-02")
         if not after.endswith("-candidate.1"):
             fail("selftest: candidate after a release must start at candidate.1")
-        checks = [["tests/check_framework.py"], ["tests/validate_semantic_router.py"],
-                  ["tests/validate_execution_roles.py"]]
+        run("check")
+        checks = [
+            ["tests/check_framework.py", "--agent-pack", PACK_DIR],
+            ["tests/validate_semantic_router.py", "--agent-pack", PACK_DIR],
+            ["tests/validate_execution_roles.py", "--agent-pack", PACK_DIR],
+            [f"{PACK_DIR}/scripts/check_pack.py", "--framework", "."],
+        ]
         for check in checks:
             out = subprocess.run([sys.executable, "-B", *check], cwd=copy, capture_output=True, text=True)
             if out.returncode:
@@ -192,16 +341,19 @@ def cmd_selftest() -> None:
 
 
 def main() -> int:
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("current")
     cand = sub.add_parser("candidate")
     cand.add_argument("--next", choices=["minor", "patch", "major"])
+    cand.add_argument("--date", default=today)
     rel = sub.add_parser("release")
-    rel.add_argument("--date", default=dt.datetime.now(dt.timezone.utc).date().isoformat())
+    rel.add_argument("--date", default=today)
     sub.add_parser("tag")
     note = sub.add_parser("notes")
     note.add_argument("version", nargs="?")
+    note.add_argument("--agent-pack", action="store_true", help="read the bundled Agent Pack changelog")
     sub.add_parser("check")
     sub.add_parser("selftest")
     args = parser.parse_args()
@@ -209,17 +361,15 @@ def main() -> int:
     if args.command == "current":
         print(current(ROOT))
     elif args.command == "candidate":
-        print(cmd_candidate(ROOT, args.next))
+        print(change_version(ROOT, args.date, kind=args.next))
     elif args.command == "release":
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", args.date):
-            fail(f"--date must be YYYY-MM-DD, got {args.date!r}")
-        print(cmd_release(ROOT, args.date))
+        print(change_version(ROOT, args.date, release=True))
     elif args.command == "tag":
         version = current(ROOT)
         if parse(version)[3] is None:
             print(f"{TAG_PREFIX}{version}")
     elif args.command == "notes":
-        print(notes(ROOT, args.version or current(ROOT)), end="")
+        print(notes(ROOT / PACK_DIR if args.agent_pack else ROOT, args.version or current(ROOT)), end="")
     elif args.command == "check":
         print(f"Version records: PASS ({cmd_check(ROOT)})")
     elif args.command == "selftest":
@@ -228,4 +378,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        fail(str(error))

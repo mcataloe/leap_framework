@@ -1,6 +1,6 @@
 # LEAP Agent Pack
 
-`AGENTS.md` templates that put [LEAP](https://github.com/mcataloe/leap_framework) in front of coding agents. The pack is versioned separately from the framework, so downstream repositories can pin their agent instructions.
+`AGENTS.md` templates that put [LEAP](https://github.com/mcataloe/leap_framework) in front of coding agents. The bundled pack shares the [Framework version](../VERSION.md) so downstream repositories can pin their agent instructions to a Framework release.
 
 What loads every session is deliberately small:
 
@@ -12,7 +12,7 @@ Everything else in LEAP (Charter, Recon, Prompt, LHS, Cleanup, Skills, routing) 
 ## Current version
 
 ```text
-Agent Pack: 0.3.0-candidate.1 (unreleased; no tag)
+Agent Pack: 0.3.0-candidate.5 (unreleased; no tag)
 Compatible LEAP Framework: >=0.1.0 <1.0.0
 ```
 

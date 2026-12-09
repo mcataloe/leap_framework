@@ -46,10 +46,8 @@ jobs:
             python3 -B scripts/release.py candidate --next "$NEXT"
           fi
       # PRs opened with the workflow token don't start other workflows, so check here.
-      - run: python3 -B scripts/release.py check
-      - run: python3 -B tests/check_framework.py
-      - run: python3 -B tests/validate_semantic_router.py
-      - run: python3 -B tests/validate_execution_roles.py
+      - run: python3 -B scripts/check.py
+      - run: python3 -B -m unittest discover -s tests
       - name: Open the PR
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +63,9 @@ jobs:
           git push origin "$branch"
           if [ -n "$tag" ]; then
             { printf 'Release %s. Merging this PR creates the tag `%s` and its GitHub Release.\n\n' "$version" "$tag"
-              python3 -B scripts/release.py notes; } > "$RUNNER_TEMP/body.md"
+              python3 -B scripts/release.py notes
+              printf '\n## Bundled Agent Pack\n\n'
+              python3 -B scripts/release.py notes --agent-pack; } > "$RUNNER_TEMP/body.md"
           else
             printf 'Bumps the candidate version to %s. No tag is created for a candidate.\n' "$version" > "$RUNNER_TEMP/body.md"
           fi

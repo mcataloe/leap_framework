@@ -1,0 +1,126 @@
+"""Exercise the shared release tool in isolated checkouts."""
+
+import json
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SharedReleaseTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.workspace = Path(directory.name)
+        self.checkout = self.copy_checkout("framework")
+
+    def copy_checkout(self, name):
+        return shutil.copytree(
+            ROOT, self.workspace / name,
+            ignore=shutil.ignore_patterns(".git", "__pycache__", ".leap-release.lock"),
+        )
+
+    def invoke(self, *args, checkout=None, pack=False):
+        checkout = checkout or self.checkout
+        folder = checkout / "agent-pack" if pack else checkout
+        return subprocess.run(
+            [sys.executable, "-B", str(folder / "scripts/release.py"), *args],
+            cwd=self.workspace, capture_output=True, text=True,
+        )
+
+    def success(self, *args, **kwargs):
+        result = self.invoke(*args, **kwargs)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def snapshot(self, checkout):
+        return {
+            path.relative_to(checkout): path.read_bytes()
+            for path in checkout.rglob("*") if path.is_file()
+        }
+
+    def test_candidate_records_are_deterministic_through_both_commands(self):
+        other = self.copy_checkout("other")
+        date = "2000-02-28"
+        candidate = ("candidate", "--next", "patch", "--date", date)
+        version = self.success(*candidate).strip()
+        self.assertEqual(
+            self.success(*candidate, checkout=other, pack=True).strip(),
+            version,
+        )
+        self.assertEqual(self.snapshot(self.checkout), self.snapshot(other))
+        self.assertEqual(self.success("tag", pack=True), "")
+        self.success("check", pack=True)
+        manifest = json.loads((self.checkout / "agent-pack/manifests/latest.json").read_text(encoding="utf-8"))
+        self.assertEqual((manifest["version"], manifest["lastUpdated"]), (version, date))
+
+    def test_release_keeps_historical_notes_and_candidate_headings(self):
+        historical = [self.success("notes", "0.2.0", pack=pack) for pack in (False, True)]
+        pack_log = self.checkout / "agent-pack/CHANGELOG.md"
+        candidate = self.success("candidate", "--next", "patch", "--date", "2000-02-28").strip()
+        framework_log = self.checkout / "CHANGELOG.md"
+        intro, heading, sections = framework_log.read_text(encoding="utf-8").partition("\n## ")
+        self.assertTrue(heading)
+        framework_log.write_text(
+            intro + "\n## Unreleased - Test changes\n\nScratch notes.\n" + heading + sections,
+            encoding="utf-8",
+        )
+        version = self.success("release", "--date", "2000-02-29", pack=True).strip()
+        self.assertEqual(self.success("tag").strip(), f"leap-framework-v{version}")
+        self.assertEqual(self.success("tag", pack=True), self.success("tag"))
+        self.success("check")
+        self.assertIn(f"release selftest: PASS ({version} ->", self.success("selftest"))
+        self.assertIn(f"### {candidate}", self.success("notes", pack=True))
+        self.assertIn("0.3.0-candidate.1", pack_log.read_text(encoding="utf-8"))
+        self.assertEqual(historical, [self.success("notes", "0.2.0", pack=p) for p in (False, True)])
+
+    def test_malformed_metadata_prevents_partial_update(self):
+        template = self.checkout / "agent-pack/templates/combined/AGENTS.md"
+        text = template.read_text(encoding="utf-8").replace("  last_updated: ", "  invalid_date: ", 1)
+        template.write_text(text, encoding="utf-8")
+        before = self.snapshot(self.checkout)
+        result = self.invoke("candidate", "--next", "patch", "--date", "2000-01-01")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("expected one 'last_updated:' field", result.stderr)
+        self.assertEqual(self.snapshot(self.checkout), before)
+        self.assertFalse((self.checkout / ".leap-release.lock").exists())
+
+    def test_invalid_date_and_concurrent_update_leave_records_intact(self):
+        before = self.snapshot(self.checkout)
+        invalid = self.invoke("release", "--date", "2001-02-29")
+        self.assertEqual(invalid.returncode, 1)
+        self.assertIn("calendar date", invalid.stderr)
+        lock = self.checkout / ".leap-release.lock"
+        lock.mkdir()
+        blocked = self.invoke("candidate")
+        self.assertEqual(blocked.returncode, 1)
+        self.assertIn("already in progress or interrupted", blocked.stderr)
+        self.assertTrue(lock.is_dir())
+        self.assertEqual(self.snapshot(self.checkout), before)
+
+    def test_update_rolls_back_when_replacing_a_record_fails(self):
+        apply_records = runpy.run_path(str(ROOT / "scripts/release.py"))["apply_records"]
+        staging = self.workspace / "staging"
+        staging.mkdir()
+        first = self.workspace / "first"
+        second = self.workspace / "second"
+        first.write_text("first original")
+        second.write_text("second original")
+        replace = Path.replace
+
+        def fail_second_write(path, target):
+            if path.name == "updated-1":
+                raise OSError("simulated write failure")
+            return replace(path, target)
+
+        with patch.object(Path, "replace", fail_second_write):
+            with self.assertRaisesRegex(OSError, "simulated write failure"):
+                apply_records({first: "updated first", second: "updated second"}, staging)
+        self.assertEqual(first.read_text(), "first original")
+        self.assertEqual(second.read_text(), "second original")

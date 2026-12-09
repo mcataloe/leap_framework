@@ -2,6 +2,11 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Shared release version
+
+- The Framework release tool updates the bundled Agent Pack's version metadata from `VERSION.md`. The original standalone tag and candidate history stay in their respective repositories and changelogs.
+- The bundled pack release command delegates to the shared tool. Future bundled releases use the Framework tag and publish both changelog entries.
+
 ## Unreleased - Consolidated validation
 
 - Run `python3 -B scripts/check.py` to validate the Framework and bundled Agent Pack, including their version records and release self-tests.
