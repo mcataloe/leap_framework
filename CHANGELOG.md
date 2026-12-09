@@ -2,6 +2,11 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Consolidated validation
+
+- Run `python3 -B scripts/check.py` to validate the Framework and bundled Agent Pack, including their version records and release self-tests.
+- CI runs the combined validation and regression cases for LEAP Core drift and template metadata. The standalone Agent Pack drift check remains advisory.
+
 ## Unreleased - LEAP Team Read
 
 Version `0.3.0-candidate.3`.

@@ -51,6 +51,6 @@ tests/               dependency-free checks and routing evaluation cases
 ## Maintainer notes
 
 - Define each concept once and link to it. `docs/leap-core.md` stays under 650 words.
-- Run `python3 tests/check_framework.py --agent-pack ../leap_agent_pack` before opening a PR; CI runs the same checks.
+- Run `python3 -B scripts/check.py` before opening a PR. It runs the same Framework and bundled Agent Pack checks as CI.
 - Distributable `AGENTS.md` templates, install, and upgrade guidance live in the [Agent Pack](https://github.com/mcataloe/leap_agent_pack). Merge framework changes first.
 - Use Git history, release notes, and tags for older context.

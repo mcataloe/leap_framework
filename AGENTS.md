@@ -132,6 +132,8 @@ Report files changed, scope deviations, checks run with results, checks not run 
 ## Commands
 
 ```bash
+python3 -B scripts/check.py                            # framework and bundled Agent Pack (Python 3.10+)
+python3 -B -m unittest discover -s tests                # validation regression cases
 python3 tests/check_framework.py                       # links, anchors, LEAP Core budget
 python3 tests/check_framework.py --agent-pack ../leap_agent_pack   # plus Core drift vs the pack
 python3 tests/validate_semantic_router.py --agent-pack ../leap_agent_pack
@@ -140,7 +142,7 @@ python3 scripts/release.py check                       # version records
 python3 scripts/release.py candidate                   # once per behavior change
 ```
 
-These scripts use only the Python standard library. CI runs the checks and the release selftest on every push and pull request.
+These scripts use only the Python standard library. CI runs the combined checks and regression cases on every push and pull request. The individual commands also support validation against a standalone Agent Pack checkout.
 
 ## Project rules
 

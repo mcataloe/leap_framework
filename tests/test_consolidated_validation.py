@@ -1,0 +1,49 @@
+"""Regression cases for failures the combined validation must catch."""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ConsolidatedValidationTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.checkout = Path(directory.name) / "framework"
+        shutil.copytree(ROOT, self.checkout, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+
+    def validate(self):
+        return subprocess.run(
+            [sys.executable, "-B", str(self.checkout / "scripts/check.py")],
+            cwd=self.checkout.parent,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_rejects_leap_core_drift(self):
+        path = self.checkout / "agent-pack/templates/separated/global/AGENTS.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("## Purpose\n\n", text)
+        path.write_text(text.replace("## Purpose\n\n", "## Purpose\n\nDrift.\n\n", 1), encoding="utf-8")
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "agent pack: templates/separated/global/AGENTS.md LEAP Core differs from docs/leap-core.md",
+            result.stdout,
+        )
+
+    def test_rejects_mismatched_template_metadata(self):
+        path = self.checkout / "agent-pack/templates/combined/AGENTS.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("\n  version: ", text)
+        path.write_text(text.replace("\n  version: ", "\n  version: invalid-", 1), encoding="utf-8")
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("templates/combined/AGENTS.md: metadata version 'invalid-", result.stdout)
