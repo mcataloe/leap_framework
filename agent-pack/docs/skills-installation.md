@@ -4,7 +4,7 @@ Project-level Skills are optional. No root SKILLS.md is required. Existing LEAP 
 
 ## Authority and prerequisites
 
-The canonical LEAP navigator is maintained in [Framework skills/leap/SKILL.md](https://github.com/mcataloe/leap_framework/blob/main/skills/leap/SKILL.md). The Agent Pack distributes it; it does not maintain a second copy. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
+The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The Agent Pack points to that source. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
 
 OpenAI Codex currently discovers project Skills under .agents/skills/<skill-name>/SKILL.md. Claude Code discovers them under .claude/skills/<skill-name>/SKILL.md. Both use YAML name and description metadata for discovery.
 
@@ -46,7 +46,7 @@ Use [project-skill-starter/SKILL.md](../templates/skills/project-skill-starter/S
 
 ## Upgrade / rollback
 
-Never overwrite customized AGENTS.md or existing SKILL.md without inspection and approval. Upgrade by comparing pinned Framework and Agent Pack versions, reviewing the diff, and copying the canonical Skill body after approval. Roll back by restoring the previously committed copy or removing the newly installed optional Skill; legacy AGENTS.md invocation remains usable.
+Never overwrite customized AGENTS.md or existing SKILL.md without inspection and approval. Compare the old pin with the new Framework pin, review the diff, and copy the canonical Skill body after approval. Roll back by restoring the previously committed copy or removing the newly installed optional Skill; legacy AGENTS.md invocation remains usable.
 
 ## Verification
 

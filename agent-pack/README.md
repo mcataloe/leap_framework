@@ -12,11 +12,11 @@ Everything else in LEAP (Charter, Recon, Prompt, LHS, Cleanup, Skills, routing) 
 ## Current version
 
 ```text
-Agent Pack: 0.3.0-candidate.5 (unreleased; no tag)
+Agent Pack: 0.3.0-candidate.6 (unreleased; no tag)
 Compatible LEAP Framework: >=0.1.0 <1.0.0
 ```
 
-Machine-readable record: [`manifests/latest.json`](manifests/latest.json).
+The [manifest](manifests/latest.json) identifies the Framework repository and the pack's `packagePath` within it. Resolve `files[].path` from that package directory. In a legacy standalone manifest without `packagePath`, resolve those paths from the standalone checkout root.
 
 ## Choose a setup
 
@@ -39,11 +39,13 @@ Confirm the agent actually loaded the file (for example, `/context` in Claude Co
 
 ## Install
 
+Check out a Framework release or reviewed commit that contains `agent-pack/` and record that ref for future upgrades. Set the pack path to the `agent-pack/` directory within that checkout, then run the commands for your chosen setup. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) remains the source for existing standalone pins.
+
 macOS / Linux:
 
 ```bash
-PACK=~/src/leap_agent_pack        # your clone of this repository
-REPO=~/src/my_project             # the repository adopting LEAP
+PACK=~/src/leap_framework/agent-pack
+REPO=~/src/my_project
 
 # Separated: global core for Codex, shared with Claude Code
 mkdir -p ~/.codex ~/.claude
@@ -58,19 +60,22 @@ cp -i "$PACK/templates/combined/AGENTS.md" "$REPO/AGENTS.md"
 Windows (PowerShell):
 
 ```powershell
-$Pack = 'D:\Repos\leap_agent_pack'
+$Pack = 'D:\Repos\leap_framework\agent-pack'
 $Repo = 'D:\Repos\my_project'
 
 New-Item -ItemType Directory -Force "$HOME\.codex", "$HOME\.claude" | Out-Null
 Copy-Item "$Pack\templates\separated\global\AGENTS.md" "$HOME\.codex\AGENTS.md" -Confirm
-Add-Content "$HOME\.claude\CLAUDE.md" '@~/.codex/AGENTS.md'
+$Claude = "$HOME\.claude\CLAUDE.md"
+if (!(Test-Path $Claude) -or '@~/.codex/AGENTS.md' -cnotin @(Get-Content $Claude)) {
+    Add-Content $Claude '@~/.codex/AGENTS.md'
+}
 Copy-Item "$Pack\templates\separated\repo\AGENTS.md" "$Repo\AGENTS.md" -Confirm
 
 # Or combined
 Copy-Item "$Pack\templates\combined\AGENTS.md" "$Repo\AGENTS.md" -Confirm
 ```
 
-`cp -i` and `-Confirm` stop you from overwriting an existing file. For an existing `AGENTS.md`, follow [Upgrade and customize](docs/install-and-upgrade.md).
+`cp -i` and `-Confirm` prompt before copying over an existing file. For an existing `AGENTS.md`, follow [Upgrade and customize](docs/install-and-upgrade.md).
 
 ## Guardrails beyond instructions
 
@@ -110,7 +115,7 @@ Opt-in guidance. None of it changes the managed section, enables native delegati
 
 ```bash
 python3 scripts/check_pack.py                                   # pack only
-python3 scripts/check_pack.py --framework ../leap_framework     # plus LEAP Core drift
+python3 scripts/check_pack.py --framework ..                    # plus LEAP Core drift
 ```
 
 Standard library only. CI runs it on every push and pull request.

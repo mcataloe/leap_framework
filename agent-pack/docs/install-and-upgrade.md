@@ -21,8 +21,15 @@ Upgrades are manual. Never overwrite project guidance automatically.
 1. Read the version in the downstream file's metadata comment and compare it with [`manifests/latest.json`](../manifests/latest.json). Check `breakingChanges` there.
 2. Replace everything between the managed markers with the current template's managed section.
 3. Keep the project section and local overrides. If the project section is long, move generic content out (LEAP Core now covers it) and keep only repository-specific facts and rules.
-4. Update the metadata version and `last_updated`.
+4. Copy the template's `source`, `version`, and `last_updated` metadata. Keep your `local_modification_notes`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
+
+### Migrate from the standalone Agent Pack
+
+1. Record the standalone tag or commit you use today and pin a Framework release or reviewed commit containing `agent-pack/`. Save a downstream baseline in Git. Back up any global instruction files outside the repository separately.
+2. Point template references and copy commands at the pinned Framework checkout's `agent-pack/` directory. Keep the same combined or separated setup. Use the matching template and follow the upgrade steps above. In the separated setup, review both the repository and global files. The optional LEAP Skill still comes from `skills/leap/SKILL.md` at the Framework root.
+3. Review the diff for the managed sections, metadata, and source pin. Check that project rules, local overrides, and unrelated files match the baseline. Commit the migration separately.
+4. To roll back a committed migration, revert its commit on your downstream branch and restore any global files from their backups. If later edits overlap, resolve the revert conflicts before applying the rollback. Verify the original source pin and rerun your project checks. Keep the [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) ref available for that rollback.
 
 ### From 0.2.0-candidate.5 to 0.2.0-candidate.6
 

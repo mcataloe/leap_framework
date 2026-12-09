@@ -111,4 +111,4 @@ Record what was actually tested. Static document checks cannot establish native 
 
 ## Ownership and future implementation
 
-The **Framework** owns this portable role and handoff contract. The separately versioned **LEAP Agent Pack** may provide optional role templates, context manifests, and runtime-specific adapters. Existing `AGENTS.md`, the Prompt, and project source-truth hierarchy remain authoritative for permissions and factual decisions. Persistent inboxes, status validators, session hooks, and dashboards are optional operational implementations justified by observed coordination failures, not LEAP prerequisites.
+The **Framework** owns this portable role and handoff contract. The bundled [LEAP Agent Pack](../agent-pack/docs/optional-execution-roles.md) provides optional role templates, context manifests, and runtime-specific adapters. Existing `AGENTS.md`, the Prompt, and project source-truth hierarchy remain authoritative for permissions and factual decisions. Persistent inboxes, status validators, session hooks, and dashboards are optional operational implementations justified by observed coordination failures, not LEAP prerequisites.

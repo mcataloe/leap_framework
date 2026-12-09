@@ -53,7 +53,7 @@ When multi-agent work is used, any agent (coordinator, implementor, reviewer, or
 - **Setting:** `helper-subagents` is `auto` (the agent decides), `read-only` (helpers may only read), or `off`. `max-helpers-per-agent` caps concurrent helpers per agent; it accepts `none` and defaults to it. Defaults and where they are set: [orchestrator settings](agent-orchestration.md#settings).
 - **Writes:** helpers are read-only by default. A helper may write only to files no other agent owns, or in its own worktree; its parent integrates the result.
 - **Independence:** a reviewer's helpers receive the artifact and evidence, never the implementor's reasoning.
-- **Depth:** runtimes may limit how deep subagents can nest. Start role agents from one coordinating agent (flat dispatch) so role helpers stay within the limit. If the limit is reached, the agent does the work itself or sequentially; it never routes around the limit. Runtime-specific limits belong in the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) adapters.
+- **Depth:** runtimes may limit how deep subagents can nest. Start role agents from one coordinating agent (flat dispatch) so role helpers stay within the limit. If the limit is reached, the agent does the work itself or sequentially; it never routes around the limit. Runtime-specific limits belong in the [LEAP Agent Pack adapters](../agent-pack/docs/native-delegation-adapters.md).
 - **Cost:** helpers multiply sessions. Agent counts are open by default: the orchestrator pattern caps work items, not agents, and its optional agent caps default to `none`. The runtime's own concurrency ceiling still applies; when it is hit, wait or work sequentially and report it. Count helpers in the concurrency and budget ceiling below.
 
 ## Agent-ready execution handoff addition
@@ -74,7 +74,7 @@ Worker Evidence / Validation Required:
 Fallback: sequential; no weaker Definition of Done
 ```
 
-Do not add this block to trivial prompts. It does not change Charter, Recon, Prompt, Implementation, or Validation/Handoff. Agent Pack runtime-specific examples belong in [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack); provider-specific knobs are examples, not framework doctrine.
+Do not add this block to trivial prompts. It does not change Charter, Recon, Prompt, Implementation, or Validation/Handoff. Agent Pack runtime-specific examples belong in the [LEAP Agent Pack adapters](../agent-pack/docs/native-delegation-adapters.md); provider-specific knobs are examples, not framework doctrine.
 
 ## Pressure-test cases
 

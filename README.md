@@ -6,7 +6,7 @@ New to LEAP? Read [Start Here](docs/00_start_here.md).
 
 ## Basic setup
 
-1. Install the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) `AGENTS.md` templates. They put [LEAP Core](docs/leap-core.md) in every agent session, plus a short section for your project's own rules.
+1. Install the bundled [LEAP Agent Pack](agent-pack/README.md#install) `AGENTS.md` templates. They put [LEAP Core](docs/leap-core.md) in every agent session, plus a short section for your project's own rules.
 2. Run the Agent Pack population prompt in your coding agent to fill the project section from repository evidence.
 3. Add the [LEAP pull request template](templates/leap-pull-request-template.md) to `.github/pull_request_template.md`.
 4. Optional: add LEAP to ChatGPT Project Instructions using [LEAP Project Setup](docs/user/leap_project_setup.md#step-1-add-leap-to-chatgpt-project-instructions).
@@ -40,6 +40,7 @@ The former Phase 0 entry points (`prompts/leap-phase-0-standard.md`, `templates/
 
 ```text
 AGENTS.md            maintainer guidance (LEAP Core + framework rules)
+agent-pack/          downstream templates and installation guidance
 docs/                doctrine, user and maintainer guides, examples
 prompts/             operational Prompt standards
 templates/           request, Skill, and pull request templates
@@ -52,5 +53,5 @@ tests/               dependency-free checks and routing evaluation cases
 
 - Define each concept once and link to it. `docs/leap-core.md` stays under 650 words.
 - Run `python3 -B scripts/check.py` before opening a PR. It runs the same Framework and bundled Agent Pack checks as CI.
-- Distributable `AGENTS.md` templates, install, and upgrade guidance live in the [Agent Pack](https://github.com/mcataloe/leap_agent_pack). Merge framework changes first.
+- Distributable `AGENTS.md` templates and [upgrade guidance](agent-pack/docs/install-and-upgrade.md) live in `agent-pack/`. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) remains available for existing pins and historical releases.
 - Use Git history, release notes, and tags for older context.

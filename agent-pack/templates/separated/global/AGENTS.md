@@ -1,9 +1,9 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: global
-  version: 0.3.0-candidate.5
+  version: 0.3.0-candidate.6
   compatible_leap_framework: ">=0.1.0 <1.0.0"
-  source: https://github.com/mcataloe/leap_agent_pack
+  source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2026-12-09
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE

@@ -68,4 +68,4 @@ Examples in [`examples/`](examples/) and [`../examples/`](../examples/) are illu
 
 - Load only what the current workflow needs. LEAP Core is already loaded.
 - Treat canonical references as doctrine, user guides as adoption guidance, maintainer docs as framework-repository guidance, and examples as illustrative.
-- Distributable `AGENTS.md` templates live in the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack).
+- Distributable `AGENTS.md` templates live in the bundled [LEAP Agent Pack](../agent-pack/README.md).

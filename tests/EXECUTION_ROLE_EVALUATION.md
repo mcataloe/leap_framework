@@ -7,7 +7,7 @@ This file describes how to measure the proposed optional LEAP execution role, co
 1. Pin and record the Framework commit and the Agent Pack commit containing the optional role/context and continuity templates; do not mix unreleased candidates silently.
 2. Use disposable or mutation-restricted test repositories with synthetic data and an explicit permission ceiling. Never exercise destructive or production scenarios on actual sensitive resources.
 3. Document the agent runtime/version, available tools, actual model/effort options, configuration, required human approval boundaries, and whether separate native sessions or subagents exist.
-4. Run `python tests/validate_execution_roles.py --agent-pack ../leap_agent_pack` when **both** checkouts contain the relevant optional contracts. Static PASS is only a contract/schema check.
+4. From the Framework checkout, run `python3 tests/validate_execution_roles.py --agent-pack agent-pack` to include the bundled optional contracts. Static PASS is only a contract/schema check.
 5. Do not infer vendor features from docs; record observed delegated agents and model selection, or the lack thereof.
 
 ## Evaluation

@@ -3,14 +3,14 @@ LEAP_FRAMEWORK_REPO_AGENTS:
   purpose: repo-specific guidance for maintaining the LEAP Framework repository
   source_repo: https://github.com/mcataloe/leap_framework
   agent_pack_repo: https://github.com/mcataloe/leap_agent_pack
-  agent_pack_template: combined 0.2.0-candidate.3
+  agent_pack_template: agent-pack/templates/combined/AGENTS.md
   distributable_template: false
 END_LEAP_FRAMEWORK_REPO_AGENTS
 -->
 
 # LEAP Framework Repo AGENTS.md
 
-Guidance for maintaining the LEAP Framework repository. This file is not a distributable template; those live in the [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack). The managed section is the current [LEAP Core](docs/leap-core.md), synced from the Agent Pack combined template.
+Guidance for maintaining the LEAP Framework repository. Distributable templates live in the [bundled Agent Pack](agent-pack/README.md). The managed section is the current [LEAP Core](docs/leap-core.md), synced from the Agent Pack combined template.
 
 <!-- LEAP_MANAGED_SECTION_BEGIN -->
 
@@ -109,7 +109,7 @@ Report files changed, scope deviations, checks run with results, checks not run 
 - Name: LEAP Framework
 - Summary: Markdown doctrine, operational Prompts, templates, and examples for keeping agent-assisted software delivery on track with guardrails and minimal ceremony.
 - Start here: `docs/00_start_here.md`
-- Work tracking: GitHub issues and PRs on `mcataloe/leap_framework`. Distributable `AGENTS.md` templates live in `mcataloe/leap_agent_pack`.
+- Work tracking: GitHub issues and PRs on `mcataloe/leap_framework`. Distributable `AGENTS.md` templates live in `agent-pack/templates/`.
 
 ## Source truth
 
@@ -161,7 +161,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Branches and commits
 
 - Default branch is `main`. Use focused commits and one PR per repository.
-- Keep framework and Agent Pack commits separate. When distributable guidance changes, open the matching Agent Pack PR and merge the framework first.
+- Update the Framework and bundled templates together when changing distributable guidance. Changes to the standalone Agent Pack use a separate PR after the Framework change lands.
 - Do not create tags or releases by hand. Releases go through the Prepare release workflow and a merged release PR ([Releasing](docs/maintainer/releasing.md)).
 
 <!-- LEAP_PROJECT_SECTION_END -->

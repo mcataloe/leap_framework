@@ -73,7 +73,7 @@ The older generic planning term `Layer` is deprecated; existing Layer docs are c
 
 ## AGENTS.md adoption
 
-The [LEAP Agent Pack](https://github.com/mcataloe/leap_agent_pack) distributes `AGENTS.md` templates containing LEAP Core plus a short project section. [LEAP Project Setup](user/leap_project_setup.md) walks through it.
+The bundled [LEAP Agent Pack](../agent-pack/README.md) distributes `AGENTS.md` templates containing LEAP Core plus a short project section. [LEAP Project Setup](user/leap_project_setup.md) walks through it.
 
 ## Rule of thumb
 
