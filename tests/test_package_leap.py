@@ -66,6 +66,7 @@ class NativePackageTests(unittest.TestCase):
             self.assertEqual(manifest["name"], "leap-native")
             self.assertEqual(manifest["version"], "0.3.0-candidate.9")
             self.assertEqual(manifest["license"], "MIT")
+            self.assertEqual(manifest["author"]["url"], PACKAGE["REPOSITORY"])
             self.assertFalse({"hooks", "mcpServers", "agents"} & manifest.keys())
         self.assertEqual(codex, claude)
         self.assertEqual(set(codex), {name for name in self.fixtures if name.startswith(

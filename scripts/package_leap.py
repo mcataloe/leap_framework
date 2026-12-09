@@ -79,6 +79,7 @@ def build_archives(source: Path, ref: str) -> dict[str, bytes]:
     })
     manifest = {
         "name": NAME, "version": version, "description": DESCRIPTION,
+        "author": {"name": "LEAP Framework contributors", "url": REPOSITORY},
         "repository": REPOSITORY, "license": "MIT",
     }
     adapters = {
