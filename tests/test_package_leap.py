@@ -28,6 +28,12 @@ class NativePackageTests(unittest.TestCase):
             SKILL: self.skill,
             "docs/semantic-routing.md": b"# Pinned test routing\n",
             "prompts/leap-recon-standard.md": b"# Pinned test Recon\n",
+            "docs/user/leap-discovery.md": b"# Offline Discovery reference\n",
+            "docs/team-read.md": b"# Offline Team Read reference\n",
+            "templates/leap-recon-lite-template.md": b"# Offline Recon Lite template\n",
+            "tests/semantic-routing-cases.json": b'{"expected_route": "test evaluator answer"}\n',
+            "tests/orchestration-cases.json": b'{"expected": "test orchestration answer"}\n',
+            "tests/future-evaluation/answer-key.txt": b"test evaluator answer key\n",
             ".github/workflows/ignored.yml": b"name: ignored\n",
             "other/unrelated.md": b"Unrelated tracked file\n",
         }
@@ -70,12 +76,27 @@ class NativePackageTests(unittest.TestCase):
             self.assertFalse({"hooks", "mcpServers", "agents"} & manifest.keys())
         self.assertEqual(codex, claude)
         self.assertEqual(set(codex), {name for name in self.fixtures if name.startswith(
-            ("LICENSE", "VERSION.md", "skills/", "docs/", "prompts/")
+            ("LICENSE", "VERSION.md", "skills/", "docs/", "prompts/", "templates/")
         )} | {"SOURCE.json"})
         self.assertEqual(codex[SKILL], self.skill)
         provenance = json.loads(codex["SOURCE.json"])
         self.assertEqual(provenance["commit"], self.commit)
         self.assertEqual(provenance["skill_sha256"], hashlib.sha256(self.skill).hexdigest())
+
+    def test_runtime_archives_keep_offline_references_and_exclude_evaluator_files(self):
+        for name, archive in PACKAGE["build_archives"](self.repo, self.commit).items():
+            with self.subTest(archive=name):
+                files = self.contents(archive)
+                self.assertFalse(any(path.startswith("tests/") for path in files))
+                for reference in (
+                    SKILL,
+                    "docs/semantic-routing.md",
+                    "docs/user/leap-discovery.md",
+                    "docs/team-read.md",
+                    "prompts/leap-recon-standard.md",
+                    "templates/leap-recon-lite-template.md",
+                ):
+                    self.assertEqual(files[reference], self.fixtures[reference])
 
     def test_existing_output_directory_is_left_intact(self):
         output = self.repo.parent / "output"

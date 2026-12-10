@@ -19,12 +19,13 @@ NAME = "leap-native"
 DESCRIPTION = "LEAP workflow navigator and pinned Framework references."
 REPOSITORY = "https://github.com/mcataloe/leap_framework"
 PORTABLE_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+# Select runtime references explicitly. The tests tree contains evaluator prompts and answers.
 SOURCE_PATHS = (
     "LICENSE", "README.md", "CHANGELOG.md", "VERSION.md", SKILL,
     "docs", "prompts", "templates", "schemas", "examples",
     "agent-pack/README.md", "agent-pack/CHANGELOG.md", "agent-pack/LICENSE",
     "agent-pack/docs", "agent-pack/examples", "agent-pack/manifests", "agent-pack/templates",
-    "agent-pack/scripts", "scripts", "tests",
+    "agent-pack/scripts", "scripts",
 )
 
 

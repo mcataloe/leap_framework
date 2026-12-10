@@ -19,7 +19,7 @@ From the Framework checkout, build both bundles from a commit or release tag tha
 python3 -B scripts/package_leap.py --ref HEAD --output ./leap-native-packages
 ```
 
-Each archive contains one `leap-native/` plugin, the same navigator Skill, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. A provider session may still require its normal model connection.
+Each archive contains one `leap-native/` plugin, the same navigator Skill, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
 
 ### Codex package
 

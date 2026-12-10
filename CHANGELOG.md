@@ -6,6 +6,8 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 - Build reproducible Codex and Claude Code packages from a pinned Framework commit using `scripts/package_leap.py`. Both use the same navigator and locally available workflow references.
 - Document isolated installation, provider validation, and rollback for the optional native packages.
+- Keep evaluator fixtures and answers in the source checkout so native runtime archives contain only their offline workflow references and supporting files.
+- Clarify implicit routing for theoretical tradeoffs, concrete inspections, overlapping project documents, exploratory designs, and team friction. Keep inspection inside authorized roots.
 
 ## Unreleased - Bundled Agent Pack adoption
 

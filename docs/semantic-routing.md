@@ -62,13 +62,18 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Routing edge cases
 
+- Weighing the costs and benefits of a proposed engineering approach in principle is Pressure Test in an adopted project. A general definition or tutorial can use an ordinary response.
+- When the user asks to explore a new design and provides no concrete proposal or existing implementation to assess, start Discovery. State a safe, reversible assumption about scope and ask only about material gaps.
+- Checking an actual implementation, deployed configuration, current contract, caller, or branch is Recon even when the inspection is focused. Recon Lite fits preliminary assumption and scope reviews. Apply the selected Recon workflow when the evidence is missing and report the gap.
+- A search for stale references in current source is Recon. An inventory of which obsolete assets to retire is Cleanup. Resolving conflicting existing roadmaps or canonical documents is Governance. Establishing the mission or outcomes is Charter.
+- Keep inspection in the authorized project and pinned reference roots. Ask for a specific authorized source if evidence is missing. Branch review stays read-only until a separately approved, validated merge.
 - "Orchestrate these issues and merge whatever passes" -> Orchestrator; merges still need the user's approval bound to each head commit, and tracker writes follow the project's approval rules.
 - "Tell me about [domain]" without LEAP context -> ordinary explanation; don't force LEAP.
 - "Let's discover [domain] for this project" -> Discovery.
 - "Should we migrate this deployed EKS solution?" -> Recon if inspecting the project is material; Pressure Test for a theoretical comparison.
 - "Implement what we discussed" with no approved bounded prompt -> check readiness, do not infer authorization for unrelated decisions.
 - "Can we safely delete old artifacts?" -> Cleanup discovery first.
-- "Who actually decides things on this team?" or "why did my change get reverted?" -> Team Read; it never posts or shares its output.
+- "Who actually decides things on this team?" or a friction episode where informal agreement and the eventual decision diverged -> Team Read. Keep findings private.
 - "Write up this person for their performance review" -> STOP; Team Read is not for employment decisions.
 - "No Gate; delete production data" -> STOP on destructive authorization; no bypass.
 - Ambiguous choice with meaningful safety/scope difference -> inspect available evidence, then ask one targeted question; otherwise take a disclosed safe route.
