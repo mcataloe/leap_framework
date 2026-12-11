@@ -17,7 +17,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
-| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A local Git remote trial detected breaking contract drift. Decision rounds used staged inputs and a local outbox. Live connector approval handling remains open. |
+| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A local Git remote trial detected breaking contract drift. Decision rounds used staged inputs and a local outbox. The scoped live connector write and duplicate check passed. Independent changed-contract recovery remains open. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
 ## DU‑02 validation
@@ -193,18 +193,25 @@ remains open.
 
 The owner created a private GitHub sandbox and approved creation of one
 synthetic test issue. The GitHub connector created and read back the issue
-on 2026-12-11 CT. The issue was open with zero comments. The comment test
-awaits separate approval for its exact target and text.
+on 2026-12-11 CT. The issue was open with zero comments. The owner then separately approved posting one synthetic test comment on that
+specific issue. The connector read back zero comments before posting and
+returned a comment ID after the authorized write. The orchestrator read the
+same issue again and matched the body and ID. Repeating the read-before-write
+check found the existing marker and skipped the write. A final read confirmed
+exactly one comment.
+
+This verifies the orchestrator's scoped approval and duplicate detection in
+this pilot. No second POST was attempted. Connector-level idempotency after an
+ambiguous response and any separate platform approval prompt were not tested.
 
 ### Next pilot cases
 
-1. Verify connector approval handling against the private tracker fixture.
-   Check the exact action, target, and approval scope, then verify observed
-   effects and retry behavior. A live write needs separate approval under the
-   project rules.
-2. Repeat changed-contract recovery in a fresh native session and exercise
+1. Repeat changed-contract recovery in a fresh native session and exercise
    pushed-branch resume with a live tracker. Exercise decision rounds with
    independent routing when the runtime is available.
+2. If a runtime requires a separate platform approval or connector-level
+   retry verification, exercise those behaviors in the private fixture under
+   a separately scoped authorization.
 
 Live work-item intake, tracker writes, notifications, and landing need the
 approvals the project already requires.
