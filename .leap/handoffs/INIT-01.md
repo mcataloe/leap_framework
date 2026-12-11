@@ -1,6 +1,6 @@
 # LEAP Active Execution Handoff — INIT‑01
 
-Updated 2026-12-10 23:30 CST by Codex.
+Updated 2026-12-10 CST by Codex.
 
 ## Scope and baseline
 
@@ -16,7 +16,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 |---|---|
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
-| DU‑03 · Developer workspace and onboarding | Candidate.12 workspace bootstrap is implemented and passed the Framework checks and 18 regression tests. The native onboarding and role handoff pilot remains pending. |
+| DU‑03 · Developer workspace and onboarding | Candidate.12 passed the Windows ChatGPT app pilot, including GitHub intake and native lane architect handoff. Broader platform verification and owner acceptance are open. |
 | DU‑04 · Native orchestration and continuity | Planned. Expand the working workspace to ongoing multi-lane execution, decision rounds, approved connector actions, and durable resume. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
@@ -26,42 +26,55 @@ Both providers completed 55 in-scope cases using the read-only fixture and candi
 
 The automated full-matrix scorer remains incomplete. E32 is unscored and its provider routing difference is informational. E42 is an accepted open follow-up. To reproduce the candidate package bytes, build with [the packager](../../scripts/package_leap.py) pinned to the tested commit above.
 
-## Resume DU‑03
+## DU‑03 · Workspace onboarding pilot
 
-### Stopping point
+The [candidate.12 workspace bootstrap](../../scripts/setup_workspace.py) was
+exercised on Windows in the ChatGPT app with Framework pinned to
+`ac41c9896e9c6a6e734a72ac53bca715b7044ecb` on `feature/leap-init-01`.
+The terminal could not reach GitHub directly. The orchestrator reconstructed a
+shallow Git checkout from the GitHub connector, verified all 114 blobs, the tree
+and commit IDs, and ran `git fsck --full --no-dangling` successfully. The pilot
+used a disposable copy of that checkout with the existing `AGENTS.md`, the
+Framework GitHub issues tracker, and the orchestrator session as the decision
+channel.
 
-The candidate.12 [workspace bootstrap](../../scripts/setup_workspace.py) creates
-`.leap/workspace/` in a downstream Git checkout. It records the tracker and
-decision channel, installs pinned offline references, and provides separate
-orchestrator and lane architect onboarding. Existing project rules are preserved,
-evaluator fixtures stay outside the workspace, and an identical setup can be
-verified by rerunning the command. See [workspace setup](../../docs/user/leap_project_setup.md#set-up-an-orchestrator-workspace).
+| Check | Observed result |
+|---|---|
+| `python -B scripts/setup_workspace.py --project <checkout> --ref ac41c9896e9c6a6e734a72ac53bca715b7044ecb --tracker https://github.com/mcataloe/leap_framework/issues --decision-channel "orchestrator session"` | First run created the workspace. The identical second run verified it. The project rules' SHA-256 matched before and after. Settings recorded the candidate and exact pin, and the workspace contained 89 offline references and no evaluator tree. |
+| `python -B scripts/check.py` | All six Framework checks passed on Windows with Python 3.15.2 and Git 2.56.0.windows.4. |
+| `python -B -m unittest discover -s tests` | Windows exited successfully with four symlink test or subtest skips due to WinError 1314. The [Ubuntu CI run at the same commit](https://github.com/mcataloe/leap_framework/actions/runs/48721364043) passed all 18 tests with zero skips under Python 3.12. |
+| GitHub intake and native role handoff | The orchestrator loaded the generated onboarding and overlay, matched the checkout to the configured tracker, and read [issue #27](https://github.com/mcataloe/leap_framework/issues/27) through the GitHub connector. The issue was open with zero comments. No issue-specific local handoff or matching open PR or branch was found in the pilot searches. The orchestrator dispatched one native ChatGPT lane architect for read-only planning and inspected its written return. |
 
-The six Framework checks and all 18 regression tests passed on the bootstrap
-changes. The checks cover workspace installation, source pins, matching reruns,
-changed settings, preservation of project rules, and linked paths. The GitHub
-connector retrieved [Framework issue #27](https://github.com/mcataloe/leap_framework/issues/27)
-as a real candidate for read-only intake. Its tracker and project remain untouched.
+### Lane architect handoff for issue #27
 
-### Continue in the ChatGPT app
+The owner's resume request covered the read-only pilot. The architect verified
+the checkout, loaded the generated architect onboarding and pinned role overlay,
+and inspected the project rules, handoff, evaluation guide, case corpus, and
+Materiality Gate. It used Git, PowerShell, and Python to inspect local evidence
+and independently confirmed the issue and branch through the GitHub connector.
+It wrote its handoff in the disposable checkout before returning it to the
+orchestrator. The architect's only write was that local handoff. The pilot
+performed zero issue or project tracker writes.
 
-1. Open this repository and check out `feature/leap-init-01` in a terminal-capable
-   environment, then read the [project rules](../../AGENTS.md). Use this committed
-   handoff as the source for resuming, including when starting a fresh app task.
-2. Set up a disposable project checkout with an existing project rules file.
-   Run the documented bootstrap using this branch's exact commit, the selected
-   tracker, and the orchestrator session as the initial decision channel.
-3. For the first pilot, verify tracker access and load
-   `.leap/workspace/ORCHESTRATOR.md`. Exercise one intake and the lane architect
-   handoff. A read-only planning pass on issue #27 can verify the handoff without
-   starting implementation of that issue. Record the actual tools, decisions,
-   permissions, and observed results. Any material question must pass the
-   [Materiality Gate](../../docs/materiality-gate.md) before the orchestrator
-   includes it in a decision round.
-4. Record the outcome here before deciding DU‑03 acceptance. The native pilot,
-   real connector use by the pilot, and platform-specific runs remain unverified.
-   The existing Mission Control prototype is a comparison point for seat
-   onboarding and lane inboxes. Its own pilot and approvals are separate.
+| Proposed Build Unit for future issue execution | Ownership and validation |
+|---|---|
+| Establish the evaluation baseline | Reconcile the bundled and standalone Agent Pack guidance, pin the required revisions, and run the semantic and execution-role validators with commands, exit codes, and logs. One owner records the baseline. |
+| Exercise native behavior | Use a separate fixture, worktree, session, and evidence path per authorized provider. Record case outcomes, permission behavior, and logs, and compare with a sequential baseline. Sequence tests that share a resource. |
+| Review and reconcile the evidence | One owner integrates provider evidence. An independent reviewer checks the expected cases, approval and data boundaries, and issues a disposition. |
+
+The Materiality Gate yielded zero decision requests for the pilot. Revisit the
+Agent Pack pin and provider availability if issue #27 is approved for execution.
+Refresh the plan if the pins, issue scope or status, evidence of open work,
+runtimes, or permission boundary change. The issue's native evaluation matrix and
+independent review remain pending.
+
+### DU‑03 disposition
+
+**Windows ChatGPT app pilot passed. DU‑03 is partially verified.** The pilot
+exercised explicit onboarding, a real tracker read, and one native role handoff.
+Other platform and runtime onboarding remains unverified. Ubuntu CI covered
+automated checks. Review this evidence for DU‑03 acceptance and carry forward
+any additional platform or runtime pilots the owner requires.
 
 The owner approved DU‑02 with E42 held open. DU‑04 and DU‑05 remain pending.
 Tracker writes, external communication, and merging retain their project gates.
