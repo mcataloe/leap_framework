@@ -16,8 +16,8 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 |---|---|
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
-| DU‑03 · Developer workspace and onboarding | Candidate.12 passed the Windows ChatGPT app pilot, including GitHub intake and native lane architect handoff. Broader platform verification and owner acceptance are open. |
-| DU‑04 · Native orchestration and continuity | Planned. Expand the working workspace to ongoing multi-lane execution, decision rounds, approved connector actions, and durable resume. |
+| DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
+| DU‑04 · Native orchestration and continuity | Started in the Windows ChatGPT app. The first pilot tests recovery from a committed handoff. Multi-lane coordination, decision rounds, and connector approval handling are next. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
 ## DU‑02 validation
@@ -87,11 +87,60 @@ unsupported steps separately. Use issue #27 for the planning exercise only.
 
 ### DU‑03 disposition
 
-**Windows ChatGPT app pilot passed. DU‑03 is partially verified.** The pilot
-exercised explicit onboarding, a real tracker read, and one native role handoff.
-Standalone CLI and other native runtime onboarding remain unverified. Ubuntu CI
-covered automated checks. The owner can accept the verified Windows app scope
-and defer other runtime pilots, or keep DU‑03 open for another native pilot.
+**Owner accepted DU‑03 for the Windows ChatGPT app on 2026-12-10 CT.** The
+accepted scope is candidate.12 pinned to `ac41c9896e9c6a6e734a72ac53bca715b7044ecb`,
+with explicit onboarding, a real GitHub tracker read, and one native role
+handoff. Ubuntu CI covered the automated checks. The owner deferred standalone
+CLI and other runtime onboarding as follow-ups and approved starting DU‑04.
 
-The owner approved DU‑02 with E42 held open. DU‑04 and DU‑05 remain pending.
+The owner approved DU‑02 with E42 held open. DU‑05 remains pending.
 Tracker writes, external communication, and merging retain their project gates.
+
+## DU‑04 · Native orchestration and continuity
+
+The initial validation uses the accepted Windows ChatGPT app workspace and the
+existing [execution continuity guidance](../../agent-pack/docs/execution-continuity.md).
+The [orchestrator pattern](../../docs/agent-orchestration.md) and
+[active handoff template](../../agent-pack/templates/execution/active-handoff.md)
+govern the trial. Project handoffs remain the source for work in progress.
+
+### First pilot · Fresh-session recovery
+
+**Pass for case R12 in the Windows ChatGPT app.** The orchestrator used a
+disposable Git checkout, pinned to Framework candidate.12 at
+`ac41c9896e9c6a6e734a72ac53bca715b7044ecb`. It created a synthetic display-name
+change and ran
+`python -B -m unittest test_display.DisplayNameTests.test_trims_both_names`.
+The command exited 0 and ran one test. The implementation fixture was at
+`3c8e597e2e43923b6615460f57106ef859062b7b`. A successor commit
+`bec5c614a37deec43e6cc851b7fed871f42879c7` added the active handoff.
+
+A native recovery agent started without the prior conversation. It read the
+generated onboarding, project rules, committed handoff, current source and
+tests. It used `git diff --name-status` and `git ls-tree` to verify that the
+source, tests, and project rules matched the earlier revision. In its written
+return it recovered the implementor's review-ready state, the one passing
+test, the pending missing-family-name check and independent review, and the
+orchestrator's responsibility to route the work to a separate reviewer. It
+preserved the fixture's read-only authority and did not rerun tests, edit the
+checkout, dispatch roles, or contact a tracker.
+
+The fixture tested recovery with unchanged implementation sources. Changed
+contracts, real tracker-backed resume, and parallel coordination are still
+open. The [expected role cases](../../tests/execution-role-cases.json) remain
+specifications. The static role validator also passed for all 18 role and 33
+orchestrator case definitions.
+
+### Next pilot cases
+
+1. Exercise two synthetic lanes with disjoint ownership, then an overlap that
+   requires serialization. Verify claim checks and duplicate-intake prevention
+   using the [orchestrator cases](../../tests/orchestration-cases.json).
+2. Exercise decision rounds for unrelated and overlapping questions. Check when
+   the round goes out and which approvals the orchestrator records.
+3. Verify connector approval handling against an isolated tracker fixture
+   before any live mutation. Check the specific action, target, and approval
+   scope. A live write needs separate approval under the project rules.
+
+Start with the two-lane fixture. Live work-item intake, tracker writes,
+notifications, and landing need the approvals the project already requires.
