@@ -181,6 +181,14 @@ baseline. Searches for a designated isolated tracker fixture in the Framework
 issues and matching owner repositories returned no results. The live approval
 path, effects, and retry behavior remain open.
 
+A follow-up attempted a fresh, read-only Linux Codex CLI session
+(`0.172.0-alpha.2`) against the disposable fixture. Automatic review blocked
+collection of the run result because repository contents could be sent to an
+external endpoint. A local Git inspection confirmed that the checkout contained
+only the two synthetic fixture files and pointed to a local bare remote. The
+run produced no verified acceptance result. The independent recovery check
+remains open.
+
 ### Next pilot cases
 
 1. Verify connector approval handling against an isolated tracker fixture.
