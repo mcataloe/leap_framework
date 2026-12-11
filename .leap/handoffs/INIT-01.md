@@ -189,9 +189,16 @@ only the two synthetic fixture files and pointed to a local bare remote. The
 run produced no verified acceptance result. The independent recovery check
 remains open.
 
+### Private tracker fixture setup
+
+The owner created a private GitHub sandbox and approved creation of one
+synthetic test issue. The GitHub connector created and read back the issue
+on 2026-12-11 CT. The issue was open with zero comments. The comment test
+awaits separate approval for its exact target and text.
+
 ### Next pilot cases
 
-1. Verify connector approval handling against an isolated tracker fixture.
+1. Verify connector approval handling against the private tracker fixture.
    Check the exact action, target, and approval scope, then verify observed
    effects and retry behavior. A live write needs separate approval under the
    project rules.
