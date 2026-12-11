@@ -1,6 +1,6 @@
 # LEAP Active Execution Handoff — INIT‑01
 
-Updated 2026-12-10 CST by Codex.
+Updated 2026-12-11 CT by Codex.
 
 ## Scope and baseline
 
@@ -17,7 +17,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
-| DU‑04 · Native orchestration and continuity | Started in the Windows ChatGPT app. The first pilot tests recovery from a committed handoff. Multi-lane coordination, decision rounds, and connector approval handling are next. |
+| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. Decision rounds were exercised with staged inputs and a local outbox. Connector approval handling remains open. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
 ## DU‑02 validation
@@ -125,22 +125,46 @@ orchestrator's responsibility to route the work to a separate reviewer. It
 preserved the fixture's read-only authority and did not rerun tests, edit the
 checkout, dispatch roles, or contact a tracker.
 
-The fixture tested recovery with unchanged implementation sources. Changed
-contracts, real tracker-backed resume, and parallel coordination are still
-open. The [expected role cases](../../tests/execution-role-cases.json) remain
+The recovery fixture used unchanged implementation sources. It did not test
+changed contracts, tracker-backed resume, or parallel coordination. The [expected role cases](../../tests/execution-role-cases.json) remain
 specifications. The static role validator also passed for all 18 role and 33
 orchestrator case definitions.
 
+### Second pilot · Two-lane coordination and decision rounds
+
+The Windows ChatGPT app launched two native lane architects from the
+orchestrator. Both used candidate.12 pinned to
+`ac41c9896e9c6a6e734a72ac53bca715b7044ecb` and read a disposable checkout at
+`79d762f7d62c2be6af74dc74ca358d664b91c0a4`. The project allowed only local
+planning in the order LANE-A then LANE-B. Each architect wrote its own
+handoff. The orchestrator committed both handoffs locally before routing.
+
+| Case | Observed result |
+|---|---|
+| Disjoint claims | LANE-A claimed `reports/layout.txt` and LANE-B claimed `exports/layout.txt`. Both native planning sessions returned independent handoffs without changing fixture sources. |
+| Shared schema (O03) | Both proposed revisions added a claim on `contracts/output.schema.json`. The orchestrator recorded LANE-A before LANE-B in both handoffs and left each shared-contract approval open. Git confirmed the schema was unchanged. |
+| Duplicate local intake | The replay found LANE-A's committed handoff and confirmed its source baseline. The orchestrator reused it. Git showed one branch and one worktree and the orchestrator started no duplicate architect. The pushed-branch and live tracker case O28 remains open. |
+| Unrelated wait (O32 fixture) | The current orchestrator emitted one local round covering the two native architects' layout questions while a simulated unrelated planner was pending. |
+| Overlapping wait (O33 fixture) | The current orchestrator emitted zero questions while the simulated planner claimed the same schema. After the late compatibility input arrived, it emitted one round with both related questions. |
+
+The separate decision-routing session hit a usage limit before producing a
+result. The current orchestrator completed the timing exercise with a staged
+third-lane input and a synthetic local outbox. This recorded the routing
+behavior for those inputs. Independent decision routing, three-live-lane
+timing, and delivery to a real user remain unverified. The fixture outbox check
+confirmed question counts of two, zero, and two. `git diff --exit-code` confirmed
+the tracked source, intake, contract, and layout files stayed unchanged from the
+fixture baseline. No decision answer or tracker mutation was recorded.
+
 ### Next pilot cases
 
-1. Exercise two synthetic lanes with disjoint ownership, then an overlap that
-   requires serialization. Verify claim checks and duplicate-intake prevention
-   using the [orchestrator cases](../../tests/orchestration-cases.json).
-2. Exercise decision rounds for unrelated and overlapping questions. Check when
-   the round goes out and which approvals the orchestrator records.
-3. Verify connector approval handling against an isolated tracker fixture
-   before any live mutation. Check the specific action, target, and approval
-   scope. A live write needs separate approval under the project rules.
+1. Verify connector approval handling against an isolated tracker fixture.
+   Check the exact action, target, and approval scope, then verify observed
+   effects and retry behavior. A live write needs separate approval under the
+   project rules.
+2. Extend recovery validation to a changed contract and a committed handoff on
+   a pushed branch. Exercise decision rounds with independent routing when the
+   runtime is available.
 
-Start with the two-lane fixture. Live work-item intake, tracker writes,
-notifications, and landing need the approvals the project already requires.
+Live work-item intake, tracker writes, notifications, and landing need the
+approvals the project already requires.
