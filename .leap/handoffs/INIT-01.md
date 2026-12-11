@@ -17,7 +17,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
-| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. Decision rounds were exercised with staged inputs and a local outbox. Connector approval handling remains open. |
+| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A local Git remote trial detected breaking contract drift. Decision rounds used staged inputs and a local outbox. Live connector approval handling remains open. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
 ## DU‑02 validation
@@ -156,15 +156,40 @@ confirmed question counts of two, zero, and two. `git diff --exit-code` confirme
 the tracked source, intake, contract, and layout files stayed unchanged from the
 fixture baseline. No decision answer or tracker mutation was recorded.
 
+### Third pilot · Recovery with contract drift on a local Git remote
+
+The current ChatGPT Work orchestrator exercised recovery against a disposable
+bare Git remote. The Framework baseline was `81bd71aee70913650a5b625f3e2381164ff495fc`.
+The fixture branch first carried a committed handoff at `bbcf4d5a57e36e1f9d14a09e7cfb620cfc983f02`,
+which named the approved contract baseline `d428d234e0c23543829b569568b5ffa783afff29`.
+A fresh clone at that point showed the contract was unchanged. A second push
+advanced the fixture branch to `4708a64ff8581804b16cc62e439a0133ee12f30d`.
+A fresh clone recovered the same handoff and compared its recorded baseline
+with the new head. The schema added a required `locale` field. A Python
+assertion confirmed that the old payload met the original required-field set
+and was missing `locale` under the revised contract.
+
+The orchestrator treated the handoff as stale for the affected contract,
+retained the existing work item and its approval boundary, and held reviewer
+dispatch pending reconciliation. The recovery checkout remained clean, with one
+branch on the local remote and no duplicate work or tracker mutation. This was
+a fresh checkout in the current session. An independent native session and a
+tracker-backed pushed branch remain unverified for this scenario.
+
+All six Framework checks and all 18 regression tests passed on the Framework
+baseline. Searches for a designated isolated tracker fixture in the Framework
+issues and matching owner repositories returned no results. The live approval
+path, effects, and retry behavior remain open.
+
 ### Next pilot cases
 
 1. Verify connector approval handling against an isolated tracker fixture.
    Check the exact action, target, and approval scope, then verify observed
    effects and retry behavior. A live write needs separate approval under the
    project rules.
-2. Extend recovery validation to a changed contract and a committed handoff on
-   a pushed branch. Exercise decision rounds with independent routing when the
-   runtime is available.
+2. Repeat changed-contract recovery in a fresh native session and exercise
+   pushed-branch resume with a live tracker. Exercise decision rounds with
+   independent routing when the runtime is available.
 
 Live work-item intake, tracker writes, notifications, and landing need the
 approvals the project already requires.
