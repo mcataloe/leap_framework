@@ -178,8 +178,7 @@ tracker-backed pushed branch remain unverified for this scenario.
 
 All six Framework checks and all 18 regression tests passed on the Framework
 baseline. Searches for a designated isolated tracker fixture in the Framework
-issues and matching owner repositories returned no results. The live approval
-path, effects, and retry behavior remain open.
+issues and matching owner repositories returned no results at that stage.
 
 A follow-up attempted a fresh, read-only Linux Codex CLI session
 (`0.172.0-alpha.2`) against the disposable fixture. Automatic review blocked
@@ -193,8 +192,8 @@ remains open.
 
 The owner created a private GitHub sandbox and approved creation of one
 synthetic test issue. The GitHub connector created and read back the issue
-on 2026-12-11 CT. The issue was open with zero comments. The owner then separately approved posting one synthetic test comment on that
-specific issue. The connector read back zero comments before posting and
+on 2026-12-11 CT. The issue was open with zero comments. The owner then
+separately approved posting one synthetic test comment on that specific issue. The connector read back zero comments before posting and
 returned a comment ID after the authorized write. The orchestrator read the
 same issue again and matched the body and ID. Repeating the read-before-write
 check found the existing marker and skipped the write. A final read confirmed
