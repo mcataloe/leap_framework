@@ -49,6 +49,29 @@ Run the population prompt that sits next to the template (`AGENTS_Population_Pro
 
 Add the [LEAP pull request template](../../templates/leap-pull-request-template.md) as `.github/pull_request_template.md` so every PR reports scope, verification state, and checks not run.
 
+## Set up an orchestrator workspace
+
+Use a reviewed Framework checkout and a project with an existing project rules file.
+Run this from the Framework checkout with your project's tracker and decision channel.
+
+```bash
+python3 -B scripts/setup_workspace.py --project /path/to/project --ref HEAD \
+  --tracker "https://github.com/owner/project/issues" --decision-channel "orchestrator session"
+```
+
+Use `--project-rules CLAUDE.md` when that is the project's primary instruction file.
+The command keeps that file in place and creates `.leap/workspace/` with the
+pinned Framework references, workspace settings, and onboarding for the
+orchestrator and lane architect. Repeating the command checks the existing setup.
+To change the pin or settings, move the existing workspace aside and run setup
+again. Keep project handoffs in their existing location.
+
+Open the project in your agent and give the orchestrator
+`.leap/workspace/ORCHESTRATOR.md` as its kickoff. Start with one approved intake.
+Use the agent's existing account and connector settings to verify tracker access
+and follow the project's approval rules for external actions. Use tracker and
+channel references that contain no credentials.
+
 ## Step 4: Run the first LEAP workflow
 
 Most work needs no ceremony: use a normal prompt or a [Quick LEAP Brief](quick-leap-brief.md). When something is unclear:

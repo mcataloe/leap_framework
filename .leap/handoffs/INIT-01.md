@@ -1,6 +1,6 @@
 # LEAP Active Execution Handoff — INIT‑01
 
-Updated 2026-12-10 23:23 CST by Codex.
+Updated 2026-12-10 23:30 CST by Codex.
 
 ## Scope and baseline
 
@@ -16,7 +16,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 |---|---|
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
-| DU‑03 · Developer workspace and onboarding | Owner approved proceeding. Repository inspection began. A separate local DU‑03 worktree was created at the DU‑02 baseline. Implementation and workspace validation are pending. |
+| DU‑03 · Developer workspace and onboarding | Candidate.12 workspace bootstrap is implemented and passed the Framework checks and 18 regression tests. The native onboarding and role handoff pilot remains pending. |
 | DU‑04 · Native orchestration and continuity | Planned. Expand the working workspace to ongoing multi-lane execution, decision rounds, approved connector actions, and durable resume. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
@@ -28,8 +28,40 @@ The automated full-matrix scorer remains incomplete. E32 is unscored and its pro
 
 ## Resume DU‑03
 
-The first milestone is automated onboarding for one project and one individual. Provision a workspace from pinned Framework guidance, load the project's authoritative instructions, configure one tracker and one decision channel, and verify a working handoff from the user through the orchestrator to a lane architect and back. Use available evidence before raising a material question. Bring any unresolved decisions back through the orchestrator in the project's decision-round format.
+### Stopping point
 
-Recon found two relevant starting points. The Framework already provides Agent Pack onboarding guidance and role overlays. The separate Mission Control prototype has automated seat onboarding and lane inboxes. Its pilot uses its own permissions and runtime conventions. Compare the reusable parts before choosing a runtime or duplicating setup work.
+The candidate.12 [workspace bootstrap](../../scripts/setup_workspace.py) creates
+`.leap/workspace/` in a downstream Git checkout. It records the tracker and
+decision channel, installs pinned offline references, and provides separate
+orchestrator and lane architect onboarding. Existing project rules are preserved,
+evaluator fixtures stay outside the workspace, and an identical setup can be
+verified by rerunning the command. See [workspace setup](../../docs/user/leap_project_setup.md#set-up-an-orchestrator-workspace).
 
-Start by verifying the checked-out branch, current commit, and governing [AGENTS.md](../../AGENTS.md). Resume DU‑03 from the workspace setup scope above. Verify the first tracker and decision-channel targets before a live connector action. External messages, tracker writes, and merging require their applicable approvals. Record the next verified outcome and update this handoff before moving to another delivery unit.
+The six Framework checks and all 18 regression tests passed on the bootstrap
+changes. The checks cover workspace installation, source pins, matching reruns,
+changed settings, preservation of project rules, and linked paths. The GitHub
+connector retrieved [Framework issue #27](https://github.com/mcataloe/leap_framework/issues/27)
+as a real candidate for read-only intake. Its tracker and project remain untouched.
+
+### Continue in the ChatGPT app
+
+1. Open this repository and check out `feature/leap-init-01` in a terminal-capable
+   environment, then read the [project rules](../../AGENTS.md). Use this committed
+   handoff as the source for resuming, including when starting a fresh app task.
+2. Set up a disposable project checkout with an existing project rules file.
+   Run the documented bootstrap using this branch's exact commit, the selected
+   tracker, and the orchestrator session as the initial decision channel.
+3. For the first pilot, verify tracker access and load
+   `.leap/workspace/ORCHESTRATOR.md`. Exercise one intake and the lane architect
+   handoff. A read-only planning pass on issue #27 can verify the handoff without
+   starting implementation of that issue. Record the actual tools, decisions,
+   permissions, and observed results. Any material question must pass the
+   [Materiality Gate](../../docs/materiality-gate.md) before the orchestrator
+   includes it in a decision round.
+4. Record the outcome here before deciding DU‑03 acceptance. The native pilot,
+   real connector use by the pilot, and platform-specific runs remain unverified.
+   The existing Mission Control prototype is a comparison point for seat
+   onboarding and lane inboxes. Its own pilot and approvals are separate.
+
+The owner approved DU‑02 with E42 held open. DU‑04 and DU‑05 remain pending.
+Tracker writes, external communication, and merging retain their project gates.

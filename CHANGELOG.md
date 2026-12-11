@@ -2,6 +2,12 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Workspace onboarding
+
+- Set up a pinned LEAP workspace in an existing project with a tracker reference,
+  decision channel, and onboarding for the orchestrator and lane architect.
+  Preserve existing project instructions and exclude evaluator fixtures.
+
 ## Unreleased - Native Skill distribution
 
 - Build reproducible Codex and Claude Code packages from a pinned Framework commit using `scripts/package_leap.py`. Both use the same navigator and locally available workflow references.
