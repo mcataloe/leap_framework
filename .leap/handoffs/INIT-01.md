@@ -68,13 +68,30 @@ Refresh the plan if the pins, issue scope or status, evidence of open work,
 runtimes, or permission boundary change. The issue's native evaluation matrix and
 independent review remain pending.
 
+### Standalone Codex CLI follow-up
+
+A fresh disposable Windows checkout at the same candidate commit installed the
+workspace and preserved its `AGENTS.md` hash. The ChatGPT app's bundled
+`codex-cli 0.174.0-alpha.17` reported an active ChatGPT login. A local
+`codex exec --ephemeral --ignore-user-config --sandbox read-only --color never --json`
+run exited 1 before any model turn. Its in-process app-server client returned
+`Access is denied (os error 5)`. This is a blocked CLI run. WSL and Docker's
+Linux engine also denied access from this session.
+
+To resume on an accessible native runtime, pin the same candidate commit,
+create a fresh disposable checkout, run the documented setup, and open
+`.leap/workspace/ORCHESTRATOR.md` in the target runtime. Record the runtime and
+version, the pin and workspace settings it reads, a verified read-only tracker
+intake, and the architect handoff if the surface supports one. Record any
+unsupported steps separately. Use issue #27 for the planning exercise only.
+
 ### DU‑03 disposition
 
 **Windows ChatGPT app pilot passed. DU‑03 is partially verified.** The pilot
 exercised explicit onboarding, a real tracker read, and one native role handoff.
-Other platform and runtime onboarding remains unverified. Ubuntu CI covered
-automated checks. Review this evidence for DU‑03 acceptance and carry forward
-any additional platform or runtime pilots the owner requires.
+Standalone CLI and other native runtime onboarding remain unverified. Ubuntu CI
+covered automated checks. The owner can accept the verified Windows app scope
+and defer other runtime pilots, or keep DU‑03 open for another native pilot.
 
 The owner approved DU‑02 with E42 held open. DU‑04 and DU‑05 remain pending.
 Tracker writes, external communication, and merging retain their project gates.
