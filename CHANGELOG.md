@@ -2,6 +2,19 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Workspace onboarding
+
+- Set up a pinned LEAP workspace in an existing project with a tracker reference,
+  decision channel, and onboarding for the orchestrator and lane architect.
+  Preserve existing project instructions and exclude evaluator fixtures.
+
+## Unreleased - Native Skill distribution
+
+- Build reproducible Codex and Claude Code packages from a pinned Framework commit using `scripts/package_leap.py`. Both use the same navigator and locally available workflow references.
+- Document isolated installation, provider validation, and rollback for the optional native packages.
+- Keep evaluator fixtures and answers in the source checkout so native runtime archives contain only their offline workflow references and supporting files.
+- Clarify implicit routing for theoretical tradeoffs, concrete inspections, overlapping project documents, exploratory designs, and team friction. Keep inspection inside authorized roots.
+
 ## Unreleased - Bundled Agent Pack adoption
 
 - Install bundled templates from `agent-pack/` in a pinned Framework checkout. The bundled manifest records that directory in `packagePath` and keeps its file entries relative to the pack.

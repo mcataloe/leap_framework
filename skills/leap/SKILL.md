@@ -1,6 +1,6 @@
 ---
 name: leap
-description: Route explicit LEAP commands and help requests; in a LEAP-adopted project, select Discovery, Pressure Test, Recon or other LEAP workflow when the user wants that methodology. Do not trigger for generic programming questions or ordinary tiny edits.
+description: Route LEAP commands and help. In LEAP-adopted projects, use for exploring a new design, weighing the tradeoffs of a proposed approach even in principle, investigating actual implementation or dependencies, reconciling conflicting project documents, or understanding team decisions and friction. Skip generic explanations, greetings, and routine tiny edits.
 ---
 
 # LEAP workflow navigator
@@ -10,7 +10,7 @@ Use this Skill as a small entry point, not a replacement for the LEAP Framework.
 ## When to use
 
 - The user says LEAP help, names a LEAP workflow, or asks which LEAP procedure suits a project decision.
-- The user asks for domain discovery, a proposal pressure test, or project reconnaissance in an adopted LEAP project.
+- A request in an adopted LEAP project matches a workflow below. The request can be phrased as a question and need not name LEAP.
 - The user requests a nontrivial engineering workflow where choosing the right LEAP stage materially reduces risk.
 
 Do not use for trivial routine edits, generic explanations, unrelated chat, or tasks clearly governed by another methodology.
@@ -20,18 +20,18 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
 1. Honor the explicit user workflow first, subject to permissions and hard blockers.
 2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Team Read, Governance, Cleanup, Validation and Handoff. Explain Quick Brief and No Gate as optional variant/modifier.
 3. Without explicit command, classify by intent:
-   - Understand domain, actors and relationships -> Discovery.
-   - Test a candidate idea, risks and alternatives -> Pressure Test.
-   - Establish or reconcile project strategy and sources -> Charter.
-   - Inspect actual repo state and design feasibility -> Recon, Lite when narrow.
+   - Explore a domain, its actors and relationships, or a new design without a concrete proposal to assess -> Discovery. Start with a read-only assumption when the scope is safe and reversible.
+   - Weigh a proposed approach's merits, tradeoffs, or failure conditions -> Pressure Test, even for a conceptual comparison.
+   - Establish or reset mission, outcomes, or strategy -> Charter. Reconcile conflicting existing roadmaps or canonical documents -> Governance.
+   - Check actual implementation, branches, stale references, dependencies, or compatibility -> Recon. Keep a focused inspection under Recon. Choose Recon Lite for a preliminary assumptions or scoping review.
+   - Identify assets that may be safe to retire -> Cleanup. A request to locate references in the implementation is a Recon inspection.
    - Produce agent-ready instructions -> Generate Prompt, LHS when multi-stage.
    - Execute approved instructions -> Run Prompt/LHS, respecting actual approval and bounds.
-   - Reconcile docs -> Governance; obsolete artifact candidates -> Cleanup.
    - Verify work -> Validation; report completion -> Handoff.
-   - Understand who decides what on a team, privately -> Team Read (never for employment decisions).
+   - Understand who decides what on a team or investigate friction over an apparent team norm -> private Team Read. Stop employment use or sharing.
    - Tiny obvious task -> ordinary response without formal LEAP ceremony.
-4. Follow the canonical source at https://github.com/mcataloe/leap_framework/blob/main/docs/semantic-routing.md and the corresponding current Framework operational prompt when accessible. If not accessible, disclose the limitation and proceed only within the known, safe boundary.
-5. Consult project AGENTS.md, source truth, existing branch/worktree, and current approved scope before recommending implementation. Never invent external tool permissions.
+4. Use the pinned [semantic router](../../docs/semantic-routing.md) and its matching Framework prompts from this checkout or plugin bundle. If those local references are unavailable in a standalone Skill installation, use the Framework revision recorded by the project or ask which revision governs the task. If the reference cannot be loaded, disclose the limitation and stay within the known, safe boundary.
+5. Read project AGENTS.md first and inspect within the approved project and reference roots. When evidence is missing, record the gap and ask for an authorized source. A missing file or denied read does not justify searching parent directories or other projects.
 
 ## Hard boundaries
 
