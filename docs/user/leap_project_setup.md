@@ -63,8 +63,14 @@ Use `--project-rules CLAUDE.md` when that is the project's primary instruction f
 The command keeps that file in place and creates `.leap/workspace/` with the
 pinned Framework references, workspace settings, and onboarding for the
 orchestrator and lane architect. Repeating the command checks the existing setup.
-To change the pin or settings, move the existing workspace aside and run setup
-again. Keep project handoffs in their existing location.
+To change the pin or settings, record the current commit and settings from
+`.leap/workspace/workspace.json`, move `.leap/workspace/` aside, and run setup
+with the new values. Repeat the new setup command to verify the replacement.
+Keep project handoffs in their existing location.
+
+To roll back, move the replacement workspace aside and restore the saved
+directory to `.leap/workspace/`. Run setup again with the original commit and
+settings to verify the restored workspace.
 
 Open the project in your agent and give the orchestrator
 `.leap/workspace/ORCHESTRATOR.md` as its kickoff. Start with one approved intake.
