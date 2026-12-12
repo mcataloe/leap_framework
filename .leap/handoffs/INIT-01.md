@@ -1,6 +1,6 @@
 # LEAP Active Execution Handoff — INIT‑01
 
-Updated 2026-12-11 CT by Codex.
+Updated 2026-12-12 CT by Codex.
 
 ## Scope and baseline
 
@@ -17,7 +17,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
-| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A fresh Codex task recovered a stale handoff from a pushed branch using a live tracker. Independent routing passed with staged inputs. The scoped live connector write and duplicate check passed. Live lane timing remains open. |
+| DU‑04 · Native orchestration and continuity | Execution verified for the scoped pilots. Windows ChatGPT app recovery and two-lane planning, pushed-branch recovery, the scoped tracker write and duplicate check, and live decision rounds in Codex all passed. |
 | DU‑05 · Upgrades and release readiness | Execution verified for the disposable release rehearsal. Workspace upgrade and rollback, template migration, both package formats, and release notes passed. Publication awaits owner review of INIT‑01. |
 
 ## DU‑02 validation
@@ -237,15 +237,38 @@ compatibility question only after reading the first turn's output.
 The orchestrator checked the observed sequence of two, zero, and two
 questions. Both turns used synthetic inputs and transcript output. The
 exercise recorded no user decision, role dispatch, or tracker write.
-Live lane timing and delivery to a real decision channel remain unverified.
+The next pilot exercised live lane timing and delivery through the
+orchestrator chat.
 
-### Next pilot cases
+### Sixth pilot · Live decision rounds in Codex
 
-1. Exercise decision-round timing with live lane sessions and a real decision
-   channel when those surfaces and their approval scope are available.
-2. If a runtime requires a separate platform approval or connector-level
-   retry verification, exercise those behaviors in the private fixture under
-   a separately scoped authorization.
+The owner approved three live Codex tasks with synthetic inputs. The
+orchestrator applied the [Rounds rule](../../docs/agent-orchestration.md#questions-and-decision-requests)
+at Framework commit `8e673baa5c17a2ec37a0686c8a57d04286d16a8d`. Lanes A and B
+returned their waiting decisions while lane C was still planning. Lane C
+confirmed its claims and stayed active from 06:02:05 through 06:04:12 UTC on
+2026-12-12. The orchestrator verified its active status in task readbacks
+before and after the first send. Both rounds went to the user in the
+orchestrator chat, and both sends returned an accepted receipt.
+
+| Case | Observed result |
+|---|---|
+| O32, disjoint claims | A1 and B1 went out in one round while C was still planning. Neither layout path overlapped C's audit or schema claim. |
+| O33, overlapping claims before late input | A second work item in lane A returned D1 while C was still active. Both claimed `contracts/output.schema.json`. The orchestrator held D1 and sent zero decisions for this case until C finished. |
+| O33, overlapping claims after late input | C returned E1 at 06:04:12 UTC. The orchestrator then sent D1 and E1 together. |
+
+The task transcripts and chat receipts establish a decision count of two,
+zero, and two. Both rounds used the active chat and requested no reply.
+The pilot produced zero fixture decisions, checkout edits, and tracker
+writes. The local shell sandbox could not start, so the orchestrator read
+the project rules and handoff through the GitHub connector and used native
+Codex task tools for the pilot.
+
+### Follow-up for other runtime or connector requirements
+
+If a runtime requires a separate platform approval or connector-level
+retry verification, exercise it in the private fixture under a separately
+scoped authorization.
 
 Live work-item intake, tracker writes, notifications, and landing need the
 approvals the project already requires.
