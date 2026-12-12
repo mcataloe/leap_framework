@@ -18,7 +18,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
 | DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A fresh Codex task recovered a stale handoff from a pushed branch using a live tracker. Independent routing passed with staged inputs. The scoped live connector write and duplicate check passed. Live lane timing remains open. |
-| DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
+| DU‑05 · Upgrades and release readiness | Execution verified for the disposable release rehearsal. Workspace upgrade and rollback, template migration, both package formats, and release notes passed. Publication awaits owner review of INIT‑01. |
 
 ## DU‑02 validation
 
@@ -249,3 +249,40 @@ Live lane timing and delivery to a real decision channel remain unverified.
 
 Live work-item intake, tracker writes, notifications, and landing need the
 approvals the project already requires.
+
+## DU‑05 · Upgrades and release readiness
+
+**Execution verified for the disposable rehearsal.** The
+[workspace lifecycle regression](../../tests/test_workspace_setup.py) used
+a scratch Git checkout and downstream project. It exercised a candidate
+commit and a local release tag. Both setup commands recorded the exact
+Framework commit and version. A setup attempt over the existing workspace
+rejected the pin change and preserved the workspace byte for byte. After
+moving it aside, setup installed and verified the replacement. Restoring
+the original workspace reproduced its original bytes, project rules, and
+handoff. The [setup guide](../../docs/user/leap_project_setup.md) records
+the procedure and the Framework revision needed to verify a rollback.
+
+The same rehearsal built Codex and Claude Code packages from the local
+release tag, checked their manifests and provenance, compared an offline
+reference against the installed workspace, and confirmed the evaluator
+tree was excluded. It then rebuilt both candidate packages from the old
+pin and matched their original bytes. This covers the archive format,
+version metadata, and rollback artifacts. Provider runtime results remain
+scoped to the DU‑02 pilot.
+
+A marker-aware comparison exercised migration from standalone Agent Pack
+`0.2.0` to the bundled `0.3.0-candidate.12` templates. The combined,
+separated global, and separated repository cases updated the managed
+section and version metadata. Synthetic project rules, local overrides,
+and customization notes matched their original bytes where applicable.
+Restoring the original sections and metadata reproduced all three
+pre-migration inputs byte for byte.
+
+At Framework commit `f153947c3e81e3546c9c6aabd97749a2c0b908d7`, [Ubuntu CI](https://github.com/mcataloe/leap_framework/actions/runs/48938525612)
+passed all six checks, all 19 regression tests, and the comparison with the
+standalone Agent Pack. The release self-test covered candidate.12,
+candidate.13, release `0.3.0`, and the first patch candidate, with
+Framework and Agent Pack notes checked. The integrated rehearsal checked
+both components' version records and release notes. Release publication
+follows the [review and merge procedure](../../docs/maintainer/releasing.md).
