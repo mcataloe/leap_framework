@@ -17,7 +17,7 @@ Use the repo's [AGENTS.md](../../AGENTS.md), [LEAP project setup](../../docs/use
 | DU‑01 · Consolidated foundation | Merged in PR #40. |
 | DU‑02 · Native skills and distribution | Owner accepted candidate.11 with E42 held open. See the [acceptance and E32 record](../../tests/du02-native-routing-evidence.md). |
 | DU‑03 · Developer workspace and onboarding | Owner accepted candidate.12 for the verified Windows ChatGPT app scope. Standalone CLI and other runtime pilots remain follow-ups. |
-| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A local Git remote trial detected breaking contract drift. Decision rounds used staged inputs and a local outbox. The scoped live connector write and duplicate check passed. Independent changed-contract recovery remains open. |
+| DU‑04 · Native orchestration and continuity | Partially verified. Windows ChatGPT app recovery and two-lane planning passed. A fresh Codex task recovered a stale handoff from a pushed branch using a live tracker. Independent routing passed with staged inputs. The scoped live connector write and duplicate check passed. Live lane timing remains open. |
 | DU‑05 · Upgrades and release readiness | Planned. Validate versioned setup, upgrades, compatibility, rollback, and release evidence. |
 
 ## DU‑02 validation
@@ -172,9 +172,8 @@ and was missing `locale` under the revised contract.
 The orchestrator treated the handoff as stale for the affected contract,
 retained the existing work item and its approval boundary, and held reviewer
 dispatch pending reconciliation. The recovery checkout remained clean, with one
-branch on the local remote and no duplicate work or tracker mutation. This was
-a fresh checkout in the current session. An independent native session and a
-tracker-backed pushed branch remain unverified for this scenario.
+branch on the local remote and no duplicate work or tracker mutation. The pilot
+used a fresh checkout in the same session.
 
 All six Framework checks and all 18 regression tests passed on the Framework
 baseline. Searches for a designated isolated tracker fixture in the Framework
@@ -185,8 +184,7 @@ A follow-up attempted a fresh, read-only Linux Codex CLI session
 collection of the run result because repository contents could be sent to an
 external endpoint. A local Git inspection confirmed that the checkout contained
 only the two synthetic fixture files and pointed to a local bare remote. The
-run produced no verified acceptance result. The independent recovery check
-remains open.
+run produced no verified acceptance result.
 
 ### Private tracker fixture setup
 
@@ -203,11 +201,48 @@ This verifies the orchestrator's scoped approval and duplicate detection in
 this pilot. No second POST was attempted. Connector-level idempotency after an
 ambiguous response and any separate platform approval prompt were not tested.
 
+### Fourth pilot · Independent recovery from a pushed branch
+
+The owner approved a synthetic Git fixture in the existing private tracker
+sandbox and a fresh read-only Codex task. Using the GitHub connector, the
+fresh task found the open issue, its existing marker comment, the pushed
+recovery branch, and the committed handoff. It found zero pull requests.
+The task used the pinned execution roles and orchestration guidance at
+`598d604e2307aa0a5f28e60498054a72360dcd7f`. The local shell sandbox
+prevented access to the installed skill and local worktrees.
+
+The task compared the handoff's recorded baseline to branch HEAD. A
+required-field and type assertion passed for the recorded payload at
+baseline and failed at HEAD because the revised schema required `locale`.
+The task kept the existing work item, identified the architect as the next
+owner for reconciliation, and held reviewer dispatch. The orchestrator's
+post-run readback confirmed the same branch head, branch list, open issue,
+and single comment. This verifies changed-contract recovery and the
+stale-handoff variant of pushed-branch resume (O28) in a read-only Codex
+task.
+
+### Fifth pilot · Independent decision routing with staged inputs
+
+The orchestrator used two follow-up turns in the separate Codex task. The
+task applied the pinned Rounds rule to synthetic snapshots and returned
+decision drafts in its transcript. The orchestrator provided the late
+compatibility question only after reading the first turn's output.
+
+| Case | Observed result |
+|---|---|
+| O32, disjoint claims | The first turn emitted one round containing both waiting questions while the unrelated planner was marked active. |
+| O33, overlapping claims before late input | The first turn emitted zero rounds and held the waiting contract question while the overlapping planner was marked active. |
+| O33, overlapping claims after late input | The second turn emitted one round containing the held question and the late compatibility question. |
+
+The orchestrator checked the observed sequence of two, zero, and two
+questions. Both turns used synthetic inputs and transcript output. The
+exercise recorded no user decision, role dispatch, or tracker write.
+Live lane timing and delivery to a real decision channel remain unverified.
+
 ### Next pilot cases
 
-1. Repeat changed-contract recovery in a fresh native session and exercise
-   pushed-branch resume with a live tracker. Exercise decision rounds with
-   independent routing when the runtime is available.
+1. Exercise decision-round timing with live lane sessions and a real decision
+   channel when those surfaces and their approval scope are available.
 2. If a runtime requires a separate platform approval or connector-level
    retry verification, exercise those behaviors in the private fixture under
    a separately scoped authorization.
