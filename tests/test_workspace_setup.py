@@ -116,6 +116,11 @@ class WorkspaceSetupTests(unittest.TestCase):
         })
         candidate_output = self.root / "candidate"
         self.run_tool(packager, "--ref", candidate_commit, "--output", str(candidate_output))
+        candidate_names = {
+            f"leap-{provider}-{candidate_version}-{candidate_commit[:12]}.zip"
+            for provider in ("codex", "claude")
+        }
+        self.assertEqual({path.name for path in candidate_output.glob("*.zip")}, candidate_names)
 
         release_version = self.run_tool(release, "release")
         self.assertEqual(release_version, candidate_version.split("-candidate.", 1)[0])
