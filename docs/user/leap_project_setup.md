@@ -9,7 +9,7 @@ END_LEAP_DOC_METADATA
 
 # LEAP Project Setup
 
-Four steps put LEAP in front of your chat assistant and coding agents.
+Use the four steps below when the project adopts LEAP in its repository. To use LEAP for your own work on a project with an established workflow, start with [a project companion](#onboard-with-a-project-companion).
 
 ## Step 1: Add LEAP to ChatGPT Project Instructions
 
@@ -48,6 +48,30 @@ my-project/
 Run the population prompt that sits next to the template (`AGENTS_Population_Prompt.md`). The agent fills the project section from repository evidence (commands, source-truth docs, project rules, stop conditions with approvers) and marks unknowns `TBD` instead of guessing.
 
 Add the [LEAP pull request template](../../templates/leap-pull-request-template.md) as `.github/pull_request_template.md` so every PR reports scope, verification state, and checks not run.
+
+## Onboard with a project companion
+
+A project companion is an optional file for your project-specific LEAP preferences and links to the project's own sources. It can live in a project you own or in an approved workspace outside the checkout. An external companion needs no files added to the project repository. Use a separate Git repository for the companion if you need its own history or access controls and the project permits that storage.
+
+| Where | What belongs there |
+|---|---|
+| Personal agent guidance | Reusable preferences across projects. Use your agent's global configuration with the [separated Agent Pack setup](../../agent-pack/README.md#choose-a-setup). A settings repo can version that configuration. |
+| Project companion | The target repository, links to the tracker and project rules, and preferences specific to your work on this project. Keep working notes in the approved workspace. |
+| Project's designated sources | Repository instructions, CI checks, team policies, tracker records, and accepted scope or decisions. A designated source can live outside Git. |
+
+Use the project's designated sources for project facts and requirements. Companion preferences take precedence over your personal defaults within the discretion the project allows. Where a [Program Profile](../program-profile.md) applies, follow its constants and its rules for recording overrides. [LEAP Core](../leap-core.md#instruction-priority), tool limits, and the project's approval rules apply throughout. A companion can narrow your actions, for example by limiting tracker updates to drafts. Record external systems by reference and keep their records in those systems.
+
+1. Copy the [project companion template](../../templates/leap-project-companion-template.md) to an approved location. Use a pinned Framework release or reviewed commit and fill in only the fields you need. Keep credentials in the existing tool configuration. For a team project, use an approved agent environment and storage location for project material.
+2. Open the intended project in the agent and explicitly give it the companion path or link. A nearby file or sibling repo needs an explicit reference. For an agent without checkout access, supply the authorized repository source it can inspect and treat unavailable checkout details as unverified.
+3. Start with a read-only check. Use this kickoff with the populated companion:
+
+   ```text
+   Read the project companion at <approved path or link> and follow its session check.
+   Keep this onboarding read-only. Report the verified repository, the tracker if used,
+   and any material conflicts or source or permission gaps before starting project work.
+   ```
+
+If the companion is missing or inaccessible, use verified project guidance for work that does not depend on it. Report missing information only when it affects the task. After onboarding, use the project's normal workflow and approval process. Share durable decisions in its established docs, tracker, or PRs. If the team later adopts an artifact such as a Project Charter, propose it through its usual review process.
 
 ## Set up an orchestrator workspace
 

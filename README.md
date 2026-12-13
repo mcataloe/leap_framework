@@ -6,6 +6,8 @@ New to LEAP? Read [Start Here](docs/00_start_here.md).
 
 ## Basic setup
 
+If the project keeps its existing workflow and repository setup, see [onboarding with a project companion](docs/user/leap_project_setup.md#onboard-with-a-project-companion).
+
 1. Install the bundled [LEAP Agent Pack](agent-pack/README.md#install) `AGENTS.md` templates. They put [LEAP Core](docs/leap-core.md) in every agent session, plus a short section for your project's own rules.
 2. Run the Agent Pack population prompt in your coding agent to fill the project section from repository evidence.
 3. Add the [LEAP pull request template](templates/leap-pull-request-template.md) to `.github/pull_request_template.md`.
