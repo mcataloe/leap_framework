@@ -1,59 +1,32 @@
 # Releasing the LEAP Framework
 
-[`VERSION.md`](../../VERSION.md) holds the version and date for the Framework and bundled Agent Pack. Use [`scripts/release.py`](../../scripts/release.py) to update both. It regenerates the bundled manifest, template metadata, and README version line using the Python standard library.
+A qualifying push to `main` carries one stable release number, whether it is a pull request merge, a direct push, or a push containing multiple commits. The [Publish release workflow](../../.github/workflows/publish-release.yml) validates the accepted tree and publishes its `leap-framework-vX.Y.Z` tag and release notes. A push with no accepted tree changes needs no release.
 
-## Versions
+## Prepare the release with the change
 
-Semantic versioning:
+1. Read the current version on `main` in [`VERSION.md`](../../VERSION.md) and check the [published tags](https://github.com/mcataloe/leap_framework/tags).
+2. Apply the [version recommendation policy](../version-policy.md). Lead with the full release version and bump type, such as **0.3.1 (patch)**, and record the impact and reason in the change's pull request or direct-push commit.
+3. Record the changes in [`CHANGELOG.md`](../../CHANGELOG.md) under `## Unreleased - <topic>`. Record any bundled Agent Pack changes in its changelog.
+4. Include the result of `python3 -B scripts/release.py release --next patch --expect 0.3.0` in the same change. Substitute the selected bump and inspected stable version. The shared writer rolls up the notes and updates the Framework and bundled Agent Pack records together.
+5. Run the checks in [`AGENTS.md`](../../AGENTS.md). GitHub repeats the version check against the pull request's merge preview and against the original push to `main`.
 
-- **Patch:** wording, links, and non-behavioral fixes.
-- **Minor:** backward-compatible behavior, workflows, fields, or templates.
-- **Major:** breaking changes to LEAP Core, markers, public paths, or required behavior.
+A major release also needs the approved compatibility break, the updated bundled compatibility declarations, and its migration guide at `docs/migrations/X.Y.Z.md`. The release check verifies that the guide is part of the accepted change.
 
-Between releases the version is a candidate, `X.Y.Z-candidate.N`. Every behavior change bumps it, in the same PR as the change.
+If `main` advances while the change is open, reconcile the version records on the new base and apply the recommendation again. The existing approval for the change covers its release preparation. Direct pushes use the same preparation and validation. A substantive push missing the stable version fails publication and needs a corrected change on `main`.
 
-## Every behavior change
+## Publishing and retrying
 
-1. Make the change and record it in `CHANGELOG.md` under an `## Unreleased - <topic>` heading.
-2. Run `python3 scripts/release.py candidate`. After a release, the first candidate also needs `--next patch`, `--next minor`, or `--next major`.
-3. Run the checks in the repository's `AGENTS.md`, plus `python3 scripts/release.py check`.
+After the accepted push passes verification, GitHub publishes a tag on that commit and creates a GitHub Release using the Framework and bundled Agent Pack notes. Later pushes can each publish their own tag without moving an earlier tag. If an Actions run fails after the tag is written, rerun that run to finish its release. A tag already bound to another commit is a version collision. Preserve published tags and correct release history through a forward change. The [release history policy](release-history.md) covers older notes.
 
-## Numeric advances and rollout
+The published Framework 0.3.0 release is the baseline for this policy. Downstream projects use their own release cadence.
 
-[Version recommendations](../version-policy.md) defines the decisions and adopter policy. Framework automation counts an accepted push to `main` as one event, including a direct push, a merged PR, or a push containing several commits. Qualifying documentation maintenance counts. Reproduced legacy version updates and exact stable promotions are bookkeeping. A mix of bookkeeping and substantive changes takes the recommendation for the substantive changes.
+## Isolated version checks
 
-The numeric writer takes the inspected version explicitly. For example, `python3 -B scripts/release.py advance --kind minor --expect 0.3.0-candidate.12` writes `0.4.0-candidate.1` and updates the Framework and bundled Agent Pack together. A major requires an approved migration guide and bundle declarations compatible with the prospective stable version. During report-only rollout, use the current per-change candidate process above.
+The [recommendation report](../../.github/workflows/report-version.yml) captures the original push record and produces a read-only decision. To reproduce it, use `scripts/version_events.py report <push.json> --json-output <report.json>`.
 
-### GitHub report and isolated writer
+For isolated prerelease testing, create an unchecked-out ref under `refs/heads/leap-version-canary/` at the reviewed source baseline. Initialize with `seed-canary <ref>`, then use `apply-canary <push.json> <ref>` in source order. Use a trusted, exact-event `--assessment <decision.json>` when the built-in rules cannot classify the change. The report supplies the decision scope. Use `check-ready <canary-ref> <source-tip>` to verify the original events were applied. The canary does not publish tags.
 
-The read-only workflow captures the repository, branch, before and after IDs, and push flags before checkout. It retains that record as an Actions artifact and reports a decision when it can substantiate one. The built-in classifier covers editorial maintenance under `docs/user/` and `docs/examples/`, exact bookkeeping, and empty tree changes. Other substantive updates, including normative documentation and code, need an assessment tied to the exact event and its policy revision. Find unresolved decisions in the workflow run and retain the captured payload for replay. Git history cannot recover missing push boundaries.
-
-Run `python3 -B scripts/version_events.py report <push.json> --json-output <report.json>` for the same release-first summary shown in GitHub Actions and a structured record. A numeric report previews the release version from the version at the captured push's starting commit. The isolated writer recomputes the applied version from the settled version in event order. During report-only rollout, the current candidate process still sets the actual release target.
-
-The local writer uses a disposable, unchecked-out ref under `refs/heads/leap-version-canary/`. Create it at the reviewed source baseline and use `scripts/version_events.py seed-canary <ref>`. Fetch the original source commits and run `scripts/version_events.py apply-canary <push.json> <ref>` for each captured event in order. Keep the source branch and canary history separate. Each receipt pins the prior canary commit and the original source commit, and applies the settled numeric version to the source snapshot. For changes requiring assessment, pass `--assessment <decision.json>` from a trusted operator. Its fields are `scope` (repository, ref, before, after, unit, policy), `bump`, `reason`, and an array of `evidence` references. The report supplies the exact scope. For a major, pass `--migration-guide` with the path in the accepted change and evidence.
-
-The writer saves a result and receipt in one Git commit and advances the ref only if it still matches the inspected tip. Retry against the same captured event. Its existing receipt returns the recorded result. Recover out-of-order work from its original intake record before processing the next event. Use `check-ready <canary-ref> <source-tip>` to verify the source history is settled, and `check-promotion <push.json> <source-tip> <canary-ref>` to also verify a proposed promotion matches the source tip and settled candidate.
-
-### Before automatic writes
-
-A hosted rollout needs a disposable Actions ref and a verified writer identity. Authenticate original event records and owner overrides through the repository's approved route. The local ledger assumes control of the canary ref and does not authenticate a GitHub actor or an uploaded assessment. Use retained original events to verify exact-once replay in source order and detect gaps, including pushes made with `GITHUB_TOKEN` that may not start the report workflow.
-
-Before enabling application on `main`, validate the authorized classification coverage, required pre-merge release freshness check, and publication-time freshness coordination on that hosted path. Record the last legacy push as the activation boundary and retire the per-change suffix bump where the numeric writer takes over. Keep the existing stable promotion approval. If writes stop, retain the event records and last settled cursor for replay. Keep published tags and correct any already-applied versions through a forward change.
-
-## Releasing
-
-1. In GitHub, open **Actions → Prepare release → Run workflow**: https://github.com/mcataloe/leap_framework/actions/workflows/prepare-release.yml. Choose `release`.
-2. The workflow runs `scripts/release.py release`, which drops the candidate suffix and groups unreleased notes under a release heading in each changelog. It runs the combined checks and opens a release PR.
-3. Review and merge the PR. That is the approval.
-4. On the merge, the **Publish release** workflow creates the tag `leap-framework-vX.Y.Z` and a GitHub Release with the Framework and bundled Agent Pack notes. Candidates have no tag. If the tag already exists, the workflow skips publication.
-
-The GitHub Release keeps each release's notes, so under the [release-notes policy](release-history.md) older release sections can later be removed from `CHANGELOG.md`.
-
-Choosing `candidate` in step 1 opens a PR that only bumps the candidate, for when a change landed without one.
-
-The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned on: https://github.com/mcataloe/leap_framework/settings/actions. PRs opened by the workflow's token don't start other workflows, so the Prepare release workflow runs every check itself before opening the PR.
-
-If a local update stops and leaves `.leap-release.lock/`, confirm the release command has exited. Check the saved originals against their destinations using `records.json` in that directory. Restore or reconcile the affected files before removing the recovery directory, then run `python3 -B scripts/release.py check`.
+If a local version update leaves `.leap-release.lock/`, confirm the release command has exited. Check the saved originals against their destinations using `records.json` in that directory. Restore or reconcile the affected files before removing the recovery directory, then run `python3 -B scripts/release.py check`.
 
 ## Agent Pack
 

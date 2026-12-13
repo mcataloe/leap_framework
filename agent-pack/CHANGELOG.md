@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.4.0 - 2026-12-13
+
+No bundled Agent Pack changes.
+
 ## 0.3.0 - 2026-12-13
 
 ### 0.3.0-candidate.15
