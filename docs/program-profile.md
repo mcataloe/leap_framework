@@ -99,6 +99,8 @@ Owner: platform architecture group. Changes: pull request to the profile reposit
 
 A repository that cannot yet run PC-001's scan does not drop the constant. It reports the scan under "Checks not run" until it can.
 
+Programs can record shared version defaults here and let each repository declare its release units, writer, and cadence. See [Version recommendations](version-policy.md).
+
 ## Anti-patterns
 
 | Anti-pattern | Failure it causes |
