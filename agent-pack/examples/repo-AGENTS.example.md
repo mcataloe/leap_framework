@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: repo-example
-  version: 0.4.0
+  version: 0.4.1
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2026-12-13

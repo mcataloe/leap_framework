@@ -2,6 +2,12 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.4.1 - 2026-12-13
+
+### Project companion onboarding
+
+- Report a repository mismatch and stop companion onboarding before any tracker lookup, including one required by the active repository's `AGENTS.md`. Wait for a verified match before applying companion preferences.
+
 ## 0.4.0 - 2026-12-13
 
 ### Stable releases on main
