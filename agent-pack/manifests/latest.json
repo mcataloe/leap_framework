@@ -2,7 +2,7 @@
   "name": "leap-agent-pack",
   "repository": "https://github.com/mcataloe/leap_framework",
   "packagePath": "agent-pack",
-  "version": "0.3.0-candidate.13",
+  "version": "0.3.0-candidate.14",
   "status": "unreleased candidate; no release tag",
   "lastUpdated": "2026-12-12",
   "compatibleLeapFramework": ">=0.1.0 <1.0.0",

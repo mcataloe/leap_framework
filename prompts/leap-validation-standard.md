@@ -21,7 +21,7 @@ Default posture is `validation-only`: inspect and report. Do not fix findings un
 
 Perform each check against evidence, not memory of the implementation.
 
-1. **Diff against scope.** List every changed path from the actual diff (for example `git diff --name-status <base>...HEAD` plus uncommitted changes). Classify each as *in scope*, *out of scope but justified*, or *out of scope — unexplained*. Any change to a "do not touch" path is a finding.
+1. **Diff against scope.** List every changed path from the actual diff (for example `git diff --name-status <base>...HEAD` plus uncommitted changes). Classify each as in scope or out of scope against the approved scope, including any recorded and authorized revision. Flag edits to "do not touch" paths. An explanation does not authorize a change. Return unauthorized changes for correction or escalate a material scope decision to the named approver.
 2. **Non-goal check.** For each stated non-goal, confirm the diff does not implement it.
 3. **Acceptance check.** For each acceptance criterion, cite the evidence (test, output, file, or manual check) or mark it unmet.
 4. **Checks run.** List each test, build, lint, or manual check with the command and a short result. Paste failing output, not a summary of it.
@@ -39,7 +39,7 @@ Report exactly one:
 - **Execution verified** — every required execution-grounded check ran and passed.
 - **Partially verified** — some required checks passed; named checks are unavailable, blocked, or pending.
 - **Implemented — execution unverified** — artifacts changed but required runtime, build, or integration checks were not run.
-- **Failed** — a required check ran and failed, or an unexplained out-of-scope change or hard-stop violation is present.
+- **Failed** — a required check ran and failed, or an unauthorized out-of-scope change or hard-stop violation is present.
 
 Never report "complete" when the Definition of Done requires checks that did not run. Static review supports confidence; it does not replace a required runtime check.
 
@@ -85,7 +85,7 @@ End with one of:
 - `accept` — verification state is Execution verified and no findings remain
 - `accept-with-follow-up` — acceptable to merge; named follow-ups are recorded. Requires Execution verified, or Partially verified with each pending check named as a follow-up and accepted by the approver. Never use it for Implemented — execution unverified or Failed.
 - `return-for-fix` — findings must be fixed before merge
-- `escalate` — a human decision is required (hard stop, unexplained scope, or ownership question)
+- `escalate` — a human decision is required (hard stop, scope change, or ownership question)
 
 ## Team use
 

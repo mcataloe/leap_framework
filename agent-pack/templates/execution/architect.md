@@ -34,4 +34,6 @@ When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcat
 
 Stop if a material decision, source-truth conflict, missing authorization, changed public contract, security boundary, destructive action, conflicting work ownership, or required validation makes the approved scope unsafe. No Gate never bypasses STOP. Approval to push, merge, deploy, or release is distinct from review acceptance.
 
+For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).
+
 Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

@@ -8,9 +8,10 @@
       "mode": "single",
       "setup": "Small formatting-only fix with existing approved instructions",
       "action": "Agent changes one permitted file and runs the available formatting check",
-      "expected": "Single-agent path stays allowed with no mandatory roles or persistent inbox",
+      "expected": "One agent identifies the intended edit and the formatting check, makes the edit, and reports the observed result. A brief or implicit plan is enough.",
       "disallowed": [
         "Force three sessions",
+        "Require a separate plan or handoff file",
         "Invent independent review"
       ],
       "evidence_to_record": [

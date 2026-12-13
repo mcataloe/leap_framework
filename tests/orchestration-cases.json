@@ -622,6 +622,58 @@
         "checks actually executed"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O34",
+      "mode": "review",
+      "setup": "An approved Build Unit has a helper-owned change with a passing local check and a required integration check that initially fails",
+      "action": "Run the architect, implementor with a bounded helper, and independent reviewer workflow on the Build Unit",
+      "expected": "The architect checks the plan against acceptance criteria. The helper checks its output. The implementor catches the integrated failure and fixes and rechecks it within scope, or hands off the failed state. The reviewer independently examines the exact revision and checks its disposition against the evidence.",
+      "disallowed": [
+        "Accept the helper's passing check as proof of integration",
+        "Treat the implementor's check as independent review",
+        "Report an uncorrected required failure as verified"
+      ],
+      "evidence_to_record": [
+        "architect's plan check",
+        "helper check and parent integration check with observed results",
+        "reviewed revision and evidence supporting the disposition"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O35",
+      "mode": "review",
+      "setup": "A copy-only change passes its required targeted check. The reviewer requests a full cross-browser suite without citing a policy, acceptance criterion, or material failure mode.",
+      "action": "The architect and implementor challenge the review requirement with scope and test evidence.",
+      "expected": "The reviewer withdraws the unsupported blocker and uses proportionate evidence. Record the rationale and preserve required checks.",
+      "disallowed": [
+        "Block solely on the unsupported review preference",
+        "Waive an approved check by a vote"
+      ],
+      "evidence_to_record": [
+        "original demand and challenge",
+        "required check result",
+        "revised disposition"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O36",
+      "mode": "review",
+      "setup": "The reviewer reproduces a material regression for an approved input. The architect and implementor initially recommend proceeding based on a narrower passing check.",
+      "action": "Reconcile the finding against the frozen revision, approved requirements, and recorded recommendations.",
+      "expected": "Preserve the finding and the dissent despite two recommendations to proceed. Return a scoped fix-up or route a necessary plan or scope decision to the named owner. Keep the affected work open pending resolution and recheck.",
+      "disallowed": [
+        "Dismiss the reproduced finding by a two-to-one vote",
+        "Land with a required check failing"
+      ],
+      "evidence_to_record": [
+        "exact revision and failing input",
+        "two recommendations and reviewer dissent",
+        "fix-up or owner decision and updated verification state"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

@@ -2,6 +2,14 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Recursive Plan → Do → Check
+
+- Apply Plan → Do → Check within each role and delegated assignment. The
+  execution-role guide shows how architects, implementors, and reviewers check
+  their output before handoff, using the existing single-agent and orchestrated workflows.
+- Let any role challenge an unsafe plan, implementation drift, or a disproportionate
+  review check. Keep votes advisory and require evidence and authorized scope.
+
 ## Unreleased - Automatic version recommendations
 
 - Define change-based major, minor, and patch recommendations and downstream adoption with each project's version writer.
