@@ -43,6 +43,18 @@ Apply [LEAP Core's verification rule](leap-core.md#honest-verification) to the r
 
 For a small single-agent fix, this can be an implicit plan and a targeted check. In orchestration, use the existing handoff to carry evidence. A helper checks its own output, and its parent checks that output in the integrated result. Complete any required independent review separately.
 
+### Challenges between Plan, Do, and Check
+
+Any role can challenge another role's output. Name the affected assignment or revision, the evidence and applicable requirement or material risk, and the smallest change or check that would resolve the concern. Use the existing handoff and [Materiality Gate](materiality-gate.md). For small work, resolve this in the same session.
+
+| Challenged output | Response |
+|---|---|
+| **Plan** is infeasible, unsafe, outside its parent scope, or lacks a credible verification path | The implementor or reviewer raises the evidence. Pause the affected work if it cannot safely or verifiably proceed. The architect revises the affected plan and reopens applicable approvals. |
+| **Do** deviates from the approved plan or scope | Return a bounded fix-up to the implementor and recheck it. If new evidence invalidates the plan, route it to the architect. Separate unrelated follow-ups from the assignment. |
+| **Check** demands evidence beyond the assignment's requirements or risk | The architect or implementor can ask the reviewer to identify the acceptance criterion, policy, or material failure mode. Drop unsupported blockers and use proportionate evidence. Keep required checks and newly evidenced material risks open for resolution through the applicable policy or decision owner. |
+
+Resolve factual disagreements against authoritative requirements, the same revision, and reproducible evidence. Seek an independent read when a material disagreement persists, then route unresolved decisions to the named owner. If votes are used, record the reasoning and dissent. Votes are advisory and confer no authority to expand scope, waive required checks, dismiss an unresolved material finding, or bypass a hard stop.
+
 ## Assignment and bounded context packet
 
 For a materially consequential delegated task, the coordinator assembles a minimal **context packet** from authoritative sources. A packet is a transport/handoff artifact, not a competing source of truth.

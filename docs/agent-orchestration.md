@@ -55,6 +55,7 @@ The user approves which work items run and in what order.
 | Implementor | Question or blocker | Its architect first; the user only through the orchestrator |
 | Reviewer | Needs fix-up | Implementor, with a bounded fix-up |
 | Reviewer | Story and plan disagree, or a design question | Architect |
+| Any role | Material challenge to a plan, implementation, or review finding | Route through the orchestrator using [Challenges between Plan, Do, and Check](agent-execution-roles.md#challenges-between-plan-do-and-check) |
 | Reviewer | Approved | Orchestrator: ready for the user's review ([Landing](#landing)) |
 | User | Approves the head commit | Orchestrator lands it |
 

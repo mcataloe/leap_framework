@@ -23,4 +23,6 @@ Do not rely only on the implementor's narrative or unstated assumptions.
 
 If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
 
+For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).
+
 Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

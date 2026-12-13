@@ -79,14 +79,14 @@ Approval comes from the user or the owner the repository names.
 
 ## Honest verification
 
-Use **Plan → Do → Check** for each assignment, including delegated work. Confirm the outcome and checks, do the work, and verify its output before handoff. Fix and recheck within scope. Parents verify the integrated result.
+Use **Plan → Do → Check** for every assignment, including delegated work. Confirm scope, outcome, and checks before acting. Verify output against scope and outcome before handoff. Raise material concerns about any step. Fix and recheck within scope. Parents verify integration.
 
 Run relevant repository checks on the cheapest capable surface without weakening the Definition of Done. Report exactly one state:
 
 - **Execution verified**: every required check ran and passed.
 - **Partially verified**: named required checks are still pending.
 - **Implemented — execution unverified**: required checks did not run.
-- **Failed**: a required check failed, or the diff has an unexplained out-of-scope change or crosses a hard stop.
+- **Failed**: a required check failed, the diff exceeds authorized scope, or a hard stop was crossed.
 
 Completion requires passing all required checks.
 

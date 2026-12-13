@@ -25,4 +25,6 @@ Under the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework
 
 Stop and escalate when implementation requires unauthorized mutation, a material unapproved decision, conflicting ownership, destructive changes, or false evidence. A worker may not approve its own protected actions.
 
+For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).
+
 Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

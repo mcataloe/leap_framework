@@ -105,7 +105,7 @@ Recommended state language:
 - **Implemented — execution unverified**: the intended artifacts were changed, but required runtime/build/integration checks have not been executed.
 - **Execution verified**: the required execution-grounded checks were run successfully in an adequate environment.
 - **Partially verified**: some required checks passed, while named checks remain unavailable, blocked, or pending.
-- **Failed**: a required check ran and failed, or validation found an unexplained out-of-scope change or hard-stop violation.
+- **Failed**: a required check ran and failed, or validation found an unauthorized out-of-scope change or hard-stop violation.
 
 [LEAP Validation](../prompts/leap-validation-standard.md) is the standard for reporting these states at handoff.
 

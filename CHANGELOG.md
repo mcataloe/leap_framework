@@ -7,6 +7,8 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Apply Plan → Do → Check within each role and delegated assignment. The
   execution-role guide shows how architects, implementors, and reviewers check
   their output before handoff, using the existing single-agent and orchestrated workflows.
+- Let any role challenge an unsafe plan, implementation drift, or a disproportionate
+  review check. Keep votes advisory and require evidence and authorized scope.
 
 ## Unreleased - Workspace onboarding
 
