@@ -153,6 +153,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
 - Record every behavior change in `CHANGELOG.md` and bump the candidate version with `scripts/release.py candidate`.
+- Follow the [version recommendation policy](docs/version-policy.md) and lead with the full release version and bump type.
 
 ## Project stop conditions
 

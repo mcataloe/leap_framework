@@ -10,6 +10,14 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Let any role challenge an unsafe plan, implementation drift, or a disproportionate
   review check. Keep votes advisory and require evidence and authorized scope.
 
+## Unreleased - Automatic version recommendations
+
+- Define change-based major, minor, and patch recommendations and downstream adoption with each project's version writer.
+- Add an explicit numeric candidate advance with bundled compatibility checks.
+- Capture Framework push boundaries in a read-only GitHub workflow and verify ordered, receipt-backed application on an isolated ref.
+- Lead recommendations with the full release version and bump type, including in the GitHub Actions summary.
+- Replay original source pushes on an isolated canary without adding ledger commits to source history.
+
 ## Unreleased - Workspace onboarding
 
 - Set up a pinned LEAP workspace in an existing project with a tracker reference,
