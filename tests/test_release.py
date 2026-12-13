@@ -1,7 +1,6 @@
 """Exercise the shared release tool in isolated checkouts."""
 
 import json
-import runpy
 import shutil
 import subprocess
 import sys
@@ -9,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+from scripts import release
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,6 +60,48 @@ class SharedReleaseTests(unittest.TestCase):
         self.success("check", pack=True)
         manifest = json.loads((self.checkout / "agent-pack/manifests/latest.json").read_text(encoding="utf-8"))
         self.assertEqual((manifest["version"], manifest["lastUpdated"]), (version, date))
+
+    def test_numeric_advance_from_candidate_preserves_legacy_path(self):
+        before = self.success("current").strip()
+        for kind in ("minor", "patch"):
+            checkout = self.copy_checkout(kind)
+            expected = release.numeric_candidate(before, kind)
+            self.assertEqual(
+                self.success("advance", "--kind", kind, "--expect", before, checkout=checkout).strip(),
+                expected,
+            )
+            self.success("check", checkout=checkout)
+            self.assertEqual(self.success("tag", checkout=checkout), "")
+        self.assertEqual(release.numeric_candidate("0.3.0-candidate.12", "minor"), "0.4.0-candidate.1")
+        self.assertEqual(release.numeric_candidate("0.3.0-candidate.12", "patch"), "0.3.1-candidate.1")
+        self.assertEqual(release.numeric_candidate("0.3.0-candidate.12", "major"), "1.0.0-candidate.1")
+        self.assertEqual(release.numeric_candidate("2.4.9", "minor"), "2.5.0-candidate.1")
+        self.assertEqual(release.next_candidate("0.3.0-candidate.12", "major"), "0.3.0-candidate.13")
+
+    def test_stale_major_and_incompatible_pack_are_rejected_without_writes(self):
+        before = self.success("current").strip()
+        snapshot = self.snapshot(self.checkout)
+        stale = self.invoke("advance", "--kind", "patch", "--expect", "0.0.0")
+        self.assertIn("version changed", stale.stderr)
+        missing = self.invoke("advance", "--kind", "major", "--expect", before)
+        self.assertIn("requires an approved migration guide", missing.stderr)
+        self.assertEqual(self.snapshot(self.checkout), snapshot)
+        guide = "docs/example-major-upgrade.md"
+        (self.checkout / guide).write_text("Upgrade example", encoding="utf-8")
+        args = ("advance", "--kind", "major", "--expect", before, "--migration-guide", guide)
+        blocked = self.invoke(*args)
+        self.assertIn("excludes", blocked.stderr)
+        manifest = self.checkout / "agent-pack/manifests/latest.json"
+        entries = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        declarations = [manifest, *(self.checkout / "agent-pack" / entry["path"]
+                                    for entry in entries if entry.get("template"))]
+        for path in declarations:
+            content = path.read_text(encoding="utf-8")
+            if ">=0.1.0 <1.0.0" in content:
+                path.write_text(content.replace(">=0.1.0 <1.0.0", ">=0.1.0 <2.0.0"), encoding="utf-8")
+        version = self.success(*args).strip()
+        self.assertEqual(version, "1.0.0-candidate.1")
+        self.success("check")
 
     def test_release_keeps_historical_notes_and_candidate_headings(self):
         historical = [self.success("notes", "0.2.0", pack=pack) for pack in (False, True)]
@@ -126,7 +169,7 @@ class SharedReleaseTests(unittest.TestCase):
                     saved.rename(original)
 
     def test_update_rolls_back_when_replacing_a_record_fails(self):
-        apply_records = runpy.run_path(str(ROOT / "scripts/release.py"))["apply_records"]
+        apply_records = release.apply_records
         staging = self.workspace / "staging"
         staging.mkdir()
         first = self.workspace / "first"
@@ -148,7 +191,7 @@ class SharedReleaseTests(unittest.TestCase):
         self.assertFalse((staging / "pending").exists())
 
     def test_rollback_continues_if_one_changed_record_cannot_be_restored(self):
-        tool = runpy.run_path(str(ROOT / "scripts/release.py"))
+        tool = vars(release)
         staging = self.workspace / "staging"
         staging.mkdir()
         paths = [self.workspace / name for name in ("first", "second", "third")]
@@ -170,7 +213,7 @@ class SharedReleaseTests(unittest.TestCase):
         self.assertEqual((staging / "original-1").read_text(encoding="utf-8"), "original")
 
     def test_interrupt_after_replacing_record_restores_originals(self):
-        change_version = runpy.run_path(str(ROOT / "scripts/release.py"))["change_version"]
+        change_version = release.change_version
         before = self.snapshot(self.checkout)
         replace = Path.replace
 
@@ -186,7 +229,7 @@ class SharedReleaseTests(unittest.TestCase):
         self.assertFalse((self.checkout / ".leap-release.lock").exists())
 
     def test_interrupt_during_rollback_retains_recovery_files(self):
-        tool = runpy.run_path(str(ROOT / "scripts/release.py"))
+        tool = vars(release)
         manifest = self.checkout / "agent-pack/manifests/latest.json"
         before = manifest.read_bytes()
         replace = Path.replace

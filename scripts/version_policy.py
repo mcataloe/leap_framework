@@ -31,7 +31,7 @@ class Decision:
     def __post_init__(self) -> None:
         if self.bump not in BUMPS or not self.reason.strip() or not self.evidence:
             raise ValueError("a decision requires a recognized bump, reason, and evidence")
-        if any(not item.strip() for item in self.evidence):
+        if any(not isinstance(item, str) or not item.strip() for item in self.evidence):
             raise ValueError("evidence references must be nonempty")
 
 

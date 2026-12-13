@@ -4,6 +4,8 @@
   python3 scripts/release.py current            print the current version
   python3 scripts/release.py candidate [--next minor|patch|major] [--date YYYY-MM-DD]
                                                  bump to the next candidate
+  python3 scripts/release.py advance --kind major|minor|patch --expect VERSION
+                                                 advance the numeric version and start candidate.1
   python3 scripts/release.py release [--date YYYY-MM-DD]
                                                  turn the candidate into a release
   python3 scripts/release.py tag                print the release tag, or nothing for a candidate
@@ -27,6 +29,11 @@ import sys
 import tempfile
 from os import stat_result
 from pathlib import Path
+
+if __package__:
+    from .version_policy import advance
+else:
+    from version_policy import advance
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK_DIR = "agent-pack"
@@ -56,13 +63,43 @@ def next_candidate(version: str, kind: str | None) -> str:
         return f"{major}.{minor}.{patch}-candidate.{cand + 1}"
     if kind is None:
         fail(f"{version} is a release; pass --next minor, patch, or major")
-    if kind == "major":
-        major, minor, patch = major + 1, 0, 0
-    elif kind == "minor":
-        minor, patch = minor + 1, 0
-    else:
-        patch += 1
-    return f"{major}.{minor}.{patch}-candidate.1"
+    return numeric_candidate(version, kind)
+
+
+def numeric_candidate(version: str, kind: str) -> str:
+    parts = advance(parse(version)[:3], kind)
+    return ".".join(map(str, parts)) + "-candidate.1"
+
+
+def check_major(root: Path, target: str, migration: str | None) -> None:
+    if not migration:
+        fail("major advance requires an approved migration guide")
+    guide = Path(migration)
+    if guide.is_absolute() or not guide.is_relative_to("docs") or ".." in guide.parts:
+        fail("major migration guide must be a repository-relative path under docs/")
+    if not read_record(root, root / guide).strip():
+        fail("major migration guide is empty")
+
+    pack = root / PACK_DIR
+    manifest = json.loads(read_record(root, pack / "manifests/latest.json"))
+    declared = manifest["compatibleLeapFramework"]
+    window = re.fullmatch(r">=(\d+\.\d+\.\d+) <(\d+\.\d+\.\d+)", declared)
+    if not window:
+        fail("unsupported bundled Agent Pack compatibility range")
+    lower, upper = (parse(bound)[:3] for bound in window.groups())
+    if not lower <= parse(target)[:3] < upper:
+        fail(f"bundled Agent Pack compatibility {declared!r} excludes {release_of(target)}")
+
+    for entry in manifest["files"]:
+        if not entry.get("template"):
+            continue
+        path = pack / entry["path"]
+        if not path.is_relative_to(pack) or ".." in path.parts:
+            fail(f"invalid template path {entry['path']!r}")
+        header = read_record(root, path).partition("END_LEAP_AGENT_PACK_TEMPLATE")[0]
+        expected = f"  compatible_leap_framework: {json.dumps(declared)}"
+        if header.splitlines().count(expected) != 1:
+            fail(f"{path}: compatibility differs from bundled manifest")
 
 
 def release_of(version: str) -> str:
@@ -270,7 +307,10 @@ def apply_records(records: dict[Path, str], staging: Path) -> None:
     pending.unlink()
 
 
-def change_version(root: Path, date: str, *, kind: str | None = None, release: bool = False) -> str:
+def change_version(
+    root: Path, date: str, *, kind: str | None = None, release: bool = False,
+    expect: str | None = None, migration: str | None = None,
+) -> str:
     validate_date(date)
     staging = root / LOCK_DIR
     try:
@@ -278,7 +318,17 @@ def change_version(root: Path, date: str, *, kind: str | None = None, release: b
     except FileExistsError:
         fail(f"release update already in progress or interrupted; inspect {staging}")
     try:
-        version = release_of(current(root)) if release else next_candidate(current(root), kind)
+        previous = current(root)
+        if expect is not None:
+            if expect != previous:
+                fail(f"version changed: expected {expect}, found {previous}")
+            if kind is None or release:
+                fail("numeric advance requires an explicit increment")
+            version = numeric_candidate(previous, kind)
+            if kind == "major":
+                check_major(root, version, migration)
+        else:
+            version = release_of(previous) if release else next_candidate(previous, kind)
         records = pack_records(root, version, date)
         pack_log = changelog(root / PACK_DIR)
         if release:
@@ -394,6 +444,11 @@ def main() -> int:
     cand = sub.add_parser("candidate")
     cand.add_argument("--next", choices=["minor", "patch", "major"])
     cand.add_argument("--date", default=today)
+    numeric = sub.add_parser("advance")
+    numeric.add_argument("--kind", choices=["major", "minor", "patch"], required=True)
+    numeric.add_argument("--expect", required=True, help="current version at the inspected revision")
+    numeric.add_argument("--migration-guide", help="approved major migration guide under docs/")
+    numeric.add_argument("--date", default=today)
     rel = sub.add_parser("release")
     rel.add_argument("--date", default=today)
     sub.add_parser("tag")
@@ -408,6 +463,9 @@ def main() -> int:
         print(current(ROOT))
     elif args.command == "candidate":
         print(change_version(ROOT, args.date, kind=args.next))
+    elif args.command == "advance":
+        print(change_version(ROOT, args.date, kind=args.kind, expect=args.expect,
+                             migration=args.migration_guide))
     elif args.command == "release":
         print(change_version(ROOT, args.date, release=True))
     elif args.command == "tag":
