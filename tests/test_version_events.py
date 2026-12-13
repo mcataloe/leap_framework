@@ -19,6 +19,7 @@ from scripts.version_policy import Decision
 ROOT = Path(__file__).resolve().parents[1]
 REF = "refs/heads/leap-version-canary/test"
 DATE = "2000-01-01"
+FIXTURE_VERSION = "0.3.0-candidate.1"
 
 
 @unittest.skipUnless(shutil.which("git"), "git is unavailable")
@@ -27,11 +28,18 @@ class VersionEventTests(unittest.TestCase):
         fixture = tempfile.TemporaryDirectory()
         self.addCleanup(fixture.cleanup)
         self.root = Path(fixture.name)
-        for path in ("VERSION.md", "CHANGELOG.md", events.POLICY):
+        for path in ("VERSION.md", events.POLICY):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
         shutil.copytree(ROOT / "agent-pack", self.root / "agent-pack",
                         ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        (self.root / "CHANGELOG.md").write_text(
+            "# Changelog\n\n## Unreleased - Fixture\n\n- Example Framework change.\n", encoding="utf-8")
+        (self.root / "agent-pack/CHANGELOG.md").write_text(
+            f"# Changelog\n\n## {FIXTURE_VERSION} - Unreleased\n\n- Example Agent Pack change.\n",
+            encoding="utf-8")
+        for path, content in release.candidate_records(self.root, FIXTURE_VERSION, DATE).items():
+            path.write_text(content, encoding="utf-8")
         self.git("init", "-q", "-b", "source")
         self.git("config", "user.name", "LEAP fixture")
         self.git("config", "user.email", "fixture@example.invalid")
