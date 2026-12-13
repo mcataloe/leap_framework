@@ -98,7 +98,9 @@ Completion requires passing all required checks.
 
 ## Handoff
 
-Report changed files, deviations, check results, skipped checks and reasons, verification state, stops, and follow-ups. See `Run LEAP Validation`.
+Report changed files, deviations, results, skip reasons, verification, stops, and follow-ups. See `Run LEAP Validation`.
+
+Draft proactive follow-ups by default. Use Framework `docs/proactive-work-discovery.md`.
 
 <!-- LEAP_MANAGED_SECTION_END -->
 

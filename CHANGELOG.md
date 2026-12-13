@@ -2,6 +2,10 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Proactive work discovery
+
+- Recommend evidence-backed follow-up work during active assignments by default, with a project opt-out. Put links and draft work items in the existing handoff and use the designated project queue for advisory priority when available.
+
 ## Unreleased - Recursive Plan → Do → Check
 
 - Apply Plan → Do → Check within each role and delegated assignment. The

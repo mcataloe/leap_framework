@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.15 - Unreleased
+
+- The combined and separated global templates carry LEAP Core's default for draft-only follow-up recommendations.
+
 ## 0.3.0-candidate.14 - Unreleased
 
 - LEAP Core checks both scope and outcome. The role overlays link to the shared rules for challenging any stage.
