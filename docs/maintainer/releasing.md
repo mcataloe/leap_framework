@@ -18,6 +18,26 @@ Between releases the version is a candidate, `X.Y.Z-candidate.N`. Every behavior
 2. Run `python3 scripts/release.py candidate`. After a release, the first candidate also needs `--next patch`, `--next minor`, or `--next major`.
 3. Run the checks in the repository's `AGENTS.md`, plus `python3 scripts/release.py check`.
 
+## Numeric advances and rollout
+
+[Version recommendations](../version-policy.md) defines the decisions and adopter policy. Framework automation counts an accepted push to `main` as one event, including a direct push, a merged PR, or a push containing several commits. Qualifying documentation maintenance counts. Reproduced legacy version updates and exact stable promotions are bookkeeping. A mix of bookkeeping and substantive changes takes the recommendation for the substantive changes.
+
+The numeric writer takes the inspected version explicitly. For example, `python3 -B scripts/release.py advance --kind minor --expect 0.3.0-candidate.12` writes `0.4.0-candidate.1` and updates the Framework and bundled Agent Pack together. A major requires an approved migration guide and bundle declarations compatible with the prospective stable version. During report-only rollout, use the current per-change candidate process above.
+
+### GitHub report and isolated writer
+
+The read-only workflow captures the repository, branch, before and after IDs, and push flags before checkout. It retains that record as an Actions artifact and reports a decision when it can substantiate one. The built-in classifier covers editorial maintenance under `docs/user/` and `docs/examples/`, exact bookkeeping, and empty tree changes. Other substantive updates, including normative documentation and code, need an assessment tied to the exact event and its policy revision. Find unresolved decisions in the workflow run and retain the captured payload for replay. Git history cannot recover missing push boundaries.
+
+The local writer uses a disposable, unchecked-out ref under `refs/heads/leap-version-canary/`. Create it at a reviewed baseline and use `scripts/version_events.py seed-canary <ref>`. Put the accepted source updates on the disposable ref, then run `scripts/version_events.py apply-canary <push.json> <ref>` for each captured event in order. For changes requiring assessment, pass `--assessment <decision.json>` from a trusted operator. Its fields are `scope` (repository, ref, before, after, unit, policy), `bump`, `reason`, and an array of `evidence` references. The report supplies the exact scope. For a major, pass `--migration-guide` with the path in the accepted change and evidence.
+
+The writer saves a result and receipt in one Git commit and advances the ref only if it still matches the inspected tip. Retry against the same captured event. Its existing receipt returns the recorded result. Recover out-of-order work from its original intake record before processing the next event. Local checks use `check-ready <tip>` before preparing a stable candidate and `check-promotion <push.json> <tip>` for the exact promotion push at the current tip.
+
+### Before automatic writes
+
+A hosted rollout needs a disposable Actions ref and a verified writer identity. Authenticate original event records and owner overrides through the repository's approved route. The local ledger assumes control of the canary ref and does not authenticate a GitHub actor or an uploaded assessment. Use retained original events to verify exact-once replay in source order and detect gaps, including pushes made with `GITHUB_TOKEN` that may not start the report workflow.
+
+Before enabling application on `main`, validate the authorized classification coverage, required pre-merge release freshness check, and publication-time freshness coordination on that hosted path. Record the last legacy push as the activation boundary and retire the per-change suffix bump where the numeric writer takes over. Keep the existing stable promotion approval. If writes stop, retain the event records and last settled cursor for replay. Keep published tags and correct any already-applied versions through a forward change.
+
 ## Releasing
 
 1. In GitHub, open **Actions → Prepare release → Run workflow**: https://github.com/mcataloe/leap_framework/actions/workflows/prepare-release.yml. Choose `release`.

@@ -1,0 +1,53 @@
+name: Report Framework version recommendation
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture accepted push
+        run: |
+          mkdir -p "$RUNNER_TEMP/leap-version"
+          python3 - "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/leap-version/push.json" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+
+          push = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          keys = ("ref", "before", "after", "forced", "created", "deleted")
+          record = {key: push[key] for key in keys}
+          record["repository"] = push["repository"]["full_name"]
+          Path(sys.argv[2]).write_text(json.dumps(record) + chr(10), encoding="utf-8")
+          PYTHON
+      - name: Retain the push boundary
+        uses: actions/upload-artifact@v4
+        with:
+          name: leap-version-push-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/leap-version/push.json
+          if-no-files-found: error
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Report version decision
+        run: |
+          set -o pipefail
+          python3 -B scripts/version_events.py report "$RUNNER_TEMP/leap-version/push.json" \
+            | tee "$RUNNER_TEMP/leap-version/decision.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the recommendation
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leap-version-decision-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/leap-version/decision.json
+          if-no-files-found: error

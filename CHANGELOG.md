@@ -2,6 +2,12 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Automatic version recommendations
+
+- Define change-based major, minor, and patch recommendations and downstream adoption with each project's version writer.
+- Add an explicit numeric candidate advance with bundled compatibility checks.
+- Capture Framework push boundaries in a read-only GitHub workflow and verify ordered, receipt-backed application on an isolated ref.
+
 ## Unreleased - Workspace onboarding
 
 - Set up a pinned LEAP workspace in an existing project with a tracker reference,
