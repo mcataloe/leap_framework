@@ -3,9 +3,12 @@
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import asdict
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -66,6 +69,52 @@ class VersionEventTests(unittest.TestCase):
 
     def assess(self, event, bump, *evidence):
         return Decision(event.scope(self.root), bump, "Reviewed accepted change", evidence or (event.after,))
+
+    def test_report_leads_with_full_release_version_and_retains_json(self):
+        (self.root / events.VERSION).write_text("Current version: 0.2.0\n", encoding="utf-8")
+        before = self.commit()
+        event = self.push(before, self.commit("feature.py"))
+        assessment = self.assess(event, "minor", "feature.py")
+        event_file = self.root / "push.json"
+        assessment_file = self.root / "assessment.json"
+        report_file = self.root / "decision.json"
+        event_file.write_text(json.dumps(asdict(event)), encoding="utf-8")
+        assessment_file.write_text(json.dumps(asdict(assessment)), encoding="utf-8")
+        argv = ["version_events.py", "report", str(event_file), "--assessment",
+                str(assessment_file), "--json-output", str(report_file)]
+        stdout = StringIO()
+        with patch.object(release, "ROOT", self.root), patch.object(sys, "argv", argv), redirect_stdout(stdout):
+            events.main()
+
+        self.assertEqual(stdout.getvalue().splitlines(), [
+            "0.3.0 (minor)", "", "Reviewed accepted change", "Evidence: feature.py",
+        ])
+        report = json.loads(report_file.read_text(encoding="utf-8"))
+        self.assertEqual(report["headline"], "0.3.0 (minor)")
+        self.assertEqual(report["release_version"], "0.3.0")
+        self.assertEqual(report["baseline_version"], "0.2.0")
+        self.assertEqual(report["scope"], asdict(assessment.scope))
+        self.assertEqual(report["decision"]["bump"], "minor")
+        self.assertEqual(report["decision"]["evidence"], ["feature.py"])
+
+    def test_report_uses_event_baseline_and_leaves_pending_or_skipped_targets_empty(self):
+        before = self.tip()
+        event = self.push(before, self.commit("feature.py"))
+        baseline = events.version_at(self.root, before)
+        for bump in ("major", "minor", "patch"):
+            with self.subTest(bump=bump):
+                report = events.report(self.root, event, self.assess(event, bump))
+                expected = release.release_of(release.numeric_candidate(baseline, bump))
+                self.assertEqual(report["headline"], f"{expected} ({bump})")
+                self.assertEqual(report["release_version"], expected)
+                self.assertEqual(report["baseline_version"], baseline)
+        pending = events.report(self.root, event)
+        self.assertEqual(pending["headline"], "Version recommendation pending")
+        self.assertIsNone(pending["release_version"])
+        self.git("commit", "--allow-empty", "-qm", "Bookkeeping only")
+        skipped = events.report(self.root, self.push(event.after))
+        self.assertEqual(skipped["headline"], "No version bump (skip)")
+        self.assertIsNone(skipped["release_version"])
 
     def test_multi_commit_mixed_push_has_one_minor_and_replay_is_idempotent(self):
         before = self.tip()

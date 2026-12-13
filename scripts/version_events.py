@@ -372,6 +372,32 @@ def read_assessment(path: Path | None) -> Decision | None:
     return Decision(Scope(**data["scope"]), data["bump"], data["reason"], tuple(data["evidence"]))
 
 
+def report(root: Path, event: Push, assessed: Decision | None = None) -> dict:
+    decision = recommend(root, event, assessed)
+    baseline = version_at(root, event.before)
+    target = None
+    if decision is None:
+        headline = "Version recommendation pending"
+        reason = "The accepted change requires a compatibility assessment."
+    elif decision.bump == "skip":
+        headline = "No version bump (skip)"
+        reason = decision.reason
+    else:
+        target = release.release_of(release.numeric_candidate(baseline, decision.bump))
+        headline = f"{target} ({decision.bump})"
+        reason = decision.reason
+    return {
+        "headline": headline,
+        "reason": reason,
+        "release_version": target,
+        "baseline_version": baseline,
+        "id": event.identity,
+        "scope": asdict(decision.scope if decision else event.scope(root)),
+        "status": "recommended" if decision else "unresolved",
+        "decision": asdict(decision) if decision else None,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -380,6 +406,8 @@ def main() -> None:
         child.add_argument("event", type=Path)
         if command in ("report", "apply-canary"):
             child.add_argument("--assessment", type=Path, help="trusted operator compatibility assessment")
+        if command == "report":
+            child.add_argument("--json-output", type=Path, help="also retain the structured decision")
         if command == "apply-canary":
             child.add_argument("canary_ref")
             child.add_argument("--migration-guide")
@@ -400,10 +428,12 @@ def main() -> None:
         if args.command == "capture":
             print(json.dumps(asdict(event), indent=2))
         elif args.command == "report":
-            decision = recommend(root, event, read_assessment(args.assessment))
-            print(json.dumps({"id": event.identity, "scope": asdict(event.scope(root)),
-                              "status": "recommended" if decision else "unresolved",
-                              "decision": asdict(decision) if decision else None}, indent=2))
+            result = report(root, event, read_assessment(args.assessment))
+            if args.json_output:
+                args.json_output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+            print(f"{result['headline']}\n\n{result['reason']}")
+            if result["decision"]:
+                print("Evidence: " + ", ".join(result["decision"]["evidence"]))
         elif args.command == "check-promotion":
             promotion_ready(root, event, commit_id(root, args.tip))
             print("Stable promotion is current")

@@ -20,6 +20,8 @@ For work with a declared version and release policy, recommend the increment fro
 
 Apply the highest warranted bump per independently versioned unit. Mixed bookkeeping and substantive changes use the substantive changes. Follow a project's declared policy for initial development and alternative version schemes. For SemVer, **patch** is the third number, even when the project calls it the release number.
 
+Lead each user-facing recommendation with the full target release version and bump type, for example **0.3.0 (minor)**, followed by the reason and evidence. Put a candidate or prerelease identifier in supporting metadata when it matters for the writer. If the decision is pending or the event warrants no bump, state that outcome without proposing a release version.
+
 ## Decision and application
 
 A recommendation binds repository, ref, exact before and after commits, release unit, policy revision, recommended increment, evidence and reason. Record a successful application separately, including the selected increment, previous and resulting versions, and the event receipt. In write-enabled scope the supported recommendation proceeds by default once the required evidence and checks pass. If an authorized owner records an override before application, bind the actor, reason, increment, and evidence to the same exact event and release unit. Apply an override within policy that still satisfies the supported compatibility findings. A correction after application is a new recorded decision. Preserve published history.

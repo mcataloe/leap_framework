@@ -41,9 +41,8 @@ jobs:
           python-version: "3.12"
       - name: Report version decision
         run: |
-          set -o pipefail
           python3 -B scripts/version_events.py report "$RUNNER_TEMP/leap-version/push.json" \
-            | tee "$RUNNER_TEMP/leap-version/decision.json" >> "$GITHUB_STEP_SUMMARY"
+            --json-output "$RUNNER_TEMP/leap-version/decision.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain the recommendation
         if: success()
         uses: actions/upload-artifact@v4
