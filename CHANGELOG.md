@@ -2,6 +2,13 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.4.0 - 2026-12-13
+
+### Stable releases on main
+
+- Prepare the stable major, minor, or patch number with each Framework change. Publish its release tag and notes automatically on the validated `main` push.
+- Validate the release number on the pull request merge preview and again at publication. Bind each tag to the exact accepted commit.
+
 ## 0.3.0 - 2026-12-13
 
 ### Recursive Plan → Do → Check

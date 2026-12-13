@@ -1,10 +1,10 @@
 # LEAP Version
 
-Current version: 0.3.0
-Status: released; tag leap-framework-v0.3.0
+Current version: 0.4.0
+Status: released; tag leap-framework-v0.4.0
 Last updated: 2026-12-13
 
-Releases are Git tags named `leap-framework-vX.Y.Z`, each with a GitHub Release. Between releases, every behavior change bumps the candidate suffix (`0.2.0-candidate.1`, `.2`, and so on). [CHANGELOG.md](CHANGELOG.md) records the changes; how to bump and release is in [Releasing](docs/maintainer/releasing.md). Active files do not use versioned filenames.
+Each qualifying push to `main` carries a stable version and publishes a Git tag named `leap-framework-vX.Y.Z` with a GitHub Release. [CHANGELOG.md](CHANGELOG.md) records the changes. See [Releasing](docs/maintainer/releasing.md) for release preparation and validation. Active files do not use versioned filenames.
 
 ## Framework release provenance (checked 2026-11-19)
 

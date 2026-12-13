@@ -72,6 +72,35 @@ class VersionEventTests(unittest.TestCase):
     def assess(self, event, bump, *evidence):
         return Decision(event.scope(self.root), bump, "Reviewed accepted change", evidence or (event.after,))
 
+    def test_publish_uses_one_stable_increment_for_the_whole_push(self):
+        first = self.tip()
+        baseline = release.change_version(self.root, DATE, release=True)
+        stable = self.commit()
+        self.assertEqual(events.stable_release(self.root, first, stable), release.TAG_PREFIX + baseline)
+
+        self.commit("feature.py")
+        log = self.root / "CHANGELOG.md"
+        text = log.read_text(encoding="utf-8")
+        log.write_text(text.replace("\n## ", "\n## Unreleased - Feature\n\nNew capability.\n\n## ", 1),
+                       encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "1"):
+            release.change_version(self.root, DATE, kind="minor", release=True, expect="0.0.0")
+        next_version = release.change_version(self.root, DATE, kind="minor", release=True, expect=baseline)
+        accepted = self.commit()
+        self.assertEqual(next_version, release.release_of(release.numeric_candidate(baseline, "minor")))
+        self.assertEqual(events.stable_release(self.root, stable, accepted), release.TAG_PREFIX + next_version)
+        self.assertIn("No bundled Agent Pack changes.", release.notes(self.root / "agent-pack", next_version))
+
+        with self.assertRaisesRegex(ValueError, "finish the current release candidate"):
+            events.stable_release(self.root, first, accepted)
+        self.git("commit", "--allow-empty", "-qm", "no tree changes")
+        self.assertEqual(events.stable_release(self.root, accepted, self.tip()), "")
+        unprepared = self.commit("missed-version.py")
+        with self.assertRaisesRegex(ValueError, "needs a new stable release number"):
+            events.stable_release(self.root, accepted, unprepared)
+        with self.assertRaisesRegex(ValueError, "clean checkout"):
+            events.stable_release(self.root, stable, accepted)
+
     def test_report_leads_with_full_release_version_and_retains_json(self):
         (self.root / events.VERSION).write_text("Current version: 0.2.0\n", encoding="utf-8")
         before = self.commit()

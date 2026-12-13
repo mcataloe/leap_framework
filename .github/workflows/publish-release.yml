@@ -1,49 +1,76 @@
 name: Publish release
 
-# After a release PR merges, creates the tag and GitHub Release for the version in VERSION.md.
-# Does nothing for a candidate version or when the tag already exists.
+# Validate the original accepted push and publish its stable version at that exact commit.
 
 on:
   push:
     branches: [main]
-    paths: [VERSION.md]
 
 permissions:
-  contents: write
-
-concurrency:
-  group: publish-release
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  publish:
+  verify:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Decide
-        id: decide
+      - name: Verify the exact push
+        id: version
         run: |
-          tag="$(python3 -B scripts/release.py tag)"
-          if [ -z "$tag" ]; then
-            echo "Candidate version; nothing to publish."
-          elif git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null; then
-            echo "Tag ${tag} already exists; nothing to publish."
-            tag=""
-          fi
+          tag="$(python3 -B scripts/version_events.py check-stable --push "$GITHUB_EVENT_PATH")"
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
-      - if: steps.decide.outputs.tag != ''
+      - if: steps.version.outputs.tag != ''
         run: |
           python3 -B scripts/check.py
           python3 -B -m unittest discover -s tests
-      - if: steps.decide.outputs.tag != ''
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish the verified tag and release notes
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.decide.outputs.tag }}
+          TAG: ${{ needs.verify.outputs.tag }}
         run: |
+          git fetch --no-tags origin refs/heads/main
+          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
+          ref="refs/tags/$TAG"
+          # A normal push never replaces an existing tag. Verify the target after either outcome.
+          if ! git push origin "$GITHUB_SHA:$ref"; then
+            echo "Checking whether this release tag already exists."
+          fi
+          refs="$(git ls-remote --exit-code origin "$ref" "$ref^{}")"
+          target="$(awk -v ref="$ref" '$2 == ref {base=$1} $2 == ref "^{}" {peeled=$1}
+            END {print (peeled ? peeled : base)}' <<< "$refs")"
+          if [ "$target" != "$GITHUB_SHA" ]; then
+            echo "::error::Tag $TAG points to $target, expected $GITHUB_SHA"
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            exit 0
+          fi
           { python3 -B scripts/release.py notes
             printf '\n## Bundled Agent Pack\n\n'
-            python3 -B scripts/release.py notes --agent-pack; } > notes.md
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+            python3 -B scripts/release.py notes --agent-pack; } > "$RUNNER_TEMP/leap-release-notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/leap-release-notes.md" \
+            || gh release view "$TAG" >/dev/null
