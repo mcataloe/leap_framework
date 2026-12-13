@@ -8,6 +8,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Add an explicit numeric candidate advance with bundled compatibility checks.
 - Capture Framework push boundaries in a read-only GitHub workflow and verify ordered, receipt-backed application on an isolated ref.
 - Lead recommendations with the full release version and bump type, including in the GitHub Actions summary.
+- Replay original source pushes on an isolated canary without adding ledger commits to source history.
 
 ## Unreleased - Workspace onboarding
 

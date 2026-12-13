@@ -223,6 +223,21 @@ def changelog(root: Path) -> Path:
     return root / "CHANGELOG.md"
 
 
+def candidate_records(root: Path, version: str, date: str) -> dict[Path, str]:
+    records = pack_records(root, version, date)
+    records[version_file(root)] = version_record(root, version, date)
+    if parse(version)[3] is not None:
+        path = changelog(root / PACK_DIR)
+        text = read_record(root, path)
+        start = text.find("\n## ")
+        if start == -1:
+            fail(f"{path}: no changelog sections")
+        heading = f"## {version} - Unreleased"
+        if heading not in text.splitlines():
+            records[path] = text[:start + 1] + f"{heading}\n\n" + text[start + 1:]
+    return records
+
+
 def roll_up(text: str, version: str, date: str) -> str:
     """Demote every section above the last release one level, under a release heading."""
     lines = text.splitlines(keepends=True)
@@ -329,20 +344,13 @@ def change_version(
                 check_major(root, version, migration)
         else:
             version = release_of(previous) if release else next_candidate(previous, kind)
-        records = pack_records(root, version, date)
-        pack_log = changelog(root / PACK_DIR)
         if release:
-            for path in (changelog(root), pack_log):
+            records = pack_records(root, version, date)
+            records[version_file(root)] = version_record(root, version, date)
+            for path in (changelog(root), changelog(root / PACK_DIR)):
                 records[path] = roll_up(read_record(root, path), version, date)
         else:
-            text = read_record(root, pack_log)
-            start = text.find("\n## ")
-            if start == -1:
-                fail(f"{pack_log}: no changelog sections")
-            heading = f"## {version} - Unreleased"
-            if heading not in text.splitlines():
-                records[pack_log] = text[:start + 1] + f"{heading}\n\n" + text[start + 1:]
-        records[version_file(root)] = version_record(root, version, date)
+            records = candidate_records(root, version, date)
         apply_records(records, staging)
         return version
     finally:

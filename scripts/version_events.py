@@ -207,65 +207,61 @@ def cursor(state: dict) -> str:
     return state["receipts"][-1]["event"]["after"] if state["receipts"] else state["baseline"]
 
 
-def bridge(root: Path, start: str, tip: str) -> None:
-    """Allow only canary writer commits between the cursor and the requested boundary."""
-    previous = start
-    for commit in first_parent(root, start, tip):
-        paths = changed_paths(root, previous, commit)
-        if LEDGER not in paths or not paths <= records_at(root, previous) | {LEDGER}:
-            raise ValueError(f"unsettled push before {commit}; recover its captured event")
-        after = load_ledger(root, commit)
-        if not after["receipts"]:
-            if paths != {LEDGER} or after["baseline"] != previous or git(
-                root, "cat-file", "-e", f"{previous}:{LEDGER}", allowed=(0, 128)
-            ).returncode == 0:
-                raise ValueError("unexpected ledger initialization")
-        else:
-            before = load_ledger(root, previous)
-            receipt = after["receipts"][-1]
-            event = Push.from_payload(receipt["event"])
-            if (before["baseline"] != after["baseline"]
-                or before["receipts"] != after["receipts"][:-1]
-                or receipt["id"] != event.identity
-                or receipt["result"] != version_at(root, commit)
-                or receipt["previous"] != version_at(root, previous)):
-                raise ValueError("unexpected change to the version receipt ledger")
-            decision = receipt["decision"]
-            if decision["scope"] != asdict(event.scope(root)):
-                raise ValueError("version receipt has a stale decision")
-            bump = decision["bump"]
-            expected = (receipt["previous"] if bump == "skip"
-                        else release.numeric_candidate(receipt["previous"], bump))
-            if expected != receipt["result"] or (bump == "skip" and paths != {LEDGER}):
-                raise ValueError("version receipt does not match the recorded increment")
-            if bump == "skip":
-                reproducible = recommend(root, event)
-                if reproducible is None or reproducible.bump != "skip":
-                    raise ValueError("version receipt skips a substantive source event")
-            first_parent(root, event.after, previous)
-            first_parent(root, cursor(before), event.before)
-            event.paths(root)
-        previous = commit
-
-
 def checked_ledger(root: Path, tip: str) -> dict:
+    """Check the canary receipt against its prior canary and exact source parents."""
     state = load_ledger(root, tip)
-    change = output(root, "log", "--first-parent", "-1", "--format=%H", tip, "--", LEDGER)
-    bridge(root, commit_id(root, change + "^1"), change)
+    parents = output(root, "show", "-s", "--format=%P", tip).split()
+    if not state["receipts"]:
+        if parents != [state["baseline"]] or changed_paths(root, parents[0], tip) != {LEDGER}:
+            raise ValueError("unexpected ledger initialization")
+        return state
+
+    receipt = state["receipts"][-1]
+    event = Push.from_payload(receipt["event"])
+    if len(parents) != 2 or parents[1] != event.after:
+        raise ValueError("version receipt is not pinned to its captured source commit")
+    previous = parents[0]
+    before = load_ledger(root, previous)
+    if (before["baseline"] != state["baseline"]
+            or before["receipts"] != state["receipts"][:-1]
+            or receipt["id"] != event.identity
+            or receipt["result"] != version_at(root, tip)
+            or receipt["previous"] != version_at(root, previous)):
+        raise ValueError("unexpected change to the version receipt ledger")
+    if cursor(before) != event.before:
+        raise ValueError("unsettled push before captured source boundary")
+    event.paths(root)
+    if not changed_paths(root, event.after, tip) <= records_at(root, event.after) | {LEDGER}:
+        raise ValueError("canary changes files outside the version records")
+
+    decision = receipt["decision"]
+    if decision["scope"] != asdict(event.scope(root)):
+        raise ValueError("version receipt has a stale decision")
+    bump = decision["bump"]
+    expected = receipt["previous"] if bump == "skip" else release.numeric_candidate(receipt["previous"], bump)
+    if expected != receipt["result"]:
+        raise ValueError("version receipt does not match the recorded increment")
+    if bump == "skip":
+        reproducible = recommend(root, event)
+        if reproducible is None or reproducible.bump != "skip":
+            raise ValueError("version receipt skips a substantive source event")
     return state
 
 
-def ready(root: Path, tip: str) -> None:
-    bridge(root, cursor(checked_ledger(root, tip)), tip)
+def ready(root: Path, tip: str, source_tip: str) -> None:
+    if cursor(checked_ledger(root, tip)) != source_tip:
+        raise ValueError("unsettled push at the requested source boundary")
 
 
-def promotion_ready(root: Path, event: Push, live_tip: str) -> None:
+def promotion_ready(root: Path, event: Push, live_tip: str, canary: str) -> None:
     if event.after != live_tip:
         raise ValueError("stable candidate has been superseded at the branch tip")
     paths = event.paths(root)
     if verified_bookkeeping(root, event.before, event.after, paths) != "stable promotion":
         raise ValueError("the push is not an exact promotion of the immediately preceding candidate")
-    ready(root, event.before)
+    ready(root, canary, event.before)
+    if version_at(root, event.before) != version_at(root, canary):
+        raise ValueError("prepared candidate differs from the settled canary version")
 
 
 @contextmanager
@@ -298,11 +294,17 @@ def write_ledger(worktree: Path, ledger: dict) -> None:
     path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
 
 
-def commit_canary(root: Path, worktree: Path, ref: str, tip: str, message: str) -> str:
+def commit_canary(
+    root: Path, worktree: Path, ref: str, tip: str, message: str, *, source: str | None = None,
+) -> str:
     git(worktree, "add", "-A")
-    git(worktree, "-c", "user.name=LEAP Version Canary", "-c", "user.email=leap-canary@example.invalid",
-        "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", message)
-    result = commit_id(worktree, "HEAD")
+    tree = output(worktree, "write-tree")
+    parents = ("-p", tip) if source is None else ("-p", tip, "-p", source)
+    result = output(worktree, "-c", "user.name=LEAP Version Canary",
+                    "-c", "user.email=leap-canary@example.invalid", "-c", "commit.gpgsign=false",
+                    "commit-tree", tree,
+                    *parents, "-m", message)
+    checked_ledger(root, result)
     git(root, "update-ref", "--no-deref", ref, result, tip)
     return result
 
@@ -330,22 +332,21 @@ def apply(
     decision = recommend(root, event, assessed)
     if decision is None:
         raise ValueError("compatibility assessment is unresolved; retain the captured event")
-    bridge(root, cursor(state), event.before)
-    followups = first_parent(root, event.after, tip)
-    parent = event.after
-    for commit in followups:
-        paths = changed_paths(root, parent, commit)
-        if LEDGER in paths:
-            bridge(root, parent, commit)
-        elif paths & {VERSION, MANIFEST, POLICY, migration}:
-            raise ValueError("a later push changes version inputs; resolve it before writing")
-        parent = commit
+    if cursor(state) != event.before:
+        raise ValueError("unsettled push before captured source boundary; recover its captured event")
     if decision.bump == "major":
         if not migration or migration not in event.paths(root) or migration not in decision.evidence:
             raise ValueError("major requires the migration guide from the accepted, assessed change")
 
-    with detached(root, tip) as worktree:
-        previous = release.cmd_check(worktree)
+    previous = version_at(root, tip)
+    version_text = object_bytes(root, tip, VERSION).decode()
+    updated = re.search(r"^Last updated: (\d{4}-\d{2}-\d{2})\r?$", version_text, re.M)
+    if updated is None:
+        raise ValueError("settled canary version has no date")
+    with detached(root, event.after) as worktree:
+        release.cmd_check(worktree)
+        for path, contents in release.candidate_records(worktree, previous, updated[1]).items():
+            path.write_text(contents, encoding="utf-8")
         result = previous
         if decision.bump != "skip":
             result = release.change_version(worktree, date, kind=decision.bump, expect=previous,
@@ -355,7 +356,8 @@ def apply(
                    "previous": previous, "result": result, "date": date}
         state["receipts"].append(receipt)
         write_ledger(worktree, state)
-        commit_canary(root, worktree, ref, tip, f"Settle LEAP version event {event.identity}")
+        commit_canary(root, worktree, ref, tip, f"Settle LEAP version event {event.identity}",
+                      source=event.after)
         return receipt
 
 
@@ -413,15 +415,18 @@ def main() -> None:
             child.add_argument("--migration-guide")
             child.add_argument("--date", default=dt.datetime.now(dt.timezone.utc).date().isoformat())
         if command == "check-promotion":
-            child.add_argument("tip")
+            child.add_argument("source_tip")
+            child.add_argument("canary_ref")
     sub.add_parser("seed-canary").add_argument("canary_ref")
-    sub.add_parser("check-ready").add_argument("tip")
+    check = sub.add_parser("check-ready")
+    check.add_argument("canary_ref")
+    check.add_argument("source_tip")
     args = parser.parse_args()
     root = release.ROOT
     if args.command == "seed-canary":
         print(seed(root, args.canary_ref))
     elif args.command == "check-ready":
-        ready(root, commit_id(root, args.tip))
+        ready(root, canary_tip(root, args.canary_ref), commit_id(root, args.source_tip))
         print("Version events settled")
     else:
         event = read_event(args.event)
@@ -435,7 +440,7 @@ def main() -> None:
             if result["decision"]:
                 print("Evidence: " + ", ".join(result["decision"]["evidence"]))
         elif args.command == "check-promotion":
-            promotion_ready(root, event, commit_id(root, args.tip))
+            promotion_ready(root, event, commit_id(root, args.source_tip), canary_tip(root, args.canary_ref))
             print("Stable promotion is current")
         else:
             result = apply(root, args.canary_ref, event, args.date,

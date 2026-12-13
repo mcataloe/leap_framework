@@ -40,8 +40,7 @@ class VersionEventTests(unittest.TestCase):
         self.git("commit", "-qm", "baseline")
         self.baseline = self.tip()
         self.git("update-ref", REF, self.baseline)
-        seeded = events.seed(self.root, REF)
-        self.git("merge", "--ff-only", seeded)
+        self.seeded = events.seed(self.root, REF)
 
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
@@ -61,11 +60,6 @@ class VersionEventTests(unittest.TestCase):
 
     def push(self, before, after=None):
         return events.Push(events.REPOSITORY, events.REF, before, after or self.tip(), False, False, False)
-
-    def publish_source(self):
-        old = self.tip(REF)
-        self.assertEqual(self.git("merge-base", "--is-ancestor", old, self.tip()), "")
-        self.git("update-ref", REF, self.tip(), old)
 
     def assess(self, event, bump, *evidence):
         return Decision(event.scope(self.root), bump, "Reviewed accepted change", evidence or (event.after,))
@@ -120,7 +114,6 @@ class VersionEventTests(unittest.TestCase):
         before = self.tip()
         self.commit("docs/user/example.md")
         self.commit("feature.py")
-        self.publish_source()
         event = self.push(before)
         self.assertIsNone(events.recommend(self.root, event))
         minor = self.assess(event, "minor")
@@ -131,46 +124,50 @@ class VersionEventTests(unittest.TestCase):
         self.assertEqual(events.apply(self.root, REF, event, DATE)["result"], receipt["result"])
         self.assertEqual(self.tip(REF), tip)
         self.assertEqual(len(events.load_ledger(self.root, tip)["receipts"]), 1)
-        events.ready(self.root, tip)
+        self.assertEqual(event.before, self.baseline)
+        self.assertEqual(self.tip(), event.after)
+        self.assertEqual(self.git("show", "-s", "--format=%P", tip).split(),
+                         [self.seeded, event.after])
+        self.assertEqual(self.git("show", f"{tip}:feature.py"), self.git("show", f"{event.after}:feature.py"))
+        self.assertEqual(self.git("log", "--format=%H", "--", events.LEDGER), "")
+        events.ready(self.root, tip, event.after)
         self.assertEqual(self.git("tag"), "")
 
     def test_reversed_arrival_holds_gap_and_applies_in_source_order(self):
         before = self.tip()
         patch_push = self.push(before, self.commit("docs/user/example.md"))
         minor_push = self.push(patch_push.after, self.commit("feature.py"))
-        self.publish_source()
         minor = self.assess(minor_push, "minor")
         self.assertEqual(events.recommend(self.root, patch_push).bump, "patch")
         with self.assertRaisesRegex(ValueError, "unsettled push"):
             events.apply(self.root, REF, minor_push, DATE, assessed=minor)
-        self.assertEqual(self.tip(REF), minor_push.after)
+        self.assertEqual(self.tip(REF), self.seeded)
         first = events.apply(self.root, REF, patch_push, DATE)
         second = events.apply(self.root, REF, minor_push, DATE, assessed=minor)
         self.assertEqual(first["result"], release.numeric_candidate(first["previous"], "patch"))
         self.assertEqual(second["previous"], first["result"])
         self.assertEqual(second["result"], release.numeric_candidate(first["result"], "minor"))
-        self.git("merge", "--ff-only", REF)
         next_push = self.push(self.tip(), self.commit("docs/user/example.md"))
-        self.publish_source()
         self.assertEqual(events.apply(self.root, REF, next_push, DATE)["result"],
                          release.numeric_candidate(second["result"], "patch"))
-        events.ready(self.root, self.tip(REF))
+        events.ready(self.root, self.tip(REF), self.tip())
 
     def test_stale_ref_compare_and_swap_leaves_receipt_unapplied(self):
         event = self.push(self.tip(), self.commit("docs/user/example.md"))
-        self.publish_source()
         real_git = events.git
+        tree = self.git("rev-parse", f"{self.seeded}^{{tree}}")
+        newer = self.git("commit-tree", tree, "-p", self.baseline, "-m", "concurrent canary initialization")
+
         def race(root, *args, **kwargs):
             if args[:3] == ("update-ref", "--no-deref", REF):
-                newer = self.commit("simultaneous.py")
-                self.publish_source()
-                self.assertEqual(self.tip(REF), newer)
+                real_git(root, "update-ref", REF, newer, self.seeded)
             return real_git(root, *args, **kwargs)
 
         with patch.object(events, "git", side_effect=race):
             with self.assertRaisesRegex(ValueError, "update-ref failed"):
                 events.apply(self.root, REF, event, DATE)
-        self.assertEqual(events.load_ledger(self.root, self.tip(REF))["receipts"], [])
+        self.assertEqual(self.tip(REF), newer)
+        self.assertEqual(events.load_ledger(self.root, newer)["receipts"], [])
         self.assertEqual(events.apply(self.root, REF, event, DATE)["decision"]["bump"], "patch")
 
     def test_legacy_bookkeeping_is_skipped_and_mixed_changes_remain_substantive(self):
@@ -178,17 +175,20 @@ class VersionEventTests(unittest.TestCase):
         release.change_version(self.root, DATE, kind="patch")
         only = self.push(before, self.commit())
         self.assertEqual(events.recommend(self.root, only).bump, "skip")
-        self.publish_source()
         receipt = events.apply(self.root, REF, only, DATE)
         self.assertEqual(receipt["previous"], receipt["result"])
-        self.git("merge", "--ff-only", REF)
         before = self.tip()
         release.change_version(self.root, DATE, kind="patch")
         mixed = self.push(before, self.commit("feature.py"))
         self.assertIsNone(events.recommend(self.root, mixed))
-        self.assertEqual(events.recommend(self.root, mixed, self.assess(mixed, "minor")).bump, "minor")
+        assessment = self.assess(mixed, "minor")
+        self.assertEqual(events.recommend(self.root, mixed, assessment).bump, "minor")
         with self.assertRaisesRegex(ValueError, "stale"):
             events.recommend(self.root, mixed, self.assess(only, "minor"))
+        applied = events.apply(self.root, REF, mixed, DATE, assessed=assessment)
+        self.assertEqual(applied["result"], release.numeric_candidate(receipt["result"], "minor"))
+        self.assertEqual(self.git("show", f"{self.tip(REF)}:feature.py"),
+                         self.git("show", f"{mixed.after}:feature.py"))
 
         docs_before = self.tip()
         release.change_version(self.root, DATE, kind="patch")
@@ -196,31 +196,31 @@ class VersionEventTests(unittest.TestCase):
         self.assertEqual(events.recommend(self.root, docs_mixed).bump, "patch")
 
     def test_stable_promotion_requires_settled_predecessor_and_current_tip(self):
-        prior = self.push(self.tip(), self.commit("docs/user/example.md"))
-        self.publish_source()
-        self.commit("CHANGELOG.md")
-        self.publish_source()
-        pending = self.push(prior.after)
+        preceding = self.tip()
+        self.git("commit", "--allow-empty", "-qm", "Bookkeeping only")
+        prior = self.push(preceding)
         release.change_version(self.root, DATE, release=True)
-        stale = self.push(pending.after, self.commit())
-        with self.assertRaisesRegex(ValueError, "unsettled push"):
-            events.promotion_ready(self.root, stale, stale.after)
+        promotion = self.push(prior.after, self.commit())
 
-        self.git("reset", "--hard", REF)
+        with self.assertRaisesRegex(ValueError, "unsettled push"):
+            events.promotion_ready(self.root, promotion, promotion.after, self.tip(REF))
         events.apply(self.root, REF, prior, DATE)
-        events.apply(self.root, REF, pending, DATE, assessed=self.assess(pending, "patch"))
-        self.git("merge", "--ff-only", REF)
-        before = self.tip()
-        release.change_version(self.root, DATE, release=True)
-        approved = self.push(before, self.commit())
-        self.assertEqual(events.recommend(self.root, approved).bump, "skip")
-        events.promotion_ready(self.root, approved, approved.after)
+        self.assertEqual(events.recommend(self.root, promotion).bump, "skip")
+        events.promotion_ready(self.root, promotion, promotion.after, self.tip(REF))
         with self.assertRaisesRegex(ValueError, "superseded"):
-            events.promotion_ready(self.root, approved, self.commit("followup.py"))
+            events.promotion_ready(self.root, promotion, self.commit("followup.py"), self.tip(REF))
+
+    def test_stable_promotion_rejects_a_different_settled_version(self):
+        event = self.push(self.tip(), self.commit("docs/user/example.md"))
+        events.apply(self.root, REF, event, DATE)
+        release.change_version(self.root, DATE, release=True)
+        promotion = self.push(event.after, self.commit())
+        with self.assertRaisesRegex(ValueError, "differs from the settled canary"):
+            events.promotion_ready(self.root, promotion, promotion.after, self.tip(REF))
 
     def test_source_cannot_settle_a_substantive_push_with_a_skip_receipt(self):
         pending = self.push(self.tip(), self.commit("feature.py"))
-        state = events.load_ledger(self.root, self.tip())
+        state = events.load_ledger(self.root, self.seeded)
         existing = release.current(self.root)
         forged = self.assess(pending, "skip")
         state["receipts"].append({
@@ -228,9 +228,11 @@ class VersionEventTests(unittest.TestCase):
             "previous": existing, "result": existing, "date": DATE,
         })
         events.write_ledger(self.root, state)
-        self.commit()
+        self.git("add", events.LEDGER)
+        tree = self.git("write-tree")
+        forged_tip = self.git("commit-tree", tree, "-p", self.seeded, "-p", pending.after, "-m", "forged receipt")
         with self.assertRaisesRegex(ValueError, "skips a substantive"):
-            events.ready(self.root, self.tip())
+            events.ready(self.root, forged_tip, pending.after)
 
     def test_symbolic_canary_alias_cannot_move_another_ref(self):
         alias = "refs/heads/leap-version-canary/alias"
