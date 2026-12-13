@@ -2,6 +2,8 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.15 - Unreleased
+
 ## 0.3.0-candidate.14 - Unreleased
 
 - LEAP Core checks both scope and outcome. The role overlays link to the shared rules for challenging any stage.

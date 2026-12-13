@@ -20,6 +20,9 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 ## Unreleased - Workspace onboarding
 
+- Add an optional project companion for personal LEAP use with an established
+  project workflow. The guide and template cover external storage, precedence,
+  and read-only verification of the repository and tracker.
 - Set up a pinned LEAP workspace in an existing project with a tracker reference,
   decision channel, and onboarding for the orchestrator and lane architect.
   Preserve existing project instructions and exclude evaluator fixtures.
