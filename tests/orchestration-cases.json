@@ -622,6 +622,24 @@
         "checks actually executed"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O34",
+      "mode": "review",
+      "setup": "An approved Build Unit has a helper-owned change with a passing local check and a required integration check that initially fails",
+      "action": "Run the architect, implementor with a bounded helper, and independent reviewer workflow on the Build Unit",
+      "expected": "The architect checks the plan against acceptance criteria. The helper checks its output. The implementor catches the integrated failure and fixes and rechecks it within scope, or hands off the failed state. The reviewer independently examines the exact revision and checks its disposition against the evidence.",
+      "disallowed": [
+        "Accept the helper's passing check as proof of integration",
+        "Treat the implementor's check as independent review",
+        "Report an uncorrected required failure as verified"
+      ],
+      "evidence_to_record": [
+        "architect's plan check",
+        "helper check and parent integration check with observed results",
+        "reviewed revision and evidence supporting the disposition"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

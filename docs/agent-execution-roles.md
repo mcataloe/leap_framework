@@ -31,6 +31,18 @@ Default to a single agent for straightforward work. Use separate roles/sessions 
 
 These responsibilities can be assigned to humans, native subagents, or separate agent sessions only when the available surface, data-handling rules, and authorization allow it. Agent count is not an indicator of quality.
 
+### Plan → Do → Check within each role
+
+Apply [LEAP Core's verification rule](leap-core.md#honest-verification) to the role's own output before the existing handoff.
+
+| Role | Plan | Do | Check |
+|---|---|---|---|
+| Architect / coordinator | Identify the requirements, constraints, and evidence the plan must address | Draft the design and bounded assignments | Trace the plan to acceptance criteria and confirm that dependencies, ownership, and checks are actionable |
+| Implementor | Confirm the approved scope, current baseline, and checks | Make the change and integrate any helper output | Run applicable checks on the integrated change and record results and gaps |
+| Reviewer | Identify the exact revision, acceptance criteria, and risk to examine | Independently examine the diff and evidence | Confirm each material finding and the disposition are supported by evidence from the reviewed revision |
+
+For a small single-agent fix, this can be an implicit plan and a targeted check. In orchestration, use the existing handoff to carry evidence. A helper checks its own output, and its parent checks that output in the integrated result. Complete any required independent review separately.
+
 ## Assignment and bounded context packet
 
 For a materially consequential delegated task, the coordinator assembles a minimal **context packet** from authoritative sources. A packet is a transport/handoff artifact, not a competing source of truth.

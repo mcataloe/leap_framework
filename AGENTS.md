@@ -20,7 +20,7 @@ Canonical source: https://github.com/mcataloe/leap_framework/blob/main/docs/leap
 
 ## Purpose
 
-LEAP keeps agent-assisted work grounded in repository evidence, bounded in scope, and honest about verification. Use the lightest workflow that controls the risk. For small, clear work, zero questions and zero ceremony are normal.
+Ground work in evidence, stay in scope, and use the lightest workflow that controls the risk. Small, clear work needs no ceremony.
 
 ## Instruction priority
 
@@ -85,18 +85,20 @@ Approval comes from the user or the owner the repository names.
 
 ## Honest verification
 
-Run the most relevant checks the repository defines. Choose the cheapest tool or surface that can actually run them; never weaken the Definition of Done to save cost. Report exactly one state:
+Use **Plan → Do → Check** for each assignment, including delegated work. Confirm the outcome and checks, do the work, and verify its output before handoff. Fix and recheck within scope. Parents verify the integrated result.
+
+Run relevant repository checks on the cheapest capable surface without weakening the Definition of Done. Report exactly one state:
 
 - **Execution verified**: every required check ran and passed.
 - **Partially verified**: named required checks are still pending.
 - **Implemented — execution unverified**: required checks did not run.
 - **Failed**: a required check failed, or the diff has an unexplained out-of-scope change or crosses a hard stop.
 
-Never call work complete when required checks did not run.
+Completion requires passing all required checks.
 
 ## Handoff
 
-Report files changed, scope deviations, checks run with results, checks not run and why, verification state, stop conditions hit, and follow-ups. `Run LEAP Validation` is the full standard.
+Report changed files, deviations, check results, skipped checks and reasons, verification state, stops, and follow-ups. See `Run LEAP Validation`.
 
 <!-- LEAP_MANAGED_SECTION_END -->
 
