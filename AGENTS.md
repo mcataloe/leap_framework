@@ -143,7 +143,7 @@ python3 tests/check_framework.py --agent-pack ../leap_agent_pack   # plus Core d
 python3 tests/validate_semantic_router.py --agent-pack ../leap_agent_pack
 python3 tests/validate_execution_roles.py --agent-pack ../leap_agent_pack
 python3 scripts/release.py check                       # version records
-python3 scripts/release.py candidate                   # once per behavior change
+python3 scripts/release.py release --next KIND --expect BASE   # prepare the stable release
 ```
 
 These scripts use only the Python standard library. CI runs the combined checks and regression cases on every push and pull request. The individual commands also support validation against a standalone Agent Pack checkout.
@@ -154,7 +154,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 - Keep `docs/leap-core.md` under 650 words. A new Core rule must name the real failure it prevents.
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
-- Record every behavior change in `CHANGELOG.md` and bump the candidate version with `scripts/release.py candidate`.
+- Record every qualifying Framework change in `CHANGELOG.md` and prepare its stable version with the change. Follow [Releasing](docs/maintainer/releasing.md) before landing on `main`.
 - Follow the [version recommendation policy](docs/version-policy.md) and lead with the full release version and bump type.
 
 ## Project stop conditions
@@ -167,7 +167,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 
 - Default branch is `main`. Use focused commits and one PR per repository.
 - Update the Framework and bundled templates together when changing distributable guidance. Changes to the standalone Agent Pack use a separate PR after the Framework change lands.
-- Do not create tags or releases by hand. Releases go through the Prepare release workflow and a merged release PR ([Releasing](docs/maintainer/releasing.md)).
+- GitHub publishes the stable tag and release notes automatically for a validated push to `main`.
 
 <!-- LEAP_PROJECT_SECTION_END -->
 

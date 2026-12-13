@@ -365,6 +365,35 @@ def read_event(path: Path) -> Push:
     return Push.from_payload(json.loads(path.read_text(encoding="utf-8")))
 
 
+def stable_release(root: Path, before: str, after: str) -> str:
+    """Return the publishable tag for the checked-out accepted tree, or an empty string for a no-op."""
+    before = commit_id(root, before)
+    after = commit_id(root, after)
+    if after != commit_id(root, "HEAD") or output(root, "status", "--porcelain", "-uno"):
+        raise ValueError("release validation needs a clean checkout at the accepted commit")
+    event = Push(REPOSITORY, REF, before, after, False, False, False)
+    paths = event.paths(root)
+    if not paths:
+        return ""
+    previous, target = version_at(root, before), release.cmd_check(root)
+    if release.parse(target)[3] is not None or target == previous:
+        raise ValueError("this push needs a new stable release number prepared with the change")
+    if release.parse(previous)[3] is not None:
+        if target != release.release_of(previous):
+            raise ValueError("finish the current release candidate before selecting a new release number")
+    else:
+        increments = {release.release_of(release.numeric_candidate(previous, bump)): bump
+                      for bump in ("patch", "minor", "major")}
+        if target not in increments:
+            raise ValueError(f"{target} is not a single major, minor, or patch advance from {previous}")
+        if increments[target] == "major":
+            migration = release.stable_migration(target)
+            if migration not in paths:
+                raise ValueError(f"major release requires a changed migration guide at {migration}")
+            release.check_major(root, release.numeric_candidate(previous, "major"), migration)
+    return release.TAG_PREFIX + target
+
+
 def read_assessment(path: Path | None) -> Decision | None:
     if path is None:
         return None
@@ -421,6 +450,10 @@ def main() -> None:
     check = sub.add_parser("check-ready")
     check.add_argument("canary_ref")
     check.add_argument("source_tip")
+    stable = sub.add_parser("check-stable")
+    source = stable.add_mutually_exclusive_group(required=True)
+    source.add_argument("--before", help="parent of the checked-out PR merge preview")
+    source.add_argument("--push", type=Path, help="original GitHub push payload")
     args = parser.parse_args()
     root = release.ROOT
     if args.command == "seed-canary":
@@ -428,6 +461,14 @@ def main() -> None:
     elif args.command == "check-ready":
         ready(root, canary_tip(root, args.canary_ref), commit_id(root, args.source_tip))
         print("Version events settled")
+    elif args.command == "check-stable":
+        if args.push:
+            push = read_event(args.push)
+            if push.forced or push.created or push.deleted:
+                raise ValueError("stable publication requires an ordinary forward push to main")
+            print(stable_release(root, push.before, push.after))
+        else:
+            print(stable_release(root, args.before, "HEAD"))
     else:
         event = read_event(args.event)
         if args.command == "capture":

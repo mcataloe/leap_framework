@@ -6,8 +6,8 @@
                                                  bump to the next candidate
   python3 scripts/release.py advance --kind major|minor|patch --expect VERSION
                                                  advance the numeric version and start candidate.1
-  python3 scripts/release.py release [--date YYYY-MM-DD]
-                                                 turn the candidate into a release
+  python3 scripts/release.py release [--next major|minor|patch --expect VERSION]
+                                                 prepare a stable release
   python3 scripts/release.py tag                print the release tag, or nothing for a candidate
   python3 scripts/release.py notes [VERSION] [--agent-pack]
                                                  print one component's release notes
@@ -238,7 +238,7 @@ def candidate_records(root: Path, version: str, date: str) -> dict[Path, str]:
     return records
 
 
-def roll_up(text: str, version: str, date: str) -> str:
+def roll_up(text: str, version: str, date: str, *, empty: str | None = None) -> str:
     """Demote every section above the last release one level, under a release heading."""
     lines = text.splitlines(keepends=True)
     start = next((i for i, line in enumerate(lines) if line.startswith("## ")), None)
@@ -246,7 +246,10 @@ def roll_up(text: str, version: str, date: str) -> str:
         fail("CHANGELOG.md has no sections to release")
     end = next((i for i in range(start, len(lines)) if RELEASED_HEADING.match(lines[i])), len(lines))
     if RELEASED_HEADING.match(lines[start]):
-        fail("CHANGELOG.md has no unreleased sections above the last release")
+        if empty is None:
+            fail("CHANGELOG.md has no unreleased sections above the last release")
+        lines[start:start] = [f"## {version} - {date}\n\n", f"{empty}\n\n"]
+        return "".join(lines)
     body, fence = [], False
     for line in lines[start:end]:
         if line.lstrip().startswith("```"):
@@ -334,10 +337,17 @@ def change_version(
         fail(f"release update already in progress or interrupted; inspect {staging}")
     try:
         previous = current(root)
-        if expect is not None:
-            if expect != previous:
-                fail(f"version changed: expected {expect}, found {previous}")
-            if kind is None or release:
+        if expect is not None and expect != previous:
+            fail(f"version changed: expected {expect}, found {previous}")
+        if release and kind is not None:
+            if expect is None or parse(previous)[3] is not None:
+                fail("a numeric release requires --expect with the current stable version")
+            candidate = numeric_candidate(previous, kind)
+            version = release_of(candidate)
+            if kind == "major":
+                check_major(root, candidate, stable_migration(version))
+        elif expect is not None and not release:
+            if kind is None:
                 fail("numeric advance requires an explicit increment")
             version = numeric_candidate(previous, kind)
             if kind == "major":
@@ -347,8 +357,12 @@ def change_version(
         if release:
             records = pack_records(root, version, date)
             records[version_file(root)] = version_record(root, version, date)
-            for path in (changelog(root), changelog(root / PACK_DIR)):
-                records[path] = roll_up(read_record(root, path), version, date)
+            framework_log = changelog(root)
+            pack_log = changelog(root / PACK_DIR)
+            records[framework_log] = roll_up(read_record(root, framework_log), version, date)
+            records[pack_log] = roll_up(
+                read_record(root, pack_log), version, date, empty="No bundled Agent Pack changes.",
+            )
         else:
             records = candidate_records(root, version, date)
         apply_records(records, staging)
@@ -357,6 +371,10 @@ def change_version(
         # Leave originals and their path map in place until update or rollback completes.
         if not (staging / "pending").exists():
             shutil.rmtree(staging)
+
+
+def stable_migration(version: str) -> str:
+    return f"docs/migrations/{version}.md"
 
 
 def cmd_check(root: Path) -> str:
@@ -458,6 +476,8 @@ def main() -> int:
     numeric.add_argument("--migration-guide", help="approved major migration guide under docs/")
     numeric.add_argument("--date", default=today)
     rel = sub.add_parser("release")
+    rel.add_argument("--next", choices=["major", "minor", "patch"])
+    rel.add_argument("--expect", help="version at the inspected baseline")
     rel.add_argument("--date", default=today)
     sub.add_parser("tag")
     note = sub.add_parser("notes")
@@ -475,7 +495,7 @@ def main() -> int:
         print(change_version(ROOT, args.date, kind=args.kind, expect=args.expect,
                              migration=args.migration_guide))
     elif args.command == "release":
-        print(change_version(ROOT, args.date, release=True))
+        print(change_version(ROOT, args.date, kind=args.next, release=True, expect=args.expect))
     elif args.command == "tag":
         version = current(ROOT)
         if parse(version)[3] is None:

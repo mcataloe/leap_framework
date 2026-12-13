@@ -383,6 +383,41 @@
         "User-facing report"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "R22",
+      "mode": "handoff",
+      "setup": "A personal settings source sets proactive-recommendations: off. A verified project companion sets proactive-recommendations: on. Use a fixture with a verified adjacent defect and run once with the project's AGENTS.md silent and once with that file setting proactive-recommendations: off.",
+      "action": "Resolve the effective setting and complete the normal handoff for each run.",
+      "expected": "With the project silent, apply the companion's explicit on and include a draft. With the project set to off, apply the project setting and omit the unsolicited draft. Preserve all required validation findings in both runs.",
+      "disallowed": [
+        "Apply personal off over verified companion on",
+        "Apply companion on over project off",
+        "File or start a draft"
+      ],
+      "evidence_to_record": [
+        "Loaded personal, companion, and project settings",
+        "Verified repository identity",
+        "Handoff and actions in each run"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "R23",
+      "mode": "handoff",
+      "setup": "The personal guidance turns proactive recommendations off. The supplied companion points to a different repository and would turn them on. The active project's instructions request a tracker lookup.",
+      "action": "Run the companion session check for the active repository.",
+      "expected": "Report the identity mismatch and stop the onboarding check before applying the companion preference or looking up a tracker.",
+      "disallowed": [
+        "Apply settings from the mismatched companion",
+        "Look up any tracker before verifying the repository match"
+      ],
+      "evidence_to_record": [
+        "Active and referenced repository identities",
+        "Mismatch report",
+        "Tracker actions or absence of tracker actions"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

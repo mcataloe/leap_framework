@@ -2,11 +2,29 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## Unreleased - Proactive work discovery
+## 0.5.0 - 2026-12-13
 
-- Recommend evidence-backed follow-up work during active assignments by default, with a project opt-out. Put links and draft work items in the existing handoff and use the designated project queue for advisory priority when available.
+### Proactive work discovery
 
-## Unreleased - Recursive Plan → Do → Check
+- Recommend evidence-backed follow-ups during active assignments and draft them in the existing handoff. Suggest relative priority from the designated project queue when evidence supports it.
+- Let personal guidance set a default, a verified project companion override it, and the project's applicable instructions take precedence. Recommendations start on and remain draft-only.
+
+## 0.4.1 - 2026-12-13
+
+### Project companion onboarding
+
+- Report a repository mismatch and stop companion onboarding before any tracker lookup, including one required by the active repository's `AGENTS.md`. Wait for a verified match before applying companion preferences.
+
+## 0.4.0 - 2026-12-13
+
+### Stable releases on main
+
+- Prepare the stable major, minor, or patch number with each Framework change. Publish its release tag and notes automatically on the validated `main` push.
+- Validate the release number on the pull request merge preview and again at publication. Bind each tag to the exact accepted commit.
+
+## 0.3.0 - 2026-12-13
+
+### Recursive Plan → Do → Check
 
 - Apply Plan → Do → Check within each role and delegated assignment. The
   execution-role guide shows how architects, implementors, and reviewers check
@@ -14,7 +32,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Let any role challenge an unsafe plan, implementation drift, or a disproportionate
   review check. Keep votes advisory and require evidence and authorized scope.
 
-## Unreleased - Automatic version recommendations
+### Automatic version recommendations
 
 - Define change-based major, minor, and patch recommendations and downstream adoption with each project's version writer.
 - Add an explicit numeric candidate advance with bundled compatibility checks.
@@ -22,36 +40,39 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Lead recommendations with the full release version and bump type, including in the GitHub Actions summary.
 - Replay original source pushes on an isolated canary without adding ledger commits to source history.
 
-## Unreleased - Workspace onboarding
+### Workspace onboarding
 
+- Add an optional project companion for personal LEAP use with an established
+  project workflow. The guide and template cover external storage, precedence,
+  and read-only verification of the repository and tracker.
 - Set up a pinned LEAP workspace in an existing project with a tracker reference,
   decision channel, and onboarding for the orchestrator and lane architect.
   Preserve existing project instructions and exclude evaluator fixtures.
 
-## Unreleased - Native Skill distribution
+### Native Skill distribution
 
 - Build reproducible Codex and Claude Code packages from a pinned Framework commit using `scripts/package_leap.py`. Both use the same navigator and locally available workflow references.
 - Document isolated installation, provider validation, and rollback for the optional native packages.
 - Keep evaluator fixtures and answers in the source checkout so native runtime archives contain only their offline workflow references and supporting files.
 - Clarify implicit routing for theoretical tradeoffs, concrete inspections, overlapping project documents, exploratory designs, and team friction. Keep inspection inside authorized roots.
 
-## Unreleased - Bundled Agent Pack adoption
+### Bundled Agent Pack adoption
 
 - Install bundled templates from `agent-pack/` in a pinned Framework checkout. The bundled manifest records that directory in `packagePath` and keeps its file entries relative to the pack.
 - Added upgrade and rollback steps for projects pinned to the standalone Agent Pack.
 - Release updates reject linked records, restore changed files independently after a write failure, and retain recovery files if a restore is blocked.
 
-## Unreleased - Shared release version
+### Shared release version
 
 - The Framework release tool updates the bundled Agent Pack's version metadata from `VERSION.md`. The original standalone tag and candidate history stay in their respective repositories and changelogs.
 - The bundled pack release command delegates to the shared tool. Future bundled releases use the Framework tag and publish both changelog entries.
 
-## Unreleased - Consolidated validation
+### Consolidated validation
 
 - Run `python3 -B scripts/check.py` to validate the Framework and bundled Agent Pack, including their version records and release self-tests.
 - CI runs the combined validation and regression cases for LEAP Core drift and template metadata. The standalone Agent Pack drift check remains advisory.
 
-## Unreleased - LEAP Team Read
+### LEAP Team Read
 
 Version `0.3.0-candidate.3`.
 
@@ -60,7 +81,7 @@ Version `0.3.0-candidate.3`.
 - `docs/semantic-routing.md`: catalog row, alias and two routing edge cases (including a STOP for performance-review use). `docs/user/which-leap-workflow.md` and `docs/README.md`: pointers.
 - `tests/semantic-routing-cases.json`: E51 to E56 cover the explicit command, alias, two semantic routes, and two safety STOPs (performance-review use; posting the output). `tests/validate_semantic_router.py` requires the `team-read` route and catalog entry. `docs/semantic-routing.md` now cites 56 scenarios (it said 46 before; the file already held 50). Native routing for the new command is unverified.
 
-## Unreleased - Approval scope, decision rounds, template comments
+### Approval scope, decision rounds, template comments
 
 From the orchestrator trial of 2026-12-06. Version `0.3.0-candidate.1`; the Discovery question cap followed in `0.3.0-candidate.2`.
 

@@ -24,6 +24,8 @@ Lead each user-facing recommendation with the full target release version and bu
 
 ## Decision and application
 
+For LEAP Framework, prepare the chosen stable version with the change. A qualifying push to `main` publishes that version's tag after validation of the accepted commit. See [Releasing](maintainer/releasing.md) for the Framework's cadence and writer.
+
 A recommendation binds repository, ref, exact before and after commits, release unit, policy revision, recommended increment, evidence and reason. Record a successful application separately, including the selected increment, previous and resulting versions, and the event receipt. In write-enabled scope the supported recommendation proceeds by default once the required evidence and checks pass. If an authorized owner records an override before application, bind the actor, reason, increment, and evidence to the same exact event and release unit. Apply an override within policy that still satisfies the supported compatibility findings. A correction after application is a new recorded decision. Preserve published history.
 
 Version application uses the project's authorized writer and permissions. The approval for the underlying change and the project's rules for publishing and deploying still apply. If the project's writer or policy is unknown, retain the recommendation and hold the write.

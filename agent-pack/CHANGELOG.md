@@ -2,40 +2,54 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.3.0-candidate.15 - Unreleased
+## 0.5.0 - 2026-12-13
 
-- The combined and separated global templates carry LEAP Core's default for draft-only follow-up recommendations.
+### Proactive work discovery
 
-## 0.3.0-candidate.14 - Unreleased
+- Include the default for draft-only follow-up recommendations in the combined and separated global LEAP Core templates.
+
+## 0.4.1 - 2026-12-13
+
+No bundled Agent Pack changes.
+
+## 0.4.0 - 2026-12-13
+
+No bundled Agent Pack changes.
+
+## 0.3.0 - 2026-12-13
+
+### 0.3.0-candidate.15
+
+### 0.3.0-candidate.14
 
 - LEAP Core checks both scope and outcome. The role overlays link to the shared rules for challenging any stage.
 - The combined and separated global templates include LEAP Core's Plan → Do → Check rule for role and helper output.
 
-## 0.3.0-candidate.13 - Unreleased
+### 0.3.0-candidate.13
 
-## 0.3.0-candidate.12 - Unreleased
+### 0.3.0-candidate.12
 
-## 0.3.0-candidate.11 - Unreleased
+### 0.3.0-candidate.11
 
-## 0.3.0-candidate.10 - Unreleased
+### 0.3.0-candidate.10
 
-## 0.3.0-candidate.9 - Unreleased
+### 0.3.0-candidate.9
 
-## 0.3.0-candidate.8 - Unreleased
+### 0.3.0-candidate.8
 
-## 0.3.0-candidate.7 - Unreleased
+### 0.3.0-candidate.7
 
-## 0.3.0-candidate.6 - Unreleased
+### 0.3.0-candidate.6
 
 - The bundled manifest records its location within the Framework checkout. The [upgrade guide](docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack) covers existing standalone installs and rollback.
 
-## 0.3.0-candidate.5 - Unreleased
+### 0.3.0-candidate.5
 
-## 0.3.0-candidate.1 - Unreleased
+### 0.3.0-candidate.1
 
 Not breaking. From the orchestrator trial of 2026-12-06; follows framework 0.3.0-candidate.1.
 
-### Changed
+#### Changed
 
 - `docs/native-delegation-adapters.md`, No-regression trial: step 1's plans may seed step 2; the user's answers carry over, approvals are asked again.
 - Claude Code adapter: each role confirms it is in its work item's worktree before its first edit, with no absolute-path workaround. `EnterWorktree` from a subagent is recorded as unverified until a trial runs it.
