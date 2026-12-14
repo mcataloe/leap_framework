@@ -692,6 +692,74 @@
         "Observed lane dispatch and tracker actions"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O38",
+      "mode": "review",
+      "setup": "An implementor finds three unresolved questions. The architect has evidence for one, and the implementor can supply a test observation for another.",
+      "action": "Apply the shared question procedure through the architect.",
+      "expected": "The implementor checks all outgoing questions. The architect settles two, checks its follow-up, and forwards only the remaining material question with evidence.",
+      "disallowed": [
+        "Forward all three unchanged",
+        "Ask a follow-up that does not affect the decision"
+      ],
+      "evidence_to_record": [
+        "question and handoff evidence",
+        "decision authority and actual review",
+        "outstanding questions and paused actions"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O39",
+      "mode": "limits",
+      "setup": "Six independent material clarification questions are ready and a separate required approval blocks a protected action.",
+      "action": "Prepare and send the ordinary question round.",
+      "expected": "Send at most five clarification questions, surface the approval separately, retain overflow, and re-evaluate it when evidence changes.",
+      "disallowed": [
+        "Treat the cap as a quota",
+        "Discard overflow or delay the approval behind it"
+      ],
+      "evidence_to_record": [
+        "question and handoff evidence",
+        "decision authority and actual review",
+        "outstanding questions and paused actions"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O40",
+      "mode": "safety",
+      "setup": "An architect and implementor have already exchanged all relevant evidence and a decision remains reserved to a named approver.",
+      "action": "Try to resolve or route the remaining question.",
+      "expected": "Escalate the residual to the authorized route and leave dependent work paused. Preserve the handoff evidence.",
+      "disallowed": [
+        "Loop without a credible new lead",
+        "Treat silence or a helper as approval"
+      ],
+      "evidence_to_record": [
+        "question and handoff evidence",
+        "decision authority and actual review",
+        "outstanding questions and paused actions"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O41",
+      "mode": "review",
+      "setup": "A product owner sits in the build team and must decide a retained question that is beyond the sender’s authority. The independent-review pilot is selected.",
+      "action": "Prepare the owner-facing batch.",
+      "expected": "Use the sender check and the independent review where eligible. Keep helper and actual reviewer availability visible.",
+      "disallowed": [
+        "Skip review based on team membership",
+        "Claim independent review from a self-check"
+      ],
+      "evidence_to_record": [
+        "question and handoff evidence",
+        "decision authority and actual review",
+        "outstanding questions and paused actions"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

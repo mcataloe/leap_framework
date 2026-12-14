@@ -188,7 +188,7 @@ An explicit modifier that turns safe ASK outcomes into ASSUME + DISCLOSE. It nev
 
 ## Question-Loop Rule
 
-Ask only unresolved material questions, a few at a time, and re-evaluate after each answer. There is no minimum question count.
+See the [Materiality Gate](materiality-gate.md#ask) and [Working through questions](questions.md) for when to ask, re-evaluate, or pass on a question.
 
 ## Evidence Label
 

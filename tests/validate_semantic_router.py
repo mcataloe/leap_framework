@@ -68,10 +68,21 @@ def validate():
     assert (ROOT / "docs/user/leap-discovery.md").is_file()
     discovery = (ROOT / "docs/user/leap-discovery.md").read_text(encoding="utf-8")
     for term in (
-        "materiality-gate.md", "### Presenting choices", "Recommended:",
-        "### Pre-return QA pass", "Would reverse it:"
+        "materiality-gate.md", "### Presenting choices", "../questions.md#presenting-choices",
+        "### Pre-return QA pass", "../questions.md#check-before-sending",
+        "**Brief:** each element in step 7",
     ):
-        assert term in discovery, f"Missing Discovery rule: {term}"
+        assert term in discovery, f"Missing Discovery compatibility contract: {term}"
+    questions = (ROOT / "docs/questions.md").read_text(encoding="utf-8")
+    for term in (
+        "## Presenting choices", "Recommended:", "Would reverse it:",
+        "## Check before sending", "## Steps", "## Who does what",
+        "Look for the answer", "Check the question", "Ask the right person",
+        "Try to resolve it", "Close it or pass it on",
+    ):
+        assert term in questions, f"Missing shared question contract: {term}"
+    cap = (ROOT / "docs/materiality-gate.md").read_text(encoding="utf-8")
+    assert "at most five distinct questions per round" in cap and "no minimum" in cap
     assert "No Gate never" in router, "Missing No Gate STOP guard"
 
     parser = argparse.ArgumentParser()

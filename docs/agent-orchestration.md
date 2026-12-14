@@ -76,12 +76,10 @@ A state file inside the Git directory (for example under `.git/`) does not count
 
 ## Questions and decision requests
 
-- Implementors ask their architect first. Only what the architect cannot answer from evidence goes to the user.
-- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [Discovery choice format](user/leap-discovery.md#presenting-choices).
-- Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
-- The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
-- Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
-- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits, so the overlapping questions are decided together.
+- Implementors ask their architect first. At every exchange, use [Working through questions](questions.md) to check outgoing questions, work through answers with the prior role when useful, and forward only what remains.
+- Architects send the orchestrator unresolved material questions with the evidence already checked. The orchestrator tries to resolve the questions within its authority, including from cross-work-item evidence. Route any remaining decision to its authorized owner with the [choice format](questions.md#presenting-choices) when applicable.
+- Sort each question by who decides. A technical choice reserved to the user goes to the user. A business rule or the story’s meaning goes to its owner through the configured decision channel. A permission or access blocker is a hard stop for the designated approver. Record answers in the originating file, PR, or tracker item.
+- **Rounds.** Decision requests go out in rounds. When no work item can continue without an answer, consider every waiting request for that round. Send the smallest useful batch within the [Materiality Gate limit](materiality-gate.md#ask). Keep overflow visible in decision and dependency order and re-evaluate it after new evidence. Wait for a slow item only when its claims overlap another waiting item’s claims, so the overlapping questions are decided together. Process approvals separately and surface hard stops promptly.
 
 ## Plan gates
 

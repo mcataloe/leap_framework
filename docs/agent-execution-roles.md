@@ -69,7 +69,7 @@ Include, when relevant:
 
 Prefer paths, excerpts, and versioned references to copying entire histories or duplicating repository policy. Do **not** exclude a relevant security, data, or compatibility invariant just to reduce context size. The receiver must inspect current source evidence before mutation; a packet cannot make stale information authoritative.
 
-Workers may receive only task-relevant information, but the packet must be **sufficient**, not merely short. If it is missing a material prerequisite, stop and return a targeted question or blocker.
+Workers may receive only task-relevant information, but the packet must be **sufficient**, not merely short. If it is missing a material prerequisite, stop and return a targeted question or blocker through the [shared question procedure](questions.md).
 
 ## Execution and review boundaries
 

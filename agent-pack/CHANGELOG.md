@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.6.0 - 2026-12-14
+
+### Working through questions
+
+- Link the bundled execution roles to the shared question procedure and check outgoing escalations and follow-ups at each handoff.
+
 ## 0.5.0 - 2026-12-13
 
 ### Proactive work discovery

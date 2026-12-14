@@ -57,7 +57,7 @@ Risk areas:
 Materiality Gate:
 - Clarification mode: Materiality-Gated / No Gate.
 - Apply the Materiality Gate. Inspect discoverable sources first.
-- Ask only material questions needed for the next safe decision. No Gate never converts STOP into proceed.
+- Use the [shared question procedure](../docs/questions.md) to ask only material questions needed for the next safe decision. No Gate never converts STOP into proceed.
 - Stop for destructive-change, privacy, security, money, identity, legal exposure,
   user-trust, unsafe source-truth, missing authorization, or unapproved Architecture risk.
 

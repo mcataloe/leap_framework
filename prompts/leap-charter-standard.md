@@ -55,7 +55,7 @@ Material answer required for the next safe decision -> ASK
 
 Explicit **No Gate**: ASK becomes ASSUME + DISCLOSE when safe. STOP remains STOP. No Gate does not bypass readiness requirements, source-truth integrity, authorization, destructive-change safeguards, sensitive-area checkpoints, security/privacy requirements, public-contract approval, or required human approval.
 
-Re-evaluate only remaining or newly exposed uncertainty. Ask the smallest useful batch, preferably no more than three questions at a time unless exhaustive discovery is explicitly requested. There is no minimum question count.
+Re-evaluate only remaining or newly exposed uncertainty. Follow the [question limit](../docs/materiality-gate.md#ask) and [pre-send check](../docs/questions.md#check-before-sending).
 
 ## Greenfield Mode
 

@@ -2,6 +2,14 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.6.0 - 2026-12-14
+
+### Working through questions
+
+- Consolidate the shared question format and pre-send checks while preserving Discovery's anchors and final-brief review.
+- Cap ordinary rounds at five distinct questions with no minimum, keep overflow visible, and route unresolved decisions to their authorized owners.
+- Add an opt-in independent question review pilot with explicit control, review, delayed-evidence, and blocker-routing rules.
+
 ## 0.5.0 - 2026-12-13
 
 ### Proactive work discovery

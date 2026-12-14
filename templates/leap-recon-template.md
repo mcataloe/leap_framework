@@ -76,7 +76,7 @@ Execution settings:
 Required behavior:
 - Follow the LEAP Recon standard.
 - Perform Baseline Freshness Check. Continue when fresh enough; disclose minor drift; recommend Charter / Governance or limited scope for material drift; stop for unsafe source-truth conflict. Do not silently create leap.baseline.yaml.
-- Apply the Materiality Gate. Inspect discoverable evidence before asking. No Gate never converts STOP into proceed. Ask no more than three targeted questions at a time.
+- Apply the Materiality Gate. Inspect discoverable evidence before asking. No Gate never converts STOP into proceed. Follow the [question limit](../docs/materiality-gate.md#ask) and [pre-send check](../docs/questions.md#check-before-sending).
 - Inspect repo reality, existing functionality, branch / worktree / PR drift, and cross-Initiative, cross-Domain, and cross-repository impacts.
 - Run Dependency & Contract Recon when relevant.
 - Perform Planning Boundary Review before generating Build Units, then Capability / Skill Review. Skills must not widen Build Unit scope or Prompt authority.
