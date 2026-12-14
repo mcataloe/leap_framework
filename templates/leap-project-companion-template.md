@@ -15,6 +15,7 @@ Copy this file into an approved workspace. Replace placeholders with verified re
 - Workflow or validation preferences, if any: `<for example, add a keyboard check for UI changes>`
 - Personal operating limits, if any: `<for example, draft tracker updates for review>`
 - Execution environment profile, if already used: `<reference>`
+- Proactive follow-up preference, if overriding personal settings: `proactive-recommendations: <on or off>`
 
 ## Session check
 

@@ -47,6 +47,8 @@ Never report "complete" when the Definition of Done requires checks that did not
 
 Keep each section short. Write "None" rather than padding.
 
+Use the Follow-up section for eligible recommendations, existing work links, and draft work items. Apply the project setting and drafting rules in [Proactive Work Discovery](../docs/proactive-work-discovery.md).
+
 ```markdown
 # LEAP Validation — <work item>
 

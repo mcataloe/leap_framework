@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: global
-  version: 0.4.1
+  version: 0.5.0
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2026-12-13
@@ -95,6 +95,8 @@ Completion requires passing all required checks.
 
 ## Handoff
 
-Report changed files, deviations, check results, skipped checks and reasons, verification state, stops, and follow-ups. See `Run LEAP Validation`.
+Report changed files, deviations, results, skip reasons, verification, stops, and follow-ups. See `Run LEAP Validation`.
+
+Draft proactive follow-ups by default. Use Framework `docs/proactive-work-discovery.md`.
 
 <!-- LEAP_MANAGED_SECTION_END -->

@@ -2,6 +2,13 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.5.0 - 2026-12-13
+
+### Proactive work discovery
+
+- Recommend evidence-backed follow-ups during active assignments and draft them in the existing handoff. Suggest relative priority from the designated project queue when evidence supports it.
+- Let personal guidance set a default, a verified project companion override it, and the project's applicable instructions take precedence. Recommendations start on and remain draft-only.
+
 ## 0.4.1 - 2026-12-13
 
 ### Project companion onboarding

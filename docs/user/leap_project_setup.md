@@ -61,6 +61,8 @@ A project companion is an optional file for your project-specific LEAP preferenc
 
 Use the project's designated sources for project facts and requirements. Companion preferences take precedence over your personal defaults within the discretion the project allows. Where a [Program Profile](../program-profile.md) applies, follow its constants and its rules for recording overrides. [LEAP Core](../leap-core.md#instruction-priority), tool limits, and the project's approval rules apply throughout. A companion can narrow your actions, for example by limiting tracker updates to drafts. Record external systems by reference and keep their records in those systems.
 
+Proactive follow-up recommendations support a setting at all three levels. See [Recommendation setting](../proactive-work-discovery.md#recommendation-setting).
+
 1. Copy the [project companion template](../../templates/leap-project-companion-template.md) to an approved location. Use a pinned Framework release or reviewed commit and fill in only the fields you need. Keep credentials in the existing tool configuration. For a team project, use an approved agent environment and storage location for project material.
 2. Open the intended project in the agent and explicitly give it the companion path or link. A nearby file or sibling repo needs an explicit reference. For an agent without checkout access, supply the authorized repository source it can inspect and treat unavailable checkout details as unverified.
 3. Start with a read-only check. Use this kickoff with the populated companion:

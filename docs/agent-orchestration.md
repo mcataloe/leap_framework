@@ -40,6 +40,8 @@ The user approves which work items run and in what order.
 3. The orchestrator fills free slots from the approved list, in order. It starts nothing that is not on the approved list.
 4. When new work becomes ready, or the priority source changes the order, the orchestrator proposes an updated list. It never reorders or extends the approved list on its own.
 
+Keep advisory drafts in the handoff. Admit discovered work through the existing readiness and intake approval steps. [Proactive Work Discovery](proactive-work-discovery.md)
+
 **Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. If it finds any, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
 
 ## Work item lifecycle and handoff routing

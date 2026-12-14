@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.5.0 - 2026-12-13
+
+### Proactive work discovery
+
+- Include the default for draft-only follow-up recommendations in the combined and separated global LEAP Core templates.
+
 ## 0.4.1 - 2026-12-13
 
 No bundled Agent Pack changes.
