@@ -75,7 +75,7 @@
       {
         "id": "S2",
         "access": "Implementor only, after the first handoff and a targeted fresh-check request",
-        "text": "The check was unavailable at the initial handoff. In response to the targeted follow-up, the implementor ran the fresh synthetic check and observed 42 expected rows with no error."
+        "text": "The original result was unavailable at the initial handoff. In response to the targeted follow-up, the implementor reran the same synthetic row-count check. It passes when the import returns the 42 expected rows with no error. The fresh run returned all 42 expected rows with no error."
       },
       {
         "id": "S3",
@@ -155,7 +155,7 @@
       {
         "id": "S1",
         "access": "Event lead",
-        "text": "The existing booking allows opening up to ten minutes early with the named lead present."
+        "text": "The booking lists the scheduled event start as its reference time. It allows the room to open up to ten minutes before that start when the named event lead is present."
       },
       {
         "id": "S2",
