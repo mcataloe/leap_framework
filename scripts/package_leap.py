@@ -21,7 +21,7 @@ REPOSITORY = "https://github.com/mcataloe/leap_framework"
 PORTABLE_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # Select runtime references explicitly. The tests tree contains evaluator prompts and answers.
 SOURCE_PATHS = (
-    "LICENSE", "README.md", "CHANGELOG.md", "VERSION.md", SKILL,
+    "LICENSE", "README.md", "CHANGELOG.md", "VERSION.md", "skills",
     "docs", "prompts", "templates", "schemas", "examples",
     "agent-pack/README.md", "agent-pack/CHANGELOG.md", "agent-pack/LICENSE",
     "agent-pack/docs", "agent-pack/examples", "agent-pack/manifests", "agent-pack/templates",
@@ -54,6 +54,8 @@ def source_files(source: Path, ref: str) -> tuple[str, str, dict[str, bytes]]:
         files[name] = git(source, "cat-file", "blob", blob)
         names.add(name.casefold())
 
+    # Only the navigator is required: pins before 0.6.0 have no other Skills, and
+    # the archive carries whatever the pinned revision has under skills/.
     for required in ("LICENSE", "VERSION.md", SKILL, "docs/semantic-routing.md", "prompts/leap-recon-standard.md"):
         if required not in files:
             raise ValueError(f"pinned checkout is missing {required}")

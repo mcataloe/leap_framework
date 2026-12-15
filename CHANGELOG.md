@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.6.0 - 2026-12-15
+
+### Discovery and Pressure Test in Recon
+
+#### Discovery and Pressure Test Skills
+
+- Add native `leap-discovery` and `leap-pressure-test` Skills beside the navigator, and include them in the Codex and Claude Code bundles and project install commands.
+- Run both inside every Recon: a Discovery pass before any clarification question and a Pressure Test of the recommended approach before the gate decision. Recon asks at most five questions per round in the Discovery choice format.
+- Start Discovery with an evidence sweep of every approved source at the agent's disposal. Ask only material, non-duplicative questions, never questions for their own sake, and check this in the pre-return QA pass.
+
 ## 0.5.0 - 2026-12-13
 
 ### Proactive work discovery

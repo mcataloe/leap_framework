@@ -4,7 +4,7 @@ Project-level Skills are optional. No root SKILLS.md is required. Existing LEAP 
 
 ## Authority and prerequisites
 
-The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The Agent Pack points to that source. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
+The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The [`leap-discovery`](../../skills/leap-discovery/SKILL.md) and [`leap-pressure-test`](../../skills/leap-pressure-test/SKILL.md) Skills sit beside it. The Agent Pack points to those sources. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
 
 OpenAI Codex currently discovers project Skills under .agents/skills/<skill-name>/SKILL.md. Claude Code discovers them under .claude/skills/<skill-name>/SKILL.md. Both use YAML name and description metadata for discovery.
 
@@ -19,7 +19,7 @@ From the Framework checkout, build both bundles from a commit or release tag tha
 python3 -B scripts/package_leap.py --ref HEAD --output ./leap-native-packages
 ```
 
-Each archive contains one `leap-native/` plugin, the same navigator Skill, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
+Each archive contains one `leap-native/` plugin, the same navigator, Discovery and Pressure Test Skills, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
 
 ### Codex package
 
@@ -54,21 +54,25 @@ From the target project root, with the LEAP Framework cloned alongside. Install 
 macOS / Linux:
 
 ```bash
-SRC=../leap_framework/skills/leap/SKILL.md
-for DEST in .agents/skills/leap/SKILL.md .claude/skills/leap/SKILL.md; do
-  if [ -e "$DEST" ]; then echo "Review existing $DEST before overwriting"; continue; fi
-  mkdir -p "$(dirname "$DEST")" && cp "$SRC" "$DEST"
+for SKILL in leap leap-discovery leap-pressure-test; do
+  SRC=../leap_framework/skills/$SKILL/SKILL.md
+  for DEST in .agents/skills/$SKILL/SKILL.md .claude/skills/$SKILL/SKILL.md; do
+    if [ -e "$DEST" ]; then echo "Review existing $DEST before overwriting"; continue; fi
+    mkdir -p "$(dirname "$DEST")" && cp "$SRC" "$DEST"
+  done
 done
 ```
 
 Windows (PowerShell):
 
 ```powershell
-$Source = '..\leap_framework\skills\leap\SKILL.md'
-foreach ($Destination in @('.agents\skills\leap\SKILL.md', '.claude\skills\leap\SKILL.md')) {
-    if (Test-Path $Destination) { throw "Review existing Skill before overwrite: $Destination" }
-    New-Item -ItemType Directory -Force (Split-Path $Destination) | Out-Null
-    Copy-Item $Source $Destination
+foreach ($Skill in @('leap', 'leap-discovery', 'leap-pressure-test')) {
+    $Source = "..\leap_framework\skills\$Skill\SKILL.md"
+    foreach ($Destination in @(".agents\skills\$Skill\SKILL.md", ".claude\skills\$Skill\SKILL.md")) {
+        if (Test-Path $Destination) { throw "Review existing Skill before overwrite: $Destination" }
+        New-Item -ItemType Directory -Force (Split-Path $Destination) | Out-Null
+        Copy-Item $Source $Destination
+    }
 }
 ```
 

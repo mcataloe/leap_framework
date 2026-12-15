@@ -26,6 +26,8 @@ class NativePackageTests(unittest.TestCase):
             "LICENSE": b"Test fixture license\n",
             "VERSION.md": b"Current version: 0.3.0-candidate.9\n",
             SKILL: self.skill,
+            "skills/leap-discovery/SKILL.md": b"---\nname: leap-discovery\ndescription: Test Discovery\n---\n",
+            "skills/leap-pressure-test/SKILL.md": b"---\nname: leap-pressure-test\ndescription: Test Pressure Test\n---\n",
             "docs/semantic-routing.md": b"# Pinned test routing\n",
             "prompts/leap-recon-standard.md": b"# Pinned test Recon\n",
             "docs/user/leap-discovery.md": b"# Offline Discovery reference\n",
@@ -90,6 +92,8 @@ class NativePackageTests(unittest.TestCase):
                 self.assertFalse(any(path.startswith("tests/") for path in files))
                 for reference in (
                     SKILL,
+                    "skills/leap-discovery/SKILL.md",
+                    "skills/leap-pressure-test/SKILL.md",
                     "docs/semantic-routing.md",
                     "docs/user/leap-discovery.md",
                     "docs/team-read.md",
@@ -97,6 +101,16 @@ class NativePackageTests(unittest.TestCase):
                     "templates/leap-recon-lite-template.md",
                 ):
                     self.assertEqual(files[reference], self.fixtures[reference])
+
+    def test_navigator_only_pin_still_packages(self):
+        for name in ("skills/leap-discovery/SKILL.md", "skills/leap-pressure-test/SKILL.md"):
+            (self.repo / name).unlink()
+        self.git("commit", "--quiet", "--all", "-m", "Pre-0.6.0 navigator-only pin")
+        older = self.git("rev-parse", "HEAD").strip()
+        for name, archive in PACKAGE["build_archives"](self.repo, older).items():
+            with self.subTest(archive=name):
+                skills = {path for path in self.contents(archive) if path.startswith("skills/")}
+                self.assertEqual(skills, {SKILL})
 
     def test_existing_output_directory_is_left_intact(self):
         output = self.repo.parent / "output"

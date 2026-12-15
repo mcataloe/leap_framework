@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.6.0 - 2026-12-15
+
+### Discovery and Pressure Test Skills
+
+- Install the `leap-discovery` and `leap-pressure-test` Skills with the navigator in the project install commands.
+
 ## 0.5.0 - 2026-12-13
 
 ### Proactive work discovery
