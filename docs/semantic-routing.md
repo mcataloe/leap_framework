@@ -7,7 +7,7 @@ Source: LEAP Framework. Distribution: LEAP Agent Pack.
 
 Semantic routing chooses WHICH LEAP workflow applies to a user request. Existing LEAP Execution Routing separately chooses WHERE and HOW approved work runs. Neither grants permission to mutate a repository.
 
-The lifecycle remains: LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff. Discovery and Pressure Test are optional entry points, not lifecycle phases. Recon always runs both as [embedded passes](../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test).
+The lifecycle remains: LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff. Discovery and Pressure Test are optional entry points, not lifecycle phases. Recon always runs both as [embedded passes](../skills/leap-recon/references/standard.md#embedded-discovery-and-pressure-test). Recon is packaged as the [`leap-recon`](../skills/leap-recon/SKILL.md) workflow Skill.
 
 ## Priority and behavior
 

@@ -10,8 +10,8 @@ Use the lightest workflow that controls the actual risk. LEAP is risk control, n
 | Small, localized task an agent will run | [Quick LEAP Brief](quick-leap-brief.md) |
 | Understand a domain, its actors, and workflows before choosing a solution | [LEAP Discovery](leap-discovery.md) |
 | Challenge a proposed approach | [LEAP Pressure Test](leap-discovery.md#leap-pressure-test-non-mutating-by-default) |
-| One focused question about repo reality, a risk, a dependency, or a design | [LEAP Recon Lite](../../templates/leap-recon-lite-template.md) |
-| A larger target needs evidence, scope, and Build Units before implementation | [LEAP Recon](../../prompts/leap-recon-standard.md) |
+| One focused question about repo reality, a risk, a dependency, or a design | [LEAP Recon Lite](../../skills/leap-recon/references/lite-template.md) |
+| A larger target needs evidence, scope, and Build Units before implementation | [LEAP Recon](../../skills/leap-recon/references/standard.md) |
 | Direction, source truth, or documentation structure is unclear or conflicting | [LEAP Charter](../leap-charter.md) |
 | Obsolete artifacts need an exact, dependency-aware decommission proposal | [LEAP Cleanup](../repository-cleanup.md) |
 | Bounded, implementation-ready work for an agent | [LEAP Prompt](../../templates/leap-prompt-template.md) |

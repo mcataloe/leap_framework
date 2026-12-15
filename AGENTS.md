@@ -126,9 +126,9 @@ Draft proactive follow-ups by default. Use Framework `docs/proactive-work-discov
 ## Layout
 
 - `docs/`: doctrine, user and maintainer guidance, examples
-- `prompts/`: operational Prompt standards
+- `prompts/`: operational Prompt standards for workflows not yet moved into Skills
 - `templates/`: request, Skill-definition, and pull request templates
-- `skills/`: optional native Skills: the `leap` navigator, `leap-discovery`, `leap-pressure-test`, and `leap-writing-style`. Call these Skills, not tools.
+- `skills/`: optional native Skills: the `leap` navigator, `leap-discovery`, `leap-pressure-test`, the `leap-recon` workflow Skill (canonical Recon standard and templates in `references/`), and `leap-writing-style`. Call these Skills, not tools.
 - `examples/`, `schemas/`: example artifacts and permissive metadata schemas
 - `tests/`: dependency-free validation scripts and routing evaluation cases
 - `scripts/release.py`: version bumps and releases ([Releasing](docs/maintainer/releasing.md))

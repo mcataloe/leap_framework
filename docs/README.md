@@ -16,7 +16,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | Tier | Load when | Documents |
 |---|---|---|
 | 0 | Always (via `AGENTS.md`) | [`leap-core.md`](leap-core.md); a program's constants when it has a [`program profile`](program-profile.md) |
-| 1 | Most non-trivial tasks | [`user/quick-leap-brief.md`](user/quick-leap-brief.md), [`../templates/leap-recon-lite-template.md`](../templates/leap-recon-lite-template.md), [`../prompts/leap-validation-standard.md`](../prompts/leap-validation-standard.md), [`../templates/leap-pull-request-template.md`](../templates/leap-pull-request-template.md) |
+| 1 | Most non-trivial tasks | [`user/quick-leap-brief.md`](user/quick-leap-brief.md), [`../skills/leap-recon/references/lite-template.md`](../skills/leap-recon/references/lite-template.md), [`../prompts/leap-validation-standard.md`](../prompts/leap-validation-standard.md), [`../templates/leap-pull-request-template.md`](../templates/leap-pull-request-template.md) |
 | 2 | When the work calls for it | Everything below |
 
 ## Canonical references

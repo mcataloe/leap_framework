@@ -65,6 +65,6 @@ The dossier contains the [minimum durable handoff](agent-execution-roles.md#mini
 
 ## With other LEAP workflows
 
-- [Recon](../prompts/leap-recon-standard.md) records its embedded Discovery and Pressure Test passes and its gate decision in the dossier, and links its full output.
+- [Recon](../skills/leap-recon/references/standard.md) records its embedded Discovery and Pressure Test passes and its gate decision in the dossier, and links its full output.
 - In the [orchestrator pattern](agent-orchestration.md), the dossier is the work item's durable state. The orchestrator opens it from the template at intake, and each role updates it before returning its handoff.
 - [Validation](../prompts/leap-validation-standard.md) records the verification state and follow-ups in "Resume here" and "Checks".

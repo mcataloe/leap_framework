@@ -50,7 +50,7 @@ Pressure Test can occur inside Discovery, Charter or Recon without changing the 
 
 ## Inside Recon
 
-[LEAP Recon](../../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test) runs both procedures as embedded passes: a Discovery pass, scoped to the Recon target, before it asks any clarification question, and a Pressure Test of its recommended approach before its gate decision. A standalone Discovery or Pressure Test before Recon stays optional.
+[LEAP Recon](../../skills/leap-recon/references/standard.md#embedded-discovery-and-pressure-test) runs both procedures as embedded passes: a Discovery pass, scoped to the Recon target, before it asks any clarification question, and a Pressure Test of its recommended approach before its gate decision. A standalone Discovery or Pressure Test before Recon stays optional.
 
 ## Native Skills
 

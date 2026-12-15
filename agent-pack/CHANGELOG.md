@@ -2,6 +2,14 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.8.0 - 2026-12-15
+
+### Recon as a workflow Skill
+
+#### Whole-folder Skill installs
+
+- Install each LEAP Skill by copying its whole folder, and add the `leap-recon` workflow Skill with the others.
+
 ## 0.7.0 - 2026-12-15
 
 ### Question rounds and writing style
