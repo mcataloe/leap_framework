@@ -20,3 +20,5 @@ This is a paired evaluation protocol. Fixture outcomes are expectations until a 
 ## Evidence record
 
 Record case ID, arm, pin, provider, model/settings, available roles and source access, question and escalation trace, first and final batches, dispositions and assumptions, independent review basis, blocker/authorization state, elapsed time, evaluator and result, and evidence links. Label unavailable or unrun checks explicitly. The majority of evaluator answers having a question count below the ceiling is deliberate and does not establish any desired average batch size.
+
+Results so far are in [CP-12 pilot results](question-review-pilot-results.md).

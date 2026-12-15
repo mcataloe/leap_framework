@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.11.0 - 2026-12-15
+
+### CP-12 question review pilot
+
+#### Independent question review
+
+- LEAP question rounds define **Independent question review**: when policy requires it or a pilot selects it, an independent reviewer checks outgoing questions before they go out. The reviewer gets the evidence before the sender's recommendation, its view carries no authority, and a self-check is never reported as independent. A missing required reviewer holds the question and is reported; an optional review can fall back to a recorded self-check where policy allows.
+- Add the CP-12 pilot from #50, reconciled onto question rounds: the paired protocol, eleven case fixtures, a separate adjudication key, a test that keeps them apart, and orchestration case O41.
+- Record the first native results: Q05 (both arms), Q08 (both reviewer-availability modes) and Q10 passed in Claude Code. Scoring was not independent, and the Q10 human reader check is still open.
+
 ## 0.10.0 - 2026-12-15
 
 ### Questions between roles
