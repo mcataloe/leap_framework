@@ -59,7 +59,8 @@ Materiality Gate and embedded Discovery:
 - Run a short Discovery pass first: sweep every approved source at your disposal,
   then apply the Materiality Gate.
 - Ask only material, non-duplicative questions needed for the next safe decision,
-  at most five per round. No Gate never converts STOP into proceed.
+  in LEAP question rounds (at most five, with a round estimate).
+  No Gate never converts STOP into proceed.
 - Stop for destructive-change, privacy, security, money, identity, legal exposure,
   user-trust, unsafe source-truth, missing authorization, or unapproved Architecture risk.
 

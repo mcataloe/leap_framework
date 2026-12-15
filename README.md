@@ -33,7 +33,7 @@ Most work enters partway through. Use the lightest workflow that controls the ri
 
 - [Framework reference](docs/leap.md) and [Glossary](docs/glossary.md)
 - [Documentation map](docs/README.md) and [Prompt library](prompts/README.md)
-- Templates: [Charter](templates/leap-charter-template.md), [Recon](templates/leap-recon-template.md), [Recon Lite](templates/leap-recon-lite-template.md), [Prompt](templates/leap-prompt-template.md), [Cleanup](templates/leap-cleanup-template.md), [Skill](templates/leap-skill-template.md), [Pull request](templates/leap-pull-request-template.md)
+- Templates: [Work item dossier](templates/leap-work-item-dossier-template.md), [Charter](templates/leap-charter-template.md), [Recon](templates/leap-recon-template.md), [Recon Lite](templates/leap-recon-lite-template.md), [Prompt](templates/leap-prompt-template.md), [Cleanup](templates/leap-cleanup-template.md), [Skill](templates/leap-skill-template.md), [Pull request](templates/leap-pull-request-template.md)
 - Optional baseline metadata: [example](examples/leap.baseline.yaml) and [schema](schemas/leap.baseline.schema.json)
 
 The former Phase 0 entry points (`prompts/leap-phase-0-standard.md`, `templates/leap-phase-0-template.md`) were removed; use the Charter files above.
@@ -46,7 +46,7 @@ agent-pack/          downstream templates and installation guidance
 docs/                doctrine, user and maintainer guides, examples
 prompts/             operational Prompt standards
 templates/           request, Skill, and pull request templates
-skills/              optional native Skills: navigator, Discovery, Pressure Test
+skills/              optional native Skills: navigator, Discovery, Pressure Test, writing style
 examples/, schemas/  example artifacts and permissive metadata schemas
 tests/               dependency-free checks and routing evaluation cases
 ```

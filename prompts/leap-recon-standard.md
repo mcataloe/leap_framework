@@ -128,7 +128,7 @@ Material answer required for the next safe decision -> ASK
 
 Explicit **No Gate**: ASK becomes ASSUME + DISCLOSE when safe. STOP remains STOP. No Gate does not bypass source-truth integrity, authorization, destructive-change safeguards, sensitive-area checkpoints, security/privacy requirements, public-contract approval, or required human approval.
 
-Re-evaluate only remaining or newly exposed uncertainty. There is no minimum question count. Ask through the embedded Discovery pass below, at most five questions per round.
+Re-evaluate only remaining or newly exposed uncertainty. There is no minimum question count. Ask through the embedded Discovery pass below, in [LEAP question rounds](../docs/question-rounds.md).
 
 Record the active clarification mode and materially consequential assumptions in the Recon output.
 
@@ -141,7 +141,7 @@ Every Recon runs both procedures from [LEAP Discovery and Pressure Test](../docs
 1. Run the Discovery evidence sweep across every approved source at your disposal: the conversation and earlier answers, decisions and handoffs, project memory or companion, repository and docs, tracker, connected tools, and current external sources the project allows.
 2. Record what the sweep settled, and separate Known / Assumed / Unknown / Contested / Needs Decision.
 3. Send each remaining item through the Materiality Gate above. Ask only material, non-duplicative questions: none that the sweep, an earlier answer or an earlier round settled, none that decide the same thing twice, and none asked for their own sake.
-4. Present questions in the Discovery [choice format](../docs/user/leap-discovery.md#presenting-choices), at most five per round, and run the [pre-return QA pass](../docs/user/leap-discovery.md#pre-return-qa-pass) on each round. Zero questions is a valid outcome.
+4. Present questions as [LEAP question rounds](../docs/question-rounds.md): a round header with the estimate, at most five questions, each with what it changes. Run the [pre-return QA pass](../docs/user/leap-discovery.md#pre-return-qa-pass) on each round. Zero questions is a valid outcome.
 
 **Pressure Test pass (before the gate decision).** Challenge the approach, Build Unit boundaries and build sequence Recon is about to recommend.
 
@@ -151,6 +151,8 @@ Every Recon runs both procedures from [LEAP Discovery and Pressure Test](../docs
 4. Return a disposition: proceed, revise, investigate further, defer or reject. Revise the recommendation before the gate when the pass finds a material flaw. Use the `Pressure Test Further` gate when a challenge needs work beyond this Recon's scope.
 
 Scale both passes to the Recon's gravity. In Recon Lite, a pass can be a few lines, but neither is skipped.
+
+When the work item has a [dossier](../docs/work-item-dossier.md), record both passes, the question rounds and the gate decision in it, and link this Recon's full output.
 
 ## Required repo-reality inspection
 
@@ -324,7 +326,7 @@ Folded content:
 - Section 12 opens with how the target maps to LEAP.
 - Section 16 includes expected execution log or drift ledger updates.
 - Section 18 includes the coding-agent risk forecast.
-- Section 23 holds only questions that passed the embedded Discovery pass, in its choice format.
+- Section 23 holds only questions that passed the embedded Discovery pass, as a [question round](../docs/question-rounds.md).
 - Section 24 opens with the embedded Pressure Test disposition and the strongest consideration that would reverse it.
 
 ## Baseline output format

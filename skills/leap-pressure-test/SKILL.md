@@ -19,7 +19,7 @@ Do not use for open-ended exploration with no proposal (use `leap-discovery`), t
 
 - Non-mutating unless separately authorized.
 - Do not present speculation as repository fact. When the challenge needs implementation evidence, use evidence Recon gathered or route to a focused Recon.
-- Ask the user only through the Discovery rules: material, non-duplicative questions after inspecting approved sources.
+- Ask the user only in [LEAP question rounds](../../docs/question-rounds.md): material, non-duplicative questions after inspecting approved sources.
 - A hard stop stays a stop, including under `No Gate`.
 
 ## Procedure

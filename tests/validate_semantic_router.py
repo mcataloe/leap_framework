@@ -58,7 +58,7 @@ def validate():
 
     skill = ROOT / "skills/leap/SKILL.md"
     assert skill_metadata(skill)["name"] == "leap"
-    for name in ("leap-discovery", "leap-pressure-test"):
+    for name in ("leap-discovery", "leap-pressure-test", "leap-writing-style"):
         assert skill_metadata(ROOT / f"skills/{name}/SKILL.md")["name"] == name
     recon = (ROOT / "prompts/leap-recon-standard.md").read_text(encoding="utf-8")
     assert "## Embedded Discovery and Pressure Test" in recon, "Recon must embed Discovery and Pressure Test"
@@ -66,7 +66,8 @@ def validate():
     for term in (
         "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "Run LEAP Recon",
         "Generate LEAP Prompt", "Run LEAP Cleanup", "Run LEAP Validation",
-        "Run LEAP Handoff", "Run LEAP Orchestrator", "Run LEAP Team Read", "Materiality Gate"
+        "Run LEAP Handoff", "Run LEAP Orchestrator", "Run LEAP Team Read", "Materiality Gate",
+        "Set up LEAP Companion Repo", "Set up LEAP Personal Repo", "Run LEAP Writing Style",
     ):
         assert term in router, f"Missing router catalog entry: {term}"
     assert (ROOT / "docs/user/leap-discovery.md").is_file()
