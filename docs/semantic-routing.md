@@ -40,6 +40,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
 | Run LEAP Handoff | Summarize changes, evidence, risks and next steps | "Provide implementation handoff" |
+| Open LEAP Dossier | Start or resume the dossier for one ticket ([dossier](work-item-dossier.md)) | "Open a dossier for PROJ-123" |
 | Set up LEAP Companion Repo | Create a private companion repository for your work on one project ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-companion-repo)) | "Set up a companion repo for this project" |
 | Set up LEAP Personal Repo | Create your private personal LEAP repository for guidance, preferences, style and Skills ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-personal-repo)) | "Set up my personal LEAP repo" |
 | Run LEAP Writing Style | Build or apply your writing-style profile from your own past messages ([Skill](../skills/leap-writing-style/SKILL.md)) | "Learn how I write from my sent mail" |

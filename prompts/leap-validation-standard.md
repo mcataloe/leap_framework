@@ -89,6 +89,10 @@ End with one of:
 - `return-for-fix` — findings must be fixed before merge
 - `escalate` — a human decision is required (hard stop, scope change, or ownership question)
 
+## Dossier
+
+When the work item has a [dossier](../docs/work-item-dossier.md), record the verification state, checks run and not run, and follow-ups there, and update its "Resume here" section.
+
 ## Team use
 
 Copy the Verification State, Scope Check, Checks Not Run, and Stop Conditions sections into the pull request description. The [LEAP pull request template](../templates/leap-pull-request-template.md) carries the same fields.

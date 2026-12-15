@@ -29,6 +29,7 @@ When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcat
 - When an independent reviewer is used, give the reviewer acceptance criteria, applicable decisions, the diff, source revision, and evidence. Do not hand over only the implementor's narrative.
 - Reconcile changed baselines and dependent Build Units; require integrated validation when material.
 - Record actual verification state, remaining limitations, outstanding approvals, and the next safe action in the project's existing durable handoff location.
+- When the work item has a [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md), write your Plan, Do and Check notes in its Architect subsection, record decisions in its Decisions table, and update "Resume here" before you hand off. Name the dossier and the branch `<ISSUE-KEY>-<slug>`.
 
 ## Stop and escalate
 

@@ -8,6 +8,7 @@ All notable LEAP Agent Pack changes are documented here.
 
 - The orchestrator overlay asks decision requests as LEAP question rounds.
 - Install the `leap-writing-style` Skill with the other LEAP Skills.
+- The architect, implementor, reviewer and orchestrator overlays record into the work item dossier, named `<ISSUE-KEY>-<slug>` like its branch.
 
 ## 0.6.0 - 2026-12-15
 

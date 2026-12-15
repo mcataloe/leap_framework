@@ -4,7 +4,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 ## 0.7.0 - 2026-12-15
 
-### Question rounds, writing style and repository setup
+### Question rounds, dossiers, writing style and repository setup
 
 #### One question format
 
@@ -15,7 +15,12 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 
 - Add `leap-writing-style`, which builds a style profile from a person's own past messages across approved sources and applies it to drafts they send under their name. Profiles keep patterns, not private content, and live in the person's private repository.
 
-#### Companion and personal repositories
+#### Work item dossier
+
+- Keep one dossier per ticket, named `<ISSUE-KEY>-<slug>` like its Git branch, committed and pushed. It holds the background, Discovery and Pressure Test notes, decisions, each role's Plan, Do and Check notes, checks, pain points, a handoff log and a "Resume here" section, so another developer or assistant can continue the work.
+- Architect, implementor, reviewer and orchestrator overlays, Recon and Validation record into it. The companion repository keeps dossiers in `dossiers/`.
+
+### Companion and personal repositories
 
 - Add templates for a project companion repository and a personal LEAP repository, and a setup prompt that fills each from those templates after the developer approves a file plan.
 
