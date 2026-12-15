@@ -4,7 +4,7 @@ Run LEAP Validation/Handoff on completed or partially completed work.
 
 Validation/Handoff is the required completion step of the LEAP lifecycle. It proves what changed against what was allowed, records what was and was not checked, and states an honest verification state. It is the guardrail that catches scope creep and unverified "done" claims.
 
-Variant of: [`leap-prompt-standard.md`](leap-prompt-standard.md) (Validation Prompt). Verification-state doctrine: [`../docs/execution-routing.md`](../docs/execution-routing.md#5-implementation-state-versus-verification-state).
+Variant of: [`leap-prompt-standard.md`](leap-prompt-standard.md) (Validation Prompt). Verification states are defined in [Execution Routing](../docs/execution-routing.md#5-implementation-state-versus-verification-state).
 
 ## Command contract
 
@@ -34,12 +34,7 @@ Perform each check against evidence, not memory of the implementation.
 
 ## Verification state
 
-Report exactly one:
-
-- **Execution verified** — every required execution-grounded check ran and passed.
-- **Partially verified** — some required checks passed; named checks are unavailable, blocked, or pending.
-- **Implemented — execution unverified** — artifacts changed but required runtime, build, or integration checks were not run.
-- **Failed** — a required check ran and failed, or an unauthorized out-of-scope change or hard-stop violation is present.
+Report exactly one of the four [verification states](../docs/execution-routing.md#5-implementation-state-versus-verification-state): Execution verified, Partially verified, Implemented — execution unverified, or Failed. For Partially verified, name each pending check under Checks Not Run.
 
 Never report "complete" when the Definition of Done requires checks that did not run. Static review supports confidence; it does not replace a required runtime check.
 

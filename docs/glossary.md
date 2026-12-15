@@ -356,7 +356,7 @@ An optional classification of environment authority: E0 Reasoning, E1 Remote Mut
 
 ## Failed
 
-The verification state when a required check ran and failed, or validation found an unauthorized out-of-scope change or hard-stop violation. Do not report the work as complete.
+The verification state that blocks completion. See [verification states](execution-routing.md#5-implementation-state-versus-verification-state).
 
 ## Execution Mode
 

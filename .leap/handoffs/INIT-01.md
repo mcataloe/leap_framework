@@ -1,4 +1,6 @@
-# LEAP Active Execution Handoff — INIT‑01
+# LEAP Execution Handoff — INIT‑01 (closed)
+
+**Closed.** INIT‑01 merged to `main` in [PR #41](https://github.com/mcataloe/leap_framework/pull/41) and shipped in [0.3.0](https://github.com/mcataloe/leap_framework/pull/47), the first stable release after it. Later releases are in [CHANGELOG.md](../../CHANGELOG.md). Nothing below is pending. The record is kept for history only, so do not resume work from it. E42 and the automated full-matrix scorer remain open follow-ups.
 
 Updated 2026-12-12 CT by Codex.
 

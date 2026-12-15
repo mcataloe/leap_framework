@@ -8,9 +8,14 @@ Usage:
 Checks:
   - relative Markdown links and anchors resolve
   - docs/leap-core.md has the LEAP Core text markers and stays within budget
+  - LEAP Core links use absolute URLs, because Core is copied into other repositories
   - AGENTS.md managed section carries the current LEAP Core text
   - define-once guard: the multi-line planning hierarchy block appears only in
     the canonical files listed in HIERARCHY_ALLOWED
+  - every workflow in the semantic routing catalog appears in the workflow
+    chooser and the LEAP navigator Skill
+  - define-once guard: verification-state definitions appear only in
+    docs/execution-routing.md and the LEAP Core copies (STATE_DEFINITION_ALLOWED)
   - with --agent-pack: the pack's global and combined templates embed the same
     LEAP Core text
 """
@@ -31,6 +36,23 @@ HIERARCHY_ALLOWED = {
     "CHANGELOG.md",
     "agent-pack/CHANGELOG.md",  # Preserved Agent Pack release history.
 }
+CORE_RELATIVE_PATH = re.compile(
+    r"\]\((?![a-z]+:)[^)]+\)"  # relative Markdown link
+    r"|(?<![\w/.:-])(?:docs|prompts|templates|skills|agent-pack|examples|schemas|scripts|tests)/[\w./-]+"
+)
+STATE_DEFINITION_ALLOWED = {
+    "docs/execution-routing.md",  # canonical definitions
+    "docs/leap-core.md",  # LEAP Core short form
+    "AGENTS.md",
+    "agent-pack/templates/combined/AGENTS.md",
+    "agent-pack/templates/separated/global/AGENTS.md",
+    "CHANGELOG.md",
+    "agent-pack/CHANGELOG.md",
+}
+STATE_DEFINITION = re.compile(
+    r"^\s*[-*]\s*\*\*(?:Execution verified|Partially verified|Implemented — execution unverified|Failed)\*\*\s*[:—-]",
+    re.M,
+)
 HIERARCHY_BLOCK = re.compile(r"Strategic Outcome\s*\n\s*(?:↓|->)", re.M)
 CORE_MARKERS = re.compile(r"<!-- LEAP_CORE_TEXT_BEGIN -->(.*?)<!-- LEAP_CORE_TEXT_END -->", re.S)
 MANAGED = re.compile(r"<!-- LEAP_MANAGED_SECTION_BEGIN -->(.*?)<!-- LEAP_MANAGED_SECTION_END -->", re.S)
@@ -97,6 +119,29 @@ def check_links() -> None:
                 fail(f"{rel}: missing anchor -> {target}")
 
 
+def catalog_workflows() -> list[str]:
+    text = (ROOT / "docs/semantic-routing.md").read_text(encoding="utf-8")
+    section = text.split("## Canonical command and help catalog", 1)[1].split("\n## ", 1)[0]
+    names = []
+    for command in re.findall(r"^\| ((?:Run |Generate )?LEAP [^|]+?) \|", section, re.M):
+        name = re.sub(r"^(?:Run |Generate )?LEAP ", "", command).strip()
+        if name != "help" and name not in names:
+            names.append(name)
+    return names
+
+
+def check_workflow_coverage() -> None:
+    names = catalog_workflows()
+    if not names:
+        fail("docs/semantic-routing.md: no workflows found in the command catalog")
+    for rel in ("docs/user/which-leap-workflow.md", "skills/leap/SKILL.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        for name in names:
+            missing = [w for w in name.split() if not re.search(rf"\b{re.escape(w)}\b", text)]
+            if missing:
+                fail(f"{rel}: workflow '{name}' from the semantic routing catalog is missing")
+
+
 def check_skills() -> None:
     for folder in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
         rel = folder.relative_to(ROOT).as_posix()
@@ -127,6 +172,7 @@ def main() -> int:
     args = parser.parse_args()
 
     check_links()
+    check_workflow_coverage()
     check_skills()
 
     core_doc = (ROOT / "docs/leap-core.md").read_text(encoding="utf-8")
@@ -136,6 +182,8 @@ def main() -> int:
         fail("docs/leap-core.md: LEAP_CORE_TEXT markers missing or empty")
     elif words(core) > CORE_MAX_WORDS:
         fail(f"docs/leap-core.md: LEAP Core is {words(core)} words (> {CORE_MAX_WORDS})")
+    for ref in CORE_RELATIVE_PATH.findall(core):
+        fail(f"docs/leap-core.md: LEAP Core uses a repository-relative path {ref!r}; use an absolute URL")
 
     agents_core = core_from_managed((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
     if agents_core != core:
@@ -145,6 +193,8 @@ def main() -> int:
         rel = md.relative_to(ROOT).as_posix()
         if rel not in HIERARCHY_ALLOWED and HIERARCHY_BLOCK.search(md.read_text(encoding="utf-8")):
             fail(f"{rel}: restates the planning hierarchy block; link to docs/project-documentation-model.md instead")
+        if rel not in STATE_DEFINITION_ALLOWED and STATE_DEFINITION.search(md.read_text(encoding="utf-8")):
+            fail(f"{rel}: restates a verification-state definition; link to docs/execution-routing.md section 5 instead")
 
     if args.agent_pack:
         for tpl in ("templates/separated/global/AGENTS.md", "templates/combined/AGENTS.md"):

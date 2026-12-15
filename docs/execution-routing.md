@@ -100,14 +100,14 @@ Execution routing does not add a new planning level. Build Units still define bo
 
 LEAP distinguishes implementation from execution-grounded verification.
 
-Recommended state language:
+This section is the canonical definition of the four verification states. [LEAP Core](leap-core.md#honest-verification) carries a short form of the same states. Other documents link here instead of restating them. Report exactly one:
 
-- **Implemented — execution unverified**: the intended artifacts were changed, but required runtime/build/integration checks have not been executed.
-- **Execution verified**: the required execution-grounded checks were run successfully in an adequate environment.
-- **Partially verified**: some required checks passed, while named checks remain unavailable, blocked, or pending.
-- **Failed**: a required check ran and failed, or validation found an unauthorized out-of-scope change or hard-stop violation.
+- **Execution verified**: every required execution-grounded check ran and passed in an adequate environment.
+- **Partially verified**: some required checks passed, and named required checks are still pending because they are unavailable, blocked, or not yet run.
+- **Implemented — execution unverified**: the intended artifacts changed, but required runtime, build, or integration checks did not run.
+- **Failed**: a required check ran and failed, the diff exceeds authorized scope, or a hard stop was crossed.
 
-[LEAP Validation](../prompts/leap-validation-standard.md) is the standard for reporting these states at handoff.
+[LEAP Validation](../prompts/leap-validation-standard.md) is the standard for reporting the state at handoff.
 
 Never report "complete" when the Definition of Done requires checks that were not executed.
 

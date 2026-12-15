@@ -2,6 +2,18 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.9.1 - 2026-12-15
+
+### Consistency fixes and single definitions
+
+- LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget. The framework check rejects repository-relative paths in LEAP Core.
+- The pull request templates and the execution implementation-report template list the **Failed** verification state, so all four states are available.
+- Define the four verification states once, in Execution Routing section 5, aligned with LEAP Core. The Validation standard and glossary link to it, and the framework check rejects restated definitions.
+- Make the workflow chooser canonical. Start Here links to it instead of repeating it, the chooser adds Governance, Handoff and Writing Style, and its tiny-change row matches LEAP Core. The framework check requires every catalog workflow in the chooser and the navigator Skill.
+- Scale the source-truth bar by workflow: an explicit source list is enough for Recon Lite and the Quick LEAP Brief; full Recon and agent-ready Prompts keep the minimum, where a governing work item can stand in for a charter.
+- Semantic routing records the owner's DU-02 native routing acceptance for candidate.11 and the open follow-ups.
+- The INIT-01 handoff is marked closed so agents do not resume finished work from it.
+
 ## 0.9.0 - 2026-12-15
 
 ### Scrum Master Skill
