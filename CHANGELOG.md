@@ -2,7 +2,9 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## Unreleased - Consistency fixes and single definitions
+## 0.9.1 - 2026-12-15
+
+### Consistency fixes and single definitions
 
 - LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget. The framework check rejects repository-relative paths in LEAP Core.
 - The pull request templates and the execution implementation-report template list the **Failed** verification state, so all four states are available.
