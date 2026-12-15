@@ -106,7 +106,7 @@ Blockers and human approvals still required:
 Next safe action and responsible role:
 ```
 
-Use an existing issue, PR, work tracker, or repository handoff convention when one is authoritative. Keep completion history and reusable lessons separate from live state. Do not create duplicate registries, new status schemas, or automatic wake-up infrastructure solely to satisfy this contract.
+A [work item dossier](work-item-dossier.md) carries all of these fields and adds the background, decisions and each role's notes. Use an existing issue, PR, work tracker, or repository handoff convention when one is authoritative. Keep completion history and reusable lessons separate from live state. Do not create duplicate registries, new status schemas, or automatic wake-up infrastructure solely to satisfy this contract.
 
 ## Changes, failures, and stale handoffs
 

@@ -51,6 +51,8 @@ Use one round format:
 
 Use the 24-section report in [references/standard.md](references/standard.md#required-output). Leave out sections with nothing material, and keep the numbering of the rest. Section 4 holds what the sweep settled and the five-way split. Section 23 holds only the questions that passed the gate, as a round. Section 24 opens with the Pressure Test disposition and the strongest consideration that would reverse it.
 
+When the work item has a dossier, record both passes, the question rounds and the gate decision in it, and link the full Recon output.
+
 ## Verification
 
 State which sources the sweep actually read and which approved sources it could not reach. Mark assumptions as assumptions. Distinguish a confirmed Skill or reference load from an assumed one.

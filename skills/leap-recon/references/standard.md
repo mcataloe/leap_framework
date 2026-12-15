@@ -154,6 +154,8 @@ Every Recon runs both procedures from [LEAP Discovery and Pressure Test](../../.
 
 Scale both passes to the Recon's gravity. In Recon Lite, a pass can be a few lines, but neither is skipped.
 
+When the work item has a [dossier](../../../docs/work-item-dossier.md), record both passes, the question rounds and the gate decision in it, and link this Recon's full output.
+
 ## Required repo-reality inspection
 
 Inspect, when available:

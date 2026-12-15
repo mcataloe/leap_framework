@@ -21,6 +21,8 @@ Do not rely only on the implementor's narrative or unstated assumptions.
 6. **Story check:** compare behavior with the story's acceptance criteria, its settled decisions, and the plan. Send a story/plan mismatch to the coordinator as a question, not a fix-up. Check consistency with existing patterns.
 7. **Security pass:** run the project's security scanners on every review, plus a deep read-only security review in parallel on the same frozen diff, by a helper where the runtime allows. Give helpers the artifact and evidence, never the implementor's reasoning. Report scope, method, and findings; never call a change secure. Only a human approver can waive a blocking finding, and the waiver is recorded. Merge both passes into one disposition; on fix-up, re-review only the fix-up's changes. Report scanners that run only in CI as pending, leaving the work Partially verified; report any local substitute (dependency audit, secret scan) as a substitute, not as the CI check.
 
+When the work item has a [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md), add your own Reviewer subsection (one per reviewer or pass), add any checks you reran to Checks, and update "Resume here" with your disposition. Never edit another role's notes.
+
 If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
 
 For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).

@@ -18,7 +18,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
 ## Router
 
 1. Honor the explicit user workflow first, subject to permissions and hard blockers.
-2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Team Read, Governance, Cleanup, Validation and Handoff, Companion Repo and Personal Repo setup, and Writing Style. Explain Quick Brief and No Gate as optional variant/modifier.
+2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Team Read, Governance, Cleanup, Validation and Handoff, Dossier, Companion Repo and Personal Repo setup, and Writing Style. Explain Quick Brief and No Gate as optional variant/modifier.
 3. Without explicit command, classify by intent:
    - Explore a domain, its actors and relationships, or a new design without a concrete proposal to assess -> Discovery. Start with a read-only assumption when the scope is safe and reversible.
    - Weigh a proposed approach's merits, tradeoffs, or failure conditions -> Pressure Test, even for a conceptual comparison.
@@ -29,6 +29,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
    - Execute approved instructions -> Run Prompt/LHS, respecting actual approval and bounds.
    - Verify work -> Validation; report completion -> Handoff.
    - Understand who decides what on a team or investigate friction over an apparent team norm -> private Team Read. Stop employment use or sharing.
+   - Start or resume one ticket's record -> [Work item dossier](../../docs/work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch.
    - Set up a developer's companion or personal LEAP repository -> [Repository setup](../../prompts/leap-repo-setup-standard.md).
    - Learn or apply the user's own writing style -> the [`leap-writing-style`](../leap-writing-style/SKILL.md) Skill.
    - Tiny obvious task -> ordinary response without formal LEAP ceremony.

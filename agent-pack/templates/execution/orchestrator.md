@@ -11,7 +11,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 1. Read the repository's `AGENTS.md`: the base branch, the Orchestration settings, and the stop conditions. Read `.leap/local.md` if present, applying only the overrides the pattern allows.
 2. Confirm the runtime can start role agents and how deep they can nest. If it can't, run the work items sequentially and say so.
 3. Propose a ranked intake list (by `intake-ranking`) and get the user's approval. Fill slots only from the approved list, within `max-active-work-items` and `max-waiting-on-user`; propose an updated list when new work appears. The pattern caps work items, not agents: agent caps apply only if the repository sets them, and you report when the runtime's own ceiling is hit.
-4. Before starting an item, look for its existing durable state: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, its tracker status and comments, an existing worktree or clone. If any exists, resume that work item after the stale-handoff check; never start a second one.
+4. Open each approved item's [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md) from its template, named `<ISSUE-KEY>-<slug>` like the branch, unless one exists. Before starting an item, look for its existing durable state, including its dossier: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, its tracker status and comments, an existing worktree or clone. If any exists, resume that work item after the stale-handoff check; never start a second one.
 
 ## Routing
 
