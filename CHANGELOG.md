@@ -2,6 +2,15 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.11.1 - 2026-12-15
+
+### CP-12 acceptance corrections
+
+- Clarify open-ended questions, recipient-specific source access, and when to close a question after evidence settles it.
+- Keep the approved owner route available when a case does not trigger work-item parking. Preserve checked referrals and their latest authorized status during pilot review.
+- Record the independent Q05, Q08, and Q10 scores and the native comparison evidence. The Q10 human reader exercise remains pending.
+- Point the bundled reviewer to the shared question handoff and test that both native archives include the offline question format.
+
 ## 0.11.0 - 2026-12-15
 
 ### CP-12 question review pilot

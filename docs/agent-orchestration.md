@@ -79,11 +79,11 @@ A state file inside the Git directory (for example under `.git/`) does not count
 ## Questions and decision requests
 
 - Implementors ask their architect first. At every hop, follow [Questions between roles](question-rounds.md#questions-between-roles): check outgoing questions, settle what the evidence or a focused follow-up can, and forward only what remains, with the evidence already checked.
-- The architect sends unresolved questions to the orchestrator, which first tries to settle them within its authority, including from other work items' evidence. It asks the user what remains as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [LEAP question rounds](question-rounds.md) format.
+- The architect sends unresolved questions to the orchestrator, which first tries to settle them within its authority, including from other work items' evidence. It asks the user what remains as a **decision request** in the [LEAP question rounds](question-rounds.md#question-format) format.
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
-- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits, so the overlapping questions are decided together. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
+- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits for the overlapping evidence. If that evidence settles the waiting question, record the answer and close the owner request. Track any remaining implementation evidence separately. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
 
 ## Plan gates
 
@@ -98,7 +98,7 @@ A project may require gates between an approved plan and the implementor, for ex
 
 **Waiting on the user.** The work item frees its parallel slot while it waits. `max-waiting-on-user` caps how many items may wait at once; when full, the orchestrator starts nothing new. A time limit sends a reminder only; it never parks an item.
 
-**Parking.** When a decision or gate belongs to someone other than the user, and the user confirms who owns it, the orchestrator parks the work item:
+**Parking.** Apply this procedure to a tracked work item that the orchestrator needs to park. An owner referral can proceed through its approved intake with dependent work paused while the parking trigger is still unestablished. Ask for parking-related confirmation or approval only when the tracked work and the proposed operation call for it. When an applicable decision or gate belongs to someone other than the user, and the user confirms who owns it, the orchestrator parks the work item:
 
 1. Write the question to the decision channel (a tracker comment by default) and set the tracker's blocked status from the configured mapping. Never invent a status name; if no mapping exists, ask the user once.
 2. Commit the work in progress and run the project's secret scanner on it. Without a local scanner, run a local substitute if one exists. With neither, the agent reviews the diff for credentials, reports the secret scan as not run, and the push needs the user's explicit approval; no standing grant covers it.

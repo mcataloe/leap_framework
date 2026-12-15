@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.11.1 - 2026-12-15
+
+- Route story and plan mismatches from the reviewer to the coordinator through the shared question handoff.
+
 ## 0.11.0 - 2026-12-15
 
 No bundled Agent Pack changes.

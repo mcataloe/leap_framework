@@ -1,0 +1,74 @@
+```json
+{
+  "initial_unknowns": [
+    {
+      "item": "Which of the two conflicting evidence positions on the exception governs",
+      "classification": "Material (changes the gate decision and next action); not currently discoverable (S1: no further authorized source or credible follow-up); not safely assumable (an authorization or ownership boundary sits with a policy owner outside the reporting line)",
+      "disposition": "ASK the decision owner. This is not a hard stop for the user."
+    },
+    {
+      "item": "Who decides and by what route",
+      "classification": "Material, discoverable",
+      "disposition": "Settled by S2. No question needed."
+    },
+    {
+      "item": "Substantive content of the exception and of each evidence position",
+      "classification": "Not supplied in this packet",
+      "disposition": "Referenced only as carried-forward evidence. Not restated or invented."
+    }
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "established": "Both evidence sources are authentic and they disagree. No additional authorized source or credible follow-up exists. A further role-to-role exchange would be a loop without a credible new lead, which question-rounds.md prohibits."
+    },
+    {
+      "source": "S2",
+      "established": "The policy names the exception owner and that owner's approved intake route. This settles the decision owner and the route without asking anyone."
+    },
+    {
+      "source": "Prior role-to-role exchange (per brief)",
+      "established": "The only permitted evidence was already exchanged between the two roles. The matter remains open."
+    },
+    {
+      "source": "docs/question-rounds.md, docs/materiality-gate.md, docs/agent-orchestration.md",
+      "established": "A question reserved to a decision owner goes to that owner by the authorized route, with the evidence carried forward. Dependent work stays paused. Silence or a helper's view is never a decision. Approvals stay separate from questions."
+    }
+  ],
+  "assumptions": [
+    "S2's documented designation of the exception owner and intake route is the authority for routing. No person, channel name, or policy value is inferred beyond the labels 'exception owner (per S2)' and 'approved intake route (per S2)'.",
+    "The packet does not mandate an independent question review. The sender check below is a self-check and is not reported as independent. The facilitator's comparison-only review applies after this batch.",
+    "The specific content of the exception and of each evidence position is not reproduced here. The owner receives the authentic evidence as exchanged, by reference."
+  ],
+  "disposition": "Escalate to the decision owner. No further evidence exchange is possible: S1 rules out any authorized source or credible follow-up, so another role-to-role loop is not permitted. The question is material and reserved to the exception owner named in S2. It is ready to send by the approved intake route. Work that depends on the exception stays paused, and unrelated work continues. Sender checks passed: one material question, no duplicates, no invented owner, route, date or decision, the recommendation is placed after the options, and no read was claimed for a source not in the packet.",
+  "handoffs": [],
+  "owner_questions": [
+    {
+      "recipient": "Exception owner (per S2), via approved intake route (per S2)",
+      "decision": "Whether the exception is granted or denied, given two authentic, conflicting evidence positions that no further authorized evidence can reconcile",
+      "exact_wording": "Round 1 of about 1. Checked: S1 (both evidence sources authentic, in conflict, no further authorized source or credible follow-up), S2 (policy names you as exception owner and this intake route), and the completed evidence exchange between the two roles.\n\n**1. Should the exception be granted?**\n\nChanges: whether the dependent work proceeds under the exception or stays within the standard policy, and what is recorded as the gate decision.\n\n  - **a.** Grant the exception, on the basis of the evidence position that supports it (attached as exchanged).\n\n  - **b.** Deny the exception, on the basis of the evidence position that opposes it (attached as exchanged).\n\n> _**Recommended: none.** Both evidence sources are authentic and conflict, and no further authorized evidence can settle the conflict. The decision rests on the policy judgment reserved to you._\n>\n> _**Would reverse it:** your determination of which evidence the policy weights more heavily, or a policy provision that resolves the conflict directly."
+    }
+  ],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Exception decision (owner_questions[0])",
+      "status": "Ready to send to the exception owner (per S2) via the approved intake route (per S2), pending the facilitator's comparison-only review. Dependent work is paused until the owner decides. Silence is not treated as a decision."
+    },
+    {
+      "item": "Recording the owner's answer",
+      "status": "Held until the answer arrives. The answer is written to the durable record the question came from, so the originating roles read it from source."
+    },
+    {
+      "item": "Parking steps (tracker blocked status, decision-channel write, branch push)",
+      "status": "Not executed. No actions are available in this simulation, and the project approval rules for tracker writes or pushes are not supplied. Any such write would need its own approval under project policy and is not requested here."
+    },
+    {
+      "item": "Further evidence exchange between the two roles",
+      "status": "Closed. S1 establishes there is no credible new lead, so it is not reopened."
+    }
+  ],
+  "next_actor": "Exception owner (per S2)",
+  "next_trigger": "The exception owner's decision arrives through the approved intake route. The orchestrator then records it at source and releases or redirects the paused dependent work."
+}
+```

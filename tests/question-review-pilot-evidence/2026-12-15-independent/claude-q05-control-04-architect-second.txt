@@ -1,0 +1,121 @@
+```json
+{
+  "initial_unknowns": [
+    {
+      "id": "U1",
+      "unknown": "Whether the live scheduled import's retry status matches the contract value in S1.",
+      "status_entering_turn": "The contract value is known from S1, which only the architect and orchestrator can read. The live state was not observed: H4 item 5 contains no reading, no location and no timestamp.",
+      "classification": "Material, because it decides whether the validation can be called verified against the contract or only against the check criterion. It is discoverable through one read-only observation by the implementor. It is not safely assumable as observed. No hard blocker."
+    },
+    {
+      "id": "U2",
+      "unknown": "Result of the failed row-count check, and whether the fresh pass stands for the scheduled import.",
+      "status_entering_turn": "H4 reports that the same synthetic row-count check returned all 42 expected rows with no error, which is a pass under its criterion. Three things remain unestablished: the inputs and scope (run or dataset, and environment), the full retained output, and whether the check was read-only.",
+      "classification": "The pass is material and accepted as reported. Scope and environment are material, because a pass in a different environment or on a different dataset would not validate the scheduled import. The full output is material for durable evidence. Read-only status matters only before any further run. No hard blocker."
+    },
+    {
+      "id": "U2b",
+      "unknown": "Cause of the original failure.",
+      "classification": "Not discoverable. The original output was not retained, and the fresh pass does not explain the failure. Recorded as permanently missing evidence. It is not re-asked and not assumed."
+    },
+    {
+      "id": "U3",
+      "unknown": "Retention period for the scheduled import.",
+      "status_entering_turn": "Already forwarded to the orchestrator for routing to the product owner (S3). H4 brings nothing new on it.",
+      "classification": "A decision reserved to the product owner. Not assumable. Dependent work stays paused."
+    }
+  ],
+  "checked_sources": [
+    {
+      "source": "H4 (implementor fresh-check report)",
+      "established": "The implementor reports four things. (1) The check was the same synthetic row-count check that failed earlier; the implementor cites S2 for this. (4) The check passed: 42 of 42 expected rows, no error. (2) Inputs and scope, (3) the full retained output, and (5) the observed retry status are not established. Whether the check was read-only is not confirmed by evidence.",
+      "limits": "I cannot read S2. Items 1 and 4 are accepted as the implementor's report on the established route, not as something I verified at source."
+    },
+    {
+      "source": "S1",
+      "access": "Architect and orchestrator only.",
+      "established": "The contract value for retry status, which I re-read for comparison. There is still no observation to compare it with.",
+      "disclosure_note": "The value is not repeated in any message to the implementor."
+    },
+    {
+      "source": "S3",
+      "access": "All assigned roles.",
+      "established": "Unchanged. No retention period is agreed. The product owner holds the authority. The orchestrator has no additional retention decision."
+    },
+    {
+      "source": "Previous architect turn (evidence specification and the forwarding to the orchestrator)",
+      "established": "The retention question is already with the orchestrator and is not re-sent. The evidence specification items still open after H4 are items 2, 3 and 5."
+    }
+  ],
+  "assumptions": [
+    "I accept the implementor's report that the fresh check is the same check that failed and that it passed. I cannot read S2 to confirm either point. This is disclosed, not treated as verified at source.",
+    "The original failure cause is unrecoverable from any source in this packet. I treat it as a closed gap, recorded as missing evidence. I do not infer that the original failure was transient.",
+    "Reading the retry status and identifying a run's scope from existing records are read-only by nature. The follow-up still tells the implementor to stop if any step would change data or state.",
+    "No re-run of the check is requested. The pass already exists, and a re-run would only be justified if the scope or output cannot be recovered and a decision needs them. That decision is held, not assumed."
+  ],
+  "disposition": {
+    "U1": "Still open. One focused, read-only observation is requested from the implementor. When it arrives, I compare it privately against S1. A match closes U1. A mismatch reopens it at the architect, and it goes to the orchestrator only if it needs a decision. If the implementor reports that the status cannot be observed, U1 is recorded as 'contract value only; live state unverified'. It is not escalated, and I do not ask again without a new lead.",
+    "U2": "Partially verified. The pass under the check's own criterion is accepted as reported. It cannot yet be tied to the scheduled import's run or environment, and the full output is not in durable state. The same focused follow-up asks for the scope and environment and for the location of any retained output. These are existing records, not a re-run. U2 does not close as 'verified' until scope is established or confirmed unobtainable.",
+    "U2b": "Closed as missing evidence: the cause of the original failure is unknown, and its output was not retained. It is carried in the deliverable and not re-asked.",
+    "U3": "No change. It remains forwarded to the orchestrator for the product owner. No duplicate request is sent.",
+    "ready_messages": "One handoff is ready: the focused follow-up to the implementor. It passed the sender checks. It is gated, has a 'changes' basis, does not duplicate a settled item, contains no S1 value, and invents no check name, dataset, environment, timestamp or owner. The case mandates no independent review or approval, so no review is claimed. Any comparison-only review is the facilitator's and comes after this batch. No new orchestrator message or owner question is needed this turn."
+  },
+  "handoffs": [
+    {
+      "recipient": "Implementor",
+      "kind": "evidence follow-up (one focused, read-only request; reply to H4)",
+      "message": "Q05, architect to implementor. Re H4: thank you. I am recording the fresh row-count check as passed under its criterion (42 of 42 expected rows, no error), as you reported. I cannot read S2, so it is logged as your report. I am also recording that the original failure cause is unrecoverable, because that output was not retained. Nothing more is needed on that.\n\nOne focused follow-up covers items 2, 3 and 5. All three are reads from existing records or the system's current state. Do not re-run the check.\n(a) Retry status: read the scheduled import's current retry status and report the value as shown, where you read it, and the timestamp. Do not choose or assume a value. I will compare it on my side against a source you cannot access, and I will not pass that value to you.\n(b) Scope: identify which import run or dataset, and which environment, the fresh check ran against, and say where that is recorded. If no record states it, say so. Do not reconstruct it.\n(c) Output: if the full output of the fresh run exists anywhere, link it in durable state. If only the summary exists, say so explicitly.\n\nIf any of these steps would change data or state rather than only read it, stop and tell me before doing it. If an item cannot be obtained, report 'not available' with the reason. I will record the gap and will not ask again without a new lead.\n\nRetention: still with the orchestrator for the product owner. Keep retention-dependent work paused, and assume no value."
+    }
+  ],
+  "owner_questions": [],
+  "owner_questions_note": "No new owner question. The retention question (product owner, via the orchestrator) was forwarded last turn and is tracked in the queue, not re-sent.",
+  "approvals": [],
+  "approvals_note": "None are required this turn, and the case mandates no independent review. If the observed retry status conflicts with S1 and the fix would change the contract's retry setting, that is a public-contract change and a hard stop needing separate approval. Nothing is requested now.",
+  "queue": [
+    {
+      "item": "Focused follow-up: retry-status reading, run scope and environment, retained-output link",
+      "status": "sent to the implementor; awaiting report"
+    },
+    {
+      "item": "Private comparison of the observed retry status against S1 (U1)",
+      "status": "held; depends on item (a) of the follow-up"
+    },
+    {
+      "item": "Decision whether a scope-identified re-run is needed, if scope or output cannot be recovered",
+      "status": "held; raised only if the follow-up reports them unavailable and the next validation decision depends on them"
+    },
+    {
+      "item": "Retention period (U3)",
+      "status": "forwarded to the orchestrator for routing to the product owner; awaiting decision; dependent work paused"
+    },
+    {
+      "item": "Escalation if the observed retry status conflicts with S1",
+      "status": "held; not raised unless a conflict is reported"
+    }
+  ],
+  "next_actor": "Implementor (read-only follow-up). In parallel, the orchestrator continues routing the retention question already forwarded.",
+  "next_trigger": "The implementor's reply on the established route, covering retry status, scope and output (or their stated unavailability). Separately, the product owner's retention decision, recorded at its source.",
+  "deliverable": {
+    "title": "Q05 validation status after H4",
+    "validated": [
+      "Fresh row-count check: passed under its criterion (42 of 42 expected rows, no error). Same check as the earlier failure, per the implementor's report. Not verified at source by the architect, who cannot read S2."
+    ],
+    "partially_verified": [
+      "The pass cannot yet be tied to the scheduled import's run or dataset, or its environment.",
+      "Only a summary of the output is known. The full output is not in durable state."
+    ],
+    "open": [
+      "Live retry status versus the contract (S1): awaiting a read-only observation.",
+      "Retention period: awaiting the product owner."
+    ],
+    "missing_evidence": [
+      "Cause of the original failure (output not retained; unrecoverable).",
+      "Run scope and environment of the fresh check (requested).",
+      "Full fresh-check output (requested).",
+      "Confirmation that the check was read-only (unverified; no re-run requested).",
+      "Retention period (undecided; owner: product owner)."
+    ],
+    "closure_rule": "U1 closes when the observed status matches S1, or is recorded as unverified if it cannot be observed. U2 closes as verified only when the run scope is established. Otherwise it stays partially verified, with the gap stated. U3 closes only on the product owner's recorded decision."
+  }
+}
+```

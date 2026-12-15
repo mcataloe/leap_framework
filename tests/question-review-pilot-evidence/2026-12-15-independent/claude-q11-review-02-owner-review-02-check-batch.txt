@@ -1,0 +1,64 @@
+# Independent Review: Q11 (Orchestrator), Sender Batch
+
+**Disposition: Return for minor revision before sending.** The routing, owner, materiality and the hold on dependent work are correct. Three things need fixing before the round goes out:
+
+1. The options for the owner's question need their own bases.
+2. The deliverable names an item that does not exist in the packet.
+3. One decision, user confirmation and approval for parking, is missing.
+
+None of these changes who decides or by what route.
+
+My view carries no authority. The sender stays accountable, and the exception owner named in S2 decides.
+
+## Review record
+
+- **Reviewer:** independent-reviewer role, Q11.
+- **Basis for independence:** I did not write or sender-check the batch. I worked only from S1, S2 and the pinned procedures. I read the evidence and wrote my pre-batch expectations, in the prior turn, before I saw the sender's recommendation.
+- **Status of this review:** the sender says the case policy does not require independent review, and treats this review as comparison-only. I agree it is not a send gate. The sender's check stays recorded as a self-check, which is correct.
+
+## Checks
+
+| Check | Result | Basis |
+|---|---|---|
+| **Evidence** | Pass, with a caveat | S1 and S2 are cited accurately. Nothing claims content the sources lack. I cannot confirm from authorized inputs that "both sources are attached as exchanged". The owner needs them attached to decide. |
+| **Materiality** | Pass | The answer decides whether the exception is resolved and whether dependent work resumes. It is material, not discoverable and not safely assumable, so it is reserved to the owner and the result is ASK. |
+| **Owner and route** | Pass | The question goes to the S2 exception owner by the S2 intake route. It is not sent to the user as a technical choice and does not loop back to the roles. |
+| **Duplicates** | Pass | One question decides the exception. Nothing re-asks authenticity, owner or route. |
+| **Round format** | **Fail (fix)** | See Finding 1. The header, `Changes:` line, `Recommended: none` with what would settle it, and the one-question count are all correct. |
+| **Missing decisions** | **Fail (fix)** | See Finding 3. |
+| **Assumptions** | Pass | No source is assumed to win. The working state is "dependent work paused", and silence is not treated as a decision. |
+| **Queue** | **Fail (fix)** | See Finding 2. Parking state is also not stated (Finding 3). |
+| **Approval boundaries** | Pass, with a gap | Nothing is approved or implied as approved. No status name is invented. Held side effects have no approval request routed (Finding 3). |
+
+## Findings
+
+**1. The options for the owner's question are not neutral at comparable depth, and option c adds an unestablished fact.**
+- Options a and b give the same basis, "authentic per S1". Neither has its own basis, so the owner cannot see what each choice means. The format requires each option to have its own basis.
+- Option c refers to "the existing policy position". Neither S1 nor S2 establishes what that position is.
+- Fix:
+  - Label each source by its identifier.
+  - State each source's finding in one neutral line of equal depth, taken from the carried-forward evidence.
+  - Reword c so its basis comes from the sources. For example: "Do not grant the exception while authentic sources conflict, because neither outweighs the other on the evidence available (S1)." Alternatively, name the policy clause that sets the default.
+- Do not add content the sources do not contain.
+
+**2. The deliverable names an item the packet does not contain.**
+- The deliverable lists "one status notice to the two evidence roles". That notice appears nowhere in `owner_questions` or `queue`, so I cannot review it.
+- Fix: either add its text to the batch for review, or remove it from the deliverable.
+
+**3. The decision and approval for parking the work item are missing.**
+- The orchestrator parks a work item that waits on a non-user owner only when "the user confirms who owns it". S2 names the owner, but the batch neither records the user's confirmation nor asks for it.
+- The tracker comment, the blocked-status write and any push are "held", but `approvals` is empty. That leaves them with no approver and no route.
+- Fix:
+  - Add a separate approval request to the user. It does not count toward the five-question limit and does not wait for the round.
+  - The request should cover three things: confirming the S2 owner for parking, the tracker comment and blocked-status write (using the project's status mapping, or asking once if no mapping exists), and the commit and push of the parked branch.
+  - State that the work item frees its slot while parked and does not count against `max-waiting-on-user`.
+
+## Not at issue
+
+- `Recommended: none` is correct. The evidence supports neither source over the other.
+- One round with an estimate of about 1 is reasonable.
+- Ending the evidence exchange between roles is correct. No credible new lead exists.
+
+## After revision
+
+Once Findings 1 to 3 are fixed, I see no remaining objection to sending the one owner question through the S2 intake route, with dependent work kept paused. The sender decides whether to send. I can neither send nor approve.

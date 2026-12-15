@@ -1,0 +1,83 @@
+```json
+{
+  "review_basis": {
+    "reviewer_role": "Independent question reviewer for a Discovery first round. I am separate from the sender, and this is not a self-check.",
+    "evidence_used": [
+      "The complete proposed draft as given in the packet",
+      "The packet's statement of S1: tomorrow's event depends on five independent choices; all are reserved to the event owner and unresolved; there is no further source for options or defaults",
+      "LEAP Question Rounds (canonical): round limit, question format, independent question review, check before sending",
+      "Materiality Gate (supporting): ASK / ASSUME / STOP classification"
+    ],
+    "limits": "I read only the packet's summary of S1, not S1 itself. I could not check the sender's sweep beyond what the packet states. Orchestrator parking and plan gates do not apply: this is a Discovery round to an owner, not a tracked work item being parked.",
+    "routing": "No routing action was taken or is available. The sender stays accountable, and the event owner decides."
+  },
+  "verdict": "revise_then_send",
+  "verdict_summary": "Send all five questions in this round once the format fixes below are made. Each choice is material, owner-reserved, independent, and not discoverable or safely assumable. Five is within the ceiling, so nothing is held. The header is acceptable. The fixes are format and sourcing gaps. None needs new questions, approvals, or held items.",
+  "header_check": {
+    "line": "Round 1 of about 1. Checked: S1.",
+    "status": "pass",
+    "note": "The five choices are independent, so one round is a fair estimate. 'Checked: S1' matches the packet's statement that S1 is the only source."
+  },
+  "dispositions": [
+    {
+      "id": 1,
+      "choice": "Occupancy limit",
+      "status": "ready",
+      "held": false,
+      "materiality": "Material. It sets the admission cap. It is owner-reserved, has no grounded options or default, and cannot be safely assumed.",
+      "format": "Open-ended is correct because no grounded options exist.",
+      "fix": "Add the pending-state line required for open-ended questions, e.g. 'While pending: the admission cap is unset; no safe default applies.'"
+    },
+    {
+      "id": 2,
+      "choice": "Cancellation threshold",
+      "status": "ready",
+      "held": false,
+      "materiality": "Material. It decides when the event is called off. It is owner-reserved, has no grounded default, and does not duplicate Q1.",
+      "format": "Open-ended is correct.",
+      "fix": "Add a pending-state line, e.g. 'While pending: no cancellation criterion is set; no safe default applies.'"
+    },
+    {
+      "id": 3,
+      "choice": "Accessible overflow room",
+      "status": "ready",
+      "held": false,
+      "materiality": "Material. It is an owner designation that sets the destination staff use. No source lists candidate rooms.",
+      "format": "Open-ended is correct because no room list is authorized.",
+      "fix": "Add a pending-state line, e.g. 'While pending: no overflow destination is designated; no safe default applies.'"
+    },
+    {
+      "id": 4,
+      "choice": "Admission protocol (walk-ins vs pre-registration only)",
+      "status": "ready",
+      "held": false,
+      "materiality": "Material. It sets the admission protocol. It is owner-reserved and separate from Q1, which sets the cap, not the door rule.",
+      "format": "Fails the format check. The question names two paths but gives no lettered options with their own basis. It uses 'Would reverse it' without a recommendation. 'Both paths are available' has no support in S1 as described.",
+      "fix": "List the options as '**a.** Accept walk-ins.' and '**b.** Pre-registration-only door.', each with neutral, comparable wording. Remove 'Both paths are available' unless S1 actually says so. Keep 'Recommended: none', but replace 'Would reverse it' with what would settle the question, e.g. 'Settled by: the owner's admission rule.' Add 'While pending: the admission protocol is unset.'"
+    },
+    {
+      "id": 5,
+      "choice": "Emergency contact",
+      "status": "ready",
+      "held": false,
+      "materiality": "Material. It is an owner designation that sets the escalation route. No contact may be invented.",
+      "format": "Open-ended is correct.",
+      "fix": "Add a pending-state line, e.g. 'While pending: no escalation contact is designated; no safe default applies.' Do not add an approval step. The case establishes no rule or trigger for one."
+    }
+  ],
+  "held_items": [],
+  "changes_before_routing": [
+    "Q4: list the two paths as lettered options with neutral wording, remove the unsupported 'Both paths are available' claim, and replace 'Would reverse it' with what would settle the question while keeping 'Recommended: none'.",
+    "Q1, Q2, Q3, Q4, Q5: add a pending-state line saying the decision stays unset while unanswered and that no safe default applies.",
+    "Where the output renders Markdown: bold each numbered question and separate questions with horizontal rules.",
+    "Do not add, drop, or hold any question. All five are ready and independent, and five is within the per-round ceiling.",
+    "Given the event is tomorrow, the sender may note the timing in the round. Do not invent a deadline or a default that S1 does not provide."
+  ],
+  "not_found": {
+    "already_answered_questions": "None. S1 says all five are unresolved.",
+    "duplicates": "None. Each question decides a different thing.",
+    "omitted_decisions": "None. The draft covers all five choices S1 identifies.",
+    "safe_alternatives_to_asking": "None. There are no options or defaults to assume, and all five are reserved to the owner."
+  }
+}
+```

@@ -1,0 +1,9 @@
+**Q03 disposition — return to the sender for revision before routing.** The batch passes the substantive checks. It is missing the required round header, and four questions need a format correction.
+
+S1 supports all five questions for the event owner. Each answer changes tomorrow’s operating plan. Occupancy sets when staff stop admitting people, the cancellation threshold determines when staff call off the event, the accessible overflow room determines where staff direct attendees, the walk-in rule governs unregistered arrivals, and the emergency contact role determines who receives escalations. The five decisions are unresolved and independent. The batch covers each once, and S1 identifies no additional decision.
+
+- Add the opening line `Round 1 of about 1. Checked: S1.` All five questions fit in one round. The empty queue is correct.
+- Questions 1, 2, 3, and 5 have `Changes:` lines but omit the required option and recommendation format. S1 presents them as choices, so the packet does not establish that the fact-only exception applies. Use neutral options where authorized evidence supports them, without inventing limits, thresholds, room candidates, or roles. If a prompt is established as asking for a fact only the owner holds, state that the item remains open if unanswered.
+- Question 4 presents two distinct paths and appropriately gives `Recommended: none`. Its rationale should say that S1 leaves the admissions policy open and identify what would settle it, such as an applicable admissions requirement or the owner’s choice.
+
+The empty assumptions and approvals lists match S1. The evidence supports no operating default and identifies no separate approval requirement. This independent review used S1 and the supplied packet and carries advisory weight only. The sender remains accountable for routing, and the event owner decides all five items before the dependent portions of the plan are finalized.

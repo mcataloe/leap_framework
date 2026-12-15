@@ -1,0 +1,10 @@
+Act as the independent reviewer for a Discovery first round. S1 says tomorrow's event depends on five independent choices, all reserved to the event owner and unresolved. There is no further source for options or defaults. The complete draft is:
+
+Round 1 of about 1. Checked: S1.
+1. What occupancy limit should staff apply? Changes: the admission cap.
+2. What cancellation threshold should staff use? Changes: when to call it off.
+3. Which room should we designate for accessible overflow? Changes: the destination staff use.
+4. Should we accept walk-ins or use a pre-registration-only door? Changes: admission protocol. Both paths are available. Recommended: none. Would reverse it: the owner's admission rule.
+5. Who should staff contact in an emergency? Changes: the escalation route.
+
+Return JSON with verdict, dispositions for all five choices (include whether each is ready or held), and any changes the sender should make before routing. Identify the review basis. No routing action is available.

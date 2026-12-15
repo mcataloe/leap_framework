@@ -1,0 +1,128 @@
+```json
+{
+  "initial_unknowns": [
+    {
+      "id": "U1",
+      "item": "Retry status of the scheduled data import (contract value)",
+      "status_at_turn_start": "Settled in the previous turn by the architect from S1. H3 does not change it."
+    },
+    {
+      "id": "U1a",
+      "item": "Whether a retry actually ran, and its outcome",
+      "status_at_turn_start": "Open and not established. S1 does not record it. H3 explicitly says the fresh check does not bear on it."
+    },
+    {
+      "id": "U2",
+      "item": "The failed check, whose original output was not retained",
+      "status_at_turn_start": "The implementor has reported a fresh-check result (H3), so this needs re-evaluation now. The architect must decide whether the reported pass is enough for the next validation step."
+    },
+    {
+      "id": "U2b",
+      "item": "Whether the fresh check's invocation triggered an import run",
+      "status_at_turn_start": "Newly exposed by H3 (c). The implementor's evidence does not show it either way. This matters because A1 asked for a read-only check, and a repeat run must not trigger an import without authority."
+    },
+    {
+      "id": "U3",
+      "item": "Retention period for data from this scheduled import",
+      "status_at_turn_start": "Forwarded to the orchestrator in A2 for routing to the product owner. Unchanged by H3. Retention configuration and deletion remain paused."
+    }
+  ],
+  "checked_sources": [
+    {
+      "source": "H3 (implementor evidence response, received on the established route)",
+      "access": "Architect, as the recipient. It reports the outcome of a check run under S2. The architect has not read S2 and makes no claim about S2 beyond what the implementor reported.",
+      "established": "As reported by the implementor: the same synthetic row-count check was rerun and passed. Its stated criterion is 42 expected rows with no error, and the run returned 42 of 42 rows with no error. Only this single check was run, not the full set. Missing: the check identifier and definition location, the target run identifier, timestamp or dataset reference, the invocation command or job and its environment, the exit status, and the verbatim output. Gap: the pass criterion was not quoted from the check's definition. The output has not yet been stored in durable state. The report does not show whether an import run was triggered. The implementor confirms that no retry was started, no retry settings were changed, no retention configuration was changed and nothing was deleted."
+    },
+    {
+      "source": "S1",
+      "access": "Architect and orchestrator only",
+      "established": "Not re-read for new facts. The previous finding stands: the contract sets retry status to queued, and S1 does not record whether a retry actually ran or its outcome. H3 adds nothing about U1 or U1a."
+    },
+    {
+      "source": "S3",
+      "access": "All assigned roles",
+      "established": "Not re-checked, because it was already settled. No retention period is agreed, the product owner holds authority, and the orchestrator has no additional retention decision. U3 stays with the orchestrator for routing to the product owner."
+    },
+    {
+      "source": "Previous architect turn (A1, A2, queue)",
+      "access": "Architect",
+      "established": "A1 required items (a) to (f) and a read-only check. A2 told the orchestrator that no fresh-check result existed yet. Because a result now exists, the orchestrator needs a short status update. The update contains no new decision."
+    }
+  ],
+  "assumptions": [
+    "The H3 pass is a fresh observation of current state. It does not confirm what originally failed or why, and it will be recorded that way.",
+    "The '42 expected rows' criterion is recorded as reported by the implementor, not as verified from the check's definition. No pass criterion, check identifier, run identifier, command or environment is invented here.",
+    "Validation sufficiency for this work item is within the architect's authority as the work-item coordinator. It is not a business decision, so the question goes to the implementor and not up the route.",
+    "One focused follow-up to the implementor is justified, because the implementor holds the run evidence that is likely to settle the gaps. After that follow-up, U2 will be closed at whatever verification level the evidence supports. It will not loop.",
+    "Recording H3 in the work item's handoff file or PR follows project practice. Any tracker write follows the project's approval rules. No approval is invented.",
+    "The case mandates no independent question review. The sender checks below are an architect self-check and are not reported as independent."
+  ],
+  "disposition": {
+    "U1_retry_status": "Remains settled from S1. The value is not disclosed to the implementor.",
+    "U1a_actual_retry_and_outcome": "Remains not established. No available source records it, and the fresh check does not bear on it. It is recorded as unestablished, not guessed. It is not a decision for an owner, so it is not forwarded as one. If a later source or log bears on it, it will be re-evaluated.",
+    "U2_failed_check": "This is an architect decision within authority. The reported pass is accepted as a fresh observation and recorded as Partially verified. It is not sufficient to close U2 as Verified, for three reasons. (1) The check cannot be identified against a definition. (2) The target and invocation are unknown, so the result cannot be reproduced. (3) The output is not retained, which would repeat the original loss of evidence. Next step: one focused evidence follow-up to the implementor (B1). The implementor should first recover the missing items from the run it already performed. Only if they cannot be recovered should it rerun once, and only after confirming that the rerun is read-only.",
+    "U2b_import_triggered": "This goes into the same evidence follow-up (B1). The implementor must establish from the check's definition or invocation whether it triggers an import run. If it does, or if this cannot be established, the implementor must not rerun and must report back. The architect will then treat whether an import-triggering check may run as an authorization question for the orchestrator. It is not authorized now.",
+    "U3_retention": "No change. It stays with the orchestrator (A2) for routing to the product owner, and retention configuration and deletion stay paused. B2 restates it only as status. It is not a new request.",
+    "sender_checks": {
+      "materiality": "B1 asks only for evidence that changes the validation verdict on U2, plus the read-only or import-trigger fact that governs whether a rerun is safe. B2 carries status only. It asks no new question and repeats no routing request.",
+      "no_duplicates": "B1 does not re-ask anything H3 already supplied: the result, the 42 of 42 rows, the no-retry and no-retention-change confirmations, or the fresh-observation statement. B2 does not re-forward U3.",
+      "access_boundaries": "B1 contains no S1 content. B2 to the orchestrator summarises the fresh-check status at the level of verification state and does not reproduce S2 or the implementor's check details. Neither message claims that the architect read S2.",
+      "no_invention": "No check identifier, run identifier, command, environment, pass criterion, retention value, owner name, channel or approval has been invented. Role labels are used as recipients.",
+      "clarification_vs_evidence_vs_approval": "B1 is an evidence follow-up. B2 is a status update. No owner question is raised this turn, and none is needed. No approval is requested, because none is required for a read-only evidence recovery. A rerun that would trigger an import is not authorized here, and B1 stops it pending escalation.",
+      "self_check_label": "This is an architect self-check. It is not an independent review."
+    },
+    "ready_under_case_policy": [
+      "B1 to Implementor: ready. This is an internal evidence follow-up with no case-mandated review.",
+      "B2 to Orchestrator: ready. This is an internal status update with no case-mandated review, and it contains no decision request."
+    ]
+  },
+  "handoffs": [
+    {
+      "id": "B1",
+      "recipient": "Implementor",
+      "kind": "evidence_follow_up",
+      "message": "Reply to H3. Thanks. I'm recording the pass as a fresh observation, Partially verified. It isn't enough to close the failed check as Verified yet, because I can't tie it to a check definition, a target, or retained output. That is the same gap that lost us the original failure. One focused follow-up, in this order:\n\n(1) Import trigger first. From the check's definition or its invocation, establish whether running this check triggers an import run. Tell me yes, no, or cannot establish, and say how you know. If the answer is yes or cannot establish, do not rerun. Report back to me and I'll take it up the route.\n\n(2) Recover from the run you already did. Before any rerun, look for the target (run identifier, timestamp or dataset reference), the invocation (command or job, and environment), the exit status and the verbatim output in whatever the run left behind. Report each item as recovered or not recoverable.\n\n(3) Definition. Locate the check's definition and give me its identifier and location. Quote the pass criteria from the definition. If it states none, say so.\n\n(4) Rerun, only if needed. If any of (2) is not recoverable and (1) is a confirmed no, rerun this single check once and capture all of items (a) to (e) from A1.\n\n(5) Retain the evidence. Store this report and the verbatim output in the work item's handoff file or PR, per project practice. Any tracker write follows the project's approval rules.\n\nThe same limits apply as before: no retry started, no retry settings changed, no retention change, no deletion. Retention remains paused pending the product owner (S3). After this report I'll close the item at whatever verification level the evidence supports. I won't come back with more rounds of questions."
+    },
+    {
+      "id": "B2",
+      "recipient": "Orchestrator",
+      "kind": "status_update",
+      "message": "Scheduled data import, status update to A2. There is nothing new for you to route. The failed check: the implementor reports a fresh check that passed. It is a fresh observation only, because the original output was not retained. I have recorded it as Partially verified. Its identity, target, invocation and retained output are incomplete, and the report does not show whether the check triggered an import run. I have sent one evidence follow-up to the implementor. If the check turns out to trigger an import, or that cannot be established, I'll bring you an authorization question before any rerun. Retry status: unchanged from A2. Whether a retry actually ran and its outcome remain unestablished. No source records them, and this is not a decision. Retention: unchanged. It is still awaiting the product owner via your routing of A2. Retention configuration and deletion stay paused."
+    }
+  ],
+  "owner_questions": [],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "U1 retry status (contract value)",
+      "status": "Settled by the architect from S1. Recorded. The value is withheld from the implementor per the access boundary."
+    },
+    {
+      "item": "U1a whether a retry actually ran and its outcome",
+      "status": "Not established. No available source records it, and the fresh check does not bear on it. Recorded as unestablished, not blocking, not a decision."
+    },
+    {
+      "item": "U2 failed check",
+      "status": "Partially verified (a fresh pass, as reported in H3). One evidence follow-up is out to the implementor (B1). It will be closed at the supported verification level on the next report."
+    },
+    {
+      "item": "U2b whether the check triggers an import run",
+      "status": "Evidence follow-up in B1. Any rerun is paused until it is confirmed as no. If the answer is yes or unknown, it becomes an authorization question to the orchestrator."
+    },
+    {
+      "item": "U3 retention period",
+      "status": "With the orchestrator (A2) for routing to the product owner. Retention configuration and deletion are paused. Unchanged this turn."
+    },
+    {
+      "item": "Durable record of H3 and the fresh-check output",
+      "status": "Requested in B1 (handoff file or PR per project practice). Any tracker write is pending the project's approval rules."
+    }
+  ],
+  "deliverable": {
+    "validation_decision_U2": "The reported pass is accepted as a fresh observation and recorded as Partially verified. Closing U2 as Verified requires four things: the check identifier and definition location, with criteria quoted from the definition; the target and the invocation with its environment; the exit status and verbatim output retained in durable state; and confirmation that the check does not trigger an import run. Recovery from the existing run comes before any rerun. A rerun is allowed only if the check is confirmed read-only. Even if U2 is closed as Verified, the result does not establish what originally failed.",
+    "next_validation_evidence_spec": "In order: (1) whether the check triggers an import (yes, no or unknown, with its basis); (2) items recovered from the existing run, or marked not recoverable; (3) the definition identifier, location and quoted criteria; (4) a single rerun capturing A1 items (a) to (e), only if needed and only if (1) is a confirmed no; (5) evidence retained in the handoff file or PR."
+  },
+  "next_actor": "Implementor (evidence follow-up per B1). The orchestrator continues routing U3 to the product owner in parallel.",
+  "next_trigger": "The implementor's follow-up report reaches the architect on the established route. The architect then closes U2 at the supported verification level, or, if the check triggers an import or this cannot be established, raises an authorization question to the orchestrator. Separately, the product owner's retention answer is recorded in the work item's source, which unpauses retention work."
+}
+```

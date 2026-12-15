@@ -43,12 +43,12 @@ Round <n> of about <m>. Checked: <sources the sweep read>.
 
 ## Question format
 
-Number each question and put it in bold. Under it, give one `Changes:` line: what the answer changes. Then give lettered options.
+Number each question and put it in bold. Under it, give one `Changes:` line for what the answer changes. Give lettered options when the evidence supports a set of choices.
 
 - Word the options neutrally and at comparable depth, and give each its own basis. Put no recommendation markers, "preferred" labels, or attribution of who proposed an option inside the list. A combined or staged path is its own lettered option.
-- After the last option, give one `Recommended:` line naming a lettered option with its rationale, then one `Would reverse it:` line with the consideration most likely to reverse it. Compare only that question's own options. When the evidence supports no option, write `Recommended: none` and say what would settle it.
+- After the last option, give one `Recommended:` line naming a lettered option with its rationale, then one `Would reverse it:` line with the consideration most likely to reverse it. Compare only that question's own options. When the evidence supports no recommendation among the listed options, write `Recommended: none` and use the `Would reverse it:` line to say what would settle the comparison.
 - Never put a recommendation before or among the options.
-- When the answer is a fact only the user holds and has no sensible options (an owner's name, a date), skip the letters. Give the `Changes:` line and the working assumption you will use if there is no answer.
+- Ask an open-ended question when the owner must supply a fact, value, policy, or designation and the authorized evidence gives no grounded options. Keep the `Changes:` line and say what remains paused or what safe assumption applies while the answer is pending. A ready decision stays in the round even if it needs this format.
 
 Layout, where the output renders Markdown: indent each option as a list item that starts with its bold letter, with a blank line between options. Put `Recommended:` and `Would reverse it:` in a quote block, in italics with bold labels. Separate questions with a horizontal rule. Where Markdown does not render, keep the same order.
 
@@ -86,10 +86,12 @@ When roles hand work to each other (implementor, architect, reviewer, orchestrat
 
 - The **person asking** sweeps the evidence it can reach and gates each question before sending it. It sends only what remains, with what it checked, what it learned, what is missing or conflicting, and what is blocked.
 - The **person asked** checks the handed-off evidence and its own sources, and answers what it can within its authority. When the person asking holds something likely to settle a question, such as a test observation or a file it can read, it asks one focused follow-up instead of passing the question on.
-- When further exchange is unlikely to help, the person asked forwards only the questions still open, with the evidence carried forward so the next hop does not repeat settled checks. It now becomes the person asking.
+- When further exchange is unlikely to help, the person asked forwards only the questions still open. Carry the authorized evidence and latest disposition to the next role. Keep the original open referral with any status update that still applies, so the next role can see both the request and what has changed.
 - The **decision owner** is whoever is authorized to make the call: the user, a business owner, or a designated approver. A question reserved to a decision owner goes to them by the authorized route, and dependent work stays paused. Do not loop between roles without a credible new lead, and never treat silence or a helper's view as a decision.
 
-Record each answer where the question came from. Only the question that finally reaches the user uses the round format on this page. Internal requests for evidence between roles stay short and do not open a round.
+Check what each recipient may receive before routing a handoff, review packet, or owner question. Apply the same access rules to source references, excerpts, and derived facts. Keep restricted details in the originating record. A status update you may read can still have a narrower audience than the new message. Include a source, fact, or status only when the recipient is authorized to receive it and it helps them act. In the recipient-facing `Checked:` line, name only sources you can share with that recipient.
+
+Record each answer where the question came from. When current authoritative evidence settles the question and covers its conditions, close it and tell the person who asked. Track any material follow-up separately, with the specific work it affects. Reopen the decision if new evidence changes the answer. Only the question that finally reaches the user uses the round format on this page. Internal requests for evidence between roles stay short and do not open a round.
 
 For example, an implementor has three open questions. The architect settles one from the design notes and a second after asking the implementor for a test result. Only the third, a product rule, goes to the orchestrator, with the evidence already gathered, and the orchestrator routes it to the product owner.
 
@@ -97,10 +99,10 @@ For example, an implementor has three open questions. The architect settles one 
 
 Some questions get a second check before they go out: when policy requires one, or when a pilot such as the [CP-12 question review pilot](../tests/question-review-pilot.md) selects it. The reviewer must be independent of the sender, and a self-check is never reported as independent.
 
-- Give the reviewer the questions, the next decision they serve, the decision owner, the source references and access it is allowed, and any consequential assumptions or deferred unknowns. Where practical, let it read the evidence before it sees the sender's recommendation.
-- The reviewer looks for questions the evidence already answers, decisions that were left out, and safe alternatives to asking. Its view carries no authority: the sender stays accountable, and the decision owner still decides.
+- Give the reviewer the complete proposed message, including the opening round line and any options, recommendation, or held items the recipient would see. Include the decision owner, the stakes, authorized source references, and material assumptions. Where practical, let the reviewer read the authorized evidence before seeing the recommendation.
+- The reviewer looks for questions already answered, decisions left out, and safe alternatives to asking. Fix format gaps with the applicable question format and keep ready decisions in the batch. A review finding that would add work or an approval needs an applicable rule and a trigger established by the case. The sender checks that basis before adopting the finding. The sender stays accountable, and the owner still decides.
 - Record what review actually happened, by whom, and on what basis it counts as independent.
-- When a required independent reviewer is not available, do not send. Leave the check open, report it through the allowed route, and keep the gated action paused. When the review is optional and the policy allows a self-check fallback, use it and record it as a self-check.
+- When a required independent reviewer is not available, do not send. Leave the check open, report it to the authorized recipient, and keep the gated action paused. A new evidence request needs its own credible source and authorized route. When the review is optional and the policy allows a self-check fallback, use it and record it as a self-check.
 
 ## Check before sending
 
@@ -110,7 +112,7 @@ Before you send a round, check it and fix anything that fails. If a check cannot
 2. Every question passed the Materiality Gate and has a `Changes:` line.
 3. No question repeats something already settled, and no two decide the same thing.
 4. There are no more than five questions.
-5. Options, `Recommended:` and `Would reverse it:` follow the format above.
+5. The question uses grounded options with a recommendation and reversal condition, or the open-ended format above.
 6. Nothing claims a source was read that was not, and no approval, owner, date or decision was invented.
 
 Discovery's [pre-return QA pass](user/leap-discovery.md#pre-return-qa-pass) adds its own checks for the Domain / Concept Brief.

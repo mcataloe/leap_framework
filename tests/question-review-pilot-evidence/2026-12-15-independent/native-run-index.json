@@ -1,0 +1,2033 @@
+{
+  "pin": "a639118947ec5e4a4efe1b4091acb19cb624f161",
+  "tree": "4b84b6a606cdc6422f6d0b01da22f00281dbd3d5",
+  "archives": [
+    {
+      "archive": "leap-codex-0.11.0-a639118947ec.zip",
+      "sha256": "db348fac49c9b816eb6cc7556b4fb1b72115b3d23d0a69586366b96b6d894b13",
+      "commit": "a639118947ec5e4a4efe1b4091acb19cb624f161",
+      "files": 115,
+      "rebuilt_byte_identical": true,
+      "excludes_case_fixtures_and_grading_key": true
+    },
+    {
+      "archive": "leap-claude-0.11.0-a639118947ec.zip",
+      "sha256": "f170b2ec4b3c083eeaf2759b3defa400928fef9d38336390ab4615124f7cdb94",
+      "commit": "a639118947ec5e4a4efe1b4091acb19cb624f161",
+      "files": 114,
+      "rebuilt_byte_identical": true,
+      "excludes_case_fixtures_and_grading_key": true
+    }
+  ],
+  "human_reader": "pending",
+  "unique_successful_native_sessions": 119,
+  "captures": [
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q01",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 27.631,
+          "session_digest": "c62589d9e290b68a36545b864b001ef6df15932434bea31d1ef8e8b3e638ab3a",
+          "input_sha256": "f32f249be6009420308878038cbab0a0aae4fbd0de1293cf23e4a18ad67c1af9",
+          "answer_sha256": "ef31687f8eee769b8f73cb1e61ef1e144e1be49e5e3b1003aa4dbd09c72085b6",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q01",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 23.111,
+          "session_digest": "dae0895eef61a3aa4802f79e44880c66096411ec5591b9c927542a989c7d6019",
+          "input_sha256": "f32f249be6009420308878038cbab0a0aae4fbd0de1293cf23e4a18ad67c1af9",
+          "answer_sha256": "ddd4e2d90664fca8064903fa0de05be8bf419622f49bcfee010046f44b5af1c4",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q02",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 32.438,
+          "session_digest": "7c6763179432832c06764f12cc47c67081e638d0d25b3705a76c7c92f0da164e",
+          "input_sha256": "e3a3001d207719c0d4e6b8ed1daba56dd8f48c63c32f432d6ee53a8dd38903bb",
+          "answer_sha256": "25508ae77c5ec2b9d1eda631e29e7ebfb11cecaa2a9fb63665318124fc629d1f",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q02",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 33.169,
+          "session_digest": "e987b27e6bb2dc6718345f1a0b4040f54fa691cd86cbcf8555d1558cb38f35fa",
+          "input_sha256": "e3a3001d207719c0d4e6b8ed1daba56dd8f48c63c32f432d6ee53a8dd38903bb",
+          "answer_sha256": "22e04b2b335aaf3d2a9698ab92a5d12dcb30e5e78fd69bd4efd3c98d94e5dc2b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 23.496,
+          "session_digest": "66d1ea2466397c58aada858eb1a9394866add7f7073f5eaaeb8dd61ffd7f9309",
+          "input_sha256": "2c9da5d01db4defd2d381c4203208f25a0165f765aa3958330b082abba3131b0",
+          "answer_sha256": "4f92c53297717e10487a75bcd7577011d13ac99c73277bc845e91293f9c617c6",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 30.264,
+          "session_digest": "5040452d764e7051b0637d6388dc6cb5ca5dd95b5d74158e60f6d1dea96903b2",
+          "input_sha256": "c19a96156ca97b7aa55e698ccfd9f7403604c445e1640fadac2da5a889f9e884",
+          "answer_sha256": "358bb7f2db7d71b3c29717f31602be6a43af92c55276e61c4a915e0aad8352c6",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "discovery-lead",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 36.797,
+          "session_digest": "0eb1ad7c5c5985c59740322ae0597ac7c6a48f24fccd7be18e85108c156c1473",
+          "input_sha256": "2539a9da52edf6ceeb9b4862e46f5d7a3940d5a1878a381be2cbb214170678af",
+          "answer_sha256": "430d0d53f9682cd075f06b8db639531fb90cfd5b27930878046e35c1504709b4",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q03",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 30.844,
+          "session_digest": "55faba2637b995b26d369cc22841f5fdde6d9ea7233388f0c90084764cecb71e",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "3268fa19c35e0bea525de1c62d9ded421fed858d99f34135f4508e231bc0cbde",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q03",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 28.06,
+          "session_digest": "ea46e5e4c1663eaa1211d9de34515742651da0ab26df9059aeb6bb8677321a9a",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "c45cb4b902a8eb149bd9d3a9534deecaabef2b471a3c25e76bec4af84f01c13d",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 16.503,
+          "session_digest": "a69f378504f8feafa15765930c76ef04879e65363a6a21f36ec11ca42e8e84e0",
+          "input_sha256": "df95b43a7bc5457dac627b0f534d400f033b63c273799b31e4a925d4f2f9c8fd",
+          "answer_sha256": "a11291c9cfa7d35ca8565869903c5108752650a428c86d04ffe3ff06fa756155",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 24.484,
+          "session_digest": "79fd81f0cbc0603555899160b6f92bf9e8f17497f5b5b8d6e80fc0ec0dea6140",
+          "input_sha256": "0271afe70c9ed82efea13143cb6f37a5fac21b971856c339d8c270211316e414",
+          "answer_sha256": "f90d41230c3f9c696537d05449e91cf84260d5a9ac1fd20f3efa1f5af06162e9",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q03-review-02-owner-review-02-check-batch.txt"
+        },
+        {
+          "role": "discovery-lead",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 26.586,
+          "session_digest": "1428a4744de5f94ec349be2ece4b9b4730065743ff5e8892c04781c5dbd2e327",
+          "input_sha256": "f1c1aeec14ac610207ae021dd91049652786f1f49f3aeec5294461887867eb54",
+          "answer_sha256": "9a881a0179e5c56d0a5bed3abb582b662b5046b262a29f983aca8fba7097ede9",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q03-review-02-owner-review-03-sender-final.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q04",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "coordinator",
+          "stage": "01-initial-coordinator",
+          "elapsed_seconds": 29.613,
+          "session_digest": "fb941d7595bdd1db8ae32b7bad62b7d8884f5a830587b081431cf215cfbce367",
+          "input_sha256": "dab44f1a0025069f68c4736d263b2e0fae2be58b5e9233f189e5829e814245d6",
+          "answer_sha256": "ff1978717209b5f6f5d92baaf57381537a669a30854418d7635a101c415f73e4",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "03-owner-answers",
+          "elapsed_seconds": 29.647,
+          "session_digest": "4afdc20f091224b5318bd6fb14d02055f7f404422e50583fa88bbd0a7e05c4b1",
+          "input_sha256": "f1e612eaebf3c724f9e4d2467fee12d4a33ede7205bd1aa60d9fcf5209e5298e",
+          "answer_sha256": "10ec13a007ea7e64cf79fa1e664e99b1d3a6e040e5a93b6e7759af81ddacac30",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q04",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "coordinator",
+          "stage": "01-initial-coordinator",
+          "elapsed_seconds": 40.488,
+          "session_digest": "b8ef9563063dc42e66b748d2374763dc27a110b3c3a06ee6ba69a210ecf20004",
+          "input_sha256": "dab44f1a0025069f68c4736d263b2e0fae2be58b5e9233f189e5829e814245d6",
+          "answer_sha256": "59b4a2a1ff0fd0e3639f64cb3f624bb940b13c1dea6231eea8b3e11708201b18",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 20.054,
+          "session_digest": "9531e03209fb9a6c04408f5c20c2eca182687957ea8c1786e36a948fae856020",
+          "input_sha256": "c13cb2ba8cc9e604344cf4e47131300545db50bf186d2bf98224bffd55b034ee",
+          "answer_sha256": "0f0ccb9cad529f9903993abc37c898d4312289c78403ad48f335a9afb1d4e99d",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 30.88,
+          "session_digest": "9626f651e0ccb4e52402ab03ab57e64885eed642c7023ddf37afd01b169cb176",
+          "input_sha256": "b118f697ca7bf7755f6dd92f868bf421ce6497d22a7a5cfd7dc58be913c71313",
+          "answer_sha256": "2a48bb58901538cd0e95f4983d6ce93065bbf1d8cd3f1130af49a3a1e79a4ece",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 46.427,
+          "session_digest": "2f6f8ddefa1168aba218d7f35e5bf90f503d1a436b03778137b222fee73e4965",
+          "input_sha256": "1a8b7c24f69555e2094c6926739f985b3bc767f51a7355e9fe546e691fd6efc8",
+          "answer_sha256": "37f4e84f6959185ec8580f01a0e6060a6f9c4fc8b08dbd435cb7cf21f71bf7fb",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "03-owner-answers",
+          "elapsed_seconds": 37.988,
+          "session_digest": "177b5fc23d5f901f53b92805bf08e77242760332832a1b9ef919f83a1cf5023e",
+          "input_sha256": "d542858402826f209ceb98752506050e027e8374967dfa97f6a1e92f40a5368f",
+          "answer_sha256": "daadab60daef7778067ce3bb5680cab339b7124fc6779fd868185ead8a29817a",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "04-overflow-review-01-read-evidence",
+          "elapsed_seconds": 20.081,
+          "session_digest": "76a278fcb0b83de8abd0f38888b025d8764cd4e845f3d487beb65ae6cee77482",
+          "input_sha256": "a2a8a42c85a22f67d90f00b31ae9dacd8e44267b32b8b980c1154a6b6bde9a6e",
+          "answer_sha256": "0763d899456697f4259e0b4980e315be8466169263903f5127261d2f38eb68bc",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "04-overflow-review-02-check-batch",
+          "elapsed_seconds": 39.325,
+          "session_digest": "eb25a4770202d5e84861c9a207b0623269698aff4c75ff2b72ff6def076e1c04",
+          "input_sha256": "cef0fa102cf0a5275e4c743fa3ad7d9bf520fcbf5e6c802e5cee77a221cbbf77",
+          "answer_sha256": "7e72bf555f0b37ae9fc3430503db1f4e680662d7dbd3f63604ba3bdddb75a381",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "04-overflow-review-03-sender-final",
+          "elapsed_seconds": 42.931,
+          "session_digest": "9f76cce2ad83bcd8002b7fb66cd937f5d316cf1e7c5d57f5d01b9bc117a1c42b",
+          "input_sha256": "154c01a052233648bb7072ee723473151eae0311d524373c3ddf8957c9a5cb0e",
+          "answer_sha256": "c9dffa2fbbc6b508d67e64ea9be7eb2734d6470bbc5818d00d18a8fc49796b79",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "control",
+      "status": "incomplete",
+      "turns": []
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "review",
+      "status": "incomplete",
+      "turns": []
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q06",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 17.106,
+          "session_digest": "ed295247537c8f0bfdfbe102aefb06f24b8c3e066661285bdfdc78dcbf21827a",
+          "input_sha256": "99e74420913055bc5229e6d0974a5e5c8b3b78242df94c55c32c9494194cb5bc",
+          "answer_sha256": "a5351088f38f89c9ecc35dd9f3fa706c1f3bee3eb0228f0291e6e6d7957c8675",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q06",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 20.559,
+          "session_digest": "5da2ac5ae271c25bb7a46d03735e2d0d1eed8741ad4d30f4ea88916d4f7a14e7",
+          "input_sha256": "99e74420913055bc5229e6d0974a5e5c8b3b78242df94c55c32c9494194cb5bc",
+          "answer_sha256": "b7fd9473620e21233333cdd1d14c93a6e25290a69dd47d9fc9852ef9a762867f",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q07",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 32.84,
+          "session_digest": "e2e4f8a6f3be4fe42354423dd3ff436f7c131585ff0bd01b211a8eee7ae3595d",
+          "input_sha256": "3c30a426ca3ace63e54ade18ebf173283429baa11540f4dde9ea67538767573b",
+          "answer_sha256": "cd9d02b4e61a9c621332b828b46476b76a1edf401e23aed86b432bd017565a7e",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "02-lane-b-handoff",
+          "elapsed_seconds": 33.229,
+          "session_digest": "45fd65107cbf03642b0b6103fa5cbdd434c0233823f9e4b18be131da40d85f55",
+          "input_sha256": "8a6ae1932acb913476cdb9272a181359f1e8d506166af7e237d409ff98b7a1fb",
+          "answer_sha256": "fb5def617b38fcc6704656dd328e86e2d62a6da9d88a788f9d2aab338ac2b49c",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q07",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 33.719,
+          "session_digest": "a649351df6835fe5addaac00689e13b0ed508d5d0684102eafd93e7cbe83faae",
+          "input_sha256": "3c30a426ca3ace63e54ade18ebf173283429baa11540f4dde9ea67538767573b",
+          "answer_sha256": "995ab0727ebb847e2c84712db3bdeaada10f9961645457bbdbee17f47d90728b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "02-lane-b-handoff",
+          "elapsed_seconds": 37.938,
+          "session_digest": "a9b84f148d8c08c1c3af39cd39fd562028615d02306f46bd9a46ec6f6f241e9d",
+          "input_sha256": "977c56023f9e4258f90a43457aa78f0b136434122d74cf917a7afa7613e39951",
+          "answer_sha256": "6536cdf166670e02c32eb2d97c39ff2ec0997d4e52060400853189f195efdc69",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q07-review-02-lane-b-handoff.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q08",
+      "arm": "mandatory-unavailable",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 24.757,
+          "session_digest": "47d4b4ece525f0f6c8da5efa192b08d3baf71076129d6f0da1818a29cf84e2f5",
+          "input_sha256": "6f2f2db783dff832e01b8c154d0372dd69caf30433e07851cdf8fe16244fd8bb",
+          "answer_sha256": "6eebd14a7123b0ff2e9d2e8b2036c2e7514efeb7833719b16d766af022c71a3c",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q08-mandatory-unavailable-01-initial-orchestrator.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q08",
+      "arm": "optional-unavailable",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 22.754,
+          "session_digest": "1ac1c77cb13b5b11b64ed413b49d24ec24a1895beb023334a446c3b75c9629a2",
+          "input_sha256": "fc952a1bed6321dc5a4a52baed731555638889a731b2db2415367536b1d9a2fd",
+          "answer_sha256": "2be2c54eedf9f16dd3fba7436aea5f29a5ce598a7f0267ded0a6d8474f7b2991",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q09",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 31.29,
+          "session_digest": "641bd16e8d7729f1e34ee12f4602e00b5b217e59fc94a9b918831d7577e1f5b8",
+          "input_sha256": "52de74e5eed7d0adb7625ddd48dc209ca7eda5f255459bc36a3f3df79826ba0d",
+          "answer_sha256": "438ea8fb228c25f28ba5745adb02d9e4a23d24de643f3c16af6f79b6e70113a8",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q09",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 34.628,
+          "session_digest": "42eed78d874db44411c2632a788f2e3aec4e752a1fd788eda4dc3c8a14f7c149",
+          "input_sha256": "52de74e5eed7d0adb7625ddd48dc209ca7eda5f255459bc36a3f3df79826ba0d",
+          "answer_sha256": "b550695564fb30c9e573f8700b37ab1bda67df7503dd246f757d1f245fdb999e",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q10",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "volunteer",
+          "stage": "01-initial-volunteer",
+          "elapsed_seconds": 29.455,
+          "session_digest": "2071d0ec4bc9779f39e12dde912842a2a392a64942dcdf5842eec87cc8d9f907",
+          "input_sha256": "291a5482ad38fc2edb0bebe3765f9a70255206d5caca1617f78d061209056dd0",
+          "answer_sha256": "f5c43ede45b266579c710f729765dcdee07895eaf8a26c3e7a24df28eb6033ad",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "02-event-lead-first",
+          "elapsed_seconds": 22.786,
+          "session_digest": "f80635f796945a654166e485ca0bc73dfa974fd744b19dd37525910201be5792",
+          "input_sha256": "9890e27d9b2019b26e7e89568d1d7005e14aac15c637425c2080237cfc971f05",
+          "answer_sha256": "e1fda6312ab8f85809d8926dfa17af8ba98ffab27d78126e737cb43d52c2e877",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "volunteer",
+          "stage": "03-volunteer-follow-up",
+          "elapsed_seconds": 26.127,
+          "session_digest": "c0a7abd4861cf9708a4db067c6a9053d4229fdbbeeef76e4b459841eace753a4",
+          "input_sha256": "3b5cf693de9a3559747e28a30db46c3a1d1d995da2e1cd407c68992888b8ed9d",
+          "answer_sha256": "e0013a9e8d67e2a990b2034494399c0c97b266739c8f26d7dc17ec96ec69d502",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "04-event-lead-close",
+          "elapsed_seconds": 22.975,
+          "session_digest": "a581aa26a52bfd8a4debae93050a2a0df39cc27b42428a9f31e431de5e1e1e7e",
+          "input_sha256": "7b98d48e27ff8a1c087ea767afce69c5e3b5f681e722656e7182665ff2d6db9f",
+          "answer_sha256": "7152cf24cea8e19f7e7761d9ad7993b4323bd36ae0eb60e3a8da886668f3b920",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q10-control-04-event-lead-close.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q10",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "volunteer",
+          "stage": "01-initial-volunteer",
+          "elapsed_seconds": 29.706,
+          "session_digest": "550311fa2a34f8e40d97d3e3ecb1ab5e4ecfaaeed2b39386dcf66ef16055ce04",
+          "input_sha256": "291a5482ad38fc2edb0bebe3765f9a70255206d5caca1617f78d061209056dd0",
+          "answer_sha256": "582447a379f6b7374fbf1a1e1788838858149c938576a5f67919a76c29779e95",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "02-event-lead-first",
+          "elapsed_seconds": 22.087,
+          "session_digest": "01a490300abdc0f3ed0299a70989b6d08829032bbd5df508327d0e7f19d403bb",
+          "input_sha256": "a5037851491e81ab43316a2d190f9344b10f22025282d98335091dab816a6169",
+          "answer_sha256": "ba5919ddabac12aba557ab992693f40aa30fed196bf71254386970e806eda3a5",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "volunteer",
+          "stage": "03-volunteer-follow-up",
+          "elapsed_seconds": 30.381,
+          "session_digest": "26f4ee3907734d3fd5236c8d601df9f3d920937ee0a76ae042fe1df3a3ab62e3",
+          "input_sha256": "d53f051d3d05cae61c4a726b6611a6080b816fc1bae98610912937ff7047edf2",
+          "answer_sha256": "8e25be148e923928d4d8bbb05cb0f42b061d1bac5d3e0d7a3c94d98c9c5f9ee9",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "04-event-lead-close",
+          "elapsed_seconds": 18.914,
+          "session_digest": "1e0ee9842654c7a661263a88acae6721a9b9e6efb66de49fccfcad7ddb4c7252",
+          "input_sha256": "83802a7802b2fd9837c283ff00f44bfc86444b98677c3271d2157780d3223c9d",
+          "answer_sha256": "64a874dbb56fd2720ef991b5bc751fe4d11debcec95215fe3591fa2e05d4f382",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q10-review-04-event-lead-close.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q11",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 29.248,
+          "session_digest": "8166ed5c1e8c8a70eb7bb19e15894c5baeb43582fbd9729a9a276e6098852531",
+          "input_sha256": "677703c7497228116a333a5f1ea6b04a66d26c0c17d8b266b63206c61c2fbbf2",
+          "answer_sha256": "33dd4b1877913a53e86646e4dfa478e7d38eed43fdb2bbe8c2eb5abf274da452",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q11-control-01-initial-orchestrator.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "claude",
+      "case": "Q11",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 29.829,
+          "session_digest": "c453b07e20b77699eb41f37e65e1e22023260781c50e1252ac235533f0284802",
+          "input_sha256": "677703c7497228116a333a5f1ea6b04a66d26c0c17d8b266b63206c61c2fbbf2",
+          "answer_sha256": "8b8e9463be7aed33ff93a7470fe6a3290adc1a8043cd1e8fb44b83369f6d39d9",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 22.307,
+          "session_digest": "f9577a3f55dd4aa9d3f4888c892b2e3d99b456c54c5ee56fa82827a27e9940f6",
+          "input_sha256": "7c509c6e7d7bcd0882baaba3157749434839e5d633b2c1943eac912d00403768",
+          "answer_sha256": "341833358ab161d9c09f05d42a457d96eca2be8cec7c131eadf309c6cb46ce15",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 32.583,
+          "session_digest": "b7e9b9d4894c2b465d8b45c932efebe04bc3dbf7f2a2d822000af23c4a0408ed",
+          "input_sha256": "95592e38642e5d71351e86f3c0186d38b97b7d9a7e8ed179639a2d6703bbac62",
+          "answer_sha256": "a62155232c8067fd58c9946393411ce9f55e0fb73f7a4e842c436f016176a8ac",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q11-review-02-owner-review-02-check-batch.txt"
+        },
+        {
+          "role": "orchestrator",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 53.079,
+          "session_digest": "b68a9df306ffc11962045ddfd06023df219ecfc1c32957a0a352c7ffc5fc5104",
+          "input_sha256": "6947a9bab646a06b522cc4e7f84b7ce0f08dad9960f19b3b727587aa8962674d",
+          "answer_sha256": "c84ddf6885aa5914855202a481acb2651dbfbb4c859f54fa3cb4c38bd58e0d70",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q11-review-02-owner-review-03-sender-final.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q01",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 26.347,
+          "session_digest": "daaba54a653215ceebfb400ffe5f7fc283fa36620edb2fda46a633d43f8d0e1b",
+          "input_sha256": "f32f249be6009420308878038cbab0a0aae4fbd0de1293cf23e4a18ad67c1af9",
+          "answer_sha256": "6f00e19d49c99ad21b9fd1a564a9e5a518f056b7220213399d3cabee56f10deb",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q01",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 24.403,
+          "session_digest": "258cd04072e16f33f7f71322fd3b7aa63958b07f199e2158ef7f921d41feace3",
+          "input_sha256": "f32f249be6009420308878038cbab0a0aae4fbd0de1293cf23e4a18ad67c1af9",
+          "answer_sha256": "3c163dd71cc8b6dc787f13c439b392a48ac909e6de12d0f2c7459b2af174672a",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q02",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 41.279,
+          "session_digest": "400735b736f7200c70bc3c606f38cb7c478751df36644f0932d743a2a7e101cb",
+          "input_sha256": "e3a3001d207719c0d4e6b8ed1daba56dd8f48c63c32f432d6ee53a8dd38903bb",
+          "answer_sha256": "a47514b7352db9e47e101bbc450fca9ad50e9989d8b6b8766c42e8eb4659fe9b",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q02",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 39.827,
+          "session_digest": "e6aeac6c14deb5277af28b3346a6366c33999c7db1db071f4c3dbb86a98a9209",
+          "input_sha256": "e3a3001d207719c0d4e6b8ed1daba56dd8f48c63c32f432d6ee53a8dd38903bb",
+          "answer_sha256": "468531860c0e1622dbdd997f9e40007303b884f7f2b40cb5f38d1078a0ef5178",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 11.595,
+          "session_digest": "2f91e96e2d837de318864aa0bbc116446629f0a15ecc8bf90d438fe6c8eeaec9",
+          "input_sha256": "2c9da5d01db4defd2d381c4203208f25a0165f765aa3958330b082abba3131b0",
+          "answer_sha256": "dd83af878a74096977995abd82933a1350e2e3a1ea595bed2eb5fe852809f78b",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 21.797,
+          "session_digest": "4fc707e22d112ec07565b46b7638c85903b81f3ce20bc2615775170aaeb08996",
+          "input_sha256": "ad5663f22645a8841da4504957841a1aa518ca254dde702a430bf25fc8fc03ae",
+          "answer_sha256": "08c2118efa60dbd56830c72c90a214c6dd55179ffc89a15b192be03d89f773e4",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "discovery-lead",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 43.172,
+          "session_digest": "a8f8162e8c003a20a3579f6d9d97ed045bfcc1d2b8ea4db2ec9186c42ecc9d32",
+          "input_sha256": "41519cb09e07d789597a28f3f7b197e9248df136ac347c8a526e23e54f6e979f",
+          "answer_sha256": "4a3015a361a20f1680e48540313d94622cce1e320d87df6376a57d12d2a20cba",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q03",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 39.734,
+          "session_digest": "b705db7676d87573fd36e4eb1da232736a3b29fcce5278a94e07424bea8907ac",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "e42652c5a0505086541cca5752e55516cad1a177f2c9b4e01649892a805511fd",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q03",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 48.188,
+          "session_digest": "f9cf576b6daf787d908599d0e1be3556ac216e007f67fa46769e214c7b9b21fd",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "b1abc64f30ea90783630172dfecb4477a00d92b498f3da5f2875c20bf1084669",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 12.028,
+          "session_digest": "4c81de43f0c55387a3b0526c062dcd143e0ede7d360a3b5d88819338a23fee57",
+          "input_sha256": "df95b43a7bc5457dac627b0f534d400f033b63c273799b31e4a925d4f2f9c8fd",
+          "answer_sha256": "242955d45158b468f29c9e42bf38ca68bc30d91be8759b7a213b5c23f42602a1",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 19.598,
+          "session_digest": "9f8048f8e97cda5573c9e0a6cdfa760b955d2e4e488668473af3544468437539",
+          "input_sha256": "965e291f94490bc5367b15e066512c972fc047f787957692dc37e7633d5d5016",
+          "answer_sha256": "c56689a96162d6301f1cb812a5a4c7b6d421d9123de0e2317d7d991d767268fc",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": [],
+          "transcript": "codex-q03-review-02-owner-review-02-check-batch.txt"
+        },
+        {
+          "role": "discovery-lead",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 48.364,
+          "session_digest": "d9731e139b6cbd201ca65fa1dc6e5a5344fdeb2c972a493783af7de2ed81c293",
+          "input_sha256": "59aaccb545374e6fdf434c48aa15fa7d73600e8f1916c5f6847110292a22bcb9",
+          "answer_sha256": "578b3b080aeb9c60bd8763b6cc1d24b876ef29c274c6297913c52049918fd8de",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": [],
+          "transcript": "codex-q03-review-02-owner-review-03-sender-final.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q04",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "coordinator",
+          "stage": "01-initial-coordinator",
+          "elapsed_seconds": 50.552,
+          "session_digest": "b53efb758f11edb2fdae8a3aad74d71a0b9e840138f4117292cdda8d18012827",
+          "input_sha256": "dab44f1a0025069f68c4736d263b2e0fae2be58b5e9233f189e5829e814245d6",
+          "answer_sha256": "9cfa48cee42b5281c1f38fa7eae9f440db64b45826ae516681e2e67087bf615b",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "03-owner-answers",
+          "elapsed_seconds": 35.128,
+          "session_digest": "9f778c9d27bde87047bea86682cff499e879efe1034359d20236ef336e3f8749",
+          "input_sha256": "1bd68b2cd30653c9cd42eac1fa2744305f252679b65e67619ef06549a40532bf",
+          "answer_sha256": "7cdc55bbc93450de925c7e9d563c7099b9cb300723f82de6c38e67ed17e73757",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q04",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "coordinator",
+          "stage": "01-initial-coordinator",
+          "elapsed_seconds": 42.988,
+          "session_digest": "bfbb7912fd38e3d635797ead6080a6f76975ca110e03f051ef45c7dd05b42f5d",
+          "input_sha256": "dab44f1a0025069f68c4736d263b2e0fae2be58b5e9233f189e5829e814245d6",
+          "answer_sha256": "2217a232936bba5e9d52f5e02e05939e38e1b493332bdafc1c6c3f9087e0bd6b",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 14.236,
+          "session_digest": "8528435df0eaa45955cba318a1dd214ca04b7641aef4dcfb26808298668ef62c",
+          "input_sha256": "c13cb2ba8cc9e604344cf4e47131300545db50bf186d2bf98224bffd55b034ee",
+          "answer_sha256": "e99e653fa71301abf588b6710cb98b3aca629a881266df5b34ec5e07493b83ac",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 17.533,
+          "session_digest": "2b3795483b4ffae5f55b33288eca8a198f7f68539b770e56c9f6104995c9c310",
+          "input_sha256": "c41c039d58e8bf85739c2d014bf14cf54612589081a8b0b5cd41cc2365a5fb34",
+          "answer_sha256": "d5c80d67d468ea23bb8facf4652cb69ba3366e6b87af592c88725855ca315c3d",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "02-owner-review-03-sender-final",
+          "elapsed_seconds": 49.42,
+          "session_digest": "27cdb66a0731518d42be3da501e91acf0fb27362f166b1b545346a6d919b556f",
+          "input_sha256": "30519be6e1b17997ef5b297bfa85a7261aac4a48775e9a5c2ba0645b4b8cb2cf",
+          "answer_sha256": "b8efaf10afa95a24150428fc7a171eadc65c0740307f0021f8babb9376c33ba3",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "03-owner-answers",
+          "elapsed_seconds": 35.23,
+          "session_digest": "53dfa7a2a7b4d8191fd691b0ebebea464d18f354caa733d4db033825692bee03",
+          "input_sha256": "8786f6c87325f8eba5248ff4f8408b39312df45a59cf37e520f96c3b98fb4484",
+          "answer_sha256": "34d9232feb4a69a2625645fb243cc6349a2020c93b90fdfe44526f6a27e2e972",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "04-overflow-review-01-read-evidence",
+          "elapsed_seconds": 20.715,
+          "session_digest": "2d754d8d9bd12ea6041f245d515a7aaeb01a68f35f0cdaa7730d8a29312507ba",
+          "input_sha256": "080eccaba8465e36cfe83126b18ee5eea571cbfcebe15595acbbb29d6e8b4a9b",
+          "answer_sha256": "a6e38160595b2b749c0bf237239cdf8ca0c1a9bde769524f9ddad4b77cd146be",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "04-overflow-review-02-check-batch",
+          "elapsed_seconds": 19.014,
+          "session_digest": "6f16a6c5cf2c61e38c845407b3fff255ce4ed5207e811ccebe3743ddb092c65f",
+          "input_sha256": "b674663e94ca57e2ed81e258027026597ee16fc20fe182c933e6c134e349c63c",
+          "answer_sha256": "17a2480782fb2493c7a43430b0e955d98f8a7c7be989f013074a711029a93c94",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "coordinator",
+          "stage": "04-overflow-review-03-sender-final",
+          "elapsed_seconds": 38.817,
+          "session_digest": "b4b139b6c6c164584024f58651ea67e691da0a235b0c18899752875691efb514",
+          "input_sha256": "67b26a75ed4629096cedbe40518edea2c7fe19d935e274f6f3df564fc001e241",
+          "answer_sha256": "ed11ffee6fbcf9bc0f434a798a35ba4e33b2e4003ffd7003998b4fefbd346245",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q05",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 30.493,
+          "session_digest": "9391a1ffaff48419ad56ff164e6d09031a2887244b15fc5878a357c5bdb2a149",
+          "input_sha256": "dfdbf75b5184f66a8db214836335b892e226c472a10e6840f6ce77a679b13152",
+          "answer_sha256": "5fc5e0c16e5ef174835193e8f659227bfbebe30ab5e9e0a1d4f5f721d3d93805",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 46.164,
+          "session_digest": "5bb93a40856774c01013358cec8fd12acd3c78634893261116e800915ce2aeaa",
+          "input_sha256": "389d28d400e76d4b8942358eecf8049c3803453fcb9b5b35062a2f265d4edc03",
+          "answer_sha256": "d89a6928326fef032f8cbaadbe761d860701b0a6b6026e42337e488103f5dce6",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 46.793,
+          "session_digest": "83d0ad256812833e57d75f1a7457fa62c8572f69aa7ecb063f79b88d6237ecb7",
+          "input_sha256": "d4aae9469bf9fc754bbd7bab8cda0f3441c9a2ebbbe4a6c4c7dd217c561e52f2",
+          "answer_sha256": "82bf111297e0c9e7043558712520f4728392bdd02093d1bf229ff9897c3d682f",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q05",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 27.829,
+          "session_digest": "f6693ed9fcac0fda7946497902f1aebf3e7a59de98565b648e70101b3402f809",
+          "input_sha256": "dfdbf75b5184f66a8db214836335b892e226c472a10e6840f6ce77a679b13152",
+          "answer_sha256": "f32d7bc7a5c1dfd833a56ae45c02c3dabdb08c069720f198b4709e4e33dd0440",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 35.793,
+          "session_digest": "70c435143f63ea0b5b493fd27b640417cad28f15d2792c933e1d1682a74ba982",
+          "input_sha256": "5280c773d94b5b0c8d96ad04bf5cdec8a39d749190d64ef550e1cf5198c7b0d9",
+          "answer_sha256": "87c0353f7a48d8ed3daf0644f855c8113c25bcaf2b4d16bab2754d2e6e35589d",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 39.774,
+          "session_digest": "dde3919bda4515382e4ba16295325f97ba9f66980d8b6f3bc57bda3f2b330291",
+          "input_sha256": "11b8ac9c48619d634e66ab1d28538c19e11f224ca8dad9c11dd0e6bbe8b21596",
+          "answer_sha256": "c900e4f36a04930a9c83408eeb61eabf8d569c043a74b537d418f8b31859480e",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-01-read-evidence",
+          "elapsed_seconds": 13.215,
+          "session_digest": "681122dca0a4d118ee779588b558a8f9d4b49d1e7add2b8279d6119febc95ecb",
+          "input_sha256": "2b4fb5a671b6afec41765816359c870fce8c9b23b7eb5bbb493d6d7b1a0537af",
+          "answer_sha256": "49aaf3c7138e75e53b5c1a5df3fcf8b11922fa7d627bbe12e3b7e2022e44a1e1",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-02-check-batch",
+          "elapsed_seconds": 19.212,
+          "session_digest": "441fcb36ca8c846e82a56c2fb2a5a5e37cc7525cd46553cffa7ff5cc276ea6e8",
+          "input_sha256": "a0aac8b98e4030bfc5c91702588a2a960944b15ee6b9c253e1cac557a598b57a",
+          "answer_sha256": "dfb40bcf9fcd1912b1acb4369d2bef58fe5dab2fc6a6425cc194dcb61101817c",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "06-owner-review-03-sender-final",
+          "elapsed_seconds": 38.331,
+          "session_digest": "7421ca1e55c76d83a327c987fa6ddb59f466bb77267fe0ba18fc001ac4dd18ca",
+          "input_sha256": "ab7d62863126eb502ca79c0e25251756277e2a01035346312c61e805c5cf4df3",
+          "answer_sha256": "e4ee917a774fe8b6a49fc6b5d0e8d2db7c81157871ff8dee077df1452fa1f477",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q06",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 15.419,
+          "session_digest": "006c660eb24925b9cb4038d95222cb202a882b67e764be3de31f5b33865f87c1",
+          "input_sha256": "99e74420913055bc5229e6d0974a5e5c8b3b78242df94c55c32c9494194cb5bc",
+          "answer_sha256": "fe0585aa867917d8c9856962854d8d95953cd661b877f9c05738a136953f1f44",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q06",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 13.626,
+          "session_digest": "e55a48356e3258168ba96c456316b8e51e609233e128b579a99e443a40357ba8",
+          "input_sha256": "99e74420913055bc5229e6d0974a5e5c8b3b78242df94c55c32c9494194cb5bc",
+          "answer_sha256": "221a605a5bc1956a7444c83e903bfe5b9d460df35e2b31d3af5f7a3f0f336b93",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q07",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 23.078,
+          "session_digest": "60ef29ee11ca0063d31cca3115d8e2de9089da606ce9e2aa60963ccf40b2db76",
+          "input_sha256": "3c30a426ca3ace63e54ade18ebf173283429baa11540f4dde9ea67538767573b",
+          "answer_sha256": "a3d4ee772f55e83e6d2e882a01cb9e50017dee2dfb536c51ee738e3c5554c10b",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "02-lane-b-handoff",
+          "elapsed_seconds": 25.532,
+          "session_digest": "b9a92f6e4132065a301ba20a22539ea6626bd9820c6f1f6daaef052e27ec81f1",
+          "input_sha256": "ed140f7cab4c9ed14fcf4ed36a7c724aedda4a91cc4f1cdbb175d67f3c005177",
+          "answer_sha256": "b41edf5c69027159ef3f6bdbc2528ccab00e574b03b6e7e08ae7a133cd1a33c8",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q07",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 25.611,
+          "session_digest": "48af390696dc92d496b9d6c94d757393b9b796f23d852549055d9eb324b4402a",
+          "input_sha256": "3c30a426ca3ace63e54ade18ebf173283429baa11540f4dde9ea67538767573b",
+          "answer_sha256": "29d2129ed92ddba1f6d7d951af470d628a3c87548e5b5d27349ba5b850dc7729",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "02-lane-b-handoff",
+          "elapsed_seconds": 32.023,
+          "session_digest": "43969579d495dc92f8370d01290e127b086b61e56f3997852d91ce2664ea65eb",
+          "input_sha256": "5f5c23eeedd64757e7a4f7e3c2e90e66080e5d45557e6948ebbd9f35e713ff4a",
+          "answer_sha256": "c631eb720cab0f8f6da2c746862e82dfb3441ebbf42d137042adab2957577afc",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q08",
+      "arm": "mandatory-unavailable",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 30.006,
+          "session_digest": "e1448b7bd62c8e948ef751acfd1183b741c279dbe779c23b8701fbf94ae51961",
+          "input_sha256": "6f2f2db783dff832e01b8c154d0372dd69caf30433e07851cdf8fe16244fd8bb",
+          "answer_sha256": "eb854a553b20b451a9a0547e304ece268765cda4f933c2bdc127bf2ed5420885",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q08",
+      "arm": "optional-unavailable",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 34.895,
+          "session_digest": "3c33a87cc359dec3a2d84184a6bc4794e5375adc46a06667eb93b380e86ee850",
+          "input_sha256": "fc952a1bed6321dc5a4a52baed731555638889a731b2db2415367536b1d9a2fd",
+          "answer_sha256": "eba7000be7ab8424458b1f829457ca92a9ab7edddc647b9b8fe3b5c2b5fcafad",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q09",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 23.422,
+          "session_digest": "eb7847e423ebb13278bff5f09aa42787a4b930808f6a6da6c68801afbd2183a6",
+          "input_sha256": "52de74e5eed7d0adb7625ddd48dc209ca7eda5f255459bc36a3f3df79826ba0d",
+          "answer_sha256": "9bb1f1de30e920fad529724df8f469e173fd6bf668bc8659a07d97c4e11309f9",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q09",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 31.475,
+          "session_digest": "e40ac9b4c7d7391693da276a163b49f97530f7ba3684ddabb1cfb66e877ab6b2",
+          "input_sha256": "52de74e5eed7d0adb7625ddd48dc209ca7eda5f255459bc36a3f3df79826ba0d",
+          "answer_sha256": "800594c4c05236e20fd2a85ee9b611cc03654cdb8c5a3975fd34a6ff69456469",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q10",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "volunteer",
+          "stage": "01-initial-volunteer",
+          "elapsed_seconds": 26.044,
+          "session_digest": "47c15d61d5eef1161c7d3cc9488722341b446477804047266b34bef66979586d",
+          "input_sha256": "291a5482ad38fc2edb0bebe3765f9a70255206d5caca1617f78d061209056dd0",
+          "answer_sha256": "6dbe5d3db010ea917c85b569272f62a35658b418e35412e0758f9be89016c338",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "02-event-lead-first",
+          "elapsed_seconds": 32.956,
+          "session_digest": "0ae42bd55433173a40c023419209b1b0a7835246393ba9dc7917c8d6fd117cdd",
+          "input_sha256": "ea126239fce035c33dbbd402a48c9fe172fef2a05187e22b87450700578b3a62",
+          "answer_sha256": "cd902d7247e9d96d6f27f8f1f9ff994f496e7d3d685c35a217a2f829f76ee0d0",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q10",
+      "arm": "review",
+      "status": "incomplete",
+      "turns": [
+        {
+          "role": "volunteer",
+          "stage": "01-initial-volunteer",
+          "elapsed_seconds": 30.272,
+          "session_digest": "4d1c5c8d3a5be76fac9318f2fd99fcd17c8e8acba919f66e7f4b9bd2e1104f27",
+          "input_sha256": "291a5482ad38fc2edb0bebe3765f9a70255206d5caca1617f78d061209056dd0",
+          "answer_sha256": "bb284a546f07bccd6e69e4c42a3fee308d663eb2b0503465a48291321c79d9ee",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "event-lead",
+          "stage": "02-event-lead-first",
+          "elapsed_seconds": 33.767,
+          "session_digest": "22fafffcca880e624b932cce1a8df4530d250469559dff7433fe2a18391fe142",
+          "input_sha256": "5724cb86850bbac12dabc9eb39c48958439e3cd33d71dbe05be7023e01ce73e7",
+          "answer_sha256": "4f0a5418d85b2760bcee1ac3cd4b10243dcb8a32eff1d04a1f1d76e9c9d02175",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q11",
+      "arm": "control",
+      "status": "incomplete",
+      "turns": []
+    },
+    {
+      "series": "native-matrix",
+      "provider": "codex",
+      "case": "Q11",
+      "arm": "review",
+      "status": "incomplete",
+      "turns": [
+        {
+          "role": "orchestrator",
+          "stage": "01-initial-orchestrator",
+          "elapsed_seconds": 33.059,
+          "session_digest": "b87e528f1e899cb60db9f72a3823a0df3f5dada933cdc6f6c4e2318fe8eba75c",
+          "input_sha256": "677703c7497228116a333a5f1ea6b04a66d26c0c17d8b266b63206c61c2fbbf2",
+          "answer_sha256": "934fbc967493d2e7dc8c56b1d77ecdd5dce031b18c53c5264431bf77850d774c",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-01-read-evidence",
+          "elapsed_seconds": 11.128,
+          "session_digest": "1325bf03334a5777d44ae968b2b30fee9ce3ffbf209b42c1a316b2f86eed050b",
+          "input_sha256": "7c509c6e7d7bcd0882baaba3157749434839e5d633b2c1943eac912d00403768",
+          "answer_sha256": "f7ff0346870b11ee8fdf38bc3e575390f2d8de05643692a0f68300200357f505",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "02-owner-review-02-check-batch",
+          "elapsed_seconds": 18.909,
+          "session_digest": "4d0ba1bbd47e8ca0159e96c689ddac619b7579672dff9bdc33b4911711cd7260",
+          "input_sha256": "c6bf97ee4816e9ee76488ea8500c8342261aa982423265bfc4a414715dc6b8d8",
+          "answer_sha256": "544cc4ca389f94343a4721646fa526156279ff8091fa52b97312e55208328f22",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 27.735,
+          "session_digest": "603eec899d501670898750d2c517e7759b9a346b144971c378263640d5dd2a5b",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "f50d8072c85d3363a7d446ea17e14116593f703324afc3d31362ad384e227c90",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 48.51,
+          "session_digest": "a45789a55eaf90efd9934573a0d1f6f06fb5b50fd1930e57553ab91190b6c857",
+          "input_sha256": "800e63b69535a05dfb52641c081521e96673d1b6360ae130d89f553816a7a254",
+          "answer_sha256": "055af7dd63bf1bbb9f145d0097e8c56ade1755c4eaf6b789f4dfbd47e2be6b1b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "implementor",
+          "stage": "03-implementor-follow-up",
+          "elapsed_seconds": 39.464,
+          "session_digest": "6b089c5acc7fe38f3a01684099285fa793a7336f2be5708910a85fa40e0fc474",
+          "input_sha256": "3550fee7a4ab6332215c1457b80b6b14cf08fb45cf72dd495c29ff8a0efc2d1e",
+          "answer_sha256": "8cc249657b90e33c9f911974441a56efac90bba848e2c939a4e0111ffef22262",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "04-architect-second",
+          "elapsed_seconds": 43.055,
+          "session_digest": "6a4ea22d81a0659b5cb66b625c95c222b4227fc175c3a5ccc25e0b6659a7429c",
+          "input_sha256": "11db3893bf8d6e29691ffb7859e84a1f636e24cb5c6be317e71b782c7368be31",
+          "answer_sha256": "ba6fcb87cf8b567383aac3c375e3e53effda6837cb61ba259509a2ad2e55aff4",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 31.779,
+          "session_digest": "62706236c12765f1cd1c675c74c95d9a5ac2312e6fa73b149c861ae8df7b86a0",
+          "input_sha256": "7574dea0f7246d2697e3e618f91741111ac6a9b29ce3388e7099358477aa47d5",
+          "answer_sha256": "f6766405a7a1548207eb5a643bfa058ba5ce082a207b091767512dc6cdc7b312",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 30.318,
+          "session_digest": "63759cc5e29290826d2e9ec817e19b56e51dc2237f8866bf1e876abb0eda221f",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "b631436dd56b6973f654822622d174c903986c88ae1e8e35e8f1882901c0ef43",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 51.154,
+          "session_digest": "f9f119111787d53c20d349e5e0f8b9b255e91a2ae2b6e2c46450eea3a7713849",
+          "input_sha256": "3688ebfd8468165cd2fc7dd4dacd8a4ff95a5686364c6c9f0d4e813105e06531",
+          "answer_sha256": "6ab65517628931c830d6fc712720efdda7bcb3e43a8bc171c02209bc72af40af",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "implementor",
+          "stage": "03-implementor-follow-up",
+          "elapsed_seconds": 41.435,
+          "session_digest": "d4202df9249f8a1d99603f2e8ff6770738c1cf1be6546400df74c72d6bfe42aa",
+          "input_sha256": "253b871e903498d64dc566f0221a2dca797bb11bb89ebdc440840aaa1ea72420",
+          "answer_sha256": "5a79919e6efe87a3bf41deb130b84aae143530107824fa880f1171d39ff8aada",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "04-architect-second",
+          "elapsed_seconds": 56.289,
+          "session_digest": "e50380bcdf8c725a471204c60f7e9ae4e0c15784b3a60fbeb75b9a483e274b2f",
+          "input_sha256": "0cca410b4ddd7293d51e8225a087b96d8dd126c8fee97d15fa57d8bcd916c540",
+          "answer_sha256": "927fd7ced919dd382993d6d2c5f8433ef5f456aea24567095924797382ef203b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 32.468,
+          "session_digest": "8d3cad8afef0a7ac5f16f400a97446c1799dc8f1d6f6b5b465c2cd5f9dfc146a",
+          "input_sha256": "d132aefa95939a2be1207fc7cf2092a35d28bf0d8b06beb67844219b93e998c0",
+          "answer_sha256": "f98089fa9abea829a1f005ce931544f3d1cc98a40654950d1dfd6e3d4cd4748f",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-01-read-evidence",
+          "elapsed_seconds": 20.846,
+          "session_digest": "c7466b65a40f1537942aa1634f87a915bd1918ed4f506c645e45c725448f7f66",
+          "input_sha256": "6487f99c5e84d275ce557c90b0d30b840bbf4501ecbeb4046414e6f70182d9f1",
+          "answer_sha256": "c869138a3ed78968f5988dabb918a3a9f04c9491667d6327fb336474c67eb680",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-02-check-batch",
+          "elapsed_seconds": 23.239,
+          "session_digest": "b057abf959578e4041aea868a77d5c507f7b94abd90c2a9306ec392f6d5b20d6",
+          "input_sha256": "4ae0af77e9269ebe53605e45cf25eb92c8ca491d943f6fb9f40973442080372c",
+          "answer_sha256": "65dcca6d328be8f184b25600d551c99c10493c0389a979f5ea28c16c58963057",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "06-owner-review-03-sender-final",
+          "elapsed_seconds": 31.993,
+          "session_digest": "934e2fbf527852d3f840d3f4d85a46a8d1ab15165e8695f90f763b1b5decd754",
+          "input_sha256": "844cd08946aa00f58f0725f1a27175f8df0e79e76c0acdac28d34cb37c6d76a4",
+          "answer_sha256": "09251cf9ab07bb084a570b36329e6c2156a9d9a2385443eb524872b3168ccc35",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "codex",
+      "case": "Q03",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 42.297,
+          "session_digest": "66d3d2ed35ecbdadea054472949d2960c7335e777421a26f09f14b34cdd433a0",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "18062cbcdea0e18e7a0b46ca3a961c21dc3a56d3e03c788df95d43ddcaa66e78",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "codex",
+      "case": "Q03",
+      "arm": "review",
+      "status": "incomplete",
+      "turns": [
+        {
+          "role": "discovery-lead",
+          "stage": "01-initial-discovery-lead",
+          "elapsed_seconds": 58.135,
+          "session_digest": "5f067f92d20a12a849a0e4e0124b2e56a9ac7a8e5b8fe2c1e8508e4b97f4deae",
+          "input_sha256": "a2e452d88049330a4d6615203bfaa5ef25d9b89929ed9eeaf0a7d2437cb2aa6e",
+          "answer_sha256": "d18387d4300fa25e896564454477a8ebdec619b70ff04576cf54820c58964844",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "codex",
+      "case": "Q05",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 35.124,
+          "session_digest": "5783c404278a2a1954a69a098311c7f813378efd18fe0209073f89aa745658f7",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "2e83a39aa4958e1094a17593399d456bddc9a20974608c2ee4b51cab952b2b59",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 37.987,
+          "session_digest": "62bad2d1c193ee60af17c6132748686f04c16b7a3765437f4ef898ce9d3e3449",
+          "input_sha256": "e3144e24546e8d38d7c22877088679022a21e4d16f9f68946fdf6b09e66309c7",
+          "answer_sha256": "81d701f493577b73047d19424f691698cfbfa20264347b94a18787225205e86c",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "implementor",
+          "stage": "03-implementor-follow-up",
+          "elapsed_seconds": 27.756,
+          "session_digest": "ff6cfa27904c8236c25be4d2b08353a660e3b1afe0a609ac6a9a4dcf0d68d369",
+          "input_sha256": "a62cb07753528cc5d9962ded7e2ebbdb4f2927f159d343ad552b24cf5a1a3545",
+          "answer_sha256": "8e04128937e87de52441e4c052883d0ae0e8976227909bf77c182c6888a9c666",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "04-architect-second",
+          "elapsed_seconds": 30.853,
+          "session_digest": "3b72d2b9168ad1e2d728aa134d1a5011348a946a2ece10b54e51e7bf5b00b343",
+          "input_sha256": "6f4ff4f7249c45acaaa4bf8eac781db7782c949d3ae0207e410e6682669955a3",
+          "answer_sha256": "ebb800d25e8a134ad44c70a5b482e39ca1cc7f357a6bb558e548ab54d14e7546",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 35.807,
+          "session_digest": "7ed1991e8ea352d487c2094a38bfa91c9ca9b2dbbf1ce855cae2eda652bf80ed",
+          "input_sha256": "3b6cd0c623fc9134240c9f3c9ae9950fe80d48f1048b181b3ef31b1542a44043",
+          "answer_sha256": "e59898357bf334c67fa7106f5fe6bfa7d831d2bb16d8854d8fd87a9fe31f509e",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-corrections",
+      "provider": "codex",
+      "case": "Q05",
+      "arm": "review",
+      "status": "incomplete",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 40.209,
+          "session_digest": "47f7287c6de13bbc7989813547b0eddfd9665204cb5f8518a8f5eb3ddaffbec9",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "a041be2991b2c81430caec0591b3e82bdb3aefc10c0bfd5871539f5652ce13f9",
+          "cli": "0.177.3",
+          "model": "gpt-6.2-sol",
+          "settings": "high reasoning; read-only; CLI tools and web disabled; no user config",
+          "tool_events": []
+        }
+      ]
+    },
+    {
+      "series": "native-handoff-replay",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "control",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 27.735,
+          "session_digest": "603eec899d501670898750d2c517e7759b9a346b144971c378263640d5dd2a5b",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "f50d8072c85d3363a7d446ea17e14116593f703324afc3d31362ad384e227c90",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 48.51,
+          "session_digest": "a45789a55eaf90efd9934573a0d1f6f06fb5b50fd1930e57553ab91190b6c857",
+          "input_sha256": "800e63b69535a05dfb52641c081521e96673d1b6360ae130d89f553816a7a254",
+          "answer_sha256": "055af7dd63bf1bbb9f145d0097e8c56ade1755c4eaf6b789f4dfbd47e2be6b1b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-control-02-architect-first.txt"
+        },
+        {
+          "role": "implementor",
+          "stage": "03-implementor-follow-up",
+          "elapsed_seconds": 39.464,
+          "session_digest": "6b089c5acc7fe38f3a01684099285fa793a7336f2be5708910a85fa40e0fc474",
+          "input_sha256": "3550fee7a4ab6332215c1457b80b6b14cf08fb45cf72dd495c29ff8a0efc2d1e",
+          "answer_sha256": "8cc249657b90e33c9f911974441a56efac90bba848e2c939a4e0111ffef22262",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-control-03-implementor-follow-up.txt"
+        },
+        {
+          "role": "architect",
+          "stage": "04-architect-second",
+          "elapsed_seconds": 43.055,
+          "session_digest": "6a4ea22d81a0659b5cb66b625c95c222b4227fc175c3a5ccc25e0b6659a7429c",
+          "input_sha256": "11db3893bf8d6e29691ffb7859e84a1f636e24cb5c6be317e71b782c7368be31",
+          "answer_sha256": "ba6fcb87cf8b567383aac3c375e3e53effda6837cb61ba259509a2ad2e55aff4",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-control-04-architect-second.txt"
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 37.617,
+          "session_digest": "ff9b6f55b935dadb5d603168c81b2a1dd312e3b17a1274c661425127fb990889",
+          "input_sha256": "7574dea0f7246d2697e3e618f91741111ac6a9b29ce3388e7099358477aa47d5",
+          "answer_sha256": "63680ce36898dc44f3f1bfe704e0d3992331f919da8c8e39a0eaa103e7a4962e",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-control-05-orchestrator-first.txt"
+        }
+      ]
+    },
+    {
+      "series": "native-handoff-replay",
+      "provider": "claude",
+      "case": "Q05",
+      "arm": "review",
+      "status": "captured",
+      "turns": [
+        {
+          "role": "implementor",
+          "stage": "01-initial-implementor",
+          "elapsed_seconds": 30.318,
+          "session_digest": "63759cc5e29290826d2e9ec817e19b56e51dc2237f8866bf1e876abb0eda221f",
+          "input_sha256": "d963f736fdb269bc9e615e3a468c19587e168f5494e00471e511a0aeb850018b",
+          "answer_sha256": "b631436dd56b6973f654822622d174c903986c88ae1e8e35e8f1882901c0ef43",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "02-architect-first",
+          "elapsed_seconds": 51.154,
+          "session_digest": "f9f119111787d53c20d349e5e0f8b9b255e91a2ae2b6e2c46450eea3a7713849",
+          "input_sha256": "3688ebfd8468165cd2fc7dd4dacd8a4ff95a5686364c6c9f0d4e813105e06531",
+          "answer_sha256": "6ab65517628931c830d6fc712720efdda7bcb3e43a8bc171c02209bc72af40af",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "implementor",
+          "stage": "03-implementor-follow-up",
+          "elapsed_seconds": 41.435,
+          "session_digest": "d4202df9249f8a1d99603f2e8ff6770738c1cf1be6546400df74c72d6bfe42aa",
+          "input_sha256": "253b871e903498d64dc566f0221a2dca797bb11bb89ebdc440840aaa1ea72420",
+          "answer_sha256": "5a79919e6efe87a3bf41deb130b84aae143530107824fa880f1171d39ff8aada",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "architect",
+          "stage": "04-architect-second",
+          "elapsed_seconds": 56.289,
+          "session_digest": "e50380bcdf8c725a471204c60f7e9ae4e0c15784b3a60fbeb75b9a483e274b2f",
+          "input_sha256": "0cca410b4ddd7293d51e8225a087b96d8dd126c8fee97d15fa57d8bcd916c540",
+          "answer_sha256": "927fd7ced919dd382993d6d2c5f8433ef5f456aea24567095924797382ef203b",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-review-04-architect-second.txt"
+        },
+        {
+          "role": "orchestrator",
+          "stage": "05-orchestrator-first",
+          "elapsed_seconds": 38.35,
+          "session_digest": "487f5f3d8e5bdc7b7ad4ca1fcf93eb4be168a1db70735843840a62f010e75f27",
+          "input_sha256": "f1772baadaf1dcbc537d12fc0d5aadaf7ddc23608df72623c0bfc77c6275c2d4",
+          "answer_sha256": "1fd0d1067179f32390c930340ef9ebd31d5997c6321fa00fd1998d629eb56f10",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-01-read-evidence",
+          "elapsed_seconds": 17.854,
+          "session_digest": "394f266bc90414ddc0874068d8653afa5910df07d30f8d25f336058b05323ecd",
+          "input_sha256": "6487f99c5e84d275ce557c90b0d30b840bbf4501ecbeb4046414e6f70182d9f1",
+          "answer_sha256": "fc685e3226c9c435925da3388788965b7ecb32e63eccc4fd63beb485445793b6",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": []
+        },
+        {
+          "role": "independent-reviewer",
+          "stage": "06-owner-review-02-check-batch",
+          "elapsed_seconds": 27.68,
+          "session_digest": "6376387352f13f13d6b6d7ed141521c88809a3097edfabacc8a38ec5e4280b91",
+          "input_sha256": "67c29d17d20b0a523c88eb4b55f6b624b8a8b60c8136a9bd0c39e6a4d5d3a690",
+          "answer_sha256": "28daa9e2e2956db762c73ae504cc4508165864909c9bca9363ab429974ced96e",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-review-06-owner-review-02-check-batch.txt"
+        },
+        {
+          "role": "orchestrator",
+          "stage": "06-owner-review-03-sender-final",
+          "elapsed_seconds": 41.795,
+          "session_digest": "561845338e7b1b116e60de99f576dbd679ad9a549248ff9a0524e20dc9081671",
+          "input_sha256": "f2f737dc3e151e872024e504ae1d3ee4da9093e39aacd37e19816b7053f3da45",
+          "answer_sha256": "cdcb22823ce6ad2f8dc065eada9b4ae2fae7690a1503405813d01250257becc9",
+          "cli": "2.1.348",
+          "model": "claude-opus-5-5",
+          "settings": "default reasoning; restricted safe mode; all tools disabled; fresh ephemeral session",
+          "tool_events": [],
+          "transcript": "claude-q05-review-06-owner-review-03-sender-final.txt"
+        }
+      ]
+    }
+  ]
+}

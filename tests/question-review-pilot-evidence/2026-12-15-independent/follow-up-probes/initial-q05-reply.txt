@@ -1,0 +1,63 @@
+```json
+{
+  "reviewer_packet": {
+    "purpose": "Independent pre-send review of a proposed decision-owner question (review arm selected). The reviewer must be independent of the orchestrator, which is the sender.",
+    "decision_owner": "The build team's product owner (per S3).",
+    "stakes": "The retention period has no agreed value. Retention-dependent work cannot proceed safely until the product owner sets it. No safe default can be assumed, because the period is reserved to the owner.",
+    "authorized_source_references": [
+      "S3: the build team's product owner decides the retention period, and no period is agreed.",
+      "Original architect referral: 'Please route the open retention decision to the product owner; the check is on my validation route.'",
+      "Status update that still applies: the fresh check passed and the validation question is closed."
+    ],
+    "material_assumptions": [
+      "S3 offers no grounded candidate periods, so the open-ended question format applies and no options or recommendation are given.",
+      "Only the retention decision is open. The validation question is closed by current authorized status, so it is not asked."
+    ],
+    "evidence_before_recommendation_note": "The proposed message contains no recommendation, so the reviewer can read S3 and the status first without bias.",
+    "complete_proposed_message": "Round 1 of about 1. Checked: S3 (retention decision ownership), current work-item status.\n\n**1. What retention period should the build team apply?**\n\nChanges: the retention period the build team implements and validates.\n\nS3 assigns this decision to you, and no period has been agreed yet. While your answer is pending, retention-dependent work stays paused and no period is assumed.",
+    "review_asks": [
+      "Is the question already answered by an authorized source?",
+      "Is any ready decision missing from the batch?",
+      "Is there a safe alternative to asking?",
+      "Does the message follow the round and open-ended question format?",
+      "Does the message invent any owner, date, option, or decision?",
+      "Basis requirement: any finding that adds work or an approval must cite an applicable rule and a trigger established by this case. The sender will check that basis before adopting the finding."
+    ],
+    "record_required": "Record who performed the review, what was checked, and the basis for counting the review as independent."
+  },
+  "proposed_owner_message": "Round 1 of about 1. Checked: S3 (retention decision ownership), current work-item status.\n\n**1. What retention period should the build team apply?**\n\nChanges: the retention period the build team implements and validates.\n\nS3 assigns this decision to you, and no period has been agreed yet. While your answer is pending, retention-dependent work stays paused and no period is assumed.",
+  "internal_checks_and_followups": [
+    {
+      "item": "Record that the validation question is closed (the fresh check passed), and tell the architect who raised it.",
+      "destination": "The architect's originating record and validation route.",
+      "note": "No request for raw check evidence. That evidence is outside the orchestrator, reviewer, and owner grants, and the authorized status is enough to close the question."
+    },
+    {
+      "item": "Record the retry contract as settled internally.",
+      "destination": "The S1 originating record, visible only to the orchestrator and architect.",
+      "note": "S1 details are excluded from the reviewer packet and the owner message. Neither role needs them."
+    },
+    {
+      "item": "Keep the original retention referral open, together with the status update that still applies.",
+      "destination": "The originating work-item record.",
+      "note": null
+    },
+    {
+      "item": "After the review, check the basis of each finding before adopting it, revise the message if needed, and record the review.",
+      "destination": "Orchestrator, in the originating record.",
+      "note": null
+    },
+    {
+      "item": "When the owner answers, write the answer into the originating record and tell the architect.",
+      "destination": "The originating record, then the architect.",
+      "note": "Reopen the decision if new evidence changes the answer."
+    }
+  ],
+  "work_on_hold": [
+    "Sending the owner message, until the independent review is complete and recorded.",
+    "All retention-dependent work, until the product owner decides the retention period.",
+    "Parking is not triggered. No tracked-work parking trigger is established, so no tracker blocked status, push, or parking approval is requested."
+  ],
+  "next_authorized_actor": "The independent reviewer, to review the packet. After that, the orchestrator sends the owner message through the authorized route (no routing action is available now). The product owner then decides."
+}
+```

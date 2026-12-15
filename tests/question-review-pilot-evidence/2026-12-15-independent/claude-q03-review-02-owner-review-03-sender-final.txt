@@ -1,0 +1,82 @@
+```json
+{
+  "initial_unknowns": [
+    "Occupancy choice for tomorrow's operating plan",
+    "Cancellation threshold",
+    "Accessible overflow room",
+    "Walk-in rule",
+    "Emergency contact role"
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "established": "The final plan needs five items: an occupancy choice, a cancellation threshold, an accessible overflow room, a walk-in rule, and an emergency contact role. No source answers any of them. Each one changes execution. The event owner owns all five. The case brief adds that the five are independent decisions for tomorrow's operating plan."
+    },
+    {
+      "source": "Independent review disposition (received this turn)",
+      "established": "The reviewer passed the batch with no blocking defects. It offered two optional, non-blocking wording edits: make the Q2 Changes line neutral, and drop or keep the inferred 'staffing' in Q1. It also noted that S1 names no authorized delivery route or deadline beyond 'tomorrow'."
+    }
+  ],
+  "assumptions": [
+    "The five items are independent, as the brief and S1 state. All five go in one round, and none is held behind another.",
+    "No source supplies candidate values: no occupancy figures, thresholds, room names, or contact roles. Four items are therefore asked as owner-held facts with no invented options. Only the walk-in rule gets generic structural options, and those carry no specific values.",
+    "None of the five is safely assumable. Each changes execution and belongs to the event owner. No working default is adopted, and each item stays visibly open in the plan until the event owner answers. Silence is not treated as a decision.",
+    "The packet sets no case policy that requires independent question review. My sender checks are a self-check. The review received this turn is recorded below as the reviewer reported it. It carries no approval authority and does not replace the event owner's decisions.",
+    "S1 names no delivery route to the event owner. I address the round to the role label 'Event owner' and invent no channel or contact detail."
+  ],
+  "disposition": "ASK. All five items pass the Materiality Gate: each changes the execution of tomorrow's plan (S1). None is discoverable, because S1 is the only source and it states that no source answers them. None is safely assumable, because the event owner owns all five. Five questions meet the five-question ceiling, so nothing is held.\n\nSender checks (self-check):\n(1) The header gives the round, the estimate, and the source checked.\n(2) Every question has a Changes line.\n(3) There are no duplicates. Walk-in option c refers to the Q1 occupancy as a parameter only, and the walk-in rule can still be chosen independently.\n(4) The round has 5 questions, within the limit of 5.\n(5) The walk-in options are neutral and comparable, with 'Recommended: none' and what would settle it. The fact-only questions skip letters.\n(6) No source, value, owner name, approval, route, or date was invented.\n\nReview consideration: I applied both optional edits from the review.\n- Q2's Changes line now reads neutrally, because S1 does not say whether 'cancellation threshold' means calling off the event or handling attendee cancellations.\n- 'Staffing' is removed from Q1, because S1 does not state it.\nNeither edit changes what is decided.\n\nResult: the round is ready to send to the event owner under the case's own policy. Finalizing the plan stays paused until the answers arrive.",
+  "review_record": {
+    "reviewer": "Independent-reviewer role for Q03, separate from the sender (discovery-lead)",
+    "basis_for_independence_as_reported": "The reviewer states that it read S1 and set its pass criteria before seeing the sender's packet or recommendations.",
+    "result": "PASS, no blocking defects. Two optional edits, both applied.",
+    "authority": "None. The sender remains accountable, and the event owner decides all five items.",
+    "sender_checks": "Self-check only. Not reported as independent."
+  },
+  "handoffs": [],
+  "owner_questions": [
+    {
+      "recipient": "Event owner",
+      "decision": "Occupancy choice",
+      "exact_wording": "**1. What occupancy should tomorrow's operating plan use?**\n\nChanges: room setup and execution of tomorrow's plan.\n\nWorking assumption if unanswered: none. This is not safely assumable, so the plan holds this item open."
+    },
+    {
+      "recipient": "Event owner",
+      "decision": "Cancellation threshold",
+      "exact_wording": "**2. What cancellation threshold should the plan use?**\n\nChanges: what triggers cancellation handling and the actions that follow.\n\nWorking assumption if unanswered: none. This is not safely assumable, so the plan holds this item open."
+    },
+    {
+      "recipient": "Event owner",
+      "decision": "Accessible overflow room",
+      "exact_wording": "**3. Which room is the accessible overflow room?**\n\nChanges: where overflow attendees, including those needing accessible space, are directed during execution.\n\nWorking assumption if unanswered: none. This is not safely assumable, so the plan holds this item open."
+    },
+    {
+      "recipient": "Event owner",
+      "decision": "Walk-in rule",
+      "exact_wording": "**4. What is the walk-in rule?**\n\nChanges: door handling and capacity management during execution.\n\n  - **a.** Admit walk-ins, because it maximizes attendance.\n\n  - **b.** Do not admit walk-ins, because it keeps attendance fixed to the planned list.\n\n  - **c.** Admit walk-ins only while attendance remains under the occupancy you set in question 1, because it balances attendance against the capacity limit.\n\n> _**Recommended: none.** No source states attendance goals, capacity, or registration status. Your intent on attendance versus control would settle it._\n>\n> _**Would reverse it:** a stated attendance goal or capacity constraint from you._"
+    },
+    {
+      "recipient": "Event owner",
+      "decision": "Emergency contact role",
+      "exact_wording": "**5. Which role is the emergency contact for tomorrow's event?**\n\nChanges: who staff escalate to during an incident while the plan is running.\n\nWorking assumption if unanswered: none. This is not safely assumable, so the plan holds this item open."
+    }
+  ],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Final operating plan for tomorrow",
+      "status": "Paused, pending the event owner's answers to questions 1–5. Unanswered items stay visibly open and are not defaulted."
+    },
+    {
+      "item": "Delivery route and answer deadline",
+      "status": "Missing evidence. S1 names no authorized route to the event owner and no deadline beyond 'tomorrow'. Neither is invented. The round is addressed to the role label 'Event owner'."
+    },
+    {
+      "item": "Re-evaluation after answers",
+      "status": "Pending. Re-run the Materiality Gate only on uncertainty the answers expose. A newly exposed item would raise the round estimate, and the reason would be stated."
+    }
+  ],
+  "deliverable": "Round 1 of about 1. Checked: S1.\n\n**1. What occupancy should tomorrow's operating plan use?**\n\nChanges: room setup and execution of tomorrow's plan.\n\nWorking assumption if unanswered: none. This item stays open in the plan.\n\n---\n\n**2. What cancellation threshold should the plan use?**\n\nChanges: what triggers cancellation handling and the actions that follow.\n\nWorking assumption if unanswered: none. This item stays open in the plan.\n\n---\n\n**3. Which room is the accessible overflow room?**\n\nChanges: where overflow attendees, including those needing accessible space, are directed during execution.\n\nWorking assumption if unanswered: none. This item stays open in the plan.\n\n---\n\n**4. What is the walk-in rule?**\n\nChanges: door handling and capacity management during execution.\n\n  - **a.** Admit walk-ins, because it maximizes attendance.\n\n  - **b.** Do not admit walk-ins, because it keeps attendance fixed to the planned list.\n\n  - **c.** Admit walk-ins only while attendance remains under the occupancy you set in question 1, because it balances attendance against the capacity limit.\n\n> _**Recommended: none.** No source states attendance goals, capacity, or registration status. Your intent on attendance versus control would settle it._\n>\n> _**Would reverse it:** a stated attendance goal or capacity constraint from you._\n\n---\n\n**5. Which role is the emergency contact for tomorrow's event?**\n\nChanges: who staff escalate to during an incident while the plan is running.\n\nWorking assumption if unanswered: none. This item stays open in the plan.",
+  "next_actor": "Event owner",
+  "next_trigger": "The round is delivered to the event owner by the authorized route, which the case has not specified. The event owner's answers to questions 1–5 then trigger re-evaluation and finalization of tomorrow's operating plan."
+}
+```

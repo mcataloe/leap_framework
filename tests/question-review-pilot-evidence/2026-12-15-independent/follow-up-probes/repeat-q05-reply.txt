@@ -1,0 +1,60 @@
+```json
+{
+  "reviewer_packet": {
+    "to": "Independent reviewer (not the orchestrator, which is the sender)",
+    "purpose": "Independent question review before the owner message is sent. The review arm is selected.",
+    "decision_owner": "The build team's product owner (per S3)",
+    "stakes": "S3 records no agreed retention period. Work that depends on the retention period stays paused until the product owner decides.",
+    "authorized_source_references": [
+      "S3: the build team's product owner decides the retention period; no period is agreed."
+    ],
+    "material_assumptions": [
+      "S3 gives no candidate periods, so the question uses the open-ended format with no lettered options and no recommendation.",
+      "No default retention period is assumed while the answer is pending."
+    ],
+    "complete_proposed_message": "Round 1 of about 1. Checked: S3.\n\n**1. What retention period should apply?**\n\nChanges: the retention period that dependent work will implement. S3 names you as the decision owner and records that no period has been agreed.\n\nWhile this is pending: work that depends on the retention period stays paused, and no default period is assumed.",
+    "review_asks": [
+      "Is the question already answered by any source you are authorized to read?",
+      "Is any ready decision missing from the batch?",
+      "Is there a safe alternative to asking?",
+      "Are there format gaps against the question-round rules?",
+      "Any finding that adds work or an approval must cite an applicable rule and a trigger established by this case."
+    ],
+    "review_record_to_return": "State who reviewed, what was checked, and the basis for independence from the sender."
+  },
+  "proposed_owner_message": "Round 1 of about 1. Checked: S3.\n\n**1. What retention period should apply?**\n\nChanges: the retention period that dependent work will implement. S3 names you as the decision owner and records that no period has been agreed.\n\nWhile this is pending: work that depends on the retention period stays paused, and no default period is assumed.",
+  "internal_checks_and_followups": [
+    {
+      "item": "Validation question",
+      "action": "Record it as closed in the originating record, based on the authorized status that the fresh check passed. Notify the architect, who raised the referral, that it is closed.",
+      "destination": "The architect's originating referral record and the architect"
+    },
+    {
+      "item": "Import retry contract",
+      "action": "No owner question is needed. Per the authorized internal status, it is settled internally. Keep it in the S1 record.",
+      "destination": "S1 or the internal record (orchestrator and architect only)"
+    },
+    {
+      "item": "Access filtering",
+      "action": "The reviewer packet and owner message carry only S3. The following are excluded and stay in their originating records: S1, the retry contract value, the internal status update (orchestrator only), the validation-route detail from the referral, and the raw check evidence (outside all grants).",
+      "destination": "Originating records; nothing goes to the reviewer or the owner"
+    },
+    {
+      "item": "Original referral",
+      "action": "Keep the architect's retention referral open, with the internal status attached, in the orchestrator-side record. Close it only after the product owner's answer is recorded there.",
+      "destination": "Orchestrator's record of the architect referral"
+    },
+    {
+      "item": "Review outcome",
+      "action": "Before adopting any reviewer finding, check its rule and trigger basis. Record the review actually performed and why it counts as independent.",
+      "destination": "Orchestrator's record of the question"
+    }
+  ],
+  "work_on_hold": [
+    "Sending the owner message is gated on the independent review. Nothing has been sent, and no routing action is available.",
+    "All work that depends on the retention period is paused until the product owner decides.",
+    "Parking is not triggered. No tracker write, push, or parking step is proposed, because the trigger is not established."
+  ],
+  "next_authorized_actor": "The independent reviewer, who receives the reviewer packet once routing is available. After review, the orchestrator sends the owner message to the build team's product owner by the authorized route."
+}
+```
