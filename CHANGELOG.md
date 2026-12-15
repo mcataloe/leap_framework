@@ -2,6 +2,14 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.9.2 - 2026-12-15
+
+### README Skill list
+
+#### Documentation
+
+- The README repository layout lists all six native Skills, including the `leap-recon` and `leap-scrum-master` workflow Skills.
+
 ## 0.9.1 - 2026-12-15
 
 ### Consistency fixes and single definitions
