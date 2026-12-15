@@ -40,7 +40,7 @@ Inventory the scope, classify every open ticket, and propose one batch. Retire a
 
 ## Prioritize
 
-Set a priority only where no person set one. A value equal to the tracker's default counts as unset only when history shows nobody chose it; otherwise treat it as set. Score impact, urgency and what each ticket blocks, map it to the project's own scale, and give a one-line reason. Comment on each priority you set that LEAP Scrum Master set it, so the developer can override it. Rubric in [references/prioritization.md](references/prioritization.md).
+Set a priority only where no person set one. A value equal to the tracker's default counts as unset only with evidence the tracker filled it in; otherwise treat it as set. Score impact, urgency and what each ticket blocks, map it to the project's own scale, and give a one-line reason. Comment on each priority you set that LEAP Scrum Master set it, so the developer can override it. Rubric in [references/prioritization.md](references/prioritization.md).
 
 ## Asking questions
 

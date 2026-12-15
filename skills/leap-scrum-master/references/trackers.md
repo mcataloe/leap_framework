@@ -31,7 +31,7 @@ When the workflow has no matching resolution, use the nearest closed status and 
 - Linear: the issue history shows priority changes and who made them.
 - Azure Boards: the work item history lists each field change.
 
-When the history is unavailable through the approved connector, treat a non-empty value as set by a person.
+History does not show whether a value set at creation was a default or a person's choice. Check the create screen or field configuration (Jira screens, Linear and Azure field settings) and whether an automation or import created the ticket. When the history or that evidence is unavailable through the approved connector, treat a non-empty value as set by a person.
 
 ## Queries for the inventory
 

@@ -7,9 +7,9 @@ Reference for the Prioritize mode of [LEAP Scrum Master](../SKILL.md). It fills 
 A ticket is unprioritized when:
 
 - its priority field is empty or "None", or
-- its priority equals the tracker's default, and its history shows the value was set at creation and never changed by a person.
+- its priority equals the tracker's default, nobody changed it after creation, **and** there is evidence the tracker filled it in rather than a person: the priority field is not on the project's create screen, or an automation, integration or import created the ticket.
 
-When the history cannot be read, a default value counts as **set**: list the ticket under "Possibly default" and do not change it. Read the project's default from the tracker's priority scheme; do not assume it. Jira's default is often Medium, so a Medium ticket is not unprioritized on sight.
+A value set at creation looks the same whether the tracker defaulted it or the reporter chose it. Without that evidence, or when the history cannot be read, a default value counts as **set**: list the ticket under "Possibly default" and do not change it. The user can approve those rows by name. Read the project's default from the tracker's priority scheme; do not assume it. Jira's default is often Medium, so a Medium ticket is not unprioritized on sight.
 
 A priority set by a person is out of scope, even if it looks wrong. When the evidence argues against it, add one line to the report's "Worth a second look" list with the evidence, and leave the value alone.
 
