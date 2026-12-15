@@ -2,7 +2,7 @@
 
 Use this template after Charter is complete, not needed, or the project already has sufficient source truth.
 
-Recon investigates a Strategic Outcome, Initiative, Delivery Unit, Build Unit, Domain, Architecture area, feature, dependency, contract, risk, question, or legacy Layer. The governing behavior is the [LEAP Recon standard](../prompts/leap-recon-standard.md).
+Recon investigates a Strategic Outcome, Initiative, Delivery Unit, Build Unit, Domain, Architecture area, feature, dependency, contract, risk, question, or legacy Layer. The governing behavior is the [LEAP Recon standard](../prompts/leap-recon-standard.md). Recon embeds [Discovery and Pressure Test passes](../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test).
 
 Every Recon begins with Baseline Freshness Check. Charter is not required before every Recon.
 
@@ -76,7 +76,8 @@ Execution settings:
 Required behavior:
 - Follow the LEAP Recon standard.
 - Perform Baseline Freshness Check. Continue when fresh enough; disclose minor drift; recommend Charter / Governance or limited scope for material drift; stop for unsafe source-truth conflict. Do not silently create leap.baseline.yaml.
-- Apply the Materiality Gate. Inspect discoverable evidence before asking. No Gate never converts STOP into proceed. Ask no more than three targeted questions at a time.
+- Run the embedded Discovery pass before asking: sweep every approved source first, then apply the Materiality Gate. Ask only material, non-duplicative questions, at most five per round, in the Discovery choice format. No Gate never converts STOP into proceed.
+- Run the embedded Pressure Test pass on the recommended approach and build sequence before the gate decision.
 - Inspect repo reality, existing functionality, branch / worktree / PR drift, and cross-Initiative, cross-Domain, and cross-repository impacts.
 - Run Dependency & Contract Recon when relevant.
 - Perform Planning Boundary Review before generating Build Units, then Capability / Skill Review. Skills must not widen Build Unit scope or Prompt authority.
@@ -126,7 +127,9 @@ Omit sections with nothing material. Do not pad with N/A. Keep the remaining sec
 
 Folded content:
 
-- Section 4 includes residual Ideation Loop questions.
+- Section 4 includes residual Ideation Loop questions and the embedded Discovery pass.
+- Section 23 holds only questions that passed the embedded Discovery pass.
+- Section 24 opens with the embedded Pressure Test disposition.
 - Section 12 opens with how the target maps to LEAP.
 - Section 16 includes expected execution log or drift ledger updates.
 - Section 18 includes the coding-agent risk forecast.

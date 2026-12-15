@@ -26,6 +26,8 @@ class NativePackageTests(unittest.TestCase):
             "LICENSE": b"Test fixture license\n",
             "VERSION.md": b"Current version: 0.3.0-candidate.9\n",
             SKILL: self.skill,
+            "skills/leap-discovery/SKILL.md": b"---\nname: leap-discovery\ndescription: Test Discovery\n---\n",
+            "skills/leap-pressure-test/SKILL.md": b"---\nname: leap-pressure-test\ndescription: Test Pressure Test\n---\n",
             "docs/semantic-routing.md": b"# Pinned test routing\n",
             "prompts/leap-recon-standard.md": b"# Pinned test Recon\n",
             "docs/user/leap-discovery.md": b"# Offline Discovery reference\n",
@@ -90,6 +92,8 @@ class NativePackageTests(unittest.TestCase):
                 self.assertFalse(any(path.startswith("tests/") for path in files))
                 for reference in (
                     SKILL,
+                    "skills/leap-discovery/SKILL.md",
+                    "skills/leap-pressure-test/SKILL.md",
                     "docs/semantic-routing.md",
                     "docs/user/leap-discovery.md",
                     "docs/team-read.md",

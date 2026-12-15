@@ -6,7 +6,7 @@ For broad, high-risk, dependency-heavy, multi-repository, or Brownfield reconcil
 
 LEAP Charter is not required before every Recon. Recon starts with Baseline Freshness Check. Stop investigating when the next safe decision is clear.
 
-References: [project documentation model](../docs/project-documentation-model.md), [Materiality Gate](../docs/materiality-gate.md), [LEAP Recon standard](../prompts/leap-recon-standard.md).
+References: [project documentation model](../docs/project-documentation-model.md), [Materiality Gate](../docs/materiality-gate.md), [LEAP Recon standard](../prompts/leap-recon-standard.md), [embedded Discovery and Pressure Test](../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test).
 
 ```text
 Run LEAP Recon using the current LEAP Framework.
@@ -54,10 +54,12 @@ Risk areas:
 - Tests and validation
 - Human checkpoints
 
-Materiality Gate:
+Materiality Gate and embedded Discovery:
 - Clarification mode: Materiality-Gated / No Gate.
-- Apply the Materiality Gate. Inspect discoverable sources first.
-- Ask only material questions needed for the next safe decision. No Gate never converts STOP into proceed.
+- Run a short Discovery pass first: sweep every approved source at your disposal,
+  then apply the Materiality Gate.
+- Ask only material, non-duplicative questions needed for the next safe decision,
+  at most five per round. No Gate never converts STOP into proceed.
 - Stop for destructive-change, privacy, security, money, identity, legal exposure,
   user-trust, unsafe source-truth, missing authorization, or unapproved Architecture risk.
 
@@ -69,6 +71,7 @@ Return:
 - Legacy Layer classification, if relevant
 - Material unknowns and assumptions
 - Recommended Delivery Units / Build Units, when relevant
+- Short Pressure Test of the recommendation: disposition and strongest reversing consideration
 - Recommended next step
 - Whether a LEAP Prompt is ready
 ```

@@ -30,8 +30,9 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
    - Verify work -> Validation; report completion -> Handoff.
    - Understand who decides what on a team or investigate friction over an apparent team norm -> private Team Read. Stop employment use or sharing.
    - Tiny obvious task -> ordinary response without formal LEAP ceremony.
-4. Use the pinned [semantic router](../../docs/semantic-routing.md) and its matching Framework prompts from this checkout or plugin bundle. If those local references are unavailable in a standalone Skill installation, use the Framework revision recorded by the project or ask which revision governs the task. If the reference cannot be loaded, disclose the limitation and stay within the known, safe boundary.
-5. Read project AGENTS.md first and inspect within the approved project and reference roots. When evidence is missing, record the gap and ask for an authorized source. A missing file or denied read does not justify searching parent directories or other projects.
+4. For Discovery or Pressure Test, load the [`leap-discovery`](../leap-discovery/SKILL.md) or [`leap-pressure-test`](../leap-pressure-test/SKILL.md) Skill when installed. Recon runs both as embedded passes.
+5. Use the pinned [semantic router](../../docs/semantic-routing.md) and its matching Framework prompts from this checkout or plugin bundle. If those local references are unavailable in a standalone Skill installation, use the Framework revision recorded by the project or ask which revision governs the task. If the reference cannot be loaded, disclose the limitation and stay within the known, safe boundary.
+6. Read project AGENTS.md first and inspect within the approved project and reference roots. When evidence is missing, record the gap and ask for an authorized source. A missing file or denied read does not justify searching parent directories or other projects.
 
 ## Hard boundaries
 

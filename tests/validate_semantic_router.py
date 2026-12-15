@@ -58,6 +58,10 @@ def validate():
 
     skill = ROOT / "skills/leap/SKILL.md"
     assert skill_metadata(skill)["name"] == "leap"
+    for name in ("leap-discovery", "leap-pressure-test"):
+        assert skill_metadata(ROOT / f"skills/{name}/SKILL.md")["name"] == name
+    recon = (ROOT / "prompts/leap-recon-standard.md").read_text(encoding="utf-8")
+    assert "## Embedded Discovery and Pressure Test" in recon, "Recon must embed Discovery and Pressure Test"
     router = (ROOT / "docs/semantic-routing.md").read_text(encoding="utf-8")
     for term in (
         "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "Run LEAP Recon",
