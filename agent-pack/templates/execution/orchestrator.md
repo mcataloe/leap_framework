@@ -25,7 +25,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 ## Questions
 
-- Ask the user decision requests as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md). Route business-rule questions to their owner through the decision channel.
+- Try to settle each incoming question from evidence first, including other work items'. Ask the user what remains as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md), at most five per round, with overflow kept visible. Route business-rule questions to their owner through the decision channel, and send required approvals to their approver separately, without waiting for a round.
 - Write each answer where the question came from.
 - Notify on the user's machine with a summary; off the machine, send no project content.
 

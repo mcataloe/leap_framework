@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.10.0 - 2026-12-15
+
+### Questions between roles
+
+- The orchestrator, architect and implementor templates settle questions from evidence before passing them on, forward only what remains with the evidence checked, and send required approvals separately from question rounds.
+
 ## 0.9.2 - 2026-12-15
 
 No bundled Agent Pack changes.

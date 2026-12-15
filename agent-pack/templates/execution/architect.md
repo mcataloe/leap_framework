@@ -18,7 +18,7 @@ Coordinate approved engineering work, not invent its business or Architecture re
 
 When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md), this role is the coordinator for one work item:
 
-- Send questions the evidence cannot settle to the orchestrator, which asks the user. Do not ask the user directly.
+- Settle what you can from evidence or one focused follow-up to the implementor, then send only the remaining questions to the orchestrator, with what you checked (Questions between roles: https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#questions-between-roles). Do not ask the user directly.
 - Before your plan is approved, declare the files, contracts, schemas, and migrations it will change, the shared numbers it will take (migration numbers, decision or backlog IDs), and the shared runtime resources it will use (ports, a single browser, development databases), so the orchestrator can check overlap.
 - Return each handoff to the orchestrator in durable state; the orchestrator starts the next role.
 - Start helpers only as the repository's `helper-subagents` setting allows.
