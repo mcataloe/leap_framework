@@ -2,23 +2,26 @@
 
 Use the lightest workflow that controls the actual risk. LEAP is risk control, not a ceremony requirement; a coding agent being involved is not by itself a reason to use it.
 
+This is the canonical workflow chooser. [LEAP Core](../leap-core.md#pick-the-lightest-workflow) carries a short always-loaded version, and other documents link here. Every command in the [semantic routing catalog](../semantic-routing.md#canonical-command-and-help-catalog) has a row.
+
 ## Quick chooser
 
 | Situation | Start with |
 |---|---|
-| Typo, copy edit, obvious one-file fix, pure brainstorming | A normal prompt. No LEAP. |
+| Typo, copy edit, obvious one-file fix, pure brainstorming | A normal prompt with no LEAP ceremony. Report what changed and what was checked. |
 | Small, localized task an agent will run | [Quick LEAP Brief](quick-leap-brief.md) |
 | Understand a domain, its actors, and workflows before choosing a solution | [LEAP Discovery](leap-discovery.md) |
 | Challenge a proposed approach | [LEAP Pressure Test](leap-discovery.md#leap-pressure-test-non-mutating-by-default) |
 | One focused question about repo reality, a risk, a dependency, or a design | [LEAP Recon Lite](../../templates/leap-recon-lite-template.md) |
 | A larger target needs evidence, scope, and Build Units before implementation | [LEAP Recon](../../prompts/leap-recon-standard.md) |
 | Direction, source truth, or documentation structure is unclear or conflicting | [LEAP Charter](../leap-charter.md) |
+| Documentation, framework, or adoption has drifted, or canonical documents conflict | [LEAP Governance](../../prompts/leap-governance-pass-standard.md) |
 | Obsolete artifacts need an exact, dependency-aware decommission proposal | [LEAP Cleanup](../repository-cleanup.md) |
 | Bounded, implementation-ready work for an agent | [LEAP Prompt](../../templates/leap-prompt-template.md) |
 | Several Build Units with dependency order, phased commits, or rollback risk | [LEAP LHS](../leap-lhs.md) |
 | Several ready work items to run in parallel through one point of contact | [LEAP Orchestrator](../agent-orchestration.md) |
 | New to a team, or a change drew an unexpected reaction, and you need to know who decides what | [LEAP Team Read](../team-read.md) |
-| Work is finished or being handed off | [LEAP Validation](../../prompts/leap-validation-standard.md) |
+| Work is finished or being handed off | [LEAP Validation and Handoff](../../prompts/leap-validation-standard.md) |
 
 Say **LEAP help** for the command list. [Semantic routing](../semantic-routing.md) covers aliases and intent rules.
 

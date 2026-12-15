@@ -49,6 +49,28 @@ class ConsolidatedValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("LEAP Core uses a repository-relative path 'docs/proactive-work-discovery.md'", result.stdout)
 
+    def test_rejects_restated_verification_state(self):
+        path = self.checkout / "docs/user/quick-leap-brief.md"
+        path.write_text(
+            path.read_text(encoding="utf-8") + "\n- **Failed**: a check failed.\n",
+            encoding="utf-8",
+        )
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("docs/user/quick-leap-brief.md: restates a verification-state definition", result.stdout)
+
+    def test_rejects_workflow_missing_from_chooser(self):
+        path = self.checkout / "docs/user/which-leap-workflow.md"
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        kept = [line for line in lines if "Governance" not in line]
+        self.assertLess(len(kept), len(lines))
+        path.write_text("".join(kept), encoding="utf-8")
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("docs/user/which-leap-workflow.md: workflow 'Governance'", result.stdout)
+
     def test_rejects_mismatched_template_metadata(self):
         path = self.checkout / "agent-pack/templates/combined/AGENTS.md"
         text = path.read_text(encoding="utf-8")

@@ -25,18 +25,9 @@ These five ideas are [LEAP Core](leap-core.md), the short rule set that loads in
 
 ## Use the lightest workflow that controls the risk
 
-| Situation | Use |
-|---|---|
-| Tiny, obvious change | A normal prompt |
-| Small, clear task | [Quick LEAP Brief](user/quick-leap-brief.md) |
-| Exploring a domain or challenging an idea | [Discovery or Pressure Test](user/leap-discovery.md) |
-| Repo reality, risk, or design is unclear | [Recon](../prompts/leap-recon-standard.md) (or [Recon Lite](../templates/leap-recon-lite-template.md)) |
-| Direction, source truth, or doc structure is unclear | [Charter](leap-charter.md) |
-| Bounded instructions for an agent | [LEAP Prompt](../prompts/leap-prompt-standard.md); [LHS](leap-lhs.md) only when staging reduces risk |
-| Obsolete artifacts competing with current truth | [Cleanup](repository-cleanup.md) |
-| Finished work | [Validation/Handoff](../prompts/leap-validation-standard.md) |
+A tiny, obvious change needs only a normal prompt and a short report of what changed and what was checked. A small, clear task gets a [Quick LEAP Brief](user/quick-leap-brief.md). For anything larger, the [workflow chooser](user/which-leap-workflow.md) maps each situation to the lightest workflow that controls its risk.
 
-Say **LEAP help** to an agent for the command list, or see [semantic routing](semantic-routing.md). Not sure? Use the [workflow chooser](user/which-leap-workflow.md).
+Say **LEAP help** to an agent for the command list, or see [semantic routing](semantic-routing.md).
 
 ## Lifecycle
 

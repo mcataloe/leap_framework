@@ -16,7 +16,7 @@
 
 - Checks not performed and why:
 - Integration / public-contract / migration validation required:
-- Verification state: Implemented — execution unverified / Partially verified / Execution verified
+- Verification state: Execution verified / Partially verified / Implemented — execution unverified / Failed
 - Risks / regressions / unexpected changes:
 
 ## Handoff

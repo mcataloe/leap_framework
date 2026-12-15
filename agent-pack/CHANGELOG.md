@@ -2,7 +2,13 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## Unreleased - Consistency fixes
+## 0.6.1 - 2026-12-15
+
+### Single definitions
+
+- The execution implementation-report template lists all four verification states, including **Failed**.
+
+### Consistency fixes
 
 - LEAP Core in the combined and separated global templates links to Proactive Work Discovery by absolute URL and carries the shorter scope rule.
 

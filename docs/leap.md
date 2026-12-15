@@ -21,7 +21,7 @@ LEAP Skills are reusable execution capabilities that may be selected and compose
 LEAP applies these operating rules:
 
 ```text
-No source truth, no Recon.
+No named sources, no Recon.
 No repo reality, no implementation plan.
 No bounded scope, no coding task.
 No stop conditions, no safe handoff.
@@ -196,12 +196,16 @@ Work is ready for an agent-ready Prompt when it has source truth, repo reality, 
 
 ## 7. Source-of-truth protocol
 
-No Recon or agent-ready implementation Prompt may proceed without an active source-truth baseline or an explicitly scoped minimum source list.
+Every Recon names the sources it relies on. The bar scales with the workflow:
 
-Minimum viable source truth:
+- **Recon Lite and Quick LEAP Brief:** an explicit source list is enough: the files, docs, or work item the task depends on, plus any known stale or do-not-use sources. Recon Lite reports source gaps as findings rather than blocking on them.
+- **Full Recon and agent-ready implementation Prompts:** an active source-truth baseline, or the scoped minimum below. Missing items become findings or a `Reconcile Docs First` gate decision.
+
+Minimum viable source truth for full Recon and agent-ready Prompts:
 
 ```text
 1. Project Charter, Charter output, or equivalent strategy
+   (a governing work item is equivalent when the project has no charter)
 2. Strategic Outcome and current Initiative or bounded task
 3. Source-of-truth manifest or explicit source list
 4. Current Delivery Unit / Build Unit when implementation is planned

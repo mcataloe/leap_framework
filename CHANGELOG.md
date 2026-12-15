@@ -2,7 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## Unreleased - Consistency fixes
+## 0.6.1 - 2026-12-15
+
+### Single definitions
+
+- Define the four verification states once, in Execution Routing section 5, aligned with LEAP Core. The Validation standard, glossary and templates link to it, and the execution report template lists **Failed**. The framework check rejects restated definitions.
+- Make the workflow chooser canonical. Start Here links to it instead of repeating it, the chooser adds Governance and Handoff, and its tiny-change row matches LEAP Core. The framework check requires every catalog workflow in the chooser and the navigator Skill.
+- Scale the source-truth bar by workflow: an explicit source list is enough for Recon Lite and the Quick LEAP Brief; full Recon and agent-ready Prompts keep the minimum, where a governing work item can stand in for a charter.
+- Keep one table of questions-per-round limits in the Materiality Gate. The Charter standard links to it.
+
+### Consistency fixes
 
 - LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget.
 - The framework check rejects repository-relative paths in LEAP Core.
