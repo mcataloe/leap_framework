@@ -2,6 +2,14 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.9.0 - 2026-12-15
+
+### Scrum Master Skill
+
+#### Scrum Master Skill
+
+- Install the `leap-scrum-master` workflow Skill, with its `references/` folder, with the other LEAP Skills.
+
 ## 0.8.0 - 2026-12-15
 
 ### Recon as a workflow Skill

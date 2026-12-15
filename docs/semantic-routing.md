@@ -40,6 +40,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
 | Run LEAP Handoff | Summarize changes, evidence, risks and next steps | "Provide implementation handoff" |
+| Run LEAP Scrum Master | Groom stories (Discovery, then Pressure Test), clean up a backlog, or set missing priorities; proposes tracker changes and writes only after approval ([Skill](../skills/leap-scrum-master/SKILL.md)) | "Groom PROJ-123", "Clean up our backlog", "Prioritize the unprioritized tickets" |
 | Open LEAP Dossier | Start or resume the dossier for one ticket ([dossier](work-item-dossier.md)) | "Open a dossier for PROJ-123" |
 | Set up LEAP Companion Repo | Create a private companion repository for your work on one project ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-companion-repo)) | "Set up a companion repo for this project" |
 | Set up LEAP Personal Repo | Create your private personal LEAP repository for guidance, preferences, style and Skills ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-personal-repo)) | "Set up my personal LEAP repo" |
@@ -48,7 +49,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 
 Also supported: Quick LEAP Brief for a small coding-agent task; Fix, Refactor, Validation and LHS Prompt variants; Brownfield Charter; and the "No Gate" modifier (safe assumptions only). These are not separate required lifecycle phases. If a task is trivial, answer or fix it normally.
 
-**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", and "LEAP Team Read" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
+**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "LEAP Team Read" and "LEAP Scrum Master" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
 
 ## Discovery, Pressure Test and Recon are different
 
@@ -85,7 +86,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Skill integration
 
-Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test and writing-style Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/ and ../skills/leap-writing-style/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
+Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master and writing-style Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/ and ../skills/leap-writing-style/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
 
 Do not duplicate the entire methodology into Skills or introduce a mandatory registry/service. LEAP help must also work if no native Skill was installed and the AGENTS.md bootstrap was loaded.
 

@@ -2,6 +2,20 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.9.0 - 2026-12-15
+
+### Scrum Master Skill
+
+#### Scrum Master Skill
+
+##### Grooming, backlog cleanup and priorities
+
+- Add `leap-scrum-master`, a tracker-neutral workflow Skill (Jira, GitHub Issues, Linear, Azure Boards) with three modes: Groom, Clean up and Prioritize.
+- Groom runs a Discovery pass, asks only material, non-duplicate questions in LEAP question rounds, drafts the story with testable acceptance criteria, then runs a Pressure Test pass and returns a readiness disposition. Findings go into the work item dossier.
+- Clean up classifies open tickets and proposes one batch: retire tickets that are done, duplicate or superseded, cancel ones that are obsolete or out of scope, and send stale-only tickets to the user's call. Nothing changes until the exact batch is approved, and tickets are never deleted.
+- Prioritize sets a priority only where no person set one, scores impact, urgency, what it unblocks and cost of delay, and never overrides the developer's value or assigns the top level on its own.
+- Route `Run LEAP Scrum Master` and grooming, cleanup and prioritization requests to the Skill, and add routing cases for it.
+
 ## 0.8.0 - 2026-12-15
 
 ### Recon as a workflow Skill
