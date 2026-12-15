@@ -39,6 +39,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`leap-skills.md`](leap-skills.md) | Reusable execution capabilities and the Skill Contract |
 | [`glossary.md`](glossary.md) | Terminology |
 | [`materiality-gate.md`](materiality-gate.md) | Ask, assume, or stop; No Gate |
+| [`question-rounds.md`](question-rounds.md) | The one question format: five per round, what each answer changes, a round estimate |
 | [`version-policy.md`](version-policy.md) | Version recommendations, application authority, and downstream adoption |
 | [`dependency-contract-recon.md`](dependency-contract-recon.md) | Dependency and contract Recon |
 | [`repository-cleanup.md`](repository-cleanup.md) | Governed artifact decommissioning |

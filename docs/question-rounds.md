@@ -1,0 +1,91 @@
+<!--
+LEAP_DOC_METADATA:
+  audience: user, maintainer, agent
+  doc_type: canonical-reference
+  authority: canonical
+  applies_to: leap-framework
+END_LEAP_DOC_METADATA
+-->
+
+# LEAP Question Rounds
+
+The one format for every LEAP question to the user. It applies to every workflow and Skill that asks: Discovery, Recon and Recon Lite, Charter, Prompt generation, Pressure Test, Governance, Cleanup, orchestrator decision requests, repository setup, and the writing-style Skill. A workflow may ask fewer questions than this allows. It never uses another format or a higher limit.
+
+The [Materiality Gate](materiality-gate.md) decides **whether** to ask. This page decides **how**.
+
+## Before a round
+
+1. **Sweep the evidence first.** Use everything already at your disposal and approved for the task, as the [Discovery evidence sweep](user/leap-discovery.md#leap-discovery-non-mutating-by-default) describes: the conversation and earlier answers, project memory or companion, the repository and its docs, the tracker, connected tools, and current external sources the project allows.
+2. **Gate every question.** Each question passes the Materiality Gate on its own: a plausible answer would change scope, risk, the recommendation, the gate decision or the next action. Inspect what is discoverable. Assume and disclose what is safely assumable. Stop on a hard stop instead of asking.
+3. **No duplicates.** Never ask what the sweep, an earlier answer or an earlier round settled. Never ask two questions that decide the same thing. Never ask for polish, confirmation, rapport or coverage.
+
+Zero questions is a valid round. Say so, state the assumptions you are proceeding on, and continue.
+
+## Round limit
+
+At most **five** questions per round. There is no minimum. Put tightly related questions in the same round. Put a question that depends on another question's answer in the next round.
+
+## Round estimate
+
+Open every round with a header line:
+
+```text
+Round <n> of about <m>. Checked: <sources the sweep read>.
+```
+
+- Estimate `m` from the open Needs Decision items and the dependencies between them: how many rounds it takes when each round carries the questions that are ready.
+- Revise `m` after each round. When it changes, say why in a few words, for example "up from 2: the answer exposed a migration question".
+- Stop when further answers would not change the result, even if the estimate said more rounds. Do not hold rounds open to reach the estimate.
+- If the user declines a round or says to proceed, state the assumptions you are proceeding on and continue. A hard stop still stops.
+
+## Question format
+
+Number each question and put it in bold. Under it, give one `Changes:` line: what the answer changes. Then give lettered options.
+
+- Word the options neutrally and at comparable depth, and give each its own basis. Put no recommendation markers, "preferred" labels, or attribution of who proposed an option inside the list. A combined or staged path is its own lettered option.
+- After the last option, give one `Recommended:` line naming a lettered option with its rationale, then one `Would reverse it:` line with the consideration most likely to reverse it. Compare only that question's own options. When the evidence supports no option, write `Recommended: none` and say what would settle it.
+- Never put a recommendation before or among the options.
+- When the answer is a fact only the user holds and has no sensible options (an owner's name, a date), skip the letters. Give the `Changes:` line and the working assumption you will use if there is no answer.
+
+Layout, where the output renders Markdown: indent each option as a list item that starts with its bold letter, with a blank line between options. Put `Recommended:` and `Would reverse it:` in a quote block, in italics with bold labels. Separate questions with a horizontal rule. Where Markdown does not render, keep the same order.
+
+```markdown
+Round 1 of about 2. Checked: AGENTS.md, src/session/, open PRs, issue #41.
+
+**1. Where should session state live?**
+
+Changes: the infrastructure Build Unit and the latency checks.
+
+  - **a.** In-process memory, because it is fastest and needs no new infrastructure.
+
+  - **b.** A managed cache, because it survives restarts and scales across instances.
+
+  - **c.** A database table, because it reuses existing storage and backups.
+
+  - **d.** Start with the database table, then move to a managed cache if latency targets are missed.
+
+> _**Recommended: d.** It needs no new infrastructure now and leaves a staged path if load grows._
+>
+> _**Would reverse it:** a latency target the database cannot meet at launch._
+
+---
+
+**2. Who approves changes to session expiry rules?**
+
+Changes: whether expiry is a hard stop for this Build Unit.
+
+Working assumption if unanswered: the security owner named in AGENTS.md.
+```
+
+## Check before sending
+
+Before you send a round, check it and fix anything that fails. If a check cannot be completed, say so in the round.
+
+1. The header gives the round number, the estimate and what the sweep checked. A changed estimate says why.
+2. Every question passed the Materiality Gate and has a `Changes:` line.
+3. No question repeats something already settled, and no two decide the same thing.
+4. There are no more than five questions.
+5. Options, `Recommended:` and `Would reverse it:` follow the format above.
+6. Nothing claims a source was read that was not, and no approval, owner, date or decision was invented.
+
+Discovery's [pre-return QA pass](user/leap-discovery.md#pre-return-qa-pass) adds its own checks for the Domain / Concept Brief.

@@ -25,7 +25,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 ## Questions
 
-- Ask the user decision requests in the Discovery choice format. Route business-rule questions to their owner through the decision channel.
+- Ask the user decision requests as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md). Route business-rule questions to their owner through the decision channel.
 - Write each answer where the question came from.
 - Notify on the user's machine with a summary; off the machine, send no project content.
 

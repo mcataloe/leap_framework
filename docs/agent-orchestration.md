@@ -77,7 +77,7 @@ A state file inside the Git directory (for example under `.git/`) does not count
 ## Questions and decision requests
 
 - Implementors ask their architect first. Only what the architect cannot answer from evidence goes to the user.
-- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [Discovery choice format](user/leap-discovery.md#presenting-choices).
+- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [LEAP question rounds](question-rounds.md) format.
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.

@@ -2,7 +2,7 @@
 
 Operational standards for running LEAP workflows. The compact request templates live in [`../templates/`](../templates/). Commands, aliases, and choosing a workflow are covered in [semantic routing](../docs/semantic-routing.md) and the [workflow chooser](../docs/user/which-leap-workflow.md).
 
-Every Prompt inherits [LEAP Core](../docs/leap-core.md): inspect first, order of truth, scope, hard stops, and honest verification. Prompts do not restate it.
+Every Prompt inherits [LEAP Core](../docs/leap-core.md): inspect first, order of truth, scope, hard stops, and honest verification. Prompts do not restate it. Every Prompt that asks the user anything uses [LEAP question rounds](../docs/question-rounds.md).
 
 ## Prompt family
 
@@ -14,6 +14,7 @@ Every Prompt inherits [LEAP Core](../docs/leap-core.md): inspect first, order of
 | LHS | Several Build Units with dependency order, checkpoints, or rollback risk | [leap-prompt-standard.md](leap-prompt-standard.md) + [LHS stage format](../docs/leap-lhs.md) | [Prompt](../templates/leap-prompt-template.md) |
 | Governance | Source-truth, process, or documentation drift needs reconciliation | [leap-governance-pass-standard.md](leap-governance-pass-standard.md) | |
 | Cleanup | Obsolete artifacts need a dependency-aware decommission proposal | [leap-cleanup-standard.md](leap-cleanup-standard.md) | [Cleanup](../templates/leap-cleanup-template.md) |
+| Repository setup | A developer needs a project companion repository or a personal LEAP repository | [leap-repo-setup-standard.md](leap-repo-setup-standard.md) | [Companion repo](../templates/leap-companion-repo-template.md), [Personal repo](../templates/leap-personal-repo-template.md) |
 | Validation | Finished work needs a scope check, verification state, and handoff | [leap-validation-standard.md](leap-validation-standard.md) | [Pull request](../templates/leap-pull-request-template.md) |
 
 For low-gravity work, use a [Quick LEAP Brief](../docs/user/quick-leap-brief.md) instead of a full Prompt.

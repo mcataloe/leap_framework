@@ -2,6 +2,13 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.7.0 - 2026-12-15
+
+### Question rounds and writing style
+
+- The orchestrator overlay asks decision requests as LEAP question rounds.
+- Install the `leap-writing-style` Skill with the other LEAP Skills.
+
 ## 0.6.0 - 2026-12-15
 
 ### Discovery and Pressure Test Skills

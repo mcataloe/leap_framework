@@ -76,7 +76,7 @@ Execution settings:
 Required behavior:
 - Follow the LEAP Recon standard.
 - Perform Baseline Freshness Check. Continue when fresh enough; disclose minor drift; recommend Charter / Governance or limited scope for material drift; stop for unsafe source-truth conflict. Do not silently create leap.baseline.yaml.
-- Run the embedded Discovery pass before asking: sweep every approved source first, then apply the Materiality Gate. Ask only material, non-duplicative questions, at most five per round, in the Discovery choice format. No Gate never converts STOP into proceed.
+- Run the embedded Discovery pass before asking: sweep every approved source first, then apply the Materiality Gate. Ask only material, non-duplicative questions in LEAP question rounds: at most five per round, with a round estimate. No Gate never converts STOP into proceed.
 - Run the embedded Pressure Test pass on the recommended approach and build sequence before the gate decision.
 - Inspect repo reality, existing functionality, branch / worktree / PR drift, and cross-Initiative, cross-Domain, and cross-repository impacts.
 - Run Dependency & Contract Recon when relevant.

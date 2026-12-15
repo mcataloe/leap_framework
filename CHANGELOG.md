@@ -2,6 +2,23 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.7.0 - 2026-12-15
+
+### Question rounds, writing style and repository setup
+
+#### One question format
+
+- Define LEAP question rounds once and use them in every workflow that asks: sweep the evidence first, gate each question, at most five per round, a `Changes:` line on each question, and a round estimate revised after each answer.
+- Raise Charter and Prompt generation from three to five questions per round to match Discovery and Recon.
+
+#### Writing-style Skill
+
+- Add `leap-writing-style`, which builds a style profile from a person's own past messages across approved sources and applies it to drafts they send under their name. Profiles keep patterns, not private content, and live in the person's private repository.
+
+#### Companion and personal repositories
+
+- Add templates for a project companion repository and a personal LEAP repository, and a setup prompt that fills each from those templates after the developer approves a file plan.
+
 ## 0.6.0 - 2026-12-15
 
 ### Discovery and Pressure Test in Recon
