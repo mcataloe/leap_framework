@@ -64,7 +64,7 @@ The state where absence evidence shows the retired artifact no longer has active
 
 ## LEAP Recon
 
-The focused investigation that reconciles source truth with repo reality, reviews boundaries, dependencies, and risks, and ends with a [Gate Decision](#gate-decision). See [Recon standard](../prompts/leap-recon-standard.md).
+The focused investigation that reconciles source truth with repo reality, reviews boundaries, dependencies, and risks, and ends with a [Gate Decision](#gate-decision). See [Recon standard](../skills/leap-recon/references/standard.md).
 
 ## Baseline Freshness Check
 

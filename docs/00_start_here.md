@@ -30,7 +30,7 @@ These five ideas are [LEAP Core](leap-core.md), the short rule set that loads in
 | Tiny, obvious change | A normal prompt |
 | Small, clear task | [Quick LEAP Brief](user/quick-leap-brief.md) |
 | Exploring a domain or challenging an idea | [Discovery or Pressure Test](user/leap-discovery.md) |
-| Repo reality, risk, or design is unclear | [Recon](../prompts/leap-recon-standard.md) (or [Recon Lite](../templates/leap-recon-lite-template.md)) |
+| Repo reality, risk, or design is unclear | [Recon](../skills/leap-recon/references/standard.md) (or [Recon Lite](../skills/leap-recon/references/lite-template.md)) |
 | Direction, source truth, or doc structure is unclear | [Charter](leap-charter.md) |
 | Bounded instructions for an agent | [LEAP Prompt](../prompts/leap-prompt-standard.md); [LHS](leap-lhs.md) only when staging reduces risk |
 | Obsolete artifacts competing with current truth | [Cleanup](repository-cleanup.md) |

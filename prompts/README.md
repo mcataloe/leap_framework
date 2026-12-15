@@ -9,7 +9,7 @@ Every Prompt inherits [LEAP Core](../docs/leap-core.md): inspect first, order of
 | Prompt type | Use when | Standard | Template |
 |---|---|---|---|
 | Charter | Direction, source truth, or documentation structure needs to be established or reconciled | [leap-charter-standard.md](leap-charter-standard.md) | [Charter](../templates/leap-charter-template.md) |
-| Recon | A focused target needs evidence, risk, dependency, and readiness analysis | [leap-recon-standard.md](leap-recon-standard.md) | [Recon](../templates/leap-recon-template.md), [Recon Lite](../templates/leap-recon-lite-template.md) |
+| Recon | A focused target needs evidence, risk, dependency, and readiness analysis | [skills/leap-recon](../skills/leap-recon/references/standard.md) | [Recon](../skills/leap-recon/references/request-template.md), [Recon Lite](../skills/leap-recon/references/lite-template.md) |
 | Standard Implementation, Fix, Refactor | Bounded work is ready for agent instructions | [leap-prompt-standard.md](leap-prompt-standard.md) | [Prompt](../templates/leap-prompt-template.md) |
 | LHS | Several Build Units with dependency order, checkpoints, or rollback risk | [leap-prompt-standard.md](leap-prompt-standard.md) + [LHS stage format](../docs/leap-lhs.md) | [Prompt](../templates/leap-prompt-template.md) |
 | Governance | Source-truth, process, or documentation drift needs reconciliation | [leap-governance-pass-standard.md](leap-governance-pass-standard.md) | |

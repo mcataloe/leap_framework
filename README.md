@@ -18,8 +18,8 @@ If the project keeps its existing workflow and repository setup, see [onboarding
 | Tier | Loaded | Contents |
 |---|---|---|
 | 0 | Always | [LEAP Core](docs/leap-core.md), the constants of a [program profile](docs/program-profile.md) when one exists, and the repository's `AGENTS.md` project section |
-| 1 | On demand | [Quick LEAP Brief](docs/user/quick-leap-brief.md), [Recon Lite](templates/leap-recon-lite-template.md), [Validation/Handoff](prompts/leap-validation-standard.md) |
-| 2 | When the work needs it | [Charter](docs/leap-charter.md), [Recon](prompts/leap-recon-standard.md), [LEAP Prompt](prompts/leap-prompt-standard.md), [LHS](docs/leap-lhs.md), [Cleanup](docs/repository-cleanup.md), [Skills](docs/leap-skills.md), [Execution routing](docs/execution-routing.md), [Project documentation model](docs/project-documentation-model.md) |
+| 1 | On demand | [Quick LEAP Brief](docs/user/quick-leap-brief.md), [Recon Lite](skills/leap-recon/references/lite-template.md), [Validation/Handoff](prompts/leap-validation-standard.md) |
+| 2 | When the work needs it | [Charter](docs/leap-charter.md), [Recon](skills/leap-recon/references/standard.md), [LEAP Prompt](prompts/leap-prompt-standard.md), [LHS](docs/leap-lhs.md), [Cleanup](docs/repository-cleanup.md), [Skills](docs/leap-skills.md), [Execution routing](docs/execution-routing.md), [Project documentation model](docs/project-documentation-model.md) |
 
 Lifecycle, when the full path is warranted:
 
@@ -33,7 +33,7 @@ Most work enters partway through. Use the lightest workflow that controls the ri
 
 - [Framework reference](docs/leap.md) and [Glossary](docs/glossary.md)
 - [Documentation map](docs/README.md) and [Prompt library](prompts/README.md)
-- Templates: [Charter](templates/leap-charter-template.md), [Recon](templates/leap-recon-template.md), [Recon Lite](templates/leap-recon-lite-template.md), [Prompt](templates/leap-prompt-template.md), [Cleanup](templates/leap-cleanup-template.md), [Skill](templates/leap-skill-template.md), [Pull request](templates/leap-pull-request-template.md)
+- Templates: [Charter](templates/leap-charter-template.md), [Recon](skills/leap-recon/references/request-template.md), [Recon Lite](skills/leap-recon/references/lite-template.md), [Prompt](templates/leap-prompt-template.md), [Cleanup](templates/leap-cleanup-template.md), [Skill](templates/leap-skill-template.md), [Pull request](templates/leap-pull-request-template.md)
 - Optional baseline metadata: [example](examples/leap.baseline.yaml) and [schema](schemas/leap.baseline.schema.json)
 
 The former Phase 0 entry points (`prompts/leap-phase-0-standard.md`, `templates/leap-phase-0-template.md`) were removed; use the Charter files above.

@@ -2,6 +2,17 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.8.0 - 2026-12-15
+
+### Recon as a workflow Skill
+
+#### Recon moves into the `leap-recon` Skill
+
+- Recon is now the `leap-recon` workflow Skill. The Recon standard, request template and Recon Lite template moved into `skills/leap-recon/references/`, and the Skill is their canonical home. The old paths in `prompts/` and `templates/` are redirects for one release.
+- Define workflow Skills and capability Skills in LEAP Skills. A workflow Skill carries its workflow's gate and limits and adds no authority or lifecycle phase. Its folder is self-contained and installs whole.
+- Install Skills by copying the whole folder. The native bundles, the navigator and the install guide include `leap-recon`.
+- Check every Skill folder: frontmatter name matches the folder, a description is present, `SKILL.md` stays under 900 words, and a workflow Skill links each of its references.
+
 ## 0.7.0 - 2026-12-15
 
 ### Question rounds, writing style and repository setup

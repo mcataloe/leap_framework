@@ -29,10 +29,11 @@ class NativePackageTests(unittest.TestCase):
             "skills/leap-discovery/SKILL.md": b"---\nname: leap-discovery\ndescription: Test Discovery\n---\n",
             "skills/leap-pressure-test/SKILL.md": b"---\nname: leap-pressure-test\ndescription: Test Pressure Test\n---\n",
             "docs/semantic-routing.md": b"# Pinned test routing\n",
-            "prompts/leap-recon-standard.md": b"# Pinned test Recon\n",
+            "skills/leap-recon/SKILL.md": b"---\nname: leap-recon\ndescription: Test Recon\n---\n",
+            "skills/leap-recon/references/standard.md": b"# Pinned test Recon\n",
             "docs/user/leap-discovery.md": b"# Offline Discovery reference\n",
             "docs/team-read.md": b"# Offline Team Read reference\n",
-            "templates/leap-recon-lite-template.md": b"# Offline Recon Lite template\n",
+            "skills/leap-recon/references/lite-template.md": b"# Offline Recon Lite template\n",
             "tests/semantic-routing-cases.json": b'{"expected_route": "test evaluator answer"}\n',
             "tests/orchestration-cases.json": b'{"expected": "test orchestration answer"}\n',
             "tests/future-evaluation/answer-key.txt": b"test evaluator answer key\n",
@@ -97,20 +98,32 @@ class NativePackageTests(unittest.TestCase):
                     "docs/semantic-routing.md",
                     "docs/user/leap-discovery.md",
                     "docs/team-read.md",
-                    "prompts/leap-recon-standard.md",
-                    "templates/leap-recon-lite-template.md",
+                    "skills/leap-recon/SKILL.md",
+                    "skills/leap-recon/references/standard.md",
+                    "skills/leap-recon/references/lite-template.md",
                 ):
                     self.assertEqual(files[reference], self.fixtures[reference])
 
     def test_navigator_only_pin_still_packages(self):
-        for name in ("skills/leap-discovery/SKILL.md", "skills/leap-pressure-test/SKILL.md"):
-            (self.repo / name).unlink()
+        for name in self.fixtures:
+            if name.startswith("skills/") and name != SKILL:
+                (self.repo / name).unlink()
+        # Before 0.8.0 the Recon standard lived in prompts/.
+        (self.repo / "prompts").mkdir()
+        (self.repo / "prompts/leap-recon-standard.md").write_bytes(b"# Older pinned Recon\n")
+        self.git("add", "--all")
         self.git("commit", "--quiet", "--all", "-m", "Pre-0.6.0 navigator-only pin")
         older = self.git("rev-parse", "HEAD").strip()
         for name, archive in PACKAGE["build_archives"](self.repo, older).items():
             with self.subTest(archive=name):
                 skills = {path for path in self.contents(archive) if path.startswith("skills/")}
                 self.assertEqual(skills, {SKILL})
+
+    def test_pin_without_recon_standard_is_rejected(self):
+        (self.repo / "skills/leap-recon/references/standard.md").unlink()
+        self.git("commit", "--quiet", "--all", "-m", "Drop Recon standard")
+        with self.assertRaisesRegex(ValueError, "missing skills/leap-recon/references/standard.md"):
+            PACKAGE["build_archives"](self.repo, "HEAD")
 
     def test_existing_output_directory_is_left_intact(self):
         output = self.repo.parent / "output"

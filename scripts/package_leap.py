@@ -15,6 +15,7 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "skills/leap/SKILL.md"
+RECON_STANDARDS = ("skills/leap-recon/references/standard.md", "prompts/leap-recon-standard.md")
 NAME = "leap-native"
 DESCRIPTION = "LEAP workflow navigator and pinned Framework references."
 REPOSITORY = "https://github.com/mcataloe/leap_framework"
@@ -56,9 +57,12 @@ def source_files(source: Path, ref: str) -> tuple[str, str, dict[str, bytes]]:
 
     # Only the navigator is required: pins before 0.6.0 have no other Skills, and
     # the archive carries whatever the pinned revision has under skills/.
-    for required in ("LICENSE", "VERSION.md", SKILL, "docs/semantic-routing.md", "prompts/leap-recon-standard.md"):
+    for required in ("LICENSE", "VERSION.md", SKILL, "docs/semantic-routing.md"):
         if required not in files:
             raise ValueError(f"pinned checkout is missing {required}")
+    # Recon moved into the leap-recon workflow Skill in 0.8.0; older pins keep it in prompts/.
+    if not any(path in files for path in RECON_STANDARDS):
+        raise ValueError(f"pinned checkout is missing {RECON_STANDARDS[0]}")
     version = re.search(
         rb"^Current version: (\d+\.\d+\.\d+(?:-candidate\.\d+)?)\r?$",
         files["VERSION.md"], re.M,

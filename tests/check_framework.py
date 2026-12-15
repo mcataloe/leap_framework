@@ -23,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE_MAX_WORDS = 650
+SKILL_MAX_WORDS = 900  # SKILL.md stays small; detail goes in references/.
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 HIERARCHY_ALLOWED = {
     "docs/project-documentation-model.md",
     "docs/maintainer/project-documentation-migration.md",
@@ -95,12 +97,37 @@ def check_links() -> None:
                 fail(f"{rel}: missing anchor -> {target}")
 
 
+def check_skills() -> None:
+    for folder in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+        rel = folder.relative_to(ROOT).as_posix()
+        skill = folder / "SKILL.md"
+        if not skill.is_file():
+            fail(f"{rel}: missing SKILL.md")
+            continue
+        text = skill.read_text(encoding="utf-8")
+        meta = FRONTMATTER.match(text)
+        fields = dict(re.findall(r"^(name|description):\s*(.+)$", meta.group(1), re.M)) if meta else {}
+        if fields.get("name") != folder.name:
+            fail(f"{rel}/SKILL.md: frontmatter name must be {folder.name!r}")
+        if not fields.get("description"):
+            fail(f"{rel}/SKILL.md: frontmatter description missing")
+        if words(text[meta.end():] if meta else text) > SKILL_MAX_WORDS:
+            fail(f"{rel}/SKILL.md: over {SKILL_MAX_WORDS} words; move detail to references/")
+        # A workflow Skill must reach its own references from SKILL.md.
+        refs = folder / "references"
+        if refs.is_dir():
+            for ref in sorted(refs.glob("*.md")):
+                if f"references/{ref.name}" not in text:
+                    fail(f"{rel}/SKILL.md: does not link references/{ref.name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent-pack", type=Path, help="path to a leap_agent_pack checkout")
     args = parser.parse_args()
 
     check_links()
+    check_skills()
 
     core_doc = (ROOT / "docs/leap-core.md").read_text(encoding="utf-8")
     m = CORE_MARKERS.search(core_doc)
