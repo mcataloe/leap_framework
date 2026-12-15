@@ -81,7 +81,9 @@ An item may be **material, discoverable, and safely assumable** at the same time
 
 Ask only unresolved material questions whose answers are needed for the next safe gate decision.
 
-Batch tightly related questions. Ask no more than three targeted questions at a time unless the user explicitly requests exhaustive discovery. [LEAP Discovery](user/leap-discovery.md) allows up to five questions per round.
+Batch tightly related questions. Ask no more than three targeted questions at a time unless the user explicitly requests exhaustive discovery. [LEAP Discovery](user/leap-discovery.md), and the Discovery pass embedded in [LEAP Recon](../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test), allow up to five questions per round.
+
+Never ask what an approved source, an earlier answer or an earlier round already settled, and never ask two questions that decide the same thing.
 
 There is no minimum question count.
 

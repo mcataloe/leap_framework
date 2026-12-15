@@ -21,7 +21,7 @@ Stop investigating when the next safe decision is clear. Inspect only what can c
 You must:
 
 1. perform Baseline Freshness Check
-2. apply Materiality Gate before asking questions, including any explicit `No Gate` modifier, and carry residual Ideation Loop questions into it
+2. apply Materiality Gate before asking questions, including any explicit `No Gate` modifier, and carry residual Ideation Loop questions into it; form every question through the [embedded Discovery pass](#embedded-discovery-and-pressure-test)
 3. require or construct a source-of-truth manifest; treat Brownfield Charter outputs as valid inputs
 4. classify docs and legacy planning artifacts
 5. inspect repo reality before implementation planning; treat it as operational truth when docs conflict unless a human decides otherwise
@@ -41,7 +41,7 @@ You must:
 19. state the expected verification state at each material handoff
 20. recommend Agent Execution Configuration, Skill loading posture, and commit posture when Prompt generation is allowed
 21. recommend LHS only when implementation gravity warrants it
-22. end with a gate decision
+22. Pressure Test the recommended approach and build sequence through the [embedded Pressure Test pass](#embedded-discovery-and-pressure-test), then end with a gate decision
 
 ## Brownfield Charter inputs
 
@@ -51,7 +51,7 @@ If source truth remains unsafe, use `Reconcile Docs First` or `Continue LEAP Cha
 
 ## Baseline Freshness Check
 
-Routing note: see [Semantic Workflow Routing](../docs/semantic-routing.md). Prefer conceptual Pressure Test when no repository evidence is needed, but keep Recon evidence-first when a proposal depends on actual code, branch or source truth. Discovery is not a mandatory prerequisite.
+Routing note: see [Semantic Workflow Routing](../docs/semantic-routing.md). Prefer conceptual Pressure Test when no repository evidence is needed, but keep Recon evidence-first when a proposal depends on actual code, branch or source truth. A standalone Discovery is not a mandatory prerequisite: Recon runs its own [embedded Discovery pass](#embedded-discovery-and-pressure-test).
 
 Answer:
 
@@ -128,9 +128,29 @@ Material answer required for the next safe decision -> ASK
 
 Explicit **No Gate**: ASK becomes ASSUME + DISCLOSE when safe. STOP remains STOP. No Gate does not bypass source-truth integrity, authorization, destructive-change safeguards, sensitive-area checkpoints, security/privacy requirements, public-contract approval, or required human approval.
 
-Re-evaluate only remaining or newly exposed uncertainty. There is no minimum question count; ask no more than three targeted questions at a time unless exhaustive discovery is explicitly requested.
+Re-evaluate only remaining or newly exposed uncertainty. There is no minimum question count. Ask through the embedded Discovery pass below, at most five questions per round.
 
 Record the active clarification mode and materially consequential assumptions in the Recon output.
+
+## Embedded Discovery and Pressure Test
+
+Every Recon runs both procedures from [LEAP Discovery and Pressure Test](../docs/user/leap-discovery.md) as embedded passes. They do not change the workflow name, add an approval cycle, or authorize changes. The [`leap-discovery`](../skills/leap-discovery/SKILL.md) and [`leap-pressure-test`](../skills/leap-pressure-test/SKILL.md) Skills carry the same procedures where the runtime loads native Skills.
+
+**Discovery pass (before any question).** Scope it to the Recon target.
+
+1. Run the Discovery evidence sweep across every approved source at your disposal: the conversation and earlier answers, decisions and handoffs, project memory or companion, repository and docs, tracker, connected tools, and current external sources the project allows.
+2. Record what the sweep settled, and separate Known / Assumed / Unknown / Contested / Needs Decision.
+3. Send each remaining item through the Materiality Gate above. Ask only material, non-duplicative questions: none that the sweep, an earlier answer or an earlier round settled, none that decide the same thing twice, and none asked for their own sake.
+4. Present questions in the Discovery [choice format](../docs/user/leap-discovery.md#presenting-choices), at most five per round, and run the [pre-return QA pass](../docs/user/leap-discovery.md#pre-return-qa-pass) on each round. Zero questions is a valid outcome.
+
+**Pressure Test pass (before the gate decision).** Challenge the approach, Build Unit boundaries and build sequence Recon is about to recommend.
+
+1. State the recommendation and the assumptions it rests on.
+2. Examine weak points, edge cases, competing alternatives, reversibility, cost and operational impact, using the evidence Recon gathered.
+3. Name the strongest falsifier and the evidence that would reverse the recommendation.
+4. Return a disposition: proceed, revise, investigate further, defer or reject. Revise the recommendation before the gate when the pass finds a material flaw. Use the `Pressure Test Further` gate when a challenge needs work beyond this Recon's scope.
+
+Scale both passes to the Recon's gravity. In Recon Lite, a pass can be a few lines, but neither is skipped.
 
 ## Required repo-reality inspection
 
@@ -300,10 +320,12 @@ Omit sections with nothing material. Do not pad with N/A. Keep the remaining sec
 
 Folded content:
 
-- Section 4 includes residual Ideation Loop questions.
+- Section 4 includes residual Ideation Loop questions and the embedded Discovery pass: what the evidence sweep settled and the Known / Assumed / Unknown / Contested / Needs Decision split.
 - Section 12 opens with how the target maps to LEAP.
 - Section 16 includes expected execution log or drift ledger updates.
 - Section 18 includes the coding-agent risk forecast.
+- Section 23 holds only questions that passed the embedded Discovery pass, in its choice format.
+- Section 24 opens with the embedded Pressure Test disposition and the strongest consideration that would reverse it.
 
 ## Baseline output format
 

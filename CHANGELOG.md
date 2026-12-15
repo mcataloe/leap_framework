@@ -2,15 +2,23 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## 0.5.1 - 2026-12-15
-
-### Consistency fixes
+## Unreleased - Consistency fixes
 
 - LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget.
 - The framework check rejects repository-relative paths in LEAP Core.
 - The pull request templates list the **Failed** verification state, so all four states are available.
 - Semantic routing records the owner's DU-02 native routing acceptance for candidate.11 and the open follow-ups.
 - The INIT-01 handoff is marked closed so agents do not resume finished work from it.
+
+## 0.6.0 - 2026-12-15
+
+### Discovery and Pressure Test in Recon
+
+#### Discovery and Pressure Test Skills
+
+- Add native `leap-discovery` and `leap-pressure-test` Skills beside the navigator, and include them in the Codex and Claude Code bundles and project install commands.
+- Run both inside every Recon: a Discovery pass before any clarification question and a Pressure Test of the recommended approach before the gate decision. Recon asks at most five questions per round in the Discovery choice format.
+- Start Discovery with an evidence sweep of every approved source at the agent's disposal. Ask only material, non-duplicative questions, never questions for their own sake, and check this in the pre-return QA pass.
 
 ## 0.5.0 - 2026-12-13
 

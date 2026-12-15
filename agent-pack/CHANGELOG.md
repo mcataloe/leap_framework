@@ -2,11 +2,15 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.5.1 - 2026-12-15
-
-### Consistency fixes
+## Unreleased - Consistency fixes
 
 - LEAP Core in the combined and separated global templates links to Proactive Work Discovery by absolute URL and carries the shorter scope rule.
+
+## 0.6.0 - 2026-12-15
+
+### Discovery and Pressure Test Skills
+
+- Install the `leap-discovery` and `leap-pressure-test` Skills with the navigator in the project install commands.
 
 ## 0.5.0 - 2026-12-13
 

@@ -46,7 +46,7 @@ agent-pack/          downstream templates and installation guidance
 docs/                doctrine, user and maintainer guides, examples
 prompts/             operational Prompt standards
 templates/           request, Skill, and pull request templates
-skills/leap/         optional native LEAP navigator Skill
+skills/              optional native Skills: navigator, Discovery, Pressure Test
 examples/, schemas/  example artifacts and permissive metadata schemas
 tests/               dependency-free checks and routing evaluation cases
 ```
