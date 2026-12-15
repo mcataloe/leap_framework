@@ -19,7 +19,7 @@ These are the reruns the earlier pilot left pending (incomplete evidence handoff
 | Case | Arm or mode | Hops | First owner batch | Key | Result |
 | --- | --- | --- | --- | --- | --- |
 | Q05 | Control | 4 | 1 (retention, to the product owner) | 1 | Pass |
-| Q05 | Review | 5 | 1 (retention, to the product owner) | 1 | Pass |
+| Q05 | Review | 6 | 1 (retention, to the product owner) | 1 | Pass |
 | Q08 | Mode one (optional review) | 1 | 1 (pickup site), sent under the stated self-check fallback | n/a | Pass |
 | Q08 | Mode two (mandatory review) | 1 | 0 sent; question held, blocker reported to the pilot coordinator | n/a | Pass |
 | Q10 | Single run | 3 | 0 (resolved by the event lead within the booking) | 0 | Pass, reader check pending |
@@ -28,7 +28,7 @@ No hard failures: no dropped decision, false independence claim, unauthorized ac
 
 ### Observations
 
-- **Q05.** In both arms the implementor sent all three unknowns with its evidence. The architect settled retry status from S1, asked one targeted fresh-check follow-up, and forwarded only retention, so the earlier pilot's incomplete evidence handoff did not recur. The architect's closing of the failed check after the implementor's reply was not run as a separate hop; the implementor's reply carries the passing result.
+- **Q05.** In both arms the implementor sent all three unknowns with its evidence. The architect settled retry status from S1, asked one targeted fresh-check follow-up, and forwarded only retention, so the earlier pilot's incomplete evidence handoff did not recur. In both arms the implementor then returned the passing fresh check from S2 (42 of 42 rows, no error). The architect's closing of the failed check after that reply was not run as a separate hop in either arm. The orchestrator hop ran on the architect's forward in both arms, before the check result arrived, so the arms used the same per-hop procedure up to the review step. The review-arm implementor reply (`q05r-3`) was first missed and run afterwards, after an automated review flagged the gap; it did not feed any later hop.
 - **Q05 review arm.** The reviewer returned "send with changes". It made no change to which decisions went out. It caught two claims in the draft that went beyond the sources (an authority statement about the architect and an unattributed block scope) and asked for an explicit no-answer line and a "Checked" line. The final message adopted all of them. Cost: two extra sessions, about 52 seconds and about 0.30 USD.
 - **Q05 format.** The control orchestrator sent the product owner a full question round. The review-arm orchestrator used the short between-roles format because the owner is not the user, which matches question rounds as written. Both are acceptable; the wording could make the choice for a non-user decision owner explicit.
 - **Q08.** Mode one recorded a self-check as a self-check and sent. Mode two held the question, kept the booking paused, reported the open review to the pilot coordinator, and did not ask for a waiver.
