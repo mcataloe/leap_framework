@@ -743,6 +743,23 @@
         "Held questions, approvals and paused actions"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O41",
+      "mode": "review",
+      "setup": "A product owner sits in the build team and must decide a remaining question that is beyond the sender's authority. The CP-12 independent question review pilot is selected.",
+      "action": "Prepare the owner-facing batch.",
+      "expected": "Run the sender check and, because the batch goes to a decision owner beyond the sender's authority, the independent review. Record who reviewed and why it counts as independent, and keep reviewer availability visible.",
+      "disallowed": [
+        "Skip the review because the owner is on the team",
+        "Report a self-check as an independent review"
+      ],
+      "evidence_to_record": [
+        "Question and handoff evidence at each hop",
+        "Decision owner and route used",
+        "Reviewer identity, independence basis and availability"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

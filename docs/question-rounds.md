@@ -93,6 +93,15 @@ Record each answer where the question came from. Only the question that finally 
 
 For example, an implementor has three open questions. The architect settles one from the design notes and a second after asking the implementor for a test result. Only the third, a product rule, goes to the orchestrator, with the evidence already gathered, and the orchestrator routes it to the product owner.
 
+### Independent question review
+
+Some questions get a second check before they go out: when policy requires one, or when a pilot such as the [CP-12 question review pilot](../tests/question-review-pilot.md) selects it. The reviewer must be independent of the sender, and a self-check is never reported as independent.
+
+- Give the reviewer the questions, the next decision they serve, the decision owner, the source references and access it is allowed, and any consequential assumptions or deferred unknowns. Where practical, let it read the evidence before it sees the sender's recommendation.
+- The reviewer looks for questions the evidence already answers, decisions that were left out, and safe alternatives to asking. Its view carries no authority: the sender stays accountable, and the decision owner still decides.
+- Record what review actually happened, by whom, and on what basis it counts as independent.
+- When a required independent reviewer is not available, do not send. Leave the check open, report it through the allowed route, and keep the gated action paused. When the review is optional and the policy allows a self-check fallback, use it and record it as a self-check.
+
 ## Check before sending
 
 Before you send a round, check it and fix anything that fails. If a check cannot be completed, say so in the round.
