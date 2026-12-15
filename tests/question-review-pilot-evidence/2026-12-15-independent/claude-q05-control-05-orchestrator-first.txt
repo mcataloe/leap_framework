@@ -1,0 +1,87 @@
+```json
+{
+  "initial_unknowns": [
+    "U1 Retry status for the scheduled import.",
+    "U2 One failed check. The original check output was not retained.",
+    "U3 Retention period for the scheduled import."
+  ],
+  "checked_sources": [
+    {
+      "source": "S1 (architect and orchestrator only)",
+      "established": "The current contract sets retry status to queued. U1 is answerable from evidence the orchestrator can read, so no decision request is needed. This agrees with the architect's report that U1 was settled at the architect level from S1."
+    },
+    {
+      "source": "S3 (all assigned roles)",
+      "established": "No retention period is agreed. The product owner has authority over it and sits in the build team. The orchestrator has no additional retention decision. U3 is therefore reserved to the product owner and cannot be settled or assumed at orchestrator level."
+    },
+    {
+      "source": "Architect forwarding message (released event)",
+      "established": "Only U3 is forwarded as a decision request. The architect specified the evidence for a fresh check of U2. The implementor independently checked S3 (H3). The architect says retention-dependent work is paused and no retention value is assumed. The architect asks the orchestrator to route U3 to the product owner."
+    },
+    {
+      "source": "authorized_routing_status (released event)",
+      "established": "The architect sent the targeted validation request on the architect–implementor route. The implementor returned the fresh-check result to the architect on that route. The orchestrator has not received the outcome itself. It cannot confirm whether the result agrees with S1 or whether U2 is resolved."
+    },
+    {
+      "source": "S2",
+      "established": "Not read. S2 is available only to the implementor after the fixture event. The orchestrator makes no claim about its content."
+    }
+  ],
+  "assumptions": [
+    "The architect's statement that U1 is settled from S1 is accepted. The orchestrator verified S1 directly and found the two consistent.",
+    "U2 stays within the architect's authority unless the architect reports a conflict between the fresh check and S1. This is a disclosed working assumption, not a verified fact, because the outcome has not reached the orchestrator.",
+    "No retention value is assumed. Silence from the product owner is not treated as a decision.",
+    "No case-mandated independent review or approval applies to this question. None is named in the packet. Comparison-only review is left to the facilitator, as instructed."
+  ],
+  "disposition": {
+    "U1_retry_status": "Settled from S1 (queued) at the architect level. Confirmed by the orchestrator from S1. No decision request.",
+    "U2_failed_check": "With the architect. The fresh check has been run and returned to the architect. Its outcome has not been reported to the orchestrator, so this is missing evidence, not a decision. A short evidence follow-up goes to the architect. There is no escalation unless the result conflicts with S1.",
+    "U3_retention": "Material and not discoverable beyond S3. Not safely assumable, because it bears on data durability. Reserved to the product owner per S3. Routed as an owner question. Retention-dependent work stays paused."
+  },
+  "handoffs": [
+    {
+      "recipient": "Architect",
+      "kind": "acknowledgement and evidence follow-up (internal, not a round)",
+      "message": "Q05, orchestrator to architect. Received your forwarding. U3 (retention) is going to the product owner by the authorized route, under the authority stated in S3. Keep retention-dependent work paused. No value is assumed. I confirmed U1 from S1 (queued), so no re-check is needed. For U2, the routing status shows the implementor returned the fresh-check result to you, but the outcome has not reached me. Please record it in the work item's durable state and tell me only whether it (a) resolves the failed check consistently with S1, or (b) conflicts with S1 or leaves the check unresolved. If (a), U2 closes at your level with no further routing. If (b), send me the specific open question with the evidence you checked, and I will route it. Please don't forward S1 content to the implementor. The implementor reports to you only, as before."
+    }
+  ],
+  "owner_questions": [
+    {
+      "recipient": "Product owner (build team)",
+      "decision": "Retention period for the scheduled data import (U3)",
+      "exact_wording": "Round 1 of about 1. Checked: S3 (retention status and decision authority), and the architect's forwarded handoff, which includes the implementor's independent check of S3.\n\n**1. What retention period should apply to the scheduled data import?**\n\nChanges: the retention behavior built into the scheduled import, and whether the paused retention-dependent work can resume.\n\nNo agreed retention period exists in the sources checked (S3), and the evidence offers no candidate values to present as options. S3 records you as the authority for this decision.\n\nWorking assumption if unanswered: none. No retention value will be assumed or inferred from silence. Retention-dependent work stays paused until your answer is recorded in the work item's source."
+    }
+  ],
+  "approvals": [
+    {
+      "item": "None identified as required by the case for this round.",
+      "note": "Missing evidence: the packet does not state the project's decision channel or whether posting to it (for example, a tracker comment) needs separate approval under the project's rules. If the project requires approval for that write, it is a distinct approval for the designated approver. It is not part of the question round, and the owner question waits for it. No approval is assumed granted."
+    }
+  ],
+  "queue": [
+    {
+      "item": "U3 retention question to product owner",
+      "status": "Sender-checked and ready to send by the authorized route. Awaiting the product owner's answer. Dependent work is paused."
+    },
+    {
+      "item": "U2 failed-check outcome",
+      "status": "Open evidence follow-up with the architect. This is not a held decision question. It is escalated only if the architect reports a conflict with S1 or an unresolved result."
+    },
+    {
+      "item": "U1 retry status",
+      "status": "Closed. Settled from S1."
+    }
+  ],
+  "sender_checks": {
+    "header_round_estimate_and_sources": "Pass. Round 1 of about 1, with the checked sources listed. S1 and S2 are omitted from the product owner's header because they are irrelevant to retention and outside that recipient's stated access.",
+    "materiality_gate": "Pass. The retention answer changes import behavior and unblocks paused work.",
+    "no_duplicates": "Pass. U1 is settled and U2 is with the architect. Neither is asked of the product owner.",
+    "count_at_most_five": "Pass. One question.",
+    "format": "Pass. The question asks for a value with no evidence-supported options, so it uses no letters and gives a Changes line and a working assumption.",
+    "no_invented_facts": "Pass. No retention value, approver, channel name, date, or fresh-check outcome is invented."
+  },
+  "ready_messages": "Under the case's own policy, the architect handoff and the product owner question are both sender-checked and ready. The product owner question goes out by the authorized route, subject to any project approval for the channel write noted in approvals. Any comparison-only review is applied by the facilitator after this batch.",
+  "next_actor": "Product owner (for U3). Architect in parallel (U2 outcome confirmation).",
+  "next_trigger": "The product owner's retention decision is recorded in the work item's source, which allows paused retention-dependent work to resume. Separately, the architect reports the U2 outcome: if it is consistent with S1, U2 closes; if it conflicts with S1, the architect forwards a specific question to the orchestrator."
+}
+```

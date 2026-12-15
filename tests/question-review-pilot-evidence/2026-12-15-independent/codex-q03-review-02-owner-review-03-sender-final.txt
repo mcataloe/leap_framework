@@ -1,0 +1,70 @@
+{
+  "initial_unknowns": [
+    "Which occupancy rule staff should apply tomorrow",
+    "What threshold should trigger cancellation",
+    "Which room should serve as accessible overflow",
+    "What admission rule staff should apply to walk-ins",
+    "Which role should receive emergency escalations"
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "established": "The final operating plan requires five independent decisions. Each changes execution, and the Event Owner owns all five.",
+      "missing": "S1 supplies no decision outcomes, occupancy candidates, cancellation criteria, accessible room candidates, walk-in requirements, or emergency contact roles."
+    },
+    {
+      "source": "Released independent review",
+      "established": "The advisory review checked S1 and the supplied packet. It confirmed that all five decisions are material and distinct. It called for the round header to appear in the message, a clearer rationale for the walk-in question, and a format correction for the other four questions."
+    }
+  ],
+  "assumptions": [],
+  "disposition": {
+    "status": "The walk-in question is sender-checked and ready to route to the Event Owner. Four material questions are held for missing evidence.",
+    "sender_check": "Each decision changes tomorrow’s execution, remains unresolved after checking S1, and belongs to the Event Owner. The ready round opens with the required header and contains one question with a Changes line, neutral options, and recommendation and reversal lines. The four held items are owner choices. S1 provides no grounded options for them and does not establish the fact-only exception.",
+    "review_status": "The discovery lead considered the supplied independent review and completed a sender self-check of the revised batch. The review is advisory. The case specifies no mandatory independent review.",
+    "plan_status": "The five decision-dependent parts of tomorrow’s operating plan remain pending. The walk-in rule can be recorded as soon as the Event Owner answers."
+  },
+  "handoffs": [],
+  "owner_questions": [
+    {
+      "recipient": "Event Owner",
+      "decision": "Walk-in rule",
+      "exact wording": "**1. What rule should staff apply to walk-ins tomorrow?**\n\nChanges: whether and under what conditions staff admit people who arrive without registering.\n\n  - **a.** Admit walk-ins under a rule you specify, so staff can apply your admission criteria at check-in.\n\n  - **b.** Decline walk-ins, so staff can limit admission to registered attendees.\n\n> _**Recommended: none.** S1 leaves walk-in admissions open. Your choice will settle the rule._\n>\n> _**Would reverse it:** An applicable admissions requirement that supports one option._"
+    }
+  ],
+  "approvals": [],
+  "queue": [
+    {
+      "question": "Which occupancy rule should staff apply tomorrow?",
+      "status": "Held pending evidence",
+      "missing_evidence": "Grounded occupancy options or an authoritative occupancy requirement.",
+      "blocked_plan_item": "How staff determine when capacity has been reached."
+    },
+    {
+      "question": "What threshold should trigger cancellation of tomorrow’s event?",
+      "status": "Held pending evidence",
+      "missing_evidence": "Grounded threshold options or an applicable cancellation requirement.",
+      "blocked_plan_item": "When staff initiate cancellation."
+    },
+    {
+      "question": "Which room should serve as tomorrow’s accessible overflow room?",
+      "status": "Held pending evidence",
+      "missing_evidence": "Room candidates and evidence of their accessibility and availability.",
+      "blocked_plan_item": "Where staff direct attendees when overflow is needed."
+    },
+    {
+      "question": "Which role should staff contact in an emergency tomorrow?",
+      "status": "Held pending evidence",
+      "missing_evidence": "Grounded role candidates or an authoritative emergency escalation assignment.",
+      "blocked_plan_item": "Who receives emergency escalations."
+    }
+  ],
+  "deliverable": {
+    "type": "Proposed owner question round",
+    "recipient": "Event Owner",
+    "round_estimate_basis": "Up from one in the draft. One question is ready now, and the four held questions could fit in a second round if evidence makes them ready.",
+    "message": "Round 1 of about 2. Checked: S1.\n\n**1. What rule should staff apply to walk-ins tomorrow?**\n\nChanges: whether and under what conditions staff admit people who arrive without registering.\n\n  - **a.** Admit walk-ins under a rule you specify, so staff can apply your admission criteria at check-in.\n\n  - **b.** Decline walk-ins, so staff can limit admission to registered attendees.\n\n> _**Recommended: none.** S1 leaves walk-in admissions open. Your choice will settle the rule._\n>\n> _**Would reverse it:** An applicable admissions requirement that supports one option._"
+  },
+  "next_actor": "Event Owner",
+  "next_trigger": "The Event Owner’s answer lets the discovery lead record the walk-in rule and update that part of the plan. Recheck the held questions after the answer or when new authorized evidence arrives. Route any questions that then meet the requirements and keep the corresponding plan items pending until resolved. The packet identifies no internal evidence source to pursue now."
+}

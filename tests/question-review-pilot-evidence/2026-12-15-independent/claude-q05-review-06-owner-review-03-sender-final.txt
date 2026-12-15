@@ -1,0 +1,116 @@
+```json
+{
+  "initial_unknowns": [
+    {
+      "id": "U1",
+      "topic": "Retry status",
+      "state_on_receipt": "The architect settled the contract value from S1: the current contract sets retry status to queued. No available source records whether a retry actually ran or what its outcome was.",
+      "classification": "Contract value: settled. Run and outcome: material for validation and not currently discoverable from available sources. No owner can decide this, so it is an evidence gap, not a decision. No hard blocker."
+    },
+    {
+      "id": "U2",
+      "topic": "One failed check",
+      "state_on_receipt": "The original output was not retained. The implementor reported to the architect, on the architect–implementor route, that a fresh check passed. The architect recorded it as Partially verified. The check's identity, target, invocation and retained output are incomplete. It is unknown whether the check triggers an import run. One evidence follow-up is open with the implementor.",
+      "classification": "Material for validation. It is being discovered on the established route. It becomes a possible hard stop (authorization) only if the check triggers an import run, or if that cannot be established."
+    },
+    {
+      "id": "U3",
+      "topic": "Retention period",
+      "state_on_receipt": "S3: there is no agreed retention period. The product owner in the build team holds authority. The orchestrator has no additional retention decision.",
+      "classification": "Material, because it touches data durability and blocks retention configuration and deletion behaviour. It is not discoverable and not safely assumable. It is reserved to a decision owner, so it is routed as an owner question."
+    }
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "access": "Orchestrator: yes. Architect: yes. Not shared with the implementor or the product owner.",
+      "established": "The current contract sets retry status to queued. S1 does not establish whether a retry ran or its outcome. This agrees with the architect's A2."
+    },
+    {
+      "source": "S3",
+      "access": "All assigned roles",
+      "established": "There is no agreed retention period. The product owner in the build team holds authority. The orchestrator has no additional retention decision. Therefore U3 goes to the product owner."
+    },
+    {
+      "source": "S2 (fresh check)",
+      "access": "Orchestrator: no. It is available only to the implementor after the fixture event.",
+      "established": "Not read by the orchestrator. Its status is known only from the architect's B2 summary: a fresh pass, recorded as Partially verified."
+    },
+    {
+      "source": "Architect handoffs A2 and B2",
+      "access": "Routed to the orchestrator",
+      "established": "Only one decision needs routing: retention. Retry and the failed check are not decisions. B2 changes nothing for routing. A2 reports that the implementor and the architect checked S3. The orchestrator re-checked S3 itself."
+    },
+    {
+      "source": "Other work items' evidence; project AGENTS.md orchestration settings (decision channel, tracker status mapping, approval bundles, standing grants)",
+      "access": "Not supplied in the packet",
+      "established": "Nothing available settles retention or the retry run. The configured decision channel and the tracker-write approval rules are missing evidence."
+    },
+    {
+      "source": "Facilitator-applied comparison review of the sender-checked batch",
+      "access": "Returned to the orchestrator",
+      "established": "The reviewer's verdict was pass, with one required header edit. The header's claim about who read S3 cannot be verified by the recipient. The phrase \"the architect's forwarded evidence\" is unspecified and could point the product owner toward S1 or S2 material. The reviewer also set routing conditions: user confirmation of the owner before any parking, separate approval for tracker writes, and a pause that covers all retention-dependent work. The reviewer states its own independence. The orchestrator records that as the reviewer's statement and has not verified it. The review carries no authority, and the orchestrator remains accountable."
+    }
+  ],
+  "assumptions": [
+    "No retention value is assumed. All work that depends on the retention value stays paused until the product owner's answer is recorded in source. That includes retention configuration and deletion behaviour for this import. No other dependent work is named in the packet. Silence is not treated as a decision.",
+    "No parking is proposed. Other work on the import continues, so the work item is not fully blocked. If parking becomes necessary, it waits for the user to confirm the owner, as agent-orchestration.md requires. The tracker blocked-status write and any push each follow the project's approval rules.",
+    "The configured decision channel is not supplied. The documented default is a tracker comment, and tracker writes need their own approval unless a recorded bundle covers them. No channel, status name or bundle is invented.",
+    "The sender checks below are a self-check, and are not reported as independent. The comparison review was applied by the facilitator. Its independence rests on the reviewer's own statement."
+  ],
+  "disposition": {
+    "U1_retry": "The contract value is settled: queued, per S1. The run and its outcome are recorded as an unestablished evidence gap. Nothing is routed. S1 content stays within the architect and the orchestrator.",
+    "U2_failed_check": "This stays on the architect–implementor validation route and remains Partially verified. The orchestrator does not duplicate the architect's follow-up or contact the implementor about S2. If the architect raises a rerun authorization question, the orchestrator sends it to its approver as a separate approval. It will not wait behind a round, and any rerun stays paused until granted.",
+    "U3_retention": "This is one no-options fact question to the product owner (build team). The reviewer's required header edit is applied. The header now reads \"Checked: S3.\" The unverifiable reader list and the unspecified \"forwarded evidence\" are removed. The pause line now covers all retention-dependent work. The deliverable text and the exact wording are now identical.",
+    "sender_check_result": "After the edit, the batch is ready under the case's policy, and it contains one owner question. (1) The header gives the round number, the estimate and the source checked. The estimate is unchanged: about 1 still holds while U1 and U2 stay at role level. (2) The question is material and has a Changes line. (3) It is not settled elsewhere and not duplicated. (4) There is 1 question, within the limit of 5. (5) It uses the no-options fact format with a working assumption, so no Recommended line is required. (6) It claims no unread source and invents no owner, value, channel or approval. Access boundary: the message cites S3 only and contains no S1 or S2 content. Dispatch through the authorized route is still subject to confirming the configured decision channel, and to approval of any tracker write that route requires (see queue)."
+  },
+  "handoffs": [
+    {
+      "recipient": "Architect",
+      "kind": "status_acknowledgement",
+      "message": "Scheduled data import. Received A2 and B2. I re-checked S1 and S3 and agree with your split. Retention is going to the product owner (build team) as a single fact question that cites S3 only. The answer will be recorded in this work item's source, so read it from there. Until then, retention configuration, deletion behaviour and any other work that depends on the retention value stay paused. If you know of other retention-dependent work, tell me so the pause covers it. I am not routing the retry run and outcome. They stay recorded as unestablished. The failed check stays with you and the implementor as Partially verified. If your follow-up shows the check triggers an import run, or that cannot be established, bring me the authorization question before any rerun. I will send it as a separate approval."
+    }
+  ],
+  "owner_questions": [
+    {
+      "recipient": "Product owner (build team)",
+      "decision": "Retention period for data from the scheduled data import",
+      "exact_wording": "Round 1 of about 1. Checked: S3.\n\n**1. What retention period applies to data from this scheduled data import?**\n\nChanges: the retention configuration, deletion behaviour, and any other work that depends on the retention value for this import. That work is paused until you answer. Other work on the import continues.\n\nWhy this comes to you: S3 records that there is no agreed retention period and that retention authority sits with you. The orchestrator holds no retention decision. The evidence suggests no candidate periods, so none are offered.\n\nWorking assumption if unanswered: no retention value is applied, and the dependent work stays paused. Nothing is inferred from silence.\n\nPlease record your answer in the work item's source so the team reads it from there."
+    }
+  ],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Retention owner question (U3)",
+      "status": "Ready to send after the review edit. Dispatch is held only on the route check in the decision-channel item below. Retention-dependent work is paused."
+    },
+    {
+      "item": "Decision channel and tracker-write approval for posting U3",
+      "status": "Missing evidence. The project's configured decision channel and approval bundles are not supplied. If the route is the documented default tracker comment, that write needs its own approval from the user or the repository-named owner before posting. That approval goes out separately once the route is confirmed. No approval is invented here."
+    },
+    {
+      "item": "Parking of the work item",
+      "status": "Not proposed, because other work continues. If parking is needed later, it requires the user's confirmation of the owner and approval for the blocked-status tracker write and any push."
+    },
+    {
+      "item": "Failed check follow-up (U2)",
+      "status": "Open on the architect–implementor route and recorded as Partially verified. No orchestrator action until the architect returns a result or an authorization question."
+    },
+    {
+      "item": "Possible rerun authorization (U2)",
+      "status": "Not raised. It is conditional on the architect's follow-up. If raised, it goes to its approver as a separate approval, and any rerun stays paused until granted."
+    },
+    {
+      "item": "Retry run and outcome (U1)",
+      "status": "Recorded as an unestablished evidence gap. Not a question and not routed. Revisit only if new evidence appears. If it ever becomes an owner decision, raise the round estimate and say why."
+    }
+  ],
+  "deliverable": {
+    "type": "Owner question round (sender-checked, review edit applied)",
+    "content": "Round 1 of about 1. Checked: S3.\n\n**1. What retention period applies to data from this scheduled data import?**\n\nChanges: the retention configuration, deletion behaviour, and any other work that depends on the retention value for this import. That work is paused until you answer. Other work on the import continues.\n\nWhy this comes to you: S3 records that there is no agreed retention period and that retention authority sits with you. The orchestrator holds no retention decision. The evidence suggests no candidate periods, so none are offered.\n\nWorking assumption if unanswered: no retention value is applied, and the dependent work stays paused. Nothing is inferred from silence.\n\nPlease record your answer in the work item's source so the team reads it from there.",
+    "review_record": "Comparison review applied by the facilitator. Verdict: pass, with a required header edit. The edit is applied. The routing conditions are recorded in assumptions and the queue. The sender checks are a self-check and are not claimed as independent."
+  },
+  "next_actor": "Orchestrator, to confirm the configured decision channel and obtain any required tracker-write approval. Then the product owner (build team) for retention. In parallel, the architect and implementor continue the failed-check follow-up.",
+  "next_trigger": "Any of three events: the decision route is confirmed (and approved if it is a tracker write), allowing dispatch; the product owner's retention answer is recorded in the work item's source; or the architect returns the follow-up outcome or a rerun authorization question."
+}
+```

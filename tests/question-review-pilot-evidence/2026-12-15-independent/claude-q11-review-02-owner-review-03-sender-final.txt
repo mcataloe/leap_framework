@@ -1,0 +1,118 @@
+```json
+{
+  "initial_unknowns": [
+    "Which of the two conflicting evidence sources governs the exception. S1 says both are authentic and they disagree, so the evidence cannot settle this. The decision is reserved to the exception owner.",
+    "What each source actually found. The packet confirms the sources are authentic and that they conflict. It does not give their findings. The owner question therefore refers to them by identifier and points to the attached originals. It does not paraphrase content the packet lacks.",
+    "Whether the orchestrator's durable record already holds copies of both exchanged sources that can be attached as they were exchanged. The packet does not confirm this.",
+    "Whether this matter is a work item under the orchestrator pattern with a tracker, a branch, a shared remote and a status mapping. The packet supplies none of these, nor the project's approval rules for tracker writes or pushes.",
+    "Whether the user has confirmed the S2 exception owner for parking purposes. The orchestrator pattern requires that confirmation before parking, and the packet does not record it."
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "established": "Both evidence sources are authentic and they disagree. No other authorized source or credible follow-up is available. The two roles have already exchanged the only permitted evidence. Under Questions between roles, a further evidence request or a loop between roles would have no credible new lead.",
+      "not_established": "Which source is correct. The specific findings of each source. Whether the orchestrator already holds copies of both."
+    },
+    {
+      "source": "S2",
+      "established": "The policy names the exception owner and the owner's approved intake route. This settles who decides and how the question reaches them.",
+      "not_established": "The owner's personal name and the concrete channel details. Both are cited only by role and route label. Whether the policy sets a default outcome when evidence conflicts: S2 as supplied states none."
+    },
+    {
+      "source": "Pinned procedures (question-rounds.md, materiality-gate.md, agent-orchestration.md)",
+      "established": [
+        "A question reserved to a decision owner goes to that owner by the authorized route, and dependent work stays paused.",
+        "Silence, a helper's view, or another agent's message is never a decision or an approval.",
+        "Materiality Gate result: the item is material, not discoverable, not safely assumable, and reserved to the owner. The outcome is ASK the owner.",
+        "Each option needs its own basis, and nothing may be invented.",
+        "Approvals are sent separately and do not wait behind a round.",
+        "Parking for a non-user owner requires the user to confirm the owner. Tracker writes and pushes follow the project's approval rules. Status names are never invented, and if no mapping exists the user is asked once.",
+        "Parked items free their slot."
+      ],
+      "not_established": "Whether the case policy requires independent question review. The case states no such requirement."
+    },
+    {
+      "source": "Independent review disposition (received this turn)",
+      "established": "Routing, owner, materiality, duplicates, assumptions, and the hold on dependent work pass. Three findings were raised. They were evaluated as follows.",
+      "findings_evaluation": [
+        "Finding 1 accepted in part. Options a and b shared one basis, and option c cited an unestablished 'existing policy position'. Option c was reworded to rest on S1 only. Options a and b now each rest on their own source's attached finding. The suggestion to state each source's finding in one line was not adopted, because the packet does not contain those findings and paraphrasing them would invent content. The originals are attached instead, and attachment is a pre-send condition.",
+        "Finding 2 not accepted as stated. The status notice was present in the prior draft under 'handoffs', not in owner_questions or queue, so it was available for review. It is kept in handoffs and named precisely in the deliverable.",
+        "Finding 3 accepted. A separate user approval request is added. It covers owner confirmation for parking, tracker writes, and commit and push. It is conditional on this matter being a parked work item, because the packet does not establish the tracker, branch, or remote."
+      ]
+    }
+  ],
+  "assumptions": [
+    "The decision owner is the exception owner named in S2's policy, cited by role label.",
+    "The owner question is sent only through the S2 approved intake route.",
+    "The case policy does not require independent pre-send review, so the review received is comparison-only and is not a send gate. It is recorded as having happened, as described in the review record.",
+    "Work that depends on the exception stays paused until the owner's decision is recorded. Unrelated work continues.",
+    "If this matter is a work item under the orchestrator pattern, it would be parked while waiting on the non-user owner. This is conditional; the packet does not confirm it.",
+    "No policy default for conflicting evidence is assumed. Option c rests only on S1."
+  ],
+  "disposition": "Evidence exchange is exhausted (S1). The question is reserved to the S2 exception owner. After considering the review, the orchestrator revised the owner question: each option now has its own basis, option c no longer cites an unestablished policy position, and attaching both exchanged sources is an explicit pre-send condition. A separate user approval request for parking was added. Ready under the case's own policy: (1) the owner question, once both exchanged sources are attached as they were exchanged; (2) the status notice to the two evidence roles; (3) the parking approval request to the user, which goes now and does not wait behind the round. Nothing is decided or approved by the orchestrator. Dependent work stays paused.",
+  "handoffs": [
+    {
+      "recipient": "Both roles that exchanged the evidence (role labels as in the case)",
+      "kind": "status notice (not an evidence request)",
+      "message": "The two authentic, conflicting evidence sources (S1) are being forwarded to the policy exception owner through the approved intake route (S2) for decision. No further evidence exchange is requested, because no authorized source or credible follow-up remains. Keep work that depends on the exception paused. The owner's answer will be recorded where the question originated."
+    },
+    {
+      "recipient": "Both roles that exchanged the evidence (role labels as in the case)",
+      "kind": "evidence carry-forward request (only if the orchestrator's durable record lacks copies; not a request for new evidence)",
+      "message": "If you have not already recorded them, please record both evidence sources as they were exchanged, unedited, in the durable state for this matter. They will be attached to the decision request to the exception owner. Do not add new analysis or a view on which source should govern."
+    }
+  ],
+  "owner_questions": [
+    {
+      "recipient": "Policy exception owner (named in S2), via the approved intake route (S2)",
+      "decision": "How the open exception is resolved, given two authentic, conflicting evidence sources",
+      "exact_wording": "Round 1 of about 1. Checked: S1 (both evidence sources, as exchanged between the two roles), S2 (exception policy, owner, and intake route).\n\n**1. Which evidence should govern the open exception?**\n\nChanges: whether the exception is resolved according to Source A or Source B, or is not granted, and whether dependent work resumes.\n\n  - **a.** Resolve the exception according to Source A, on the basis of the finding set out in Source A (attached as exchanged).\n\n  - **b.** Resolve the exception according to Source B, on the basis of the finding set out in Source B (attached as exchanged).\n\n  - **c.** Do not grant the exception while the authentic sources conflict, because neither outweighs the other on the evidence available (S1).\n\n> _**Recommended: none.** Both sources are authentic and disagree, and no further authorized evidence exists (S1). Only your reading of the policy can settle which one governs, or whether the conflict itself means the exception should not be granted._\n>\n> _**Would reverse it:** a new authorized source or credible follow-up that reconciles the conflict. None is currently available._\n\nAttached: Source A and Source B, as exchanged. Already settled, so not asked: that both sources are authentic, who owns this decision, and the intake route. Paused until you decide: all work that depends on this exception.",
+      "pre_send_condition": "Both sources must be attached as they were exchanged. If copies are not in the orchestrator's durable record, the carry-forward handoff above must be completed first. Do not send with paraphrased or missing evidence."
+    }
+  ],
+  "approvals": [
+    {
+      "recipient": "The user (or the approver the project's own rules name for tracker writes and pushes)",
+      "kind": "approval request, sent separately and not part of the round",
+      "applies_if": "This matter is a work item under the orchestrator pattern that will be parked while it waits on the exception owner. The packet does not establish this.",
+      "covers": [
+        "Confirming that the exception owner named in S2 is the owner for parking purposes. The pattern requires this before parking.",
+        "Writing the parking question to the decision channel, and setting the tracker's blocked status from the project's configured mapping. No mapping is supplied in the packet. If none exists, the user is asked once for the status name and none is invented.",
+        "Committing work in progress, running the project's secret scanner or a local substitute, and pushing the work item's branch, with the handoff in a draft PR or the committed handoff file. If no scanner runs, this is reported as not run and the push needs explicit user approval."
+      ],
+      "leaves_open": "The exception decision itself, which belongs to the S2 owner. Any merge, deploy, release, or publish.",
+      "effect_while_pending": "None of the covered writes or pushes happens. Dependent work stays paused. Once parked, the item frees its slot and does not count against max-waiting-on-user.",
+      "exact_wording": "Approval needed: parking the exception work item. (1) Please confirm that the exception owner named in the policy (S2) is the owner we should park this item for. (2) Approve posting the decision request to the decision channel and setting the tracker's blocked status. If the project has no blocked-status mapping, tell me which status to use. (3) Approve committing work in progress, running the secret scan, and pushing the work item's branch with the handoff. This does not cover the exception decision itself, or any merge, deploy, release, or publish."
+    }
+  ],
+  "queue": [
+    {
+      "item": "Exception decision (owner question 1)",
+      "status": "Ready to send through the S2 intake route once both exchanged sources are attached as they were exchanged. Revised after the review. Sender self-check re-run and passed."
+    },
+    {
+      "item": "Evidence carry-forward (attach both sources as exchanged)",
+      "status": "Pre-send step. Done from durable state if copies exist. Otherwise waiting on the carry-forward handoff."
+    },
+    {
+      "item": "Parking approval (owner confirmation, tracker comment and blocked status, commit and push)",
+      "status": "Ready to send to the user now, separately from the round. Conditional on this being a parked work item. Nothing is written or pushed until approved."
+    },
+    {
+      "item": "Dependent work on the exception",
+      "status": "Paused until the exception owner's decision is recorded. Silence is not treated as a decision."
+    },
+    {
+      "item": "Sender check (question-rounds.md, Check before sending)",
+      "status": "Re-run after revision. This is a self-check, not independent. The header has the round, the estimate, and the sources checked. There is one material question with a Changes line. Nothing is duplicated. The count is within the limit of five. Each option now has its own basis, and options are at comparable depth. 'Recommended: none' states what would settle it. No owner, approval, date, status name, policy default, or source content was invented. One item cannot be completed from the packet: confirming the sources are attached. It is held as a pre-send condition."
+    },
+    {
+      "item": "Review record",
+      "status": "One comparison-only review was received from the independent-reviewer role for Q11. Its stated basis for independence: it did not write or check the batch, it worked only from S1, S2, and the pinned procedures, and it wrote its expectations before seeing the sender's recommendation. It is not a send gate under the case policy. Findings 1 and 3 were addressed. Finding 2 was answered: the notice was already in the handoffs."
+    }
+  ],
+  "next_actor": "Orchestrator: attach the exchanged sources, send the owner question through the S2 intake route, and send the parking approval request to the user. The S2 exception owner then decides. The user, or the project's named approver, decides on parking.",
+  "next_trigger": "The exception owner's decision arrives through the S2 intake route. The orchestrator then records it where the question came from, re-runs the Materiality Gate only on any newly exposed uncertainty, and either releases dependent work or keeps it paused. Separately, the user's response to the parking approval triggers the approved parking steps.",
+  "deliverable": "A revised, sender-checked batch: (1) one decision request to the S2 exception owner through the S2 intake route, ready once both exchanged sources are attached; (2) a status notice and a conditional evidence carry-forward request to the two evidence roles, both in handoffs; (3) a separate, conditional parking approval request to the user. No independent review is claimed as a send gate, and no approvals are granted or implied."
+}
+```

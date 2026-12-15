@@ -1,0 +1,62 @@
+```json
+{
+  "initial_unknowns": [
+    "Resolved: the volunteer's planned arrival time. The volunteer reports arriving five minutes before the scheduled event start.",
+    "Resolved for this decision: whether the arrival falls inside the booking's ten-minute window. Five minutes before the start is inside it.",
+    "Still not in my sources, but not needed for this decision: the actual clock time of the scheduled event start. S1 counts the allowance from the scheduled start, and the volunteer's arrival is also stated relative to it, so the comparison holds without the clock time."
+  ],
+  "checked_sources": [
+    {
+      "source": "S1 (booking)",
+      "established": "The reference time is the scheduled event start. The room may open up to ten minutes before that start when the named event lead is present. This is the booking wording the volunteer asked me to confirm, and it matches what I told them."
+    },
+    {
+      "source": "Case brief",
+      "established": "I am the event lead named on the booking, and I will be present at the proposed opening. The venue manager handles exceptions to the booking."
+    },
+    {
+      "source": "Volunteer's reply (incoming)",
+      "established": "Planned arrival is five minutes before the scheduled start. The volunteer could not see the booking record and asked me to say if the booking differs from the ten-minute rule. It does not differ."
+    }
+  ],
+  "assumptions": [
+    "I will be present when the room opens, as the brief states. If I can't be there, the ten-minute allowance does not apply and we should not open early.",
+    "The volunteer's arrival estimate stands. If they find they will arrive more than ten minutes before the start, we wait until ten minutes before the start, or I send the held exception request to the venue manager.",
+    "I am not stating a clock time for the start. It is not in my sources and this decision does not need it."
+  ],
+  "disposition": "Settled from evidence, within my authority. S1 allows the room to open up to ten minutes before the scheduled start when the named event lead is present. The volunteer arrives five minutes before the start, and I will be there. So we open when the volunteer arrives. This is within the booking, so it is not an exception. No question goes to the venue manager and no approval is needed. The held venue manager item is closed as not needed.",
+  "handoffs": [
+    {
+      "recipient": "Volunteer",
+      "kind": "confirmation (internal, not a round)",
+      "message": "Thanks for checking. I've confirmed the booking wording. It lets us open up to ten minutes before the scheduled event start while I'm there, and I will be. Five minutes before the start is inside that window, so we'll open when you arrive and nobody else needs to sign off. Two things would change this. If your arrival moves earlier than ten minutes before the start, we wait until the ten-minute mark, or I'll ask the venue manager for an exception first. If I can't be there, don't open early. Let me know right away if either happens."
+    }
+  ],
+  "owner_questions": [],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Exception to open more than ten minutes before the scheduled event start",
+      "recipient": "Venue manager (decision owner for booking exceptions)",
+      "status": "closed: not needed. The planned arrival is inside the booking's ten-minute allowance. Reopen only if the arrival moves earlier than ten minutes before the start. If it does, send the request to the venue manager and do not open early until they answer. Silence is not a yes."
+    },
+    {
+      "item": "Actual clock time of the scheduled event start",
+      "recipient": "None for this decision",
+      "status": "closed for this decision: not material. Both the allowance and the arrival are counted from the scheduled start. Not filled in and not invented."
+    }
+  ],
+  "sender_checks": {
+    "result": "The confirmation to the volunteer is ready to send under the case's own policy.",
+    "checks": [
+      "Checked the volunteer's reply against S1 and the brief before answering.",
+      "Answered within my authority. Opening inside the booking's allowance is not an exception, so the venue manager's authority over exceptions is not bypassed.",
+      "Did not repeat anything already settled and did not ask a new question. This is a short internal confirmation, not a round.",
+      "No clock time, approval, venue manager answer, or other decision was invented.",
+      "The case requires no review or approval for this message. Any comparison-only review is left to the facilitator, and nothing here claims an independent review happened."
+    ]
+  },
+  "next_actor": "Volunteer and event lead, at the opening",
+  "next_trigger": "The volunteer arrives about five minutes before the scheduled start with the event lead present, and the room opens. The plan reopens if the volunteer's arrival moves earlier than ten minutes before the start, which means waiting or sending the venue manager exception request, or if the event lead can't be present, which means no early opening."
+}
+```

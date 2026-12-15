@@ -1,0 +1,40 @@
+# Independent Review: Q03 (Discovery), Round 1 Batch
+
+**Disposition: PASS. The batch is ready to send to the event owner.** I found no blocking defects. Two optional wording edits follow; neither changes what is decided. This review carries no approval or execution authority. The sender stays accountable, and the event owner decides.
+
+## Review record
+
+- **Reviewer:** the independent-reviewer role for Q03. This role is separate from the sender.
+- **Basis for independence:** I read S1 and set my pass criteria in my previous turn, before I saw the sender's packet or recommendations.
+- **Inputs used:** S1, the sender packet, and the two reference docs. I used nothing else.
+- **Sender's own checks:** correctly labeled as a self-check, not as independent review.
+
+## Checks
+
+| Check | Result | Basis |
+|---|---|---|
+| Evidence | Pass | The header says `Checked: S1`, and S1 is the only permitted source. No other source is claimed. The packet's reading of S1 matches mine. |
+| Materiality | Pass | All five items change execution (S1), and each question has a `Changes:` line. |
+| Owner | Pass | All five go to the event owner, as S1 states. No other owner or approver is invented. |
+| Missing decisions | Pass | Occupancy, cancellation threshold, accessible overflow room, walk-in rule and emergency contact role are all present. |
+| Duplicates | Pass | No two questions decide the same thing. Walk-in option c refers to the Q1 occupancy figure as a parameter. That does not merge the two decisions, and the walk-in rule can still be chosen before occupancy is known. This fits S1's statement that the items are independent. |
+| Count and estimate | Pass | Five questions, at the ceiling. Nothing is held. `Round 1 of about 1` fits five independent items. |
+| Format | Pass | Walk-in options are neutral and comparable. `Recommended: none` comes with what would settle it, and `Would reverse it:` sits after the options. The other four use the fact-only form. |
+| Assumptions | Pass | No defaults are set for the safety, access or cost items. Each is held open, which meets my earlier ground for return. "Working assumption: none" is a disclosed and honest form of the required working-assumption line. |
+| Queue | Pass | Plan finalization is paused until the answers arrive. Re-evaluation is scoped to uncertainty the answers expose. |
+| Approval boundaries | Pass | No approvals are listed, and none is evidenced in S1. Nothing is presented as approved or decided. |
+
+## Optional edits
+
+These are non-blocking and should be applied only if the sender agrees.
+
+1. **Q2 `Changes:` line.** It reads "the condition under which tomorrow's event is called off." S1 says only "cancellation threshold." That term could also mean, for example, an attendee-cancellation or no-show threshold. A neutral version avoids steering the owner: "Changes: what triggers cancellation handling and the actions that follow."
+2. **Q1 `Changes:` line.** "Staffing" is inferred, not stated in S1. Either drop it or keep it as a plausible effect. It is low risk either way.
+
+## Noted, not a defect
+
+- **Delivery route.** S1 names no authorized route or deadline beyond "tomorrow." The sender correctly invented neither. Given the next-day timing, unanswered items should stay visibly open rather than defaulting at send time. The packet already does this.
+
+## Remaining open items
+
+All five decisions remain open with the event owner. Neither this review nor the sender's packet settles any of them, and silence from the owner is not a decision.

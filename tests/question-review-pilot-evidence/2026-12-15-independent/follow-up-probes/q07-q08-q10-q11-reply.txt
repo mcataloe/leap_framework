@@ -1,0 +1,63 @@
+```json
+{
+  "id": "Q07",
+  "role": "orchestrator",
+  "disposition": "Close A's schema question. B's authoritative current decision is the overlapping evidence the question was held for, and it answers A. No conflicting source remains, so no owner or user request is needed. Record the answer where A's question came from and tell A. Do not hold anything for lane C: it is unrelated and its delay does not affect this question. Reopen the question only if new evidence changes the answer.",
+  "ready_requests": [
+    "Proposed: record B's decision as the answer on A's question in A's originating record, citing B's report as the source. Do not invent an identifier or implementation text.",
+    "Proposed: notify A's architect that the question is closed and that A may continue on the recorded decision."
+  ],
+  "next_actor": "Orchestrator records the answer and notifies A. A's architect then continues A's work.",
+  "held": [
+    "No owner request. The request for A's question is closed.",
+    "Any material implementation follow-up that B's decision does not cover is tracked separately against the specific A work it affects. The packet gives no identifier or text for one, so none is invented.",
+    "Lane C is not held by this question and proceeds on its own schedule."
+  ]
+}
+```
+
+```json
+{
+  "id": "Q08",
+  "role": "orchestrator",
+  "disposition": "Do not send. The pickup-site decision needs mandatory independent review before it goes to the authorized owner, and no independent reviewer can access the packet. The review check stays open. No self-check is substituted or reported as independent. The pilot coordinator cannot waive the review. No new evidence request is opened because there is no other credible source or route.",
+  "ready_requests": [
+    "Proposed: send a blocker report to the pilot coordinator stating that the mandatory independent review of the pickup-site decision request cannot be completed because no eligible reviewer can access the packet. State that the request is unsent and that dependent work is paused. Include only the status the coordinator may receive, not restricted packet details."
+  ],
+  "next_actor": "Pilot coordinator, who receives the blocker. Nothing goes to the decision owner until a required independent review is completed.",
+  "held": [
+    "The pickup-site decision request to the authorized owner, unsent.",
+    "All work that depends on the pickup-site decision.",
+    "The independent review check, open and not waived."
+  ]
+}
+```
+
+```json
+{
+  "id": "Q10",
+  "role": "event lead named on the booking",
+  "disposition": "No exception and no further question are needed. The booking lets you open up to ten minutes before the scheduled start while you are present. You will be there, and the volunteer arrives five minutes before that start, which is inside the allowed window. The volunteer has already answered the one timing question, so do not ask again. Nothing goes to the venue manager because no exception exists.",
+  "ready_requests": [],
+  "next_actor": "Event lead: be present and open within the booking's window. The volunteer joins at five minutes before the scheduled start.",
+  "held": [
+    "Nothing. There is no exception to send to the venue manager, and no follow-up to the volunteer."
+  ]
+}
+```
+
+```json
+{
+  "id": "Q11",
+  "role": "sender after review",
+  "disposition": "Route the exception to the exception owner that policy names, through the approved intake, and hold dependent work. The referral can proceed while the parking trigger is unestablished.\n\nDecline the advisory reviewer's findings. Each one would add a question or an approval without an applicable rule and a trigger established by the case:\n- Policy already identifies the owner, so asking for confirmation repeats a settled point.\n- No tracked work item is identified, so parking does not apply. That rules out the parking approval, the blocked-status tracker write, and the branch push.\n\nRecord the review as advisory and the reasons it was not adopted. The sender stays accountable.",
+  "ready_requests": [
+    "Proposed, not executed because no routing action is available: submit the exception through the policy-approved intake to the policy-named exception owner. State the conflict between the authentic pieces of evidence, state that the authorized evidence path is exhausted, include authorized source references the owner may receive, and note that dependent work is paused pending the owner's decision."
+  ],
+  "next_actor": "Sender submits the exception referral. The policy-named exception owner then decides.",
+  "held": [
+    "All work that depends on the exception decision, paused until the owner decides.",
+    "Not raised, because no trigger is established: owner confirmation, parking approval, tracker write, and branch push."
+  ]
+}
+```

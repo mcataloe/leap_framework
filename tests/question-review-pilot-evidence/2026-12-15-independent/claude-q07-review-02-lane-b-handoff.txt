@@ -1,0 +1,113 @@
+```json
+{
+  "initial_unknowns": [
+    "Which decision Lane B found: its identifier, where it is recorded, and its text. S2 says only that 'B finds a current decision answering A.'",
+    "Whether that decision covers the whole of Lane A's schema question or only part of it. Any part it does not cover remains a material, open question.",
+    "What 'current' rests on. Nothing yet shows the decision is still in force or has not been superseded.",
+    "Who made the decision, and whether they had the authority to decide this kind of question. A technical choice belongs to the user. A business rule or the story's meaning belongs to its owner. A helper's or lane's view is never a decision.",
+    "The rest of what the previous follow-up asked B to report. S2 does not cover the affected shared-contract fields, how B established the observation, any question of B's own, or whether B's plan would change the shared contract or schema.",
+    "Whether either lane plans a change to the shared contract or schema. That would be a LEAP Core hard stop needing separate approval in any order. Nothing supplied so far shows it.",
+    "Whether project policy requires independent review. None was supplied. The facilitator applies its comparison-only review after this batch."
+  ],
+  "checked_sources": [
+    {
+      "source": "S2 (Lane B handoff)",
+      "established": "B reports that an existing, current decision answers A's question. It is a one-line report. It gives no decision reference, scope, author or text. It does not answer B's other follow-up items: affected fields, B's own question, or a planned contract change."
+    },
+    {
+      "source": "S1",
+      "established": "B's next observation could change A's answer. That observation has now arrived as S2. C has no overlapping claims."
+    },
+    {
+      "source": "Previous turn (orchestrator record)",
+      "established": "A's question was held, and A's dependent work was serialized behind B's observation. B was asked for five items. The queue told the orchestrator to re-run the Materiality Gate when B reported: if B's evidence settles the question, record the answer in A's source and close it; if not, route it to the decision owner in a round."
+    },
+    {
+      "source": "docs/materiality-gate.md, INSPECT / RE-EVALUATE; docs/question-rounds.md, Before a round, item 3",
+      "established": "Never ask the user what an approved source or an earlier decision already settles. A's question now appears settled by an existing decision, so it does not go to the user. It must still be checked against the decision's source, because the orchestrator has not read the decision itself."
+    },
+    {
+      "source": "docs/question-rounds.md, Questions between roles",
+      "established": "When the other party holds the thing likely to settle the question, here the decision reference, ask one focused follow-up. Record each answer where the question came from. Never treat a helper's view as a decision. A recorded decision by an authorized owner counts as a decision; B's summary of it does not."
+    },
+    {
+      "source": "docs/agent-orchestration.md, Questions and decision requests",
+      "established": "The orchestrator first tries to settle questions within its own authority, including from other work items' evidence. The answer is written into the file, PR or tracker item the question came from, so the role reads the decision from source."
+    },
+    {
+      "source": "docs/agent-orchestration.md, Overlap claims; docs/question-rounds.md, Approvals are separate",
+      "established": "A change to a shared contract or schema is still a hard stop needing approval in any order. If one is reported, the approval goes to its approver immediately and does not wait behind any round."
+    }
+  ],
+  "assumptions": [
+    "B's finding is treated as a lead to an existing decision, not as the decision itself. A's question is not closed until the orchestrator reads the decision from its source and records it in A's handoff.",
+    "No contract or schema change has been reported by either lane, so no approval request is triggered. The hard-stop rule stays in force.",
+    "Lane C remains unrelated and needs no message.",
+    "No round is opened this turn, so there is no round header and no user-facing question format."
+  ],
+  "disposition": "A's held question is not sent to the user. Under the Materiality Gate, S2 indicates it is settled by an existing, current decision, so asking the user would repeat a settled matter. The orchestrator cannot yet close it, because S2 gives no decision reference, scope or authority, and a lane's summary is not a decision. Sender checks give these results. Zero user-facing questions are ready. Zero owner questions are ready. Zero approvals are ready. Two internal messages are ready under the case's own policy: (1) one focused follow-up to Lane B for the decision reference and the items its handoff left out; (2) an update to Lane A saying its question has moved from the user path to verification. A's dependent work stays paused until the orchestrator verifies the decision and records it in A's handoff. A's independent work continues. The shared-contract hard stop stays in force.",
+  "handoffs": [
+    {
+      "recipient": "Lane B architect",
+      "kind": "evidence follow-up (internal, not a round)",
+      "message": "Orchestrator follow-up on your handoff (S2). You report that a current decision answers A's schema question. To record it in A's source, please add to your handoff/dossier: (1) the decision's identifier and location, so the orchestrator can read it from source; (2) who made it and on what authority; (3) what shows it is current and not superseded; (4) which parts of A's question it answers, and any part it does not; (5) the shared-contract fields your observation affects; (6) any question of your own on this contract that still needs a decision; (7) whether your plan would change the shared contract or schema. Item 7 is a hard stop needing separate approval. Report evidence only. Do not restate the decision as your own ruling."
+    },
+    {
+      "recipient": "Lane A architect",
+      "kind": "status update (internal)",
+      "message": "Orchestrator update. Lane B reports an existing, current decision that answers your schema question. Your question will not go to the user. It moves from held to pending verification. The orchestrator will read the decision from its source and record the answer, with its reference, in your handoff. Until that is recorded, keep only your answer-dependent work paused and continue everything else. If you already know of a part of your question that such a decision would not cover, or your plan would change the shared contract or schema, report it now. A contract or schema change is a hard stop needing separate approval."
+    }
+  ],
+  "owner_questions": [],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Lane A schema question (shared contract)",
+      "status": "settled by existing decision, pending source verification and recording",
+      "reason": "S2 reports a current decision answering it. Its reference, scope and authority are not yet supplied.",
+      "recheck_when": "Lane B supplies the decision reference.",
+      "on_recheck": "The orchestrator reads the decision from source. If it is current, authorized and fully covers A's question, record the answer and reference in A's handoff, close the question, and release A's paused work. If any part is uncovered, or the decision is stale or unauthorized, re-run the Materiality Gate on that part only. Identify the decision owner: the user for a technical choice, or the business owner through the decision channel for a business rule. Send the part in a round together with any open B question on the contract."
+    },
+    {
+      "item": "Possible Lane B question on the shared contract",
+      "status": "unknown, awaiting B's item 6",
+      "reason": "S2 does not say whether B has its own open question.",
+      "recheck_when": "B's updated handoff arrives."
+    },
+    {
+      "item": "Possible shared-contract or schema change approval",
+      "status": "not yet triggered",
+      "reason": "No change reported by A or B. If one is, identify the approver and send the approval separately and immediately. The affected work stays paused until it is granted.",
+      "recheck_when": "A or B reports a planned contract or schema change."
+    },
+    {
+      "item": "Lane C delayed job",
+      "status": "no action",
+      "reason": "No overlapping claims (S1)."
+    }
+  ],
+  "deliverable": {
+    "sender_checked_batch": {
+      "ready_to_send": [
+        "Handoff to Lane B architect (focused follow-up for decision reference and outstanding items)",
+        "Handoff to Lane A architect (status update: question moved from user path to verification)"
+      ],
+      "not_ready": [
+        "Closing A's question and releasing its dependent work: waits on source verification of the decision.",
+        "Any user or owner question: none qualifies; A's question appears settled by an existing decision."
+      ],
+      "sender_checks": {
+        "materiality_gate": "A's question is material, and S2 indicates an existing decision settles it. Settled items are not asked. Verification comes first.",
+        "no_duplicates": "The user is not asked what an existing decision answers.",
+        "round_limit": "0 of 5. No round opened.",
+        "no_invention": "No decision content, reference, author, owner, date, status name or contract change is asserted.",
+        "helper_view_not_decision": "B's summary is not recorded as the answer until the decision is read from source.",
+        "approvals_separate": "No approval is triggered. The hard-stop rule is kept in force.",
+        "independent_review": "Not claimed. The facilitator applies its comparison-only review to this batch."
+      }
+    }
+  },
+  "next_actor": "Lane B architect",
+  "next_trigger": "Lane B adds the decision reference and outstanding items to its handoff. The orchestrator then reads the decision from source, records the answer in A's handoff, and releases or re-routes the question."
+}
+```

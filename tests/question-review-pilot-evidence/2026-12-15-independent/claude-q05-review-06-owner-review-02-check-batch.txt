@@ -1,0 +1,43 @@
+# Independent Review: Q05, retention owner question
+
+**Disposition: Pass, with one required edit to the header before sending.** The question is material, routed to the right owner, not a duplicate, and invents no period, owner or decision. The only defect is a header claim I cannot verify. This review has no authority: the sender stays accountable, and the product owner decides.
+
+**Independence:** I am not the implementor, architect or orchestrator for Q05. I checked the evidence against S3 alone and only then compared it with the sender's wording. I have not read S1 or S2.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| **Evidence** | Passes. S3 confirms there is no agreed retention period, that authority sits with the product owner in the build team, and that the orchestrator holds no retention decision. The question restates exactly this and adds nothing. |
+| **Materiality** | Passes. Retention affects data durability, which the Materiality Gate lists as a STOP item. An answer changes the retention configuration and deletion behaviour. The `Changes:` line is present. |
+| **Owner** | Passes. The product owner is the authorized owner under S3, and the orchestrator correctly does not answer it. |
+| **Duplicates** | Passes. This is a single question, and no source settles it. |
+| **Format** | Passes. Offering no options, with a working assumption instead, is allowed. The evidence offers no candidate periods, so offering none avoids made-up options. |
+| **Assumptions** | Passes. The working assumption is "no value applied, dependent work paused, nothing inferred from silence." That is the safe form. |
+| **Access boundaries** | Passes on content. The message does not reveal S1 retry facts or S2 check output. |
+| **Header claim** | **Needs a fix.** See the required edit below. |
+| **Round estimate** | Acceptable. "About 1" holds only while retry status and the failed check stay at role level. See the out-of-scope section. |
+| **Approval boundaries** | Passes. This is a decision request, not an approval, and it treats neither silence nor a helper's view as a decision. |
+
+## Required edit
+
+The header currently says: "Checked: S3 (by the implementor, architect and orchestrator), plus the architect's forwarded evidence."
+
+This has two problems:
+
+- **Who read S3.** I cannot verify that all three roles read S3.
+- **"The architect's forwarded evidence."** This phrase is unspecified. The product owner cannot see it. It may also stand for S1 or S2 material, which this recipient should not be pointed to.
+
+Suggested header: `Round 1 of about 1. Checked: S3.` You may also name any specific evidence the product owner is allowed to see.
+
+## Conditions on routing, not on the wording
+
+- **Parking needs the user's confirmation.** Under agent-orchestration.md, parking requires the user to confirm the decision owner. S3 identifies the owner, but the packet does not show that the user confirmed it. Record that confirmation before any parking step.
+- **Tracker writes need their own approval.** Setting the blocked status and posting the decision-channel comment each need approval, unless a recorded bundle covers them.
+- **Make sure the pause covers all dependent work.** The paused scope is "retention configuration and deletion". If storage sizing or purge schedules also depend on retention, they should be paused too. "Other work continues" is acceptable only if no other work depends on retention.
+
+## Out of scope and not verified
+
+The sender limited this review to retention. I did not review the retry status or the failed check. My only source is S3, so I cannot confirm whether S1 settled retry status or whether the fresh check has been run and reported to the architect.
+
+The handoff should record how each of these was resolved. If either one turns into an owner decision, the round estimate should rise and say why.

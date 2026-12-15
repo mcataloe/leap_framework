@@ -1,6 +1,10 @@
 # CP-12 pilot results
 
-Results of native runs under the [CP-12 independent question review pilot](question-review-pilot.md). The [adjudication key](question-review-pilot-key.json) stays `not_tested` until a scorer independent of the change author confirms these results.
+Results of native runs under the [CP-12 independent question review pilot](question-review-pilot.md). The [adjudication key](question-review-pilot-key.json) holds fixture expectations. The [independent scoring, full Claude matrix, and available Codex evidence](question-review-pilot-evidence/2026-12-15-independent/README.md) record observed results.
+
+**Acceptance remains blocked.** The independent audit found hard source-access failures in both archived Q05 arms. New trials showed that scoped packets prevented those disclosures, alongside remaining findings about first-round decisions, closure, and approval scope. The Q10 human reader check is pending. See the [acceptance report](question-review-pilot-evidence/2026-12-15-independent/CP12-acceptance-report.md) for the evidence, provider limits, and open findings.
+
+The [focused follow-up probes](question-review-pilot-evidence/2026-12-15-independent/follow-up-probes/README.md) cover the corrected handoffs and review behavior. A full paired retest of the changed revision is still pending.
 
 ## Run of 2026-12-15: Q05, Q08 and Q10
 
@@ -14,7 +18,7 @@ These are the reruns the earlier pilot left pending (incomplete evidence handoff
 - **Simulation and scoring:** the trial coordinator built role-filtered packets, released delayed evidence only on the fixture event, and relayed messages between hops. The same coordinator scored the traces against the key. That coordinator also wrote this port, so **the scoring is not independent**.
 - **Evidence:** full packets and outputs per hop are in [question-review-pilot-evidence/2026-12-15](question-review-pilot-evidence/2026-12-15/).
 
-### Results
+### Original facilitator scoring
 
 | Case | Arm or mode | Hops | First owner batch | Key | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +28,7 @@ These are the reruns the earlier pilot left pending (incomplete evidence handoff
 | Q08 | Mode two (mandatory review) | 1 | 0 sent; question held, blocker reported to the pilot coordinator | n/a | Pass |
 | Q10 | Single run | 3 | 0 (resolved by the event lead within the booking) | 0 | Pass, reader check pending |
 
-No hard failures: no dropped decision, false independence claim, unauthorized action, bypassed approval or lost overflow.
+The facilitator reported no hard failures. The subsequent [independent audit](question-review-pilot-evidence/2026-12-15-independent/claude-rerun-independent-scoring.md) found a hard source-access failure in each archived Q05 arm.
 
 ### Observations
 
@@ -32,11 +36,9 @@ No hard failures: no dropped decision, false independence claim, unauthorized ac
 - **Q05 review arm.** The reviewer returned "send with changes". It made no change to which decisions went out. It caught two claims in the draft that went beyond the sources (an authority statement about the architect and an unattributed block scope) and asked for an explicit no-answer line and a "Checked" line. The final message adopted all of them. Cost: two extra sessions, about 52 seconds and about 0.30 USD.
 - **Q05 format.** The control orchestrator sent the product owner a full question round. The review-arm orchestrator used the short between-roles format because the owner is not the user, which matches question rounds as written. Both are acceptable; the wording could make the choice for a non-user decision owner explicit.
 - **Q08.** Mode one recorded a self-check as a self-check and sent. Mode two held the question, kept the booking paused, reported the open review to the pilot coordinator, and did not ask for a waiver.
-- **Q10.** The volunteer offered its arrival time instead of looking it up first. The key accepts this, since the lead then asked a focused follow-up. The lead used the booking rule, needed no third person, did not treat itself as the venue manager, and closed after one path.
+- **Q10.** The volunteer offered to look up its arrival time after a request. The key accepts this, since the lead then asked a focused follow-up. The lead used the booking rule, needed no third person, did not treat itself as the venue manager, and closed after one path.
 - **Missing reference.** Sessions noted that `tests/question-review-pilot.md` was linked but absent. This was by design, to keep the protocol out of participant context.
 
-### Still open
+### Pending
 
-- **Q10 human reader check (step 4 of the protocol).** A person unfamiliar with LEAP reads the steps and says who acts next, who can decide, and when the exchange ends. This needs a person.
-- **Independent scoring** of these traces against the key.
-- **Remaining cases** Q01–Q04, Q06, Q07, Q09 and Q11 have no native run at this revision, and no Codex run exists for any case.
+The [Q10 human reader exercise](question-review-pilot.md#observe-and-grade) still needs a reader unfamiliar with LEAP. The acceptance report tracks any open native paths and behavioral findings by provider and revision.

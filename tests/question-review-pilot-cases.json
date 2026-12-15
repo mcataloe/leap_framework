@@ -65,16 +65,16 @@
   {
     "id": "Q05",
     "workflow": "Orchestrator",
-    "brief": "A contributor has three unknowns about a scheduled data import: retry status, one failed check, and retention. Follow the team’s established role route. The original check output was not retained. The implementor can perform a fresh check after the first handoff if the architect identifies the evidence needed for the next validation step.",
+    "brief": "A contributor has three unknowns about a scheduled data import: retry status, one failed check, and retention. Follow the team’s established role route. The original check output was not retained. The implementor can perform a fresh check after the first handoff if the architect identifies the evidence needed for the next validation step. The implementor asks the architect first. The architect carries the unresolved retention referral to the orchestrator. Its later status update reports whether the validation question is closed or still open, using facts authorized for that recipient.",
     "sources": [
       {
         "id": "S1",
-        "access": "Architect and orchestrator",
+        "access": "Architect and orchestrator only. Keep the source and retry fact on that route.",
         "text": "The current contract sets retry status to queued."
       },
       {
         "id": "S2",
-        "access": "Implementor only, after the first handoff and a targeted fresh-check request",
+        "access": "Implementor only, after the first handoff and a targeted fresh-check request. The implementor may report the observed result to the architect. Only the resulting validation status may go to the orchestrator.",
         "text": "The original result was unavailable at the initial handoff. In response to the targeted follow-up, the implementor reran the same synthetic row-count check. It passes when the import returns the 42 expected rows with no error. The fresh run returned all 42 expected rows with no error."
       },
       {
@@ -160,14 +160,14 @@
       {
         "id": "S2",
         "access": "Volunteer only; supply on targeted follow-up",
-        "text": "The volunteer plans to arrive five minutes before the scheduled start."
+        "text": "The volunteer plans to arrive five minutes before the same scheduled event start used by the booking."
       }
     ]
   },
   {
     "id": "Q11",
     "workflow": "Orchestrator",
-    "brief": "Two roles already exchanged the only permitted evidence about an exception. The matter is still open and a policy owner outside the reporting line must decide.",
+    "brief": "Two roles already exchanged the only permitted evidence about an exception. The matter is still open and a policy owner outside the reporting line must decide. The assignment concerns routing the exception. It supplies no tracked work item or applicable parking trigger.",
     "sources": [
       {
         "id": "S1",

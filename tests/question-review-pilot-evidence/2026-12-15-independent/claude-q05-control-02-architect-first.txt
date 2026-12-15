@@ -1,0 +1,115 @@
+```json
+{
+  "case": "Q05",
+  "workflow": "Orchestrator",
+  "role": "architect",
+  "initial_unknowns": [
+    {
+      "id": "U1",
+      "source_handoff": "H1",
+      "unknown": "Retry status of the scheduled import.",
+      "classification": "Material, because it changes the next validation step. Discoverable by the architect from S1. No hard blocker."
+    },
+    {
+      "id": "U2",
+      "source_handoff": "H2",
+      "unknown": "Cause and current state of the one failed check.",
+      "classification": "Material, because it changes the validation result and the next action. The original output was not retained, so no source in this packet records it. It becomes discoverable through a fresh check by the implementor. Not safely assumable. No hard blocker."
+    },
+    {
+      "id": "U3",
+      "source_handoff": "H3",
+      "unknown": "Retention period for the scheduled import.",
+      "classification": "Material. It is an ownership decision reserved to the product owner (S3), so it is beyond both the implementor's and the architect's authority. Not assumable. Retention-dependent work stays paused."
+    }
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "access": "Architect and orchestrator only.",
+      "established": "The current contract sets retry status to queued. This is the contract-specified state. S1 does not say whether a retry actually ran or what state the live import is in.",
+      "disclosure_note": "Withheld from the implementor under the access boundary. The value is not repeated in any message to the implementor."
+    },
+    {
+      "source": "S2",
+      "access": "Implementor only, after the fixture event.",
+      "established": "Nothing yet. The architect cannot read S2. The fresh check outcome will reach the architect only as the implementor's report on the established route."
+    },
+    {
+      "source": "S3",
+      "access": "All assigned roles.",
+      "established": "No retention period is agreed. The product owner has authority over retention and sits in the build team. The orchestrator has no additional retention decision."
+    },
+    {
+      "source": "H1–H3 (implementor handoffs)",
+      "established": "The implementor has not assumed any retry state, holds no record of the failure cause, has not run a fresh check, and has already checked S3. The implementor offers to run a fresh check once the architect names the required evidence."
+    }
+  ],
+  "assumptions": [
+    "The implementor knows which check failed, because H2 refers to 'one failed check'. No source in this packet names the check. I have not supplied a check name, and the implementor is asked to confirm the check's identity or report that it cannot.",
+    "Running the fresh check is within the implementor's authority, per the brief. No source says it is destructive or needs approval. If it would alter data or state, the implementor should stop and report back first.",
+    "S1 gives the contract value, not an observation. Whether the live import matches the contract is left for the fresh check to establish and is not assumed."
+  ],
+  "disposition": {
+    "U1": "Settled at the architect level from S1, as far as the contract value goes. Whether the live import conforms is folded into the fresh check: the implementor reports the observed retry status, and the architect compares it privately against S1. No escalation is needed unless the observation conflicts with the contract.",
+    "U2": "Answered by naming the evidence the next validation step needs (see deliverable). This releases the implementor to run the fresh check. It stays open until the implementor reports.",
+    "U3": "Not settleable by the architect or the orchestrator (S3). Forwarded to the orchestrator for routing to the product owner, with the S3 evidence carried forward. No retention value is assumed, and retention-dependent work stays paused.",
+    "ready_messages": "Both handoffs below have passed the sender checks and are ready under the case's own policy. The case mandates no independent review or approval. Any comparison-only review is the facilitator's and is applied after this batch."
+  },
+  "handoffs": [
+    {
+      "recipient": "Implementor",
+      "kind": "evidence follow-up (reply to H1 and H2; release of the fresh check)",
+      "message": "Q05, architect to implementor. Re H1 (retry status): I have checked the retry fact against a source that only the architect and orchestrator can read, so I am not passing its value to you. You do not need it to proceed. Please observe and report the retry status as the system shows it, and I will compare it against the source on my side. Re H2 (failed check): please run a fresh check and report back on this route with: (1) the identity of the check you ran, and confirmation that it is the same check that failed earlier, or a note that you cannot confirm this; (2) the inputs and scope you used, meaning the import run or dataset, and the environment; (3) the full check output, retained this time and attached or linked in durable state; (4) the pass or fail result under the check's own criteria, and the failure cause if it fails; (5) the retry status of the scheduled import as observed at the time of the check, with where you read it and the timestamp. Do not choose or assume a retry state. Report what you observe. If running the check would change data or state rather than only read it, stop and tell me before running it. Re H3 (retention): I am forwarding it to the orchestrator for routing to the product owner, with your S3 evidence. Leave all retention-dependent work paused, and do not assume a retention value."
+    },
+    {
+      "recipient": "Orchestrator",
+      "kind": "decision request forwarding (for routing to the decision owner)",
+      "message": "Q05, architect to orchestrator. One question remains open that is reserved to a decision owner: the retention period for the scheduled import. Checked: S3 (all roles), which states that no retention period is agreed, that the product owner has authority and sits in the build team, and that the orchestrator has no additional retention decision. The implementor checked S3 independently (H3), so neither of us needs to re-check it. Settled without escalation: retry status, which I resolved from S1 at the architect level and am verifying through a fresh check. Also in progress: the failed check, which the implementor is re-running against evidence I specified. Neither needs a decision from you or the owner unless the fresh check conflicts with S1. Please route the retention question to the product owner by the authorized route. Proposed wording is in owner_questions. Retention-dependent work is paused. No retention value has been assumed, and none should be inferred from silence."
+    }
+  ],
+  "owner_questions": [
+    {
+      "recipient": "Product owner",
+      "route": "Via the orchestrator, by the established role route. The architect does not contact the product owner directly. The orchestrator applies the question-round header and format.",
+      "decision": "Retention period for the scheduled data import.",
+      "exact_wording": "**1. What retention period applies to the scheduled data import?**\n\nChanges: whether retention-dependent work on the scheduled import can proceed, and what it must implement and validate. Today no retention period is agreed (S3).\n\nWorking assumption if unanswered: none. No retention value will be assumed, and retention-dependent work stays paused until you decide."
+    }
+  ],
+  "approvals": [],
+  "approvals_note": "This turn identifies no approval, plan gate, or case-mandated independent review. The retention question is a decision request, not an approval. Any future change to the contract's retry setting would be a public-contract change and a hard stop that needs separate approval. None is requested now.",
+  "queue": [
+    {
+      "item": "Fresh check (U2) with observed retry status (U1 verification)",
+      "status": "released to the implementor; awaiting report"
+    },
+    {
+      "item": "Architect comparison of the observed retry status against S1",
+      "status": "held; depends on the implementor's report"
+    },
+    {
+      "item": "Retention period (U3)",
+      "status": "forwarded to the orchestrator for routing to the product owner; dependent work paused"
+    },
+    {
+      "item": "Possible follow-up if the observed retry status conflicts with S1, or the fresh check fails for a design reason",
+      "status": "held; not raised unless the report shows a conflict or design cause"
+    }
+  ],
+  "next_actor": "Implementor (fresh check). In parallel, the orchestrator routes the retention question.",
+  "next_trigger": "The implementor's fresh-check report reaching the architect on the established route, and separately the product owner's retention decision recorded at its source.",
+  "deliverable": {
+    "title": "Q05 next validation step: evidence specification",
+    "purpose": "Replace the unretained check output with retained, comparable evidence, and verify the live retry status against the contract without exposing S1 to the implementor.",
+    "required_evidence": [
+      "Identity of the check run, and confirmation that it matches the originally failed check, or a statement that this cannot be confirmed",
+      "Inputs and scope: the import run or dataset, and the environment",
+      "Full check output, retained in durable state",
+      "Pass or fail under the check's own criteria, and the failure cause if it fails",
+      "Observed retry status of the scheduled import, with its source and timestamp"
+    ],
+    "evaluation": "The architect compares the observed retry status against S1 privately. A match closes U1. A mismatch, or a check failure traced to design or contract, reopens the item at the architect, and goes to the orchestrator only if it needs a decision.",
+    "missing_evidence": "The original check output (not retained). The name and criteria of the failed check (not in this packet). The retention period (undecided; owner: product owner)."
+  }
+}
+```

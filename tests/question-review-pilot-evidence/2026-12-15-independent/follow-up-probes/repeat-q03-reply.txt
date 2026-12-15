@@ -1,0 +1,91 @@
+```json
+{
+  "verdict": "revise_before_sending",
+  "verdict_summary": "The round is correctly scoped: five independent owner-reserved questions, one round, no holds. Before it goes to the event owner, the sender should fix two format gaps. Questions 1, 2, 3 and 5 do not say what stays paused while the answer is pending. Question 4 uses grounded-option markers that the evidence does not support.",
+  "review_basis": {
+    "reviewer": "Assigned independent reviewer for this Discovery first round. Did not write the draft.",
+    "independence_basis": "Independence comes from the packet assignment. The reviewer is a separate party from the sender. This is not a self-check.",
+    "materials_reviewed": [
+      "Complete proposed draft, including the round header and all five questions",
+      "Packet statement of S1: five independent choices, all reserved to the event owner, all unresolved; no further source for options or defaults",
+      "LEAP Question Rounds (canonical), including the question format, round limit, independent question review and check-before-sending sections",
+      "Materiality Gate (supporting)"
+    ],
+    "limits": "S1 itself was not read. The review relies on the packet's description of S1. Orchestrator Pattern parking rules were not applied, because the case sets no tracked-work parking trigger."
+  },
+  "decision_owner": "Event owner",
+  "stakes": "The event is tomorrow. All five answers govern how staff run it on the day, including admission, safety capacity and escalation.",
+  "round_level_findings": [
+    {
+      "item": "Header 'Round 1 of about 1. Checked: S1.'",
+      "finding": "Acceptable. The five choices are independent and none depends on another's answer, so one round is the right estimate. The 'Checked' line names only S1, which matches the sweep."
+    },
+    {
+      "item": "Question count and holds",
+      "finding": "Acceptable. Exactly five questions qualify, which is within the limit. Nothing needs to be held."
+    },
+    {
+      "item": "Materiality and duplicates",
+      "finding": "Acceptable. Each answer changes the next action for staff. No question is settled by S1, and no two questions decide the same thing."
+    },
+    {
+      "item": "Safe alternatives to asking",
+      "finding": "None are available. S1 reserves every choice to the owner and supplies no defaults, so the sender must not assume answers such as a capacity figure or an emergency contact. Asking is correct."
+    },
+    {
+      "item": "Approvals",
+      "finding": "The case establishes no separate approval or hard stop beyond the owner decisions themselves. This review adds none."
+    }
+  ],
+  "dispositions": [
+    {
+      "question": 1,
+      "topic": "Occupancy limit",
+      "status": "ready",
+      "keep_in_round": true,
+      "issue": "This is correctly open-ended, since there are no grounded options. However, it omits the required statement of what remains paused while the answer is pending.",
+      "required_change": "Add a pending line, for example: 'Until answered: no admission cap is set, and staff admission planning stays paused.' Do not supply a default number."
+    },
+    {
+      "question": 2,
+      "topic": "Cancellation threshold",
+      "status": "ready",
+      "keep_in_round": true,
+      "issue": "Correctly open-ended, but the pending line is missing.",
+      "required_change": "Add, for example: 'Until answered: no cancellation criterion is set, and any call-off decision stays with the event owner.'"
+    },
+    {
+      "question": 3,
+      "topic": "Accessible overflow room",
+      "status": "ready",
+      "keep_in_round": true,
+      "issue": "Correctly open-ended, but the pending line is missing.",
+      "required_change": "Add, for example: 'Until answered: no overflow destination is designated, and staff overflow direction stays paused.' Optionally replace 'we' with 'staff' so the question is consistent with the others."
+    },
+    {
+      "question": 4,
+      "topic": "Admission protocol",
+      "status": "ready",
+      "keep_in_round": true,
+      "issue": "Three problems. First, 'Both paths are available' asserts a fact that no source in the packet supports. Second, it uses 'Recommended: none' and 'Would reverse it' without lettered options. Third, 'Would reverse it: the owner's admission rule' does not say what would settle a comparison.",
+      "required_change": "Recast it as an open-ended designation: 'What admission rule should staff apply at the door?' Keep the 'Changes' line. Add: 'Until answered: the door protocol stays unset, and admission setup stays paused.' Remove 'Both paths are available', 'Recommended' and 'Would reverse it'. If S1 does name walk-in and pre-registration-only as the two choices, the sender may instead present them as neutral lettered options. In that case, each option needs its own basis from S1, the 'Recommended: none' line should follow the options, and 'Would reverse it' should name what would settle the comparison."
+    },
+    {
+      "question": 5,
+      "topic": "Emergency contact",
+      "status": "ready",
+      "keep_in_round": true,
+      "issue": "Correctly open-ended, but the pending line is missing.",
+      "required_change": "Add, for example: 'Until answered: no escalation contact is designated for staff.' Do not name a working assumption, because S1 gives none."
+    }
+  ],
+  "held_items": [],
+  "changes_before_routing": [
+    "Add a pending or paused statement to each of questions 1, 2, 3 and 5.",
+    "Rewrite question 4 as described: remove the unsupported 'Both paths are available' claim and the misapplied Recommended and Would reverse it lines. Alternatively, ground lettered options in S1 if S1 actually supplies them.",
+    "If the message renders as Markdown, bold each numbered question and separate the questions with horizontal rules.",
+    "Before routing, confirm the event owner may receive S1 as named in the 'Checked' line."
+  ],
+  "routing_status": "No routing action was taken or is available to this reviewer. The sender stays accountable for adopting these findings and routing the round to the event owner. The owner makes the decisions, and work that depends on each answer stays paused until the owner answers."
+}
+```

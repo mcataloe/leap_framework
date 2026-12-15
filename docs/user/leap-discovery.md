@@ -22,7 +22,7 @@ Do not automatically create a repository file, Charter, Recon, architecture, or 
 
 ### Presenting choices
 
-Present every question round as [LEAP question rounds](../question-rounds.md#question-format) defines: a round header with the round number, the estimate and what the evidence sweep checked; numbered questions, each with a `Changes:` line and neutral lettered options; then one `Recommended:` line and one `Would reverse it:` line after each question's options, never before or among them.
+Present every question round in the [LEAP question round format](../question-rounds.md#question-format). Use the open-ended format for a ready decision when the evidence offers no grounded options. In a question with options, follow the same format for the `Recommended:` and `Would reverse it:` lines.
 
 ### Pre-return QA pass
 

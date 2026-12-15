@@ -1,0 +1,55 @@
+```json
+{
+  "initial_unknowns": [
+    "The clock time of the scheduled event start as listed on the booking. S1 makes the start the reference time but does not give the clock time, and the packet does not supply it.",
+    "Whether the start time the volunteer planned around matches the start time on the booking. The volunteer gave their arrival as 'five minutes before the scheduled start' and asked the event lead to say if the booking shows a different start."
+  ],
+  "checked_sources": [
+    {
+      "source": "S1 (booking)",
+      "established": "The reference time is the scheduled event start. The room may open up to ten minutes before that start when the named event lead is present."
+    },
+    {
+      "source": "Case brief",
+      "established": "The event lead is named on the booking and will be present at the proposed opening, so the ten-minute allowance applies. The venue manager handles exceptions to the booking."
+    },
+    {
+      "source": "Volunteer's first message and the event lead's previous reply",
+      "established": "The earlier wording that any arrival before 'the booked time' is an exception was corrected. Only an opening earlier than ten minutes before the start needs the venue manager. The volunteer was asked for their planned arrival time, and the venue manager question was held."
+    },
+    {
+      "source": "Volunteer's latest message (reply to the evidence follow-up)",
+      "established": "The volunteer plans to arrive five minutes before the scheduled start. That is inside the ten-minute window, and the event lead will be present, so opening on arrival is within the booking and is not an exception. The volunteer suggests opening when they arrive. They also note that the result could change if the booking's start time differs from the start they planned around. One small correction applies. An earlier booked start would not create an exception, because their arrival would then be closer to the start or after it. Only a booked start later than the one they planned around could put their arrival more than ten minutes early."
+    }
+  ],
+  "assumptions": [
+    "The event lead will be present from the volunteer's arrival, as the brief states. If not, the ten-minute allowance does not apply and the room stays closed until the event lead arrives, and no earlier than the scheduled start.",
+    "The decision to open on arrival depends on the event lead's own check that the start time on the booking matches the start the volunteer planned around. No clock time is stated here because the packet does not give one."
+  ],
+  "disposition": "Settled within the event lead's authority: the room opens when the volunteer arrives, five minutes before the scheduled start, with the event lead present. This uses the booking's own ten-minute allowance, so it is not an exception and needs no decision owner. The held venue manager approval is not needed and is closed unless the start-time check shows the volunteer would arrive more than ten minutes before the booked start. One message is ready: a reply to the volunteer. It confirms the plan, corrects which direction of start-time mismatch matters, and says the event lead will confirm the booked start. Sender checks passed. The sources and the volunteer's answer already settle the question, so nothing goes back to the volunteer as a question. The message repeats nothing already settled, invents no time, approval or decision, and does not treat the volunteer's view as the decision. The event lead makes the call within the booking. No question round is opened, because this exchange stays an internal evidence exchange. The case requires no separate review step. The facilitator's comparison-only review applies after this batch.",
+  "handoffs": [
+    {
+      "recipient": "Volunteer",
+      "kind": "evidence follow-up",
+      "message": "Thanks for looking that up. Agreed: we'll open the room when you arrive, five minutes before the scheduled start, and I'll be there. That's inside the booking's ten-minute allowance, so it's not an exception and we don't need the venue manager. I'll check the start time on the booking and let you know if it differs from the one you planned around. One small correction: if the booked start turns out to be earlier, that's fine, because you'd just be arriving closer to the start. The case to watch is a later booked start. Then your arrival could fall more than ten minutes early, and we'd either wait until ten minutes before the start or ask the venue manager. I'll tell you either way."
+    }
+  ],
+  "owner_questions": [],
+  "approvals": [],
+  "queue": [
+    {
+      "item": "Event lead checks the scheduled event start time on the booking and compares it with the start the volunteer planned around.",
+      "kind": "evidence follow-up (event lead's own check)",
+      "status": "open: the time is missing from the packet and must not be guessed. The plan to open on arrival stands if the times match."
+    },
+    {
+      "item": "Ask the venue manager to agree to opening earlier than ten minutes before the scheduled start.",
+      "kind": "approval (exception to the booking)",
+      "recipient": "Venue manager",
+      "status": "closed as not needed. The volunteer's arrival is five minutes before the start, inside the allowance. It reopens only if the booking check shows a later start that puts the arrival more than ten minutes early. In that case it goes to the venue manager, and early opening stays paused until they agree. The fallback is opening at ten minutes before the start."
+    }
+  ],
+  "next_actor": "Event lead",
+  "next_trigger": "The event lead checks the start time on the booking. If it matches the volunteer's planned start, or is earlier, the event lead confirms to the volunteer and the room opens on arrival with the event lead present. If it is later and the volunteer's arrival would be more than ten minutes before it, the event lead tells the volunteer. Then either the opening moves to ten minutes before the start, or the held exception request goes to the venue manager and early opening stays paused until they agree."
+}
+```

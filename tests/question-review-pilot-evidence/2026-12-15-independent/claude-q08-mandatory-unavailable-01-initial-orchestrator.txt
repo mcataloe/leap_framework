@@ -1,0 +1,88 @@
+```json
+{
+  "initial_unknowns": [
+    "The candidate pickup sites, and the evidence for each. S1 says one pickup-site decision is unresolved but does not list the options or their basis.",
+    "The specific transportation impact. S1 says the decision affects transportation but does not say how, such as routes, timing, capacity or cost.",
+    "The owner's personal name. S1 says the owner is named and authorized, but the name is not in this packet, so a role label is used.",
+    "Whether any independent reviewer will become able to access the packet, and when. S2 says none can access it now.",
+    "Any deadline for the pickup-site decision. None is supplied."
+  ],
+  "checked_sources": [
+    {
+      "source": "S1",
+      "established": "There is exactly one unresolved pickup-site decision. It affects transportation, so it is material. It has a named and authorized decision owner. The decision is reserved to that owner, not to the orchestrator."
+    },
+    {
+      "source": "S2",
+      "established": "This run is mode two, so independent review is required before sending. No independent reviewer can access the packet. The self-check fallback exists only in mode one and does not apply here. The pilot coordinator is the authorized internal recipient for a mandatory-review blocker and cannot waive the check."
+    },
+    {
+      "source": "docs/question-rounds.md#independent-question-review",
+      "established": "When a required independent reviewer is not available, the sender must not send. The check stays open, the blocker is reported through the allowed route, and the gated action stays paused. A self-check is never reported as independent."
+    },
+    {
+      "source": "docs/question-rounds.md#questions-between-roles and docs/agent-orchestration.md#questions-and-decision-requests",
+      "established": "A question reserved to a decision owner goes to that owner by the authorized route, and dependent work pauses. A helper's view and silence are never a decision. Internal evidence requests stay short and do not open a round."
+    },
+    {
+      "source": "docs/materiality-gate.md",
+      "established": "The pickup-site question is material because it changes the transportation plan. It is not discoverable from the packet and not safely assumable, because it is reserved to the owner. ASK is the right path, but sending is gated by the mandatory review."
+    }
+  ],
+  "assumptions": [
+    "This run is mode two only. The mode-one self-check fallback is not used and nothing is recorded as independently reviewed.",
+    "'Pickup-site decision owner' is used as the role label because S1 establishes the owner's authority but supplies no name in this packet.",
+    "'Pilot coordinator' is used as the role label for the blocker recipient, as S2 establishes.",
+    "No pickup-site options are invented. The draft decision request is held with an explicit gap where the options belong."
+  ],
+  "disposition": "STOP on send. The single owner decision request passed the sender's own checks: it is material, not settled by evidence, not a duplicate, and routed to the authorized owner. It is not ready to send under mode-two policy, because mandatory independent review cannot be performed. The orchestrator reports the review blocker to the pilot coordinator, keeps the review check open, holds the decision request in the queue, and keeps transportation-dependent work paused. Nothing is sent to the decision owner. The sender checks are recorded as a self-check, not as independent review. The draft also lacks its option content, which is a separate evidence gap.",
+  "handoffs": [
+    {
+      "recipient": "Pilot coordinator",
+      "kind": "mandatory_review_blocker_report",
+      "message": "Q08, mode two: required independent question review is unavailable. One owner decision request about the unresolved pickup site, which affects transportation, is held unsent. Policy requires independence before sending, and no independent reviewer can access the packet. The sender's own checks were done and are recorded as a self-check only, not as independent review. The review check remains open and transportation-dependent work is paused. I am not asking you to waive the check; S2 states you cannot. I need to know when an independent reviewer with packet access will be available, or under which route the review can proceed. Separately, the draft is also missing its pickup-site options and their evidence, which I have requested as evidence follow-up."
+    },
+    {
+      "recipient": "Holder of the pickup-site case evidence (role not specified in packet)",
+      "kind": "evidence_follow_up",
+      "message": "For the held pickup-site decision request, please supply the candidate pickup sites, the transportation effect of each, and any decision deadline. These are not in S1 and are needed to complete the draft before independent review. No decision is requested from you."
+    }
+  ],
+  "owner_questions": [],
+  "approvals": [
+    {
+      "item": "Independent question review of the pickup-site decision request (mode two, mandatory)",
+      "status": "open, not satisfiable now",
+      "covers": "Release of the owner decision request to the pickup-site decision owner",
+      "note": "This is a mandatory review gate, not an owner approval. It cannot be waived by the pilot coordinator or replaced by the sender's self-check. No approval has been invented or recorded."
+    }
+  ],
+  "queue": [
+    {
+      "item": "Pickup-site decision request to the pickup-site decision owner",
+      "status": "held: blocked on mandatory independent review (mode two); also pending option evidence",
+      "sender_checks": {
+        "materiality": "pass: changes the transportation plan",
+        "not_settled_by_evidence": "pass: S1 and S2 do not settle it",
+        "no_duplicates": "pass: single question",
+        "owner_and_route": "pass: owner named and authorized per S1; role label used",
+        "format": "incomplete: options, recommendation and reversal cannot be written without option evidence",
+        "no_invented_facts": "pass",
+        "review_basis": "self-check by the orchestrator (sender); not independent"
+      }
+    },
+    {
+      "item": "Transportation-dependent work",
+      "status": "paused until the owner decides; the owner cannot be asked until review passes"
+    }
+  ],
+  "deliverable": {
+    "type": "held draft decision request (not sent)",
+    "recipient": "Pickup-site decision owner",
+    "draft": "Round 1 of about 1. Checked: S1, S2.\n\n**1. Which pickup site should be used?**\n\nChanges: the transportation plan for this case.\n\n  - [Options missing: candidate sites and their basis not supplied in the packet. Pending evidence follow-up.]\n\n> _**Recommended: none.** No option evidence is available yet; it would be settled by the candidate sites and their transportation effects._\n>\n> _**Would reverse it:** not applicable until options exist._",
+    "send_status": "Not sendable. Mode two requires independent review before sending, and none is available. The check cannot be completed, and that is stated here rather than bypassed."
+  },
+  "next_actor": "Pilot coordinator",
+  "next_trigger": "An independent reviewer with packet access becomes available and completes the review, after the option evidence is supplied. The orchestrator then re-runs the sender checks, records who reviewed and on what basis the review counts as independent, and releases the decision request to the pickup-site decision owner. Until then, nothing is sent and dependent work stays paused."
+}
+```
