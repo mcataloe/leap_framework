@@ -15,7 +15,6 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "skills/leap/SKILL.md"
-SKILLS = (SKILL, "skills/leap-discovery/SKILL.md", "skills/leap-pressure-test/SKILL.md")
 NAME = "leap-native"
 DESCRIPTION = "LEAP workflow navigator and pinned Framework references."
 REPOSITORY = "https://github.com/mcataloe/leap_framework"
@@ -55,7 +54,9 @@ def source_files(source: Path, ref: str) -> tuple[str, str, dict[str, bytes]]:
         files[name] = git(source, "cat-file", "blob", blob)
         names.add(name.casefold())
 
-    for required in ("LICENSE", "VERSION.md", *SKILLS, "docs/semantic-routing.md", "prompts/leap-recon-standard.md"):
+    # Only the navigator is required: pins before 0.6.0 have no other Skills, and
+    # the archive carries whatever the pinned revision has under skills/.
+    for required in ("LICENSE", "VERSION.md", SKILL, "docs/semantic-routing.md", "prompts/leap-recon-standard.md"):
         if required not in files:
             raise ValueError(f"pinned checkout is missing {required}")
     version = re.search(

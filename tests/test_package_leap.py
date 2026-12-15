@@ -102,6 +102,16 @@ class NativePackageTests(unittest.TestCase):
                 ):
                     self.assertEqual(files[reference], self.fixtures[reference])
 
+    def test_navigator_only_pin_still_packages(self):
+        for name in ("skills/leap-discovery/SKILL.md", "skills/leap-pressure-test/SKILL.md"):
+            (self.repo / name).unlink()
+        self.git("commit", "--quiet", "--all", "-m", "Pre-0.6.0 navigator-only pin")
+        older = self.git("rev-parse", "HEAD").strip()
+        for name, archive in PACKAGE["build_archives"](self.repo, older).items():
+            with self.subTest(archive=name):
+                skills = {path for path in self.contents(archive) if path.startswith("skills/")}
+                self.assertEqual(skills, {SKILL})
+
     def test_existing_output_directory_is_left_intact(self):
         output = self.repo.parent / "output"
         output.mkdir()
