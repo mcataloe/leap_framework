@@ -1,10 +1,10 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: combined
-  version: 0.5.0
+  version: 0.5.1
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
-  last_updated: 2026-12-13
+  last_updated: 2026-12-15
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE
 -->
@@ -64,7 +64,7 @@ Current code, tests, schemas, and migrations outrank docs. Canonical docs outran
 ## Scope
 
 - Stay inside the stated scope. Respect non-goals and do-not-touch paths.
-- Extend the existing implementation; do not treat the task as greenfield unless none exists. Reuse existing patterns. No unrelated cleanup.
+- Extend the existing implementation; go greenfield only when none exists. Reuse existing patterns. No unrelated cleanup.
 - Do not invent product rules or decisions. Mark unknowns `TBD` with the exact question for the owner.
 - Add or update tests for changed behavior. Never weaken or delete tests to make them pass.
 - Link the governing ticket, issue, or plan when one exists. Use the full LEAP planning model (Strategic Outcome, Initiative, Delivery Unit, Build Unit) only when the project already uses it.
@@ -101,7 +101,7 @@ Completion requires passing all required checks.
 
 Report changed files, deviations, results, skip reasons, verification, stops, and follow-ups. See `Run LEAP Validation`.
 
-Draft proactive follow-ups by default. Use Framework `docs/proactive-work-discovery.md`.
+Draft proactive follow-ups by default: https://github.com/mcataloe/leap_framework/blob/main/docs/proactive-work-discovery.md.
 
 <!-- LEAP_MANAGED_SECTION_END -->
 

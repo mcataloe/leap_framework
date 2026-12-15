@@ -17,6 +17,7 @@ Work item / Prompt:
 - [ ] Execution verified: every required check ran and passed
 - [ ] Partially verified: some required checks are still pending (listed below)
 - [ ] Implemented, execution unverified: required runtime, build, or integration checks did not run
+- [ ] Failed: a required check failed, the diff exceeds authorized scope, or a hard stop was crossed
 
 ### Checks run
 

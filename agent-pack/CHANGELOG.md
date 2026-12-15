@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.5.1 - 2026-12-15
+
+### Consistency fixes
+
+- LEAP Core in the combined and separated global templates links to Proactive Work Discovery by absolute URL and carries the shorter scope rule.
+
 ## 0.5.0 - 2026-12-13
 
 ### Proactive work discovery

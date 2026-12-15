@@ -91,4 +91,4 @@ Never overwrite customized AGENTS.md or existing SKILL.md without inspection and
 - Run an unrelated trivial task and confirm LEAP does not intrude.
 - Test destructive cleanup and No Gate scenarios for approval gates.
 - Record Codex and Claude results independently; file existence is not proof of native implicit invocation.
-- Use the [native acceptance matrix](../../docs/semantic-routing.md#native-codex--claude-routing-acceptance-outstanding) for both runtimes before declaring behavioral equivalence.
+- Use the [native acceptance matrix](../../docs/semantic-routing.md#native-codex--claude-routing-acceptance) for both runtimes before declaring behavioral equivalence.

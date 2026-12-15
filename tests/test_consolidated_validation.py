@@ -38,6 +38,17 @@ class ConsolidatedValidationTests(unittest.TestCase):
             result.stdout,
         )
 
+    def test_rejects_relative_path_in_leap_core(self):
+        path = self.checkout / "docs/leap-core.md"
+        text = path.read_text(encoding="utf-8")
+        url = "https://github.com/mcataloe/leap_framework/blob/main/docs/proactive-work-discovery.md"
+        self.assertIn(url, text)
+        path.write_text(text.replace(url, "`docs/proactive-work-discovery.md`", 1), encoding="utf-8")
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("LEAP Core uses a repository-relative path 'docs/proactive-work-discovery.md'", result.stdout)
+
     def test_rejects_mismatched_template_metadata(self):
         path = self.checkout / "agent-pack/templates/combined/AGENTS.md"
         text = path.read_text(encoding="utf-8")

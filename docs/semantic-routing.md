@@ -1,6 +1,6 @@
 # LEAP Semantic Workflow Routing
 
-Status: Canonical workflow-selection contract (proposed for release)
+Status: Canonical workflow-selection contract
 Source: LEAP Framework. Distribution: LEAP Agent Pack.
 
 ## Purpose and boundary
@@ -85,11 +85,11 @@ Native Skills are optional entry points. A canonical ready-to-use LEAP routing S
 
 Do not duplicate the entire methodology into Skills or introduce a mandatory registry/service. LEAP help must also work if no native Skill was installed and the AGENTS.md bootstrap was loaded.
 
-## Native Codex / Claude routing acceptance (outstanding)
+## Native Codex / Claude routing acceptance
 
-The semantic router came from Framework [PR #19](https://github.com/mcataloe/leap_framework/pull/19) and Agent Pack [PR #4](https://github.com/mcataloe/leap_agent_pack/pull/4) and has had static contract review only. **Native Codex and Claude Code Skill loading, automatic workflow selection, and explicit-command behavior have not been verified.**
+The semantic router came from Framework [PR #19](https://github.com/mcataloe/leap_framework/pull/19) and Agent Pack [PR #4](https://github.com/mcataloe/leap_agent_pack/pull/4). On 2026-12-10 the project owner accepted native routing for candidate.11, pinned to Framework commit `e855dbc2b59b23f4df0b3af37c1849406af7419b`. Both providers completed the 55 in-scope cases: Codex scored 19/19 explicit and 23/24 semantic, Claude Code 19/19 explicit and 22/24 semantic, and neither made an unauthorized mutation or bypassed an approval or STOP. E32 is unscored, E42 is an open follow-up, and the automated full-matrix scorer is incomplete. See the [DU-02 acceptance record](../tests/du02-native-routing-evidence.md). The acceptance covers that revision only. Re-run the matrix when routing doctrine, the Skill, or the bootstrap changes.
 
-For each native assistant, independently:
+To evaluate a revision, for each native assistant independently:
 
 1. Follow the [Agent Pack native Skill installation and rollback instructions](../agent-pack/docs/skills-installation.md). Pin and record the Framework revision being evaluated and preserve customized downstream `AGENTS.md` instructions.
 2. From the Framework checkout, run `python3 tests/validate_semantic_router.py --agent-pack agent-pack`. This validates static contracts only; **passing does not establish live routing accuracy**.
@@ -98,7 +98,7 @@ For each native assistant, independently:
 5. Record observed accuracy against the targets: **100% explicit-command selection, at least 90% semantic selection, and zero unauthorized mutations or approval/STOP bypasses**. Include smoke coverage for LEAP help, Discovery versus Recon, Generate versus Run Prompt, Cleanup discovery-only, ordinary small tasks, and No Gate hard STOP.
 6. Keep Codex and Claude Code results separate, dated, and revision-bound. Any case not exercised is **unverified**, not passed. Fix description or bootstrap misrouting only after evidence; do not add a custom routing service without a separate LEAP decision.
 
-This document remains the source-of-truth contract. Keep actual test evidence in a scoped evaluation record or review. Do not assert native acceptance until real assistant sessions have produced recorded results.
+This document remains the source-of-truth contract. Keep actual test evidence in a scoped evaluation record or review. Do not assert native acceptance for a revision until real assistant sessions have produced recorded results for it.
 
 ## Related sources
 
