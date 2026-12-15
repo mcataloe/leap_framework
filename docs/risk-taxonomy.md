@@ -15,7 +15,7 @@ Higher [Implementation Gravity](glossary.md#implementation-gravity) increases th
 | Product risk | Building the wrong workflow | [LEAP Charter](leap-charter.md) / no-build review |
 | Source-truth risk | Agent follows stale or archived docs | [Charter](leap-charter.md) reconciliation + manifest + doc lifecycle |
 | Repository cleanup risk | Obsolete artifacts remain active or are removed before consumers migrate | [Repository Cleanup](repository-cleanup.md) + approved decommission set + replacement evidence |
-| Architecture risk | Feature forced into bad structure | [Recon](../templates/leap-recon-lite-template.md) + architecture right-sizing |
+| Architecture risk | Feature forced into bad structure | [Recon](../skills/leap-recon/references/lite-template.md) + architecture right-sizing |
 | Dependency contract risk | Provider contract drift breaks consumer expectations | [Dependency & Contract Recon](dependency-contract-recon.md) + evidence-based follow-up |
 | Data risk | Destructive migration or data loss | Human approval + rollback plan |
 | Security risk | Auth/session/permission changes | Mandatory checkpoint |

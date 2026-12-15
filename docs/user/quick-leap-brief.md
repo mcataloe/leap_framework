@@ -4,7 +4,7 @@ Use this for one small task when Charter and Recon would be heavier than the wor
 
 **Good fit:** small UI fixes, localized backend changes, simple tests, narrow refactors, documentation updates, low-risk behavior changes.
 
-**Not a fit; escalate to [Recon](../../templates/leap-recon-lite-template.md) or [Charter](../leap-charter.md):** unclear direction or source truth, major data-model or Architecture changes, auth, billing, or sensitive-data changes, destructive migrations, or work spanning several branches, agents, or repositories.
+**Not a fit; escalate to [Recon](../../skills/leap-recon/references/lite-template.md) or [Charter](../leap-charter.md):** unclear direction or source truth, major data-model or Architecture changes, auth, billing, or sensitive-data changes, destructive migrations, or work spanning several branches, agents, or repositories.
 
 ## Copy-ready brief
 

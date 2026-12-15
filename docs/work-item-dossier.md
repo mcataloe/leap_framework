@@ -1,0 +1,70 @@
+<!--
+LEAP_DOC_METADATA:
+  audience: user, maintainer, agent
+  doc_type: canonical-reference
+  authority: canonical
+  applies_to: leap-framework
+END_LEAP_DOC_METADATA
+-->
+
+# LEAP Work Item Dossier
+
+A dossier is one document per unit of work, such as a Jira ticket or a GitHub issue. It tells the next engineer or AI assistant what the background is, what was figured out, what was decided and why, what was done, where the work stopped and what is left, so they can pick it up without asking. It is plain Markdown, so any assistant can read it: Claude, ChatGPT, Claude Code or Codex.
+
+Use the [dossier template](../templates/leap-work-item-dossier-template.md). A tiny, obvious change needs no dossier.
+
+## Name
+
+Name the dossier and the work item's Git branch the same way:
+
+```text
+<ISSUE-KEY>-<two-or-three-word-slug>
+```
+
+- `ISSUE-KEY` is the tracker's key, exactly as the tracker writes it, for example `PROJ-123` or `GH-41`.
+- The slug is two or three lowercase words for the functionality, joined by hyphens, for example `session-expiry-rules`.
+- The dossier file is `<ISSUE-KEY>-<slug>.md`. The branch is `<ISSUE-KEY>-<slug>`. When the repository's branch rules require a prefix, add it in front (`feature/PROJ-123-session-expiry-rules`) and keep the rest unchanged.
+- Keep the name once it is used. If the scope changes, record the change in the dossier instead of renaming it.
+
+## Where it lives
+
+The dossier is kept locally and remotely: commit it and push it.
+
+1. In the developer's [companion repository](../templates/leap-companion-repo-template.md), at `dossiers/<ISSUE-KEY>-<slug>.md`, when the project permits keeping project material outside its repositories.
+2. Otherwise, on the work item's branch as its committed handoff file, `.leap/handoffs/<ISSUE-KEY>-<slug>.md`, the path the [orchestrator pattern](agent-orchestration.md#durable-state) uses, when the project allows it in the repository.
+3. Otherwise, wherever the project keeps work item notes. Link the dossier from the tracker item and the PR.
+
+Wherever it lives, link it from the tracker item and from the PR description. A dossier only on one machine is not durable.
+
+## What it holds
+
+| Section | Holds | Written by |
+|---|---|---|
+| Resume here | Status, where the work stopped, the next safe action and who takes it, open blockers and approvals | Whoever touched it last, every time |
+| Background | Why the work exists, the request in its owner's words, links to the tracker and sources | Architect, at the start |
+| Discovery | What the evidence sweep settled, Known / Assumed / Unknown / Contested / Needs Decision, and each question round with its answers | Architect, or whoever runs Discovery or Recon |
+| Pressure Test | The proposal tested, the strongest challenges, the falsifier and the disposition | Whoever runs the Pressure Test |
+| Decisions | Date, decision, who decided, link to the authoritative record, and what would reverse it | Anyone, when a decision is made |
+| Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes | Each role, in its own subsection only |
+| Work done | Commits, PRs and changed areas | Implementor |
+| Checks | Checks run with command and result; checks not run, with why and the risk | Implementor and reviewers |
+| Pain points | What was slow, confusing or broken, and any lesson worth promoting | Anyone |
+| Handoff log | Date, from, to, assistant or tool, and the revision handed over | Whoever hands over |
+
+The dossier contains the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, so it is the work item's handoff. A project that keeps handoffs elsewhere links that handoff from the dossier instead of copying it.
+
+## Rules
+
+- **Link, do not copy.** Tracker items, PRs, decision records, contracts and Recon outputs stay authoritative where they live. The dossier links them and summarizes only what the next person needs.
+- **Append, do not rewrite.** Add dated entries. Correct a wrong entry by adding a correction that names it. "Resume here" is the one section you replace.
+- **Each role writes its own notes.** A reviewer never edits the implementor's notes; it adds its own.
+- **Update before stopping.** Before any session ends or work passes to another role or assistant, update "Resume here" and add a handoff log entry.
+- **Check before resuming.** A new reader runs the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs): compare the recorded revision and decisions with the current branch, tracker and base branch before acting.
+- **No secrets and no private detail.** No credentials, tokens, customer data or personal information. Follow the project's data-handling rules.
+- **Not approval.** Nothing in a dossier grants permission. Approvals come from the user or the owner the repository names.
+
+## With other LEAP workflows
+
+- [Recon](../skills/leap-recon/references/standard.md) records its embedded Discovery and Pressure Test passes and its gate decision in the dossier, and links its full output.
+- In the [orchestrator pattern](agent-orchestration.md), the dossier is the work item's durable state. The orchestrator opens it from the template at intake, and each role updates it before returning its handoff.
+- [Validation](../prompts/leap-validation-standard.md) records the verification state and follow-ups in "Resume here" and "Checks".

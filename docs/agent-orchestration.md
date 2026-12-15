@@ -42,7 +42,7 @@ The user approves which work items run and in what order.
 
 Keep advisory drafts in the handoff. Admit discovered work through the existing readiness and intake approval steps. [Proactive Work Discovery](proactive-work-discovery.md)
 
-**Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. If it finds any, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
+**Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. It also looks for the work item's [dossier](work-item-dossier.md). If it finds any of these, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
 
 ## Work item lifecycle and handoff routing
 
@@ -72,12 +72,14 @@ Durable state is, in order of preference:
 3. the work tracker;
 4. where the project has none of the first two, a committed handoff file on the work item's branch: `.leap/handoffs/<work-item>.md`.
 
+Each work item also keeps a [dossier](work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch. The orchestrator opens it from the [template](../templates/leap-work-item-dossier-template.md) at intake, and each role updates its own notes and "Resume here" before returning a handoff. Where the dossier is the committed handoff file, `<work-item>` is that name.
+
 A state file inside the Git directory (for example under `.git/`) does not count. It survives a lost session, but not removal of the worktree or clone, and no one else can see it. Use it only as a local cache. Git-ignore `.leap/local.md` only, not the whole `.leap/` folder, so handoff files can be committed.
 
 ## Questions and decision requests
 
 - Implementors ask their architect first. Only what the architect cannot answer from evidence goes to the user.
-- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [Discovery choice format](user/leap-discovery.md#presenting-choices).
+- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [LEAP question rounds](question-rounds.md) format.
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.

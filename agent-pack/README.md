@@ -12,7 +12,7 @@ Everything else in LEAP (Charter, Recon, Prompt, LHS, Cleanup, Skills, routing) 
 ## Current version
 
 ```text
-Agent Pack: 0.6.1 (released; tag leap-framework-v0.6.1)
+Agent Pack: 0.9.0 (released; tag leap-framework-v0.9.0)
 Compatible LEAP Framework: >=0.1.0 <1.0.0
 ```
 

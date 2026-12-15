@@ -4,7 +4,7 @@ Project-level Skills are optional. No root SKILLS.md is required. Existing LEAP 
 
 ## Authority and prerequisites
 
-The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The [`leap-discovery`](../../skills/leap-discovery/SKILL.md) and [`leap-pressure-test`](../../skills/leap-pressure-test/SKILL.md) Skills sit beside it. The Agent Pack points to those sources. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
+The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The [`leap-discovery`](../../skills/leap-discovery/SKILL.md), [`leap-pressure-test`](../../skills/leap-pressure-test/SKILL.md) [`leap-recon`](../../skills/leap-recon/SKILL.md) and [`leap-scrum-master`](../../skills/leap-scrum-master/SKILL.md) Skills sit beside it, with [`leap-writing-style`](../../skills/leap-writing-style/SKILL.md). The writing-style Skill reads a person's own messages, so many people install it in their personal Skills location rather than a shared project. The Agent Pack points to those sources. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
 
 OpenAI Codex currently discovers project Skills under .agents/skills/<skill-name>/SKILL.md. Claude Code discovers them under .claude/skills/<skill-name>/SKILL.md. Both use YAML name and description metadata for discovery.
 
@@ -19,7 +19,7 @@ From the Framework checkout, build both bundles from a commit or release tag tha
 python3 -B scripts/package_leap.py --ref HEAD --output ./leap-native-packages
 ```
 
-Each archive contains one `leap-native/` plugin, the same navigator, Discovery and Pressure Test Skills, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
+Each archive contains one `leap-native/` plugin, the same navigator, Discovery, Pressure Test, Recon, Scrum Master and writing-style Skills, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
 
 ### Codex package
 
@@ -51,14 +51,16 @@ Keep a record of the package's source commit and the runtime version. To roll ba
 
 From the target project root, with the LEAP Framework cloned alongside. Install only the destination for the assistant you use.
 
+Copy each Skill's whole folder, not `SKILL.md` alone. A workflow Skill such as `leap-recon` or `leap-scrum-master` keeps its standard and templates in `references/`.
+
 macOS / Linux:
 
 ```bash
-for SKILL in leap leap-discovery leap-pressure-test; do
-  SRC=../leap_framework/skills/$SKILL/SKILL.md
-  for DEST in .agents/skills/$SKILL/SKILL.md .claude/skills/$SKILL/SKILL.md; do
+for SKILL in leap leap-discovery leap-pressure-test leap-recon leap-scrum-master leap-writing-style; do
+  SRC=../leap_framework/skills/$SKILL
+  for DEST in .agents/skills/$SKILL .claude/skills/$SKILL; do
     if [ -e "$DEST" ]; then echo "Review existing $DEST before overwriting"; continue; fi
-    mkdir -p "$(dirname "$DEST")" && cp "$SRC" "$DEST"
+    mkdir -p "$(dirname "$DEST")" && cp -R "$SRC" "$DEST"
   done
 done
 ```
@@ -66,15 +68,17 @@ done
 Windows (PowerShell):
 
 ```powershell
-foreach ($Skill in @('leap', 'leap-discovery', 'leap-pressure-test')) {
-    $Source = "..\leap_framework\skills\$Skill\SKILL.md"
-    foreach ($Destination in @(".agents\skills\$Skill\SKILL.md", ".claude\skills\$Skill\SKILL.md")) {
+foreach ($Skill in @('leap', 'leap-discovery', 'leap-pressure-test', 'leap-recon', 'leap-scrum-master', 'leap-writing-style')) {
+    $Source = "..\leap_framework\skills\$Skill"
+    foreach ($Destination in @(".agents\skills\$Skill", ".claude\skills\$Skill")) {
         if (Test-Path $Destination) { throw "Review existing Skill before overwrite: $Destination" }
         New-Item -ItemType Directory -Force (Split-Path $Destination) | Out-Null
-        Copy-Item $Source $Destination
+        Copy-Item -Recurse $Source $Destination
     }
 }
 ```
+
+ChatGPT also supports Skills in the same `SKILL.md` format on plans that offer them ([OpenAI Academy: Skills](https://academy.openai.com/public/resources/skills)). Add the whole folder there the same way. LEAP's behavior in ChatGPT Skills is not yet verified; record the result in the acceptance matrix below.
 
 The installed files are copies of one canonical source, not separately maintained definitions. Plain copies work; symlinks are not required.
 
@@ -90,8 +94,8 @@ Never overwrite customized AGENTS.md or existing SKILL.md without inspection and
 
 ## Verification
 
-- Confirm the native SKILL.md file is present, with YAML name and description.
-- Run explicit LEAP help, one Discovery and one Recon request.
+- Confirm each native Skill folder is present, with `SKILL.md` carrying YAML name and description, and `leap-recon/references/` and `leap-scrum-master/references/` beside it.
+- Run explicit LEAP help, one Discovery and one Recon request. For Recon, confirm the agent loaded `leap-recon` and read `references/standard.md` when it needed the 24-section report.
 - Run an unrelated trivial task and confirm LEAP does not intrude.
 - Test destructive cleanup and No Gate scenarios for approval gates.
 - Record Codex and Claude results independently; file existence is not proof of native implicit invocation.

@@ -49,7 +49,7 @@ Do not use LHS when it adds ceremony without reducing risk. LHS stages execution
 Confirm Recon applied the [Materiality Gate](../docs/materiality-gate.md) (`INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE`):
 
 - inspected discoverable evidence before asking
-- asked only unresolved material questions needed for the next safe decision (default **Materiality-Gated** mode)
+- asked only unresolved material questions needed for the next safe decision (default **Materiality-Gated** mode), in [LEAP question rounds](../docs/question-rounds.md)
 - under explicit **No Gate**, turned only safe ASK outcomes into disclosed assumptions; STOP remains STOP
 - surfaced materially consequential assumptions
 - preserved hard blockers, authorization, destructive-change safeguards, sensitive-area checkpoints, and required human approvals
@@ -88,7 +88,7 @@ Confirm:
   capability class, and preferred / escalation execution surfaces
 ```
 
-If a missing item maps to a hard blocker, stop. In Materiality-Gated mode, ask unresolved material questions before Prompt generation. In No Gate mode, only safely assumable material unknowns may become explicit disclosed assumptions; STOP conditions still block generation.
+If a missing item maps to a hard blocker, stop. In Materiality-Gated mode, ask unresolved material questions before Prompt generation, in [LEAP question rounds](../docs/question-rounds.md). In No Gate mode, only safely assumable material unknowns may become explicit disclosed assumptions; STOP conditions still block generation.
 
 If the Prompt proposes effort or delivery dates, follow [Team & Delivery Capacity Estimation](../docs/team-delivery-estimation.md). An estimate in a Prompt never updates the external work tracker.
 

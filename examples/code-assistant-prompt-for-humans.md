@@ -86,7 +86,7 @@ Return only the Recon report.
 
 ## Expected Recon output and gate decisions
 
-Use the output format and gate decisions in the [Recon standard](../prompts/leap-recon-standard.md). Omit sections with nothing material. Do not pad with N/A.
+Use the output format and gate decisions in the [Recon standard](../skills/leap-recon/references/standard.md). Omit sections with nothing material. Do not pad with N/A.
 
 ## Agent Execution Configuration
 

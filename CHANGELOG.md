@@ -2,22 +2,62 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## 0.6.1 - 2026-12-15
+## Unreleased - Consistency fixes and single definitions
 
-### Single definitions
-
-- Define the four verification states once, in Execution Routing section 5, aligned with LEAP Core. The Validation standard, glossary and templates link to it, and the execution report template lists **Failed**. The framework check rejects restated definitions.
-- Make the workflow chooser canonical. Start Here links to it instead of repeating it, the chooser adds Governance and Handoff, and its tiny-change row matches LEAP Core. The framework check requires every catalog workflow in the chooser and the navigator Skill.
+- LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget. The framework check rejects repository-relative paths in LEAP Core.
+- The pull request templates and the execution implementation-report template list the **Failed** verification state, so all four states are available.
+- Define the four verification states once, in Execution Routing section 5, aligned with LEAP Core. The Validation standard and glossary link to it, and the framework check rejects restated definitions.
+- Make the workflow chooser canonical. Start Here links to it instead of repeating it, the chooser adds Governance, Handoff and Writing Style, and its tiny-change row matches LEAP Core. The framework check requires every catalog workflow in the chooser and the navigator Skill.
 - Scale the source-truth bar by workflow: an explicit source list is enough for Recon Lite and the Quick LEAP Brief; full Recon and agent-ready Prompts keep the minimum, where a governing work item can stand in for a charter.
-- Keep one table of questions-per-round limits in the Materiality Gate. The Charter standard links to it.
-
-### Consistency fixes
-
-- LEAP Core links to Proactive Work Discovery by absolute URL, so the link resolves in adopting repositories. The scope rule on extending existing implementations is shorter and keeps Core within its 650-word budget.
-- The framework check rejects repository-relative paths in LEAP Core.
-- The pull request templates list the **Failed** verification state, so all four states are available.
 - Semantic routing records the owner's DU-02 native routing acceptance for candidate.11 and the open follow-ups.
 - The INIT-01 handoff is marked closed so agents do not resume finished work from it.
+
+## 0.9.0 - 2026-12-15
+
+### Scrum Master Skill
+
+#### Scrum Master Skill
+
+##### Grooming, backlog cleanup and priorities
+
+- Add `leap-scrum-master`, a tracker-neutral workflow Skill (Jira, GitHub Issues, Linear, Azure Boards) with three modes: Groom, Clean up and Prioritize.
+- Groom runs a Discovery pass, asks only material, non-duplicate questions in LEAP question rounds, drafts the story with testable acceptance criteria, then runs a Pressure Test pass and returns a readiness disposition. Findings go into the work item dossier.
+- Clean up classifies open tickets and proposes one batch: retire tickets that are done, duplicate or superseded, cancel ones that are obsolete or out of scope, and send stale-only tickets to the user's call. Nothing changes until the exact batch is approved, and tickets are never deleted.
+- Prioritize sets a priority only where no person set one, scores impact, urgency, what it unblocks and cost of delay, and never overrides the developer's value or assigns the top level on its own.
+- Route `Run LEAP Scrum Master` and grooming, cleanup and prioritization requests to the Skill, and add routing cases for it.
+
+## 0.8.0 - 2026-12-15
+
+### Recon as a workflow Skill
+
+#### Recon moves into the `leap-recon` Skill
+
+- Recon is now the `leap-recon` workflow Skill. The Recon standard, request template and Recon Lite template moved into `skills/leap-recon/references/`, and the Skill is their canonical home. The old paths in `prompts/` and `templates/` are redirects for one release.
+- Define workflow Skills and capability Skills in LEAP Skills. A workflow Skill carries its workflow's gate and limits and adds no authority or lifecycle phase. Its folder is self-contained and installs whole.
+- Install Skills by copying the whole folder. The native bundles, the navigator and the install guide include `leap-recon`.
+- Check every Skill folder: frontmatter name matches the folder, a description is present, `SKILL.md` stays under 900 words, and a workflow Skill links each of its references.
+
+## 0.7.0 - 2026-12-15
+
+### Question rounds, dossiers, writing style and repository setup
+
+#### One question format
+
+- Define LEAP question rounds once and use them in every workflow that asks: sweep the evidence first, gate each question, at most five per round, a `Changes:` line on each question, and a round estimate revised after each answer.
+- Raise Charter and Prompt generation from three to five questions per round to match Discovery and Recon.
+
+#### Writing-style Skill
+
+- Add `leap-writing-style`, which builds a style profile from a person's own past messages across approved sources and applies it to drafts they send under their name. Profiles keep patterns, not private content, and live in the person's private repository.
+
+#### Work item dossier
+
+- Keep one dossier per ticket, named `<ISSUE-KEY>-<slug>` like its Git branch, committed and pushed. It holds the background, Discovery and Pressure Test notes, decisions, each role's Plan, Do and Check notes, checks, pain points, a handoff log and a "Resume here" section, so another developer or assistant can continue the work.
+- Architect, implementor, reviewer and orchestrator overlays, Recon and Validation record into it. The companion repository keeps dossiers in `dossiers/`.
+
+### Companion and personal repositories
+
+- Add templates for a project companion repository and a personal LEAP repository, and a setup prompt that fills each from those templates after the developer approves a file plan.
 
 ## 0.6.0 - 2026-12-15
 

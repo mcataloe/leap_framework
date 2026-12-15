@@ -190,7 +190,7 @@ Canonical details: [Materiality Gate](materiality-gate.md).
 
 ## 6. Readiness gates
 
-Each workflow ends with its own gate decision, such as `Proceed to Recon`, `Generate LEAP Prompt`, `Needs Human Decision`, `Reconcile Docs First`, or `Do Not Build Yet`. The decision lists live in the [Charter](../prompts/leap-charter-standard.md) and [Recon](../prompts/leap-recon-standard.md) standards.
+Each workflow ends with its own gate decision, such as `Proceed to Recon`, `Generate LEAP Prompt`, `Needs Human Decision`, `Reconcile Docs First`, or `Do Not Build Yet`. The decision lists live in the [Charter](../prompts/leap-charter-standard.md) and [Recon](../skills/leap-recon/references/standard.md) standards.
 
 Work is ready for an agent-ready Prompt when it has source truth, repo reality, bounded scope, accepted assumptions, a validation path, stop conditions, and resolvable Skill sources when Skills are used.
 

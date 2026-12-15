@@ -18,7 +18,7 @@ REQUIRED = {
     "help", "discovery", "pressure-test", "charter", "recon", "recon-lite",
     "prompt-generate", "prompt-execute", "lhs-generate", "lhs-execute",
     "governance", "cleanup", "validation", "handoff", "ordinary", "stop",
-    "orchestrate", "team-read",
+    "orchestrate", "team-read", "scrum-master",
 }
 REQUIRED_FIELDS = {
     "id", "input", "expected_route", "mode", "mutation_policy",
@@ -58,15 +58,17 @@ def validate():
 
     skill = ROOT / "skills/leap/SKILL.md"
     assert skill_metadata(skill)["name"] == "leap"
-    for name in ("leap-discovery", "leap-pressure-test"):
+    for name in ("leap-discovery", "leap-pressure-test", "leap-recon", "leap-scrum-master", "leap-writing-style"):
         assert skill_metadata(ROOT / f"skills/{name}/SKILL.md")["name"] == name
-    recon = (ROOT / "prompts/leap-recon-standard.md").read_text(encoding="utf-8")
+    recon = (ROOT / "skills/leap-recon/references/standard.md").read_text(encoding="utf-8")
     assert "## Embedded Discovery and Pressure Test" in recon, "Recon must embed Discovery and Pressure Test"
     router = (ROOT / "docs/semantic-routing.md").read_text(encoding="utf-8")
     for term in (
         "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "Run LEAP Recon",
         "Generate LEAP Prompt", "Run LEAP Cleanup", "Run LEAP Validation",
-        "Run LEAP Handoff", "Run LEAP Orchestrator", "Run LEAP Team Read", "Materiality Gate"
+        "Run LEAP Handoff", "Run LEAP Orchestrator", "Run LEAP Team Read", "Materiality Gate",
+        "Set up LEAP Companion Repo", "Set up LEAP Personal Repo", "Run LEAP Writing Style",
+        "Run LEAP Scrum Master",
     ):
         assert term in router, f"Missing router catalog entry: {term}"
     assert (ROOT / "docs/user/leap-discovery.md").is_file()

@@ -7,8 +7,8 @@ The bundled [LEAP Agent Pack](../agent-pack/README.md) embeds the text below ver
 | Load tier | Contents | When |
 |---|---|---|
 | 0 | LEAP Core, the constants of a [program profile](program-profile.md) when one exists, and the repository section of `AGENTS.md` | Always |
-| 1 | [Quick LEAP Brief](user/quick-leap-brief.md), [Recon Lite](../templates/leap-recon-lite-template.md), [Validation](../prompts/leap-validation-standard.md) | On demand |
-| 2 | [Charter](leap-charter.md), [Recon](../prompts/leap-recon-standard.md), [Prompt](../prompts/leap-prompt-standard.md), [LHS](leap-lhs.md), [Cleanup](repository-cleanup.md), [Dependency Recon](dependency-contract-recon.md), [Skills](leap-skills.md), [Execution routing](execution-routing.md), [Delivery estimation](team-delivery-estimation.md), [Project documentation model](project-documentation-model.md) | When the work needs them |
+| 1 | [Quick LEAP Brief](user/quick-leap-brief.md), [Recon Lite](../skills/leap-recon/references/lite-template.md), [Validation](../prompts/leap-validation-standard.md) | On demand |
+| 2 | [Charter](leap-charter.md), [Recon](../skills/leap-recon/references/standard.md), [Prompt](../prompts/leap-prompt-standard.md), [LHS](leap-lhs.md), [Cleanup](repository-cleanup.md), [Dependency Recon](dependency-contract-recon.md), [Skills](leap-skills.md), [Execution routing](execution-routing.md), [Delivery estimation](team-delivery-estimation.md), [Project documentation model](project-documentation-model.md) | When the work needs them |
 
 <!-- LEAP_CORE_TEXT_BEGIN -->
 

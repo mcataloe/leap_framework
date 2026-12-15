@@ -7,7 +7,7 @@ Source: LEAP Framework. Distribution: LEAP Agent Pack.
 
 Semantic routing chooses WHICH LEAP workflow applies to a user request. Existing LEAP Execution Routing separately chooses WHERE and HOW approved work runs. Neither grants permission to mutate a repository.
 
-The lifecycle remains: LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff. Discovery and Pressure Test are optional entry points, not lifecycle phases. Recon always runs both as [embedded passes](../prompts/leap-recon-standard.md#embedded-discovery-and-pressure-test).
+The lifecycle remains: LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handoff. Discovery and Pressure Test are optional entry points, not lifecycle phases. Recon always runs both as [embedded passes](../skills/leap-recon/references/standard.md#embedded-discovery-and-pressure-test). Recon is packaged as the [`leap-recon`](../skills/leap-recon/SKILL.md) workflow Skill.
 
 ## Priority and behavior
 
@@ -16,7 +16,7 @@ The lifecycle remains: LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementati
 3. Select the smallest useful workflow, rather than running LEAP for every ordinary task.
 4. Never interpret exploration, investigation, or a request to generate a prompt as permission to implement. Charter, Discovery, Pressure Test and Recon are normally non-mutating unless a separately explicit, authorized instruction provides bounded exceptions.
 5. If the necessary baseline is missing, route from Recon toward Charter. If implementation readiness is missing, route from Prompt or Execution back to Recon or a bounded decision.
-6. Apply the Materiality Gate: INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE. No Gate never overrides STOP.
+6. Apply the Materiality Gate: INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE. No Gate never overrides STOP. Every workflow asks in [LEAP question rounds](question-rounds.md).
 7. Report the selected route briefly when material to user expectations; do not add a status badge to every simple answer.
 
 ## Canonical command and help catalog
@@ -40,11 +40,16 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
 | Run LEAP Handoff | Summarize changes, evidence, risks and next steps | "Provide implementation handoff" |
+| Run LEAP Scrum Master | Groom stories (Discovery, then Pressure Test), clean up a backlog, or set missing priorities; proposes tracker changes and writes only after approval ([Skill](../skills/leap-scrum-master/SKILL.md)) | "Groom PROJ-123", "Clean up our backlog", "Prioritize the unprioritized tickets" |
+| Open LEAP Dossier | Start or resume the dossier for one ticket ([dossier](work-item-dossier.md)) | "Open a dossier for PROJ-123" |
+| Set up LEAP Companion Repo | Create a private companion repository for your work on one project ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-companion-repo)) | "Set up a companion repo for this project" |
+| Set up LEAP Personal Repo | Create your private personal LEAP repository for guidance, preferences, style and Skills ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-personal-repo)) | "Set up my personal LEAP repo" |
+| Run LEAP Writing Style | Build or apply your writing-style profile from your own past messages ([Skill](../skills/leap-writing-style/SKILL.md)) | "Learn how I write from my sent mail" |
 | Run LEAP Team Read | Build a private, cited read of a team's decision rights, gray areas and working preferences ([method](team-read.md)) | "Help me understand how this team works before I change shared code" |
 
 Also supported: Quick LEAP Brief for a small coding-agent task; Fix, Refactor, Validation and LHS Prompt variants; Brownfield Charter; and the "No Gate" modifier (safe assumptions only). These are not separate required lifecycle phases. If a task is trivial, answer or fix it normally.
 
-**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", and "LEAP Team Read" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
+**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "LEAP Team Read" and "LEAP Scrum Master" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
 
 ## Discovery, Pressure Test and Recon are different
 
@@ -81,7 +86,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Skill integration
 
-Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery and Pressure Test Skills beside it in ../skills/leap-discovery/ and ../skills/leap-pressure-test/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
+Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master and writing-style Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/ and ../skills/leap-writing-style/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
 
 Do not duplicate the entire methodology into Skills or introduce a mandatory registry/service. LEAP help must also work if no native Skill was installed and the AGENTS.md bootstrap was loaded.
 

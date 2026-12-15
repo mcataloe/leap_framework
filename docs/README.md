@@ -16,7 +16,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | Tier | Load when | Documents |
 |---|---|---|
 | 0 | Always (via `AGENTS.md`) | [`leap-core.md`](leap-core.md); a program's constants when it has a [`program profile`](program-profile.md) |
-| 1 | Most non-trivial tasks | [`user/quick-leap-brief.md`](user/quick-leap-brief.md), [`../templates/leap-recon-lite-template.md`](../templates/leap-recon-lite-template.md), [`../prompts/leap-validation-standard.md`](../prompts/leap-validation-standard.md), [`../templates/leap-pull-request-template.md`](../templates/leap-pull-request-template.md) |
+| 1 | Most non-trivial tasks | [`user/quick-leap-brief.md`](user/quick-leap-brief.md), [`../skills/leap-recon/references/lite-template.md`](../skills/leap-recon/references/lite-template.md), [`../prompts/leap-validation-standard.md`](../prompts/leap-validation-standard.md), [`../templates/leap-pull-request-template.md`](../templates/leap-pull-request-template.md) |
 | 2 | When the work calls for it | Everything below |
 
 ## Canonical references
@@ -39,6 +39,8 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`leap-skills.md`](leap-skills.md) | Reusable execution capabilities and the Skill Contract |
 | [`glossary.md`](glossary.md) | Terminology |
 | [`materiality-gate.md`](materiality-gate.md) | Ask, assume, or stop; No Gate |
+| [`work-item-dossier.md`](work-item-dossier.md) | One document per ticket: background, Discovery, decisions, each role's notes and where to resume; named `<ISSUE-KEY>-<slug>` like its branch |
+| [`question-rounds.md`](question-rounds.md) | The one question format: five per round, what each answer changes, a round estimate |
 | [`version-policy.md`](version-policy.md) | Version recommendations, application authority, and downstream adoption |
 | [`dependency-contract-recon.md`](dependency-contract-recon.md) | Dependency and contract Recon |
 | [`repository-cleanup.md`](repository-cleanup.md) | Governed artifact decommissioning |

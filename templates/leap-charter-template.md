@@ -37,7 +37,7 @@ Do not treat missing user-supplied context as a blocker until discoverable evide
 
 ## Materiality Gate
 
-Apply the [Materiality Gate](../docs/materiality-gate.md) (`INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE`). Check hard blockers first and inspect discoverable evidence before asking. Default mode is **Materiality-Gated**: ask only for answers the next safe decision needs. Under explicit **No Gate**, ASK becomes ASSUME + DISCLOSE when safe; STOP remains STOP, and No Gate never bypasses source-truth integrity, authorization, destructive-change safeguards, sensitive-area checkpoints, public-contract approval, or required human approval. Ask the smallest useful set, preferably no more than three questions at a time.
+Apply the [Materiality Gate](../docs/materiality-gate.md) (`INSPECT -> CLASSIFY -> ASK / ASSUME / STOP -> RE-EVALUATE`). Check hard blockers first and inspect discoverable evidence before asking. Default mode is **Materiality-Gated**: ask only for answers the next safe decision needs. Under explicit **No Gate**, ASK becomes ASSUME + DISCLOSE when safe; STOP remains STOP, and No Gate never bypasses source-truth integrity, authorization, destructive-change safeguards, sensitive-area checkpoints, public-contract approval, or required human approval. Ask in [LEAP question rounds](../docs/question-rounds.md): sweep the evidence first, then at most five material, non-duplicative questions per round, with a round estimate.
 
 ## Charter discovery flow
 

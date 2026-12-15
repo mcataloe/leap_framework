@@ -2,15 +2,34 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.6.1 - 2026-12-15
-
-### Single definitions
-
-- The execution implementation-report template lists all four verification states, including **Failed**.
-
-### Consistency fixes
+## Unreleased - Consistency fixes and single definitions
 
 - LEAP Core in the combined and separated global templates links to Proactive Work Discovery by absolute URL and carries the shorter scope rule.
+- The execution implementation-report template lists all four verification states, including **Failed**.
+
+## 0.9.0 - 2026-12-15
+
+### Scrum Master Skill
+
+#### Scrum Master Skill
+
+- Install the `leap-scrum-master` workflow Skill, with its `references/` folder, with the other LEAP Skills.
+
+## 0.8.0 - 2026-12-15
+
+### Recon as a workflow Skill
+
+#### Whole-folder Skill installs
+
+- Install each LEAP Skill by copying its whole folder, and add the `leap-recon` workflow Skill with the others.
+
+## 0.7.0 - 2026-12-15
+
+### Question rounds and writing style
+
+- The orchestrator overlay asks decision requests as LEAP question rounds.
+- Install the `leap-writing-style` Skill with the other LEAP Skills.
+- The architect, implementor, reviewer and orchestrator overlays record into the work item dossier, named `<ISSUE-KEY>-<slug>` like its branch.
 
 ## 0.6.0 - 2026-12-15
 
