@@ -23,7 +23,10 @@ Zero questions is a valid round. Say so, state the assumptions you are proceedin
 
 ## Round limit
 
-At most **five** questions per round. There is no minimum. Put tightly related questions in the same round. Put a question that depends on another question's answer in the next round.
+At most **five** questions per round. There is no minimum, and five is a ceiling, not a quota. Put tightly related questions in the same round. Put a question that depends on another question's answer in the next round.
+
+- **Overflow stays visible.** When more questions qualify than fit, send the five that unblock the most, in decision and dependency order. List the rest as held, and check them again after the answers or new evidence, since some may be settled by then. Never drop a held question silently.
+- **Approvals are separate.** A required approval (a hard stop, a protected action, a release) does not count toward the five and does not wait behind the round. Send it to its designated approver as soon as it is known, name what it covers, and keep the affected work paused until it is granted. Unrelated work keeps moving.
 
 ## Round estimate
 
@@ -76,6 +79,19 @@ Changes: whether expiry is a hard stop for this Build Unit.
 
 Working assumption if unanswered: the security owner named in AGENTS.md.
 ```
+
+## Questions between roles
+
+When roles hand work to each other (implementor, architect, reviewer, orchestrator, or people on a team), a question passes through several hands before it reaches the person who can decide. At every hop:
+
+- The **person asking** sweeps the evidence it can reach and gates each question before sending it. It sends only what remains, with what it checked, what it learned, what is missing or conflicting, and what is blocked.
+- The **person asked** checks the handed-off evidence and its own sources, and answers what it can within its authority. When the person asking holds something likely to settle a question, such as a test observation or a file it can read, it asks one focused follow-up instead of passing the question on.
+- When further exchange is unlikely to help, the person asked forwards only the questions still open, with the evidence carried forward so the next hop does not repeat settled checks. It now becomes the person asking.
+- The **decision owner** is whoever is authorized to make the call: the user, a business owner, or a designated approver. A question reserved to a decision owner goes to them by the authorized route, and dependent work stays paused. Do not loop between roles without a credible new lead, and never treat silence or a helper's view as a decision.
+
+Record each answer where the question came from. Only the question that finally reaches the user uses the round format on this page. Internal requests for evidence between roles stay short and do not open a round.
+
+For example, an implementor has three open questions. The architect settles one from the design notes and a second after asking the implementor for a test result. Only the third, a product rule, goes to the orchestrator, with the evidence already gathered, and the orchestrator routes it to the product owner.
 
 ## Check before sending
 

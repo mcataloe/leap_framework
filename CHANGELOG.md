@@ -2,6 +2,18 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.10.0 - 2026-12-15
+
+### Questions between roles
+
+#### Question handoffs
+
+- LEAP question rounds add **Questions between roles**: at each hop the person asking sends only checked questions with its evidence, the person asked settles what it can (including through one focused follow-up), and only what remains goes on to the decision owner, with the evidence carried forward. Reserved decisions go to their owner by the authorized route, and dependent work stays paused.
+- The round limit adds two rules: questions over the limit stay visible and are checked again after the answers, and required approvals go to their approver separately, outside the five-question count and without waiting for the round.
+- The Orchestrator Pattern and the orchestrator, architect and implementor templates follow both rules.
+- Add orchestration cases O38 to O40 for the hop-by-hop handoff, the round limit with an approval, and a reserved decision.
+- Ported from the open CP-12 branch (#50). Its independent-review pilot is not included.
+
 ## 0.9.2 - 2026-12-15
 
 ### README Skill list

@@ -78,12 +78,12 @@ A state file inside the Git directory (for example under `.git/`) does not count
 
 ## Questions and decision requests
 
-- Implementors ask their architect first. Only what the architect cannot answer from evidence goes to the user.
-- The architect sends the question to the orchestrator, which asks the user as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [LEAP question rounds](question-rounds.md) format.
+- Implementors ask their architect first. At every hop, follow [Questions between roles](question-rounds.md#questions-between-roles): check outgoing questions, settle what the evidence or a focused follow-up can, and forward only what remains, with the evidence already checked.
+- The architect sends unresolved questions to the orchestrator, which first tries to settle them within its authority, including from other work items' evidence. It asks the user what remains as a **decision request**: the question, lettered options, then a recommendation and what would reverse it, in the [LEAP question rounds](question-rounds.md) format.
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
-- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits, so the overlapping questions are decided together.
+- **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits, so the overlapping questions are decided together. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
 
 ## Plan gates
 
