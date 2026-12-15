@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.9.2 - 2026-12-15
+
+No bundled Agent Pack changes.
+
 ## 0.9.1 - 2026-12-15
 
 ### Consistency fixes and single definitions
