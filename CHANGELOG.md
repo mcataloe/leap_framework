@@ -2,6 +2,12 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.16.1 - 2026-12-23
+
+### Merge policy for this repository
+
+- `AGENTS.md` records the owner's standing approval to merge a pull request into this repository's `main` once its checks pass and its version is current. The default for projects that adopt LEAP is unchanged.
+
 ## 0.16.0 - 2026-12-23
 
 ### Material answers

@@ -168,6 +168,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 
 - Default branch is `main`. Use focused commits and one PR per repository.
 - Update the Framework and bundled templates together when changing distributable guidance. Changes to the standalone Agent Pack use a separate PR after the Framework change lands.
+- Merge your own PR into `main` without waiting for the owner once its checks pass, it has no conflicts, and its version follows the current `main`. This keeps versions in step. If `main` has moved, merge it in, set the next version, and rerun the checks first. The owner's standing approval (2026-12-23) covers the merge and the release it publishes. The project stop conditions above and LEAP Core's hard stops still need approval first.
 - GitHub publishes the stable tag and release notes automatically for a validated push to `main`.
 
 <!-- LEAP_PROJECT_SECTION_END -->
