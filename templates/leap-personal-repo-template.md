@@ -6,30 +6,20 @@ It holds nothing project-specific. Project rules belong in the project's `AGENTS
 
 ## Layout
 
+The [starter folder](repos/personal/) is the source of these files. `scripts/setup_repos.py personal` fills it.
+
 ```text
 <name>-leap-personal/
-  README.md        what this is and how to install it on a new machine
+  README.md        what this is and how to load it
   AGENTS.md        personal global guidance, from the Agent Pack separated global template
+  CLAUDE.md        one line that loads AGENTS.md
   preferences.md   working preferences that apply to every project
+  companions.md    index of project companion repositories
   style/           writing-style profiles from the leap-writing-style Skill
   skills/          personal Skills, one folder each with a SKILL.md
-  companions.md    index of project companion repositories
-  .gitignore       ignores local caches and anything with credentials
-```
-
-## README.md
-
-```markdown
-# <Name> LEAP personal setup
-
-Private. Personal LEAP guidance, preferences, writing style and Skills.
-
-## Install on a machine
-1. Copy or link AGENTS.md to each assistant's global instruction location (see the LEAP Agent Pack tool table).
-2. Copy each folder in skills/ to the assistant's personal Skills location.
-3. Point assistants without a file system (for example ChatGPT) at preferences.md and the relevant style/ profile in their project or custom instructions.
-
-Framework: LEAP <version or commit>.
+  knowledge/       approved lessons that apply to every project
+  candidates/      lessons waiting for approval, proposed by LEAP Dream
+  .leap/           managed by LEAP: lock.json, framework/ (pinned copy), local.md (this machine)
 ```
 
 ## AGENTS.md

@@ -75,6 +75,18 @@ Proactive follow-up recommendations support a setting at all three levels. See [
 
 If the companion is missing or inaccessible, use verified project guidance for work that does not depend on it. Report missing information only when it affects the task. After onboarding, use the project's normal workflow and approval process. Share durable decisions in its established docs, tracker, or PRs. If the team later adopts an artifact such as a Project Charter, propose it through its usual review process.
 
+## Create companion and personal repositories
+
+[Repository setup](../../prompts/leap-repo-setup-standard.md#start-with-the-script) creates either one with a single command. Each carries a pinned copy of the Framework, so it works offline and changes only when you update it:
+
+| Command, run in the repository | Does |
+|---|---|
+| `python3 .leap/framework/scripts/setup_repos.py check` | Verifies the pin, the Skill copies and the layout |
+| `python3 .leap/framework/scripts/setup_repos.py sync` | Copies Framework, personal and project Skills to where assistants look |
+| `python3 .leap/framework/scripts/setup_repos.py update` | Previews the latest release. `--apply` installs it, changing only `.leap/` and the Skill copies |
+
+In a companion, [LEAP Dream](../leap-dream.md) turns recent sessions into knowledge you approve.
+
 ## Set up an orchestrator workspace
 
 Use a reviewed Framework checkout and a project with an existing project rules file.

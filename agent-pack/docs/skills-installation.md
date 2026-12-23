@@ -4,7 +4,7 @@ Project-level Skills are optional. No root SKILLS.md is required. Existing LEAP 
 
 ## Authority and prerequisites
 
-The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The [`leap-discovery`](../../skills/leap-discovery/SKILL.md), [`leap-pressure-test`](../../skills/leap-pressure-test/SKILL.md) [`leap-recon`](../../skills/leap-recon/SKILL.md) and [`leap-scrum-master`](../../skills/leap-scrum-master/SKILL.md) Skills sit beside it, with [`leap-writing-style`](../../skills/leap-writing-style/SKILL.md). The writing-style Skill reads a person's own messages, so many people install it in their personal Skills location rather than a shared project. The Agent Pack points to those sources. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
+The canonical LEAP navigator is maintained in [Framework `skills/leap/SKILL.md`](../../skills/leap/SKILL.md). The [`leap-discovery`](../../skills/leap-discovery/SKILL.md), [`leap-pressure-test`](../../skills/leap-pressure-test/SKILL.md) [`leap-recon`](../../skills/leap-recon/SKILL.md) and [`leap-scrum-master`](../../skills/leap-scrum-master/SKILL.md) Skills sit beside it, with [`leap-writing-style`](../../skills/leap-writing-style/SKILL.md). The writing-style Skill reads a person's own messages, so many people install it in their personal Skills location rather than a shared project. [`leap-dream`](../../skills/leap-dream/SKILL.md) works only in a companion repository, where `setup_repos.py` installs it. The Agent Pack points to those sources. Use a pinned Framework commit or release when repeatable installation matters, and record it in your project's adoption notes.
 
 OpenAI Codex currently discovers project Skills under .agents/skills/<skill-name>/SKILL.md. Claude Code discovers them under .claude/skills/<skill-name>/SKILL.md. Both use YAML name and description metadata for discovery.
 
@@ -19,7 +19,7 @@ From the Framework checkout, build both bundles from a commit or release tag tha
 python3 -B scripts/package_leap.py --ref HEAD --output ./leap-native-packages
 ```
 
-Each archive contains one `leap-native/` plugin, the same navigator, Discovery, Pressure Test, Recon, Scrum Master and writing-style Skills, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
+Each archive contains one `leap-native/` plugin, the same navigator, Discovery, Pressure Test, Recon, Scrum Master, writing-style and Dream Skills, offline copies of its Framework references, and a `SOURCE.json` record of the exact Git commit. The builder reads committed files, so local edits and untracked files do not enter the archive. The bundled references can be read without fetching GitHub. Run Framework regression checks and native evaluations from a separate source checkout or evaluation kit, where the test fixtures and evaluator answers are available to the reviewer. A provider session may still require its normal model connection.
 
 ### Codex package
 
@@ -56,7 +56,7 @@ Copy each Skill's whole folder, not `SKILL.md` alone. A workflow Skill such as `
 macOS / Linux:
 
 ```bash
-for SKILL in leap leap-discovery leap-pressure-test leap-recon leap-scrum-master leap-writing-style; do
+for SKILL in leap leap-discovery leap-dream leap-pressure-test leap-recon leap-scrum-master leap-writing-style; do
   SRC=../leap_framework/skills/$SKILL
   for DEST in .agents/skills/$SKILL .claude/skills/$SKILL; do
     if [ -e "$DEST" ]; then echo "Review existing $DEST before overwriting"; continue; fi
@@ -68,7 +68,7 @@ done
 Windows (PowerShell):
 
 ```powershell
-foreach ($Skill in @('leap', 'leap-discovery', 'leap-pressure-test', 'leap-recon', 'leap-scrum-master', 'leap-writing-style')) {
+foreach ($Skill in @('leap', 'leap-discovery', 'leap-dream', 'leap-pressure-test', 'leap-recon', 'leap-scrum-master', 'leap-writing-style')) {
     $Source = "..\leap_framework\skills\$Skill"
     foreach ($Destination in @(".agents\skills\$Skill", ".claude\skills\$Skill")) {
         if (Test-Path $Destination) { throw "Review existing Skill before overwrite: $Destination" }

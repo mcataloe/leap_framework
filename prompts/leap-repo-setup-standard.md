@@ -2,6 +2,18 @@
 
 Set up a developer's LEAP repositories from the base templates: a [companion repository](../templates/leap-companion-repo-template.md) for one project, and a [personal repository](../templates/leap-personal-repo-template.md) for everything that follows the developer across projects. Either can come first. Setting up the personal repository first lets each companion inherit its preferences.
 
+## Start with the script
+
+[`scripts/setup_repos.py`](../scripts/setup_repos.py) creates the layout, pins the Framework inside the new repository and installs the Skills. It writes only to a new or empty folder. Run it from a Framework checkout once the developer has approved the location:
+
+```bash
+python3 scripts/setup_repos.py personal --path <new folder> --ref <release tag>
+python3 scripts/setup_repos.py companion --path <new folder> --ref <release tag> \
+  --project <project checkout> --personal <personal repository>
+```
+
+Then follow the behavior below to fill the `TBD` fields from evidence. Without a shell, create the same layout by hand from [`templates/repos/`](../templates/repos/).
+
 ## Required behavior
 
 1. **Sweep before asking.** Inspect what already exists: the project repositories and their `AGENTS.md`, any existing companion or personal repository, a filled project companion file, the developer's global agent guidance, and earlier answers in the conversation.

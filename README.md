@@ -29,6 +29,8 @@ LEAP Charter -> LEAP Recon -> LEAP Prompt -> Implementation -> Validation/Handof
 
 Most work enters partway through. Use the lightest workflow that controls the risk; see the [workflow chooser](docs/user/which-leap-workflow.md). Say **LEAP help** to an agent for the [command catalog](docs/semantic-routing.md).
 
+Working on someone else's project, or on several? [Create a companion and a personal repository](docs/user/leap_project_setup.md#create-companion-and-personal-repositories) with one command each.
+
 ## References
 
 - [Framework reference](docs/leap.md) and [Glossary](docs/glossary.md)
@@ -46,7 +48,7 @@ agent-pack/          downstream templates and installation guidance
 docs/                doctrine, user and maintainer guides, examples
 prompts/             operational Prompt standards
 templates/           request, Skill, and pull request templates
-skills/              optional native Skills: navigator, Discovery, Pressure Test, Recon, Scrum Master, writing style
+skills/              optional native Skills: navigator, Discovery, Pressure Test, Recon, Scrum Master, writing style, Dream
 examples/, schemas/  example artifacts and permissive metadata schemas
 tests/               dependency-free checks and routing evaluation cases
 ```

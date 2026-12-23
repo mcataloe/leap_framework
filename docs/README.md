@@ -40,6 +40,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`glossary.md`](glossary.md) | Terminology |
 | [`materiality-gate.md`](materiality-gate.md) | Ask, assume, or stop; No Gate |
 | [`work-item-dossier.md`](work-item-dossier.md) | One document per ticket: background, Discovery, decisions, each role's notes and where to resume; named `<ISSUE-KEY>-<slug>` like its branch |
+| [`leap-dream.md`](leap-dream.md) | Turning recent sessions into approved knowledge: stages, limits, models and scheduling |
 | [`question-rounds.md`](question-rounds.md) | The one question format: five per round, what each answer changes, a round estimate |
 | [`version-policy.md`](version-policy.md) | Version recommendations, application authority, and downstream adoption |
 | [`dependency-contract-recon.md`](dependency-contract-recon.md) | Dependency and contract Recon |

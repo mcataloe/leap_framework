@@ -1,0 +1,89 @@
+<!--
+LEAP_DOC_METADATA:
+  audience: user, maintainer, agent
+  doc_type: canonical-reference
+  authority: canonical
+  applies_to: leap-framework
+END_LEAP_DOC_METADATA
+-->
+
+# LEAP Dream
+
+LEAP Dream reads recent assistant sessions for one project, proposes what is worth remembering, and waits for a person to approve it. It runs from a [companion repository](../templates/leap-companion-repo-template.md), on demand or on a schedule. The [`leap-dream`](../skills/leap-dream/SKILL.md) Skill is the entry point, and [`scripts/leap_dream.py`](../scripts/leap_dream.py) does the work.
+
+It is not an audit of an assistant's instructions, and it never edits an assistant's own memory.
+
+## Stages
+
+| Stage | Done by | Result |
+|---|---|---|
+| Collect | Script | The user's messages, assistant replies, saved memory notes, changed handoffs and the user's commit subjects since the last run, redacted |
+| Extract | A mid-tier model per assistant | Findings with evidence. Each assistant reads only its own sessions |
+| Reconcile | One strong model | Add, update, merge or retire proposals against approved knowledge |
+| Check | Script | Drops proposals with missing evidence, unknown targets or repeated wording. At most 10 per run |
+| Approve | A person | Approved entries in `knowledge/`, listed in its index |
+
+`run` writes only to `candidates/` and `.leap/state.json`. A project finding goes to the companion. A finding that holds on any project goes to the personal repository, when `.leap/local.md` names one.
+
+## Rules it enforces
+
+- **Rules come from the user.** A proposed rule must cite the user's own message. Assistant replies can support a fact or a lesson only.
+- **Tool output and pasted text are never read.** They hold most of the secrets and most of the text written by someone else.
+- **Common credential formats and email addresses are redacted** before any model call. Redaction is pattern matching and can miss an unusual format, so review candidates before committing them.
+- **Raw transcripts are not stored** in the repository. A candidate cites the session and line instead.
+- **The models have no project access.** Claude Code runs with its built-in tools and connectors off. Codex keeps a few internal tools that cannot be turned off; it runs with its shell, web search, apps and plugins off, in a read-only sandbox and an empty folder.
+- **Findings cross assistants, transcripts do not.** The reconcile model sees the redacted findings from every assistant. If a project forbids that, configure one assistant only.
+
+Check that the project permits reprocessing its sessions before you use dream on client work.
+
+## Models
+
+Set in `.leap/local.md`, which stays on the machine:
+
+```text
+- dream-extract-claude: sonnet medium
+- dream-extract-codex: default medium
+- dream-reconcile: claude opus high
+```
+
+No single provider is required. Remove an extract line to skip that assistant. Keep the reconcile model steady for a while: changing it changes what is kept, and each candidate records the models that produced it. LEAP names capability levels rather than versions, as [execution routing](execution-routing.md) describes, so use an alias where the assistant has one.
+
+`dream-budget-usd` caps each Claude Code call. Codex has no matching option; the size limit per run bounds it.
+
+## Missed runs and failures
+
+- Each run covers everything since the last one that worked, for each assistant. A missed night is caught up. A day too large for one run continues in the next.
+- When one assistant fails, the others still run, and its sessions are read again next time. When reconcile fails, nothing is marked as read.
+- `candidates/SUMMARY.md` shows the last run, the last success and what was skipped. Assistants report it at the start of a companion session.
+- Assistants delete old sessions on their own schedule. A gap longer than that loses them.
+
+## LEAP updates
+
+Each run checks for a newer LEAP release and records it as `candidates/leap-update-<version>.md`. It never installs one. Dream runs on the pinned version until you run `setup_repos.py update --ref <tag> --apply`. An unreachable network is noted, and the run continues.
+
+## Schedule it
+
+Run it by hand for several days first and judge what it proposes. Then schedule it where the session files are. A cloud schedule cannot see them.
+
+The job needs both assistants on its `PATH`, hence the login shell.
+
+**Linux or macOS (cron):**
+
+```text
+0 1 * * * bash -lc 'cd "$HOME/code/<companion>" && python3 .leap/framework/scripts/leap_dream.py run' >> "$HOME/.cache/leap-dream.log" 2>&1
+```
+
+**Windows with WSL.** A timer inside WSL does not fire while WSL is stopped, so use Task Scheduler. In PowerShell:
+
+```powershell
+$action = New-ScheduledTaskAction -Execute "wsl.exe" -Argument '-d <distribution> -- bash -lc "cd ~/code/<companion> && python3 .leap/framework/scripts/leap_dream.py run"'
+$trigger = New-ScheduledTaskTrigger -Daily -At 1am
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+Register-ScheduledTask -TaskName "LEAP dream" -Action $action -Trigger $trigger -Settings $settings
+```
+
+`-StartWhenAvailable` runs a missed job at the next chance. By default the task does not start on battery power. Remove it with `Unregister-ScheduledTask -TaskName "LEAP dream"`.
+
+## Is it working?
+
+After two weeks, compare: how many candidates you approved, how often you repeated a correction that knowledge already held, and how large the index has grown. If few candidates are approved or corrections still repeat, stop and revise it.

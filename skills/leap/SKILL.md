@@ -18,7 +18,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
 ## Router
 
 1. Honor the explicit user workflow first, subject to permissions and hard blockers.
-2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Team Read, Governance, Cleanup, Validation and Handoff, Scrum Master, Dossier, Companion Repo and Personal Repo setup, and Writing Style. Explain Quick Brief and No Gate as optional variant/modifier.
+2. If the user asks for LEAP help, show the supported menu: Discovery, Pressure Test, Charter, Recon/Lite, Generate/Run Prompt, Generate/Run LHS, Orchestrator, Team Read, Governance, Cleanup, Validation and Handoff, Scrum Master, Dossier, Companion Repo and Personal Repo setup, Writing Style, and Dream. Explain Quick Brief and No Gate as optional variant/modifier.
 3. Without explicit command, classify by intent:
    - Explore a domain, its actors and relationships, or a new design without a concrete proposal to assess -> Discovery. Start with a read-only assumption when the scope is safe and reversible.
    - Weigh a proposed approach's merits, tradeoffs, or failure conditions -> Pressure Test, even for a conceptual comparison.
@@ -33,6 +33,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
    - Start or resume one ticket's record -> [Work item dossier](../../docs/work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch.
    - Set up a developer's companion or personal LEAP repository -> [Repository setup](../../prompts/leap-repo-setup-standard.md).
    - Learn or apply the user's own writing style -> the [`leap-writing-style`](../leap-writing-style/SKILL.md) Skill.
+   - Consolidate recent sessions into project knowledge, or review waiting candidates -> the [`leap-dream`](../leap-dream/SKILL.md) Skill. A candidate is not a rule until the user approves it.
    - Tiny obvious task -> ordinary response without formal LEAP ceremony.
 4. For Discovery, Pressure Test, Recon or Scrum Master, load the [`leap-discovery`](../leap-discovery/SKILL.md), [`leap-pressure-test`](../leap-pressure-test/SKILL.md), [`leap-recon`](../leap-recon/SKILL.md) or [`leap-scrum-master`](../leap-scrum-master/SKILL.md) Skill when installed. Recon runs Discovery and Pressure Test as embedded passes, and Scrum Master runs both when it grooms a story. Every workflow asks in [LEAP question rounds](../../docs/question-rounds.md).
 5. Use the pinned [semantic router](../../docs/semantic-routing.md) and its matching Framework prompts from this checkout or plugin bundle. If those local references are unavailable in a standalone Skill installation, use the Framework revision recorded by the project or ask which revision governs the task. If the reference cannot be loaded, disclose the limitation and stay within the known, safe boundary.
