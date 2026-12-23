@@ -268,9 +268,45 @@ class DreamTests(unittest.TestCase):
         _, output = self.run_dream(self.model([self.lesson()], [self.add_lesson(action="repeat", targets=["k-00000000"])]))
         self.assertIn("1 proposals dropped", output)
 
-    def test_a_ticket_and_its_session_count_once(self):
-        self.assertEqual(dream.seen(["claude session a line 1 (user, d)", "claude session a line 9 (user, d)",
-                                     "dossiers/SHOP-1.md (lesson, d)"]), 1)
+    def test_a_session_counts_with_its_ticket_and_an_unrelated_one_counts_again(self):
+        self.dossier("2026-01-01 [implementor] migrate first")
+        self.claude_line("start on shop-1 please")
+        self.claude_line("the migrations were missing")
+        evidence = ["S1", "S2", "S3"]
+        self.run_dream(self.model([self.lesson(evidence)], [self.add_lesson()]))
+        key, candidate = self.only_candidate()
+        self.assertEqual(len(candidate["evidence"]), 2)
+        self.assertEqual(dream.seen(candidate["evidence"]), 1)
+        # SHOP-10 is another ticket, and has no dossier.
+        self.codex_session("SHOP-10: migrations were missing here too")
+        os.utime(self.repo / "dossiers/SHOP-1-retry.md", (0, 0))
+        model = self.model([self.lesson()], [self.add_lesson(action="repeat", targets=[key], findings=["F1", "F2"])])
+        for _ in range(2):
+            _, output = self.run_dream(model, days=1)
+            self.assertIn("seen 2 times", output)
+
+    def test_combining_lessons_keeps_every_role(self):
+        self.dossier("2026-01-01 [implementor] x", "2026-01-01 [reviewer] x")
+        one, two = self.add_lesson(roles=["reviewer"]), self.add_lesson(roles=["implementor"])
+        self.run_dream(self.model([self.lesson()], [one, two]))
+        key, candidate = self.only_candidate()
+        self.assertEqual(candidate["roles"], ["implementor", "reviewer"])
+        # A repeat widens a waiting candidate. No role means everyone.
+        for roles, expected in ((["architect"], ["architect", "implementor", "reviewer"]), ([], []), (["reviewer"], [])):
+            self.run_dream(self.model([self.lesson()], [self.add_lesson(roles=roles)]), days=1)
+            self.assertEqual(self.only_candidate()[1]["roles"], expected)
+
+    def test_an_approved_lesson_can_gain_a_role_without_new_wording(self):
+        entry = {"topic": "t", "title": "t", "type": "lesson", "updated": "2026-01-01", "evidence": [],
+                 "statement": "Run migrations before the tests.", "roles": ["implementor"]}
+        dream.write_knowledge(self.repo, {"k-00000001": entry}, {"t"})
+        self.dossier("2026-01-01 [reviewer] x")
+        same = self.add_lesson(action="update", targets=["k-00000001"], roles=["implementor"])
+        self.run_dream(self.model([self.lesson()], [same]))
+        self.assertEqual(dream.read_candidates(self.repo), {})
+        self.run_dream(self.model([self.lesson()], [{**same, "roles": ["implementor", "reviewer"]}]), days=1)
+        dream.approve(self.repo, self.only_candidate()[0])
+        self.assertIn("Run migrations", dream.lessons(self.repo, "reviewer", None))
 
     def test_lessons_are_filtered_by_role_and_date(self):
         entry = {"topic": "t", "title": "t", "type": "lesson", "evidence": []}

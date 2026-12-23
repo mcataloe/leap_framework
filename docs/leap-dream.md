@@ -36,8 +36,8 @@ Each lesson lives in one place, the narrowest where it is true. Every move needs
 | `framework` | Anyone using LEAP | A draft in the personal repository's `leap-proposals/` |
 
 - **Recording.** Agents write lessons in a dossier's [Pain points](work-item-dossier.md#lessons). Dream reads each one whole, however long the dossier is.
-- **Repeats.** A lesson that is already waiting or approved adds evidence to that entry instead of a second one. Reading the same dossier or session again adds nothing. Repeats of an approved entry are kept in `candidates/repeats.jsonl` and join the entry at its next approved change. The script recognizes identical wording; the reconcile model recognizes other wording and can miss it.
-- **Counting.** "Seen 3 times" means three tickets, or three sessions where no ticket recorded it. A ticket and its session count once.
+- **Repeats.** A lesson that is already waiting or approved adds evidence to that entry instead of a second one. Reading the same dossier or session again adds nothing. Repeats of an approved entry are kept in `candidates/repeats.jsonl` and join the entry at its next approved change. A repeat from another role widens a waiting candidate to that role; for an approved entry, dream proposes an update. The script recognizes identical wording; the reconcile model recognizes other wording and can miss it.
+- **Counting.** "Seen 3 times" means three separate tickets or sessions. A session that names a ticket counts together with that ticket's dossier. Dream sees only the part of a session it is reading, so a session that named its ticket earlier can count separately.
 - **LEAP proposals are never sent.** Approving one writes a draft without its evidence. Approval is refused when the text contains the companion's, personal repository's or a project folder's name, a ticket key, a home path or a URL. That check cannot recognize every private detail, so read the draft before you post it: LEAP is public.
 - **Several projects.** Dream compares one companion with the personal repository. It does not notice that two companions hold the same lesson.
 

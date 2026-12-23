@@ -25,7 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterator
 
@@ -105,7 +105,7 @@ Return an operation for every finding worth keeping, most valuable first:
 - update: an existing entry should change. Target exactly one knowledge id.
 - merge: two or more entries say the same thing. Target all of them and write the combined statement without losing a condition.
 - retire: an entry is wrong or obsolete. Target exactly one.
-- repeat: a finding says what one knowledge or pending entry already says, in any wording. Target that one id. This records that it happened again.
+- repeat: a finding says what one knowledge or pending entry already says, in any wording. Target that one id. This records that it happened again. If the finding shows that another role needs an approved entry, use update with all of its roles instead.
 
 Prefer repeat over add, and update over add. Never add something knowledge or pending already covers. Skip anything in proposed, and anything in rejected unless new evidence answers the rejection. When findings conflict, use the most recent user statement and say so in the reason. Targets of update, merge and retire must be knowledge ids with the same scope as the operation. A framework operation can only be add or repeat. Cite the finding ids that support each operation; only a merge may cite none.
 
@@ -140,6 +140,7 @@ class Item:
     role: str
     text: str
     source: str  # where a person can find it again
+    tickets: tuple[str, ...] = ()
 
 
 def redact(text: str) -> str:
@@ -349,7 +350,8 @@ def extract(items: list[Item], call) -> list[dict]:
             continue
         findings.append({"type": finding["type"], "scope": finding["scope"], "roles": roles_of(finding), "statement": statement,
                          "why": one_line(finding["why"], 300), "latest": max(i.time for i in cited).isoformat(),
-                         "evidence": [f"{i.source} ({i.role}, {i.time.astimezone():%Y-%m-%d})" for i in cited]})
+                         "evidence": [f"{i.source} ({i.role}, {i.time.astimezone():%Y-%m-%d}"
+                                      + (f"; tickets {' '.join(i.tickets)})" if i.tickets else ")") for i in cited]})
     return findings
 
 
@@ -368,11 +370,40 @@ def one_per_place(evidence: list[str]) -> list[str]:
     return list({place(line): line for line in reversed(evidence)}.values())[::-1]
 
 
+def ticket(name: str) -> str:
+    """The ticket key at the start of a dossier's file name, or the whole name without one."""
+    match = re.match(r"[A-Za-z][A-Za-z0-9]*-\d+(?!\w)", name)
+    return (match.group() if match else name.removesuffix(".md")).upper()
+
+
+def link_tickets(repo: Path, items: list[Item]) -> list[Item]:
+    """Note which tickets with a dossier each session talks about, so the two are not counted as separate events."""
+    names = {ticket(path.name) for path in (repo / "dossiers").glob("*.md") if path.name != "README.md"}
+    found: dict[str, set[str]] = {}
+    for item in items:
+        found.setdefault(place(item.source), set()).update(
+            name for name in names if re.search(rf"(?<![\w-]){re.escape(name)}(?!\w)", item.text, re.I))
+    return [replace(item, tickets=tuple(sorted(found[place(item.source)]))) for item in items]
+
+
 def seen(evidence: list[str]) -> int:
-    """How many separate times this came up. A ticket's dossier and its session describe the same event."""
-    places = {place(line) for line in evidence}
-    sessions = sum(" session " in p for p in places)
-    return max(sessions, sum(p.startswith("dossiers/") for p in places))
+    """How many separate times this came up. A session about a ticket already counted is the same event."""
+    places = {place(line): line for line in evidence}
+    counted = {ticket(p.removeprefix("dossiers/")) for p in places if p.startswith("dossiers/")}
+    total = len(counted)
+    for where, line in sorted(places.items()):
+        if " session " in where:
+            about = re.search(r"; tickets ([^)]+)\)$", line)
+            tickets = set(about.group(1).split()) if about else set()
+            if not tickets & counted:
+                total += 1
+            counted |= tickets
+    return total
+
+
+def widest(one: list[str], other: list[str]) -> list[str]:
+    """Combine two audiences. An empty list means everyone."""
+    return roles_of({"roles": one + other}) if one and other else []
 
 
 # --- Knowledge and candidate files -------------------------------------------------
@@ -454,8 +485,11 @@ def write_repeats(repo: Path, repeats: dict[str, list[str]]) -> None:
         (repo / REPEATS).unlink(missing_ok=True)
 
 
-def record_repeat(repos: list[Path], key: str, evidence: list[str]) -> bool:
-    """Add evidence to a waiting candidate or an approved entry. Return whether any of it is new."""
+def record_repeat(repos: list[Path], key: str, evidence: list[str], roles: list[str]) -> bool:
+    """Add evidence to a waiting candidate or an approved entry. Return whether any of it is new.
+
+    A waiting candidate also gains the roles. An approved entry gains them only through an approved update.
+    """
     for root in repos:
         candidate = read_candidates(root).get(key)
         entry = candidate or read_knowledge(root).get(key)
@@ -464,8 +498,10 @@ def record_repeat(repos: list[Path], key: str, evidence: list[str]) -> bool:
         repeats = read_repeats(root)
         known = {place(line) for line in entry["evidence"] + repeats.get(key, [])}
         new = [line for line in one_per_place(evidence) if place(line) not in known]
-        if new and candidate:
+        if candidate:
             text = candidate["path"].read_text(encoding="utf-8").rstrip("\n")
+            named = ", ".join(widest(candidate["roles"], roles)) or "everyone"
+            text = re.sub(r"(?m)^- Roles: .*$", f"- Roles: {named}", text, count=1)
             replace_file(candidate["path"], text + "".join(f"\n- {line}" for line in new) + "\n")
         elif new:
             write_repeats(root, {**repeats, key: repeats.get(key, []) + new})
@@ -516,10 +552,10 @@ def normalized(statement: str) -> str:
 
 
 def valid_operations(proposed: list[dict], findings: dict[str, dict], knowledge: dict[str, dict[str, dict]],
-                     pending: dict[str, str], settled: set[str]) -> tuple[list[dict], list[tuple[str, list[str]]], int]:
+                     pending: dict[str, str], settled: set[str]) -> tuple[list[dict], list[tuple[str, list[str], list[str]]], int]:
     """Keep operations whose evidence, targets and wording check out. Never trust the model's bookkeeping.
 
-    Return the candidates to write, the (id, evidence) pairs that repeat something known, and how many were dropped.
+    Return the candidates to write, the (id, evidence, roles) of what repeats something known, and how many were dropped.
     """
     kept, repeats, claimed, dropped = {}, [], set(), 0
     entries = {key: entry for scoped in knowledge.values() for key, entry in scoped.items()}
@@ -529,19 +565,21 @@ def valid_operations(proposed: list[dict], findings: dict[str, dict], knowledge:
         targets = list(dict.fromkeys(op["targets"]))
         statement = one_line(op["statement"], MAX_STATEMENT_CHARS)
         wording = normalized(statement)
-        # A merge may keep the wording of an entry it replaces.
-        replaced = targets if op["action"] == "merge" else []
+        # A merge may keep the wording of an entry it replaces, and so may an update that changes who needs it.
+        new_roles = op["action"] == "update" and any(roles_of(entries.get(t, {})) != roles_of(op) for t in targets)
+        replaced = targets if op["action"] == "merge" or new_roles else []
         same = [key for key, text in (*((k, e["statement"]) for k, e in entries.items()), *pending.items())
                 if key not in replaced and normalized(text) == wording]
         if op["action"] == "repeat" or (op["action"] == "add" and same):
             target = targets if op["action"] == "repeat" else same[:1]
             if cited and len(target) == 1 and (target[0] in entries or target[0] in pending):
-                repeats.append((target[0], evidence))
+                repeats.append((target[0], evidence, roles_of(op)))
             else:
                 dropped += 1
             continue
         if op["action"] == "add" and wording in kept and cited:
             kept[wording]["evidence"] = one_per_place(kept[wording]["evidence"] + evidence)
+            kept[wording]["roles"] = widest(kept[wording]["roles"], roles_of(op))
             continue
         count_ok = {"add": len(targets) == 0, "update": len(targets) == 1,
                     "retire": len(targets) == 1, "merge": len(targets) >= 2}[op["action"]]
@@ -665,7 +703,8 @@ def run(repo: Path, days: float | None, collect_only: bool, check_update: bool, 
     reconcile = settings.get("dream-reconcile", ["claude opus high"])[0].split()
     if any(len(value) != 2 for value in config.values()) or len(reconcile) != 3 or reconcile[0] not in readers:
         raise ValueError(".leap/local.md: dream-extract needs `<model> <effort>`; dream-reconcile needs `<assistant> <model> <effort>`")
-    collected = {name: readers[name](settings.get(f"sessions-{name}", []), roots, since(name), now) for name in config}
+    collected = {name: link_tickets(repo, readers[name](settings.get(f"sessions-{name}", []), roots, since(name), now))
+                 for name in config}
     shared = shared_items(repo, settings["project"], since("shared"), now)
     notes = [f"{name}: {len(items)} items since {since(name).astimezone():%Y-%m-%d %H:%M}"
              for name, items in collected.items()] + [f"handoffs and commits: {len(shared)} items"]
@@ -727,7 +766,7 @@ def run(repo: Path, days: float | None, collect_only: bool, check_update: bool, 
             day = f"{now.astimezone():%Y-%m-%d}"
             models = ", ".join([*(f"{n} {' '.join(c)}" for n, c in config.items() if n in covered),
                                 f"reconciled by {' '.join(reconcile)}"])
-            again_count = sum([record_repeat(list(repos.values()), key, evidence) for key, evidence in repeats])
+            again_count = sum([record_repeat(list(repos.values()), key, evidence, roles) for key, evidence, roles in repeats])
             if again_count:
                 notes.append(f"{again_count} known entries came up again")
             for op in operations:
