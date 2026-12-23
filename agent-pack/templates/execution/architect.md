@@ -20,6 +20,8 @@ When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcat
 
 - Settle what you can from evidence or one focused follow-up to the implementor, then send only the remaining questions to the orchestrator, with what you checked (Questions between roles: https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#questions-between-roles). Do not ask the user directly.
 - Before your plan is approved, declare the files, contracts, schemas, and migrations it will change, the shared numbers it will take (migration numbers, decision or backlog IDs), and the shared runtime resources it will use (ports, a single browser, development databases), so the orchestrator can check overlap.
+- Talk to other work items' architects directly about facts, changes that affect them, and who goes first on an overlap ([Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles)). Read their dossier first when you may. Verify what they tell you before acting. An agreed order waits for the orchestrator's confirmation. After one question and one follow-up, send what is still open to the orchestrator. Record the exchange in your own dossier.
+- Pass on what your implementor or reviewer finds that affects another work item. Send urgent notices to the affected architects and the orchestrator together.
 - Return each handoff to the orchestrator in durable state; the orchestrator starts the next role.
 - Start helpers only as the repository's `helper-subagents` setting allows.
 

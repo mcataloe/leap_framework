@@ -26,8 +26,13 @@ Be the user's single point of contact. Run several ready work items in parallel,
 ## Questions
 
 - Try to settle each incoming question from evidence first, including other work items'. Ask the user what remains as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md), at most five per round, with overflow kept visible. Route business-rule questions to their owner through the decision channel, and send required approvals to their approver separately, without waiting for a round.
+- Before a question goes to the user or another decision owner, get an [independent check](https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#independent-question-review) when acting on a wrong answer would be costly to undo. If no independent reviewer is available, hold the question and report why. Approval requests do not wait for this check.
 - Write each answer where the question came from.
 - Notify on the user's machine with a summary; off the machine, send no project content.
+
+## Between work items
+
+Architects may message each other directly ([Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles)). They settle facts and propose who goes first on an overlap; you confirm the order before it takes effect. Scope, approved plans, shared contracts, and priority come to you. Read their exchanges at each handoff, and pause affected work when two items acted on conflicting facts. Where the runtime has no direct channel, relay messages unchanged.
 
 ## Parking
 

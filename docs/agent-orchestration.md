@@ -57,6 +57,7 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 | Implementor | Question or blocker | Its architect first; the user only through the orchestrator |
 | Reviewer | Needs fix-up | Implementor, with a bounded fix-up |
 | Reviewer | Story and plan disagree, or a design question | Architect |
+| Architect | Fact, notice or overlap to raise with another work item | That work item's architect ([Between work items](#between-work-items)) |
 | Any role | Material challenge to a plan, implementation, or review finding | Route through the orchestrator using [Challenges between Plan, Do, and Check](agent-execution-roles.md#challenges-between-plan-do-and-check) |
 | Reviewer | Approved | Orchestrator: ready for the user's review ([Landing](#landing)) |
 | User | Approves the head commit | Orchestrator lands it |
@@ -84,6 +85,15 @@ A state file inside the Git directory (for example under `.git/`) does not count
 - The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
 - **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits for the overlapping evidence. If that evidence settles the waiting question, record the answer and close the owner request. Track any remaining implementation evidence separately. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
+
+## Between work items
+
+Architects may message each other directly under [Messages between roles](agent-execution-roles.md#messages-between-roles). Dispatch stays flat: a message never starts a role, assigns work, or moves a work item to its next step.
+
+- Architects settle facts and warn each other about changes that affect both work items. Each records the exchange in its own dossier.
+- They may propose who goes first on an overlap. The orchestrator confirms the order, because it also holds the intake order and the other claims. Until then the overlapping work waits and the rest continues.
+- Anything that changes scope, an approved plan, a shared contract, or priority comes to the orchestrator, and to the user where the approval rules require it.
+- The orchestrator reads these exchanges at each handoff. When two work items have acted on conflicting facts, it pauses the affected work and has both architects check the source.
 
 ## Plan gates
 
