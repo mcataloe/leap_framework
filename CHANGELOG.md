@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.13.0 - 2026-12-23
+
+### Communication between agents
+
+- Add [Messages between roles](docs/agent-execution-roles.md#messages-between-roles): one set of Plan → Do → Check rules for messages up, down and between peers. Any role may message any other inside a work item. Between work items, the architects talk to each other.
+- Peers settle facts directly and may propose who goes first on an overlap, which the orchestrator confirms. Scope, approved plans, shared contracts and priority still go to the orchestrator, and a peer's message is never approval.
+- Limit a peer exchange to one question and one follow-up. Keep the reviewer's examination ahead of any discussion with the implementor.
+- Require an independent check of a question to a decision owner when separate roles do the work and a wrong answer would be costly to undo. Single-agent work, questions between roles and approval requests do not need it.
+- Add eight orchestrator scenarios (O42 to O49).
+
 ## 0.12.1 - 2026-12-23
 
 ### LEAP Dream corrections

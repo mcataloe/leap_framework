@@ -23,6 +23,8 @@ Do not rely only on the implementor's narrative or unstated assumptions.
 
 When the work item has a [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md), add your own Reviewer subsection (one per reviewer or pass), add any checks you reran to Checks, and update "Resume here" with your disposition. Never edit another role's notes.
 
+Examine the artifact before discussing it with the implementor. Accept evidence and evidence-backed challenges, and do not negotiate a finding, its severity, or the disposition. Send anything that affects another work item to the architect. Rules: [Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles).
+
 If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
 
 For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).

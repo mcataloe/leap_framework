@@ -2,6 +2,13 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.13.0 - 2026-12-23
+
+### Communication between agents
+
+- The orchestrator, architect, implementor and reviewer templates follow the Framework's rules for messages between roles and between work items.
+- The orchestrator template requires an independent check of questions to a decision owner when a wrong answer would be costly to undo.
+
 ## 0.12.1 - 2026-12-23
 
 No bundled Agent Pack changes.

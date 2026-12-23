@@ -82,7 +82,7 @@ Working assumption if unanswered: the security owner named in AGENTS.md.
 
 ## Questions between roles
 
-When roles hand work to each other (implementor, architect, reviewer, orchestrator, or people on a team), a question passes through several hands before it reaches the person who can decide. At every hop:
+These rules apply in every direction: up, down, and between peers. [Messages between roles](agent-execution-roles.md#messages-between-roles) defines who may talk to whom and what peers can settle. When roles hand work to each other (implementor, architect, reviewer, orchestrator, or people on a team), a question passes through several hands before it reaches the person who can decide. At every hop:
 
 - The **person asking** sweeps the evidence it can reach and gates each question before sending it. It sends only what remains, with what it checked, what it learned, what is missing or conflicting, and what is blocked.
 - The **person asked** checks the handed-off evidence and its own sources, and answers what it can within its authority. When the person asking holds something likely to settle a question, such as a test observation or a file it can read, it asks one focused follow-up instead of passing the question on.
@@ -97,7 +97,13 @@ For example, an implementor has three open questions. The architect settles one 
 
 ### Independent question review
 
-Some questions get a second check before they go out: when policy requires one, or when a pilot such as the [CP-12 question review pilot](../tests/question-review-pilot.md) selects it. The reviewer must be independent of the sender, and a self-check is never reported as independent.
+Every question gets the sender's own check. Some also need an independent check before they go out:
+
+- **Required** when separate roles do the work, the question goes to the user or another decision owner, and acting on a wrong answer would be costly to undo. Costly to undo means an irreversible or destructive data change, a public contract, a security, privacy or compliance position, or rework beyond the work item.
+- **Required** when the project's policy says so, or when a pilot such as the [CP-12 question review pilot](../tests/question-review-pilot.md) selects it.
+- **Not required** otherwise, including questions between roles and work done by a single agent.
+
+An approval request is not a question. It goes to its approver as soon as it is known and does not wait for this check. The reviewer must be independent of the sender, and a self-check is never reported as independent.
 
 - Give the reviewer the complete proposed message, including the opening round line and any options, recommendation, or held items the recipient would see. Include the decision owner, the stakes, authorized source references, and material assumptions. Where practical, let the reviewer read the authorized evidence before seeing the recommendation.
 - The reviewer looks for questions already answered, decisions left out, and safe alternatives to asking. Fix format gaps with the applicable question format and keep ready decisions in the batch. A review finding that would add work or an approval needs an applicable rule and a trigger established by the case. The sender checks that basis before adopting the finding. The sender stays accountable, and the owner still decides.
