@@ -23,7 +23,7 @@ It is not an audit of an assistant's instructions, and it never edits an assista
 | Check | Script | Drops proposals with missing evidence, unknown targets or repeated wording. At most 10 per run |
 | Approve | A person | Approved entries in `knowledge/`, listed in its index |
 
-`run` writes only to `candidates/` and `.leap/state.json`. A project finding goes to the companion. A finding that holds on any project goes to the personal repository, when `.leap/local.md` names one.
+`run` writes only to `candidates/` and `.leap/state.json`. A project finding goes to the companion. A finding that holds on any project goes to the personal repository, when `.leap/local.md` names one. Without one it waits in the companion, and approval is refused until you add a personal repository or change the candidate's `Scope` line to `project`.
 
 ## Rules it enforces
 
