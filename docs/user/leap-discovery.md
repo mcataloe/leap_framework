@@ -31,7 +31,7 @@ Before returning a question round or the final brief, check it against this list
 1. **Evidence:** every claim about current state cites its source or is marked assumed or unknown. Nothing claims a source was read that was not.
 2. **Materiality:** each question passed the Materiality Gate. Discoverable items were inspected rather than asked, consequential assumptions are disclosed, and hard stops are stated.
 3. **Non-duplication:** no question repeats something the evidence sweep, an earlier answer or an earlier round settled, and no two questions decide the same thing.
-4. **Choices:** the round follows [Presenting choices](#presenting-choices), including the round header and estimate, and holds no more than five questions.
+4. **Choices:** the round follows [Presenting choices](#presenting-choices), including the round header and estimate, and holds no more than five questions. Every option passes the [option test](../question-rounds.md#option-test).
 5. **Separation:** Known, Assumed, Unknown, Contested and Needs Decision stay distinct.
 6. **Boundaries:** nothing was changed, and no approval, owner, date or decision was invented.
 7. **Brief (final round only):** each element in step 7 is present or omitted because it does not apply.

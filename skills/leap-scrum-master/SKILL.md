@@ -44,12 +44,10 @@ Set a priority only where no person set one. A value equal to the tracker's defa
 
 ## Asking questions
 
-- Open with `Round <n> of about <m>. Checked: <sources read>.` Revise `m` after each answer and say why it changed.
-- At most five numbered questions per round. Give each neutral lettered options and a `Changes:` line. After the options, a `Recommended:` line, then a `Would reverse it:` line.
+- Load [references/question-format.md](references/question-format.md) before writing a question. It has the round format and the option test. List only options an informed owner could really pick. If one course is left, assume and disclose it, or request approval when it needs it.
+- Revise the round estimate after each answer and say why it changed.
 - Never ask what the sweep or an earlier answer settled. Zero questions is a valid round. If the user declines, state your assumptions and continue.
 - Batch questions across tickets. Never ask the same question once per ticket.
-
-Full format: [LEAP question rounds](../../docs/question-rounds.md).
 
 ## Output
 

@@ -71,6 +71,28 @@ class ConsolidatedValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("docs/user/which-leap-workflow.md: workflow 'Governance'", result.stdout)
 
+    def test_rejects_question_format_copy_that_drifts(self):
+        rel = "skills/leap-recon/references/question-format.md"
+        path = self.checkout / rel
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("### Option test", text)
+        path.write_text(text.replace("### Option test", "### Options", 1), encoding="utf-8")
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(f"{rel}: differs from docs/question-rounds.md", result.stdout)
+
+    def test_rejects_asking_skill_without_question_format(self):
+        skill = self.checkout / "skills/leap-dream/SKILL.md"
+        skill.write_text(
+            skill.read_text(encoding="utf-8") + "\nAsk in [question rounds](../../docs/question-rounds.md).\n",
+            encoding="utf-8",
+        )
+
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("skills/leap-dream/references/question-format.md: missing", result.stdout)
+
     def test_rejects_mismatched_template_metadata(self):
         path = self.checkout / "agent-pack/templates/combined/AGENTS.md"
         text = path.read_text(encoding="utf-8")

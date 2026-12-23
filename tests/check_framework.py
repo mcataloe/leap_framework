@@ -16,6 +16,8 @@ Checks:
     chooser and the LEAP navigator Skill
   - define-once guard: verification-state definitions appear only in
     docs/execution-routing.md and the LEAP Core copies (STATE_DEFINITION_ALLOWED)
+  - every Skill that asks questions carries the canonical question format from
+    docs/question-rounds.md, unchanged, in references/question-format.md
   - with --agent-pack: the pack's global and combined templates embed the same
     LEAP Core text
 """
@@ -56,6 +58,10 @@ STATE_DEFINITION = re.compile(
 HIERARCHY_BLOCK = re.compile(r"Strategic Outcome\s*\n\s*(?:↓|->)", re.M)
 CORE_MARKERS = re.compile(r"<!-- LEAP_CORE_TEXT_BEGIN -->(.*?)<!-- LEAP_CORE_TEXT_END -->", re.S)
 MANAGED = re.compile(r"<!-- LEAP_MANAGED_SECTION_BEGIN -->(.*?)<!-- LEAP_MANAGED_SECTION_END -->", re.S)
+QUESTION_FORMAT = re.compile(
+    r"<!-- LEAP_QUESTION_FORMAT_BEGIN -->(.*?)<!-- LEAP_QUESTION_FORMAT_END -->", re.S)
+QUESTION_FORMAT_COPY = "references/question-format.md"
+NAVIGATOR = "leap"  # Routes to other workflows and asks through them.
 
 errors: list[str] = []
 
@@ -166,6 +172,23 @@ def check_skills() -> None:
                     fail(f"{rel}/SKILL.md: does not link references/{ref.name}")
 
 
+def check_question_format() -> None:
+    canonical = "docs/question-rounds.md"
+    m = QUESTION_FORMAT.search((ROOT / canonical).read_text(encoding="utf-8"))
+    if not m or not m.group(1).strip():
+        fail(f"{canonical}: LEAP_QUESTION_FORMAT markers missing or empty")
+        return
+    for folder in sorted(p for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").is_file()):
+        rel = f"skills/{folder.name}/{QUESTION_FORMAT_COPY}"
+        copy = folder / QUESTION_FORMAT_COPY
+        if copy.is_file():
+            found = QUESTION_FORMAT.search(copy.read_text(encoding="utf-8"))
+            if not found or found.group(1) != m.group(1):
+                fail(f"{rel}: differs from {canonical}; edit the canonical text, then copy it")
+        elif folder.name != NAVIGATOR and "question-rounds.md" in (folder / "SKILL.md").read_text(encoding="utf-8"):
+            fail(f"{rel}: missing; this Skill asks questions and must carry the format")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent-pack", type=Path, help="path to a leap_agent_pack checkout")
@@ -174,6 +197,7 @@ def main() -> int:
     check_links()
     check_workflow_coverage()
     check_skills()
+    check_question_format()
 
     core_doc = (ROOT / "docs/leap-core.md").read_text(encoding="utf-8")
     m = CORE_MARKERS.search(core_doc)

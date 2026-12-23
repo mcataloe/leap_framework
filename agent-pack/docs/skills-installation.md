@@ -51,7 +51,7 @@ Keep a record of the package's source commit and the runtime version. To roll ba
 
 From the target project root, with the LEAP Framework cloned alongside. Install only the destination for the assistant you use.
 
-Copy each Skill's whole folder, not `SKILL.md` alone. A workflow Skill such as `leap-recon` or `leap-scrum-master` keeps its standard and templates in `references/`.
+Copy each Skill's whole folder, not `SKILL.md` alone. A workflow Skill such as `leap-recon` or `leap-scrum-master` keeps its standard and templates in `references/`, and every Skill that asks questions keeps the question format there.
 
 macOS / Linux:
 
@@ -94,7 +94,7 @@ Never overwrite customized AGENTS.md or existing SKILL.md without inspection and
 
 ## Verification
 
-- Confirm each native Skill folder is present, with `SKILL.md` carrying YAML name and description, and `leap-recon/references/` and `leap-scrum-master/references/` beside it.
+- Confirm each native Skill folder is present, with `SKILL.md` carrying YAML name and description, and its `references/` folder beside it when the source has one.
 - Run explicit LEAP help, one Discovery and one Recon request. For Recon, confirm the agent loaded `leap-recon` and read `references/standard.md` when it needed the 24-section report.
 - Run an unrelated trivial task and confirm LEAP does not intrude.
 - Test destructive cleanup and No Gate scenarios for approval gates.

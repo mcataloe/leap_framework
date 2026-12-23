@@ -190,6 +190,10 @@ An explicit modifier that turns safe ASK outcomes into ASSUME + DISCLOSE. It nev
 
 Ask only unresolved material questions, a few at a time, and re-evaluate after each answer. There is no minimum question count.
 
+## Option Test
+
+The check that every answer listed under a question is a real choice. When only one passes, LEAP does not ask. See [LEAP question rounds](question-rounds.md#option-test).
+
 ## Evidence Label
 
 Known, Assumed, Unknown, Contested, Needs Decision, or Deprecated. A polished assumption is still an assumption.
