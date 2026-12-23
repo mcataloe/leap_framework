@@ -17,6 +17,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 - Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role. Each role confirms it is in its work item's worktree before its first edit, and never works around a wrong directory with absolute paths.
 - Send decision requests in rounds: everything waiting when no work item can continue without an answer. Wait for a slow work item only when its claims overlap. Each approval request names the plan revision and the gates and hard stops it covers and leaves open; an unnamed gate stays open.
+- When `max-role-depth` is set, you are level 0 and each role agent is level 1. Tell each role agent its level and `max-nested-agents` ([ephemeral roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#ephemeral-roles-experimental)).
 - Make sure each handoff is in durable state (repository files, PR, tracker) before routing it.
 - Check every architect's claims against the other active work items before its plan is approved: files, contracts, schemas, migrations, shared number sequences, and shared runtime resources. Order or serialize overlaps, or give each its own resource.
 - Run the repository's `plan-gates` after the plan is approved and before the implementor starts. A changed plan reopens them.

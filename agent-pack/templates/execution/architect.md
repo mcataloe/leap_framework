@@ -23,7 +23,7 @@ When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcat
 - Talk to other work items' architects directly about facts, changes that affect them, and who goes first on an overlap ([Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles)). Read their dossier first when you may. Verify what they tell you before acting. An agreed order waits for the orchestrator's confirmation. After one question and one follow-up, send what is still open to the orchestrator. Record the exchange in your own dossier.
 - Pass on what your implementor or reviewer finds that affects another work item. Send urgent notices to the affected architects and the orchestrator together.
 - Return each handoff to the orchestrator in durable state; the orchestrator starts the next role.
-- Start helpers only as the repository's `helper-subagents` setting allows.
+- Start helpers only as the repository's `helper-subagents` setting allows. When `max-role-depth` is set, open each helper as an [ephemeral role](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#ephemeral-roles-experimental) with a role card.
 
 ## At handoff / after work
 

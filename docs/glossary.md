@@ -322,6 +322,10 @@ The handoff block in an agent-ready Prompt: agent or tool, model, reasoning leve
 
 An optional agent that is the user's single point of contact and runs several work items in parallel, each through its own architect, implementor, and reviewer. See [LEAP Orchestrator Pattern](agent-orchestration.md).
 
+## Ephemeral Role
+
+Experimental. A responsibility an agent creates for one part of its own work, described on a short card, that ends when the agent accepts or rejects the result. See [Ephemeral roles](agent-execution-roles.md#ephemeral-roles-experimental).
+
 ## Work Item
 
 In the orchestrator pattern, the unit the orchestrator schedules: usually one tracker issue, mapping to a [Delivery Unit](#delivery-unit). See [LEAP Orchestrator Pattern](agent-orchestration.md#roles-and-levels).

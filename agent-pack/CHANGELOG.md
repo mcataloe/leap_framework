@@ -2,12 +2,19 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.15.0 - 2026-12-23
+## 0.16.0 - 2026-12-23
 
 ### Material answers
 
 - The orchestrator template lists only options that pass the option test in LEAP question rounds.
 - The Skills that ask questions now carry the question format in `references/`. Copy the whole folder when installing them.
+
+## 0.15.0 - 2026-12-23
+
+### Ephemeral roles (experimental)
+
+- The orchestrator, architect, implementor and reviewer templates open helpers as ephemeral roles when a repository sets `max-role-depth`.
+- The delegation adapters show how the depth setting maps to Claude Code, Codex, VS Code and Gemini CLI, and give Claude Code's current limit on agents running at once.
 
 ## 0.14.0 - 2026-12-23
 

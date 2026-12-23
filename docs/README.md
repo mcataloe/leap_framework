@@ -30,7 +30,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`leap-lhs.md`](leap-lhs.md) | LHS stage format for staged implementation |
 | [`semantic-routing.md`](semantic-routing.md) | `LEAP help`, command catalog, and choosing the workflow |
 | [`execution-routing.md`](execution-routing.md) | Choosing the tool or surface; verification states; per-tool profiles |
-| [`agent-execution-roles.md`](agent-execution-roles.md) | Optional architect, implementor, reviewer, and human-approver roles; context packets and handoffs |
+| [`agent-execution-roles.md`](agent-execution-roles.md) | Optional architect, implementor, reviewer, and human-approver roles; experimental ephemeral roles; context packets and handoffs |
 | [`agent-orchestration.md`](agent-orchestration.md) | Optional orchestrator pattern: one point of contact running several work items in parallel, with parking and landing |
 | [`proactive-work-discovery.md`](proactive-work-discovery.md) | Draft-only recommendations during active work and how to opt out |
 | [`team-delivery-estimation.md`](team-delivery-estimation.md) | Advisory effort and delivery estimates; the work tracker stays the source of record |

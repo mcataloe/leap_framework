@@ -54,7 +54,7 @@ How the optional [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_fr
 - By default a subagent can start subagents of its own up to three layers below the main conversation; `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` changes the limit, and `1` turns nesting off.
 - Subagents cannot use `AskUserQuestion`. Questions come back to the orchestrator in the subagent's result, and the orchestrator asks the user.
 - Resume a role with `SendMessage`; a resumed subagent keeps its conversation history. Each new invocation starts a fresh instance.
-- At least 20 subagents can run at once in a session by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). The pattern's own agent caps default to `none`, so this ceiling is usually the one that binds; when it is hit, agents wait and the orchestrator reports it.
+- By default 64 subagents can run at once in a session, or 32 on a machine with 4 GB of memory or less, from v2.1.349 (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`; read 2026-12-23). The pattern's own agent caps default to `none`, so this ceiling is usually the one that binds; when it is hit, agents wait and the orchestrator reports it.
 - Role definitions can live in `.claude/agents/`. Agent teams, where available, are a separate feature; verify rollout and isolation before using them for roles.
 - Before its first edit, each role confirms it is in its work item's worktree: the working directory and branch match its handoff. If not, it stops and reports; it never works around a wrong directory with absolute paths into another checkout. Unverified: whether a subagent can use `EnterWorktree` to switch into its worktree. Record it as unverified until a trial runs it, as for nesting.
 
@@ -67,6 +67,21 @@ How the optional [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_fr
 - Both hosts' merge APIs accept the expected head commit and refuse the merge if the head has moved. Always pass it.
 
 **Notifications:** a notification adapter shows full summaries only on the user's machine. Anything it sends elsewhere (a phone push, a chat message) carries no project content, for example "work item 3: one question waiting".
+
+## Ephemeral roles (experimental)
+
+How [ephemeral roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#ephemeral-roles-experimental) map onto runtimes. Read from vendor documentation on 2026-12-23; re-check against your installed version.
+
+| Runtime | Nested agents | Match `max-role-depth` with |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/sub-agents) | Three levels by default | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`. Both count levels below the main conversation, so use the same number |
+| [Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) | Not stated | No depth setting is documented, so the written limit is the only one. `agents.max_concurrent_threads_per_session` caps agents open at once |
+| [VS Code](https://code.visualstudio.com/docs/agents/subagents), Local harness | Off by default, five at most | `chat.subagents.allowInvocationsFromSubagents` turns nesting on; it does not set a number |
+| [Gemini CLI](https://geminicli.com/docs/core/subagents.md) | Not allowed | Nothing. Deeper roles run in the same session |
+
+- Claude Code's built-in Explore and Plan agents start without `CLAUDE.md` and `AGENTS.md`. Put the rules that matter on their card, or use a general-purpose agent.
+- No runtime above documents a setting that matches `max-nested-agents`. It is a written limit only.
+- A hosted session can already have nesting turned off. Check before planning a second level.
 
 ## Worker contract
 

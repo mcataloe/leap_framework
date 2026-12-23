@@ -2,7 +2,7 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## 0.15.0 - 2026-12-23
+## 0.16.0 - 2026-12-23
 
 ### Material answers
 
@@ -14,6 +14,14 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 - Make the question format one reusable block. The five Skills that ask questions carry an identical copy as `references/question-format.md`, so they work when installed alone, and the framework check rejects a copy that differs. This replaces the shortened versions in `leap-recon` and `leap-scrum-master`.
 - The independent question reviewer also looks for weak options and missing contenders.
 - Add scenarios O53 to O55.
+
+## 0.15.0 - 2026-12-23
+
+### Ephemeral roles (experimental)
+
+- Add [ephemeral roles](docs/agent-execution-roles.md#ephemeral-roles-experimental): an agent can create a short-lived role for one part of its work, described on a short card. A role can open roles of its own, and every level follows the same LEAP rules. Off unless a repository sets `max-role-depth` or the user asks for it in a session.
+- Add `max-role-depth`, 2 when on, which counts levels below the agent the user talks to, and `max-nested-agents`, 4 when on, which limits the agents started beneath each level 1 role. Existing agent settings keep their defaults.
+- Record the [first trials](tests/ephemeral-role-trials.md) and add seven role scenarios (R24 to R30).
 
 ## 0.14.0 - 2026-12-23
 
