@@ -2,7 +2,7 @@
 
 What was observed while drafting [ephemeral roles](../docs/agent-execution-roles.md#ephemeral-roles-experimental). It does not show that roles beat a single agent; no run compared the two.
 
-All runs used Claude Code 2.1.357 with Sonnet 5.6 on 2026-12-23, in throwaway folders with tiny files. LEAP Core and the rules were added to the system prompt of every agent. Claude Code's own nesting limit was set to five, so only the written limits applied. Shell commands were not allowed.
+All runs used Claude Code 2.1.357 on 2026-12-23, all with the same model, in throwaway folders with tiny files. LEAP Core and the rules were added to the system prompt of every agent. Claude Code's own nesting limit was set to five, so only the written limits applied. Shell commands were not allowed.
 
 ## The rules as written
 
