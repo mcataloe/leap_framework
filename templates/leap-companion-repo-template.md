@@ -6,42 +6,25 @@ Use it only where the project permits keeping project material outside its own r
 
 ## Layout
 
+The [starter folder](repos/companion/) is the source of these files. `scripts/setup_repos.py companion` fills it.
+
 ```text
 <project>-leap-companion/
-  README.md        what this is, the project repositories it serves, who owns it
-  COMPANION.md     filled from templates/leap-project-companion-template.md
+  AGENTS.md        entry point: what an assistant reads, in order
+  CLAUDE.md        one line that loads AGENTS.md
+  COMPANION.md     project config: repositories, tracker, preferences, session check
+  skills/          project Skills
+  knowledge/       approved facts, rules and lessons, with INDEX.md
+  candidates/      LEAP Dream findings waiting for approval
   dossiers/        <ISSUE-KEY>-<slug>.md: one work item dossier per ticket
   research/        Discovery briefs, Recon outputs and Pressure Test results not tied to one ticket
-  notes/           YYYY-MM-DD-<topic>.md: working notes
   decisions/       your record of decisions, each linking the project's authoritative record
-  .gitignore       ignores .leap/local.md and local caches
+  .leap/           managed by LEAP: lock.json, framework/ (pinned copy), local.md (this machine)
 ```
 
-Omit a folder you do not use. Keep the repository private unless the project says otherwise.
+LEAP updates change only `.leap/` and the generated Skill copies. Everything else belongs to the developer after setup. Keep the repository private unless the project says otherwise. An existing companion with a `notes/` folder can keep it; new ones use dossiers and `candidates/` instead.
 
-## README.md
-
-```markdown
-# <Project> LEAP companion
-
-Owner: <name>. Private working repository for LEAP work on <project>.
-
-## Project repositories
-| Repository | Default branch | Role |
-|---|---|---|
-| <host/owner/repo> | <branch> | <what it holds> |
-
-## Rules
-- Project facts and decisions live in the project's own sources. Link them; do not copy them.
-- Each ticket gets a dossier in `dossiers/`, named like its branch: `<ISSUE-KEY>-<slug>`. Link it from the ticket and the PR.
-- No credentials or secrets in this repository.
-
-Framework: LEAP <version or commit>. See COMPANION.md for the session check.
-```
-
-## COMPANION.md
-
-Copy [the project companion template](leap-project-companion-template.md). List every project repository under "Project and sources": one line each, with its verified identity. The session check then runs against whichever repository the current task targets.
+`COMPANION.md` follows the [project companion template](leap-project-companion-template.md). List every project repository with its verified identity. The session check then runs against whichever repository the current task targets.
 
 ## Dossiers and research
 

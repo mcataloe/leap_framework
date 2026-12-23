@@ -2,6 +2,23 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.12.0 - 2026-12-23
+
+### Companion repositories and LEAP Dream
+
+#### One-command companion and personal repositories
+
+- Add `scripts/setup_repos.py`, which creates either repository from the starters in `templates/repos/`, pins a copy of the Framework inside it and installs the Skills for Claude Code and Codex. It writes only to a new or empty folder.
+- `check` verifies the pin, `sync` refreshes the Skill copies, and `update` previews a newer release and installs it only with `--apply`. An update changes only `.leap/` and the Skill copies, and rolls back if a step fails.
+- The companion layout adds an entry point, project Skills, `knowledge/` and `candidates/`, and drops `notes/`. Existing companions can keep it. The personal layout adds `knowledge/` and `candidates/`.
+
+#### LEAP Dream
+
+- Add the `leap-dream` Skill and `scripts/leap_dream.py`. Dream reads recent Claude Code and Codex sessions for a project, extracts findings with evidence, reconciles them with approved knowledge, and writes candidates. Knowledge changes only when a person approves a candidate.
+- A rule must cite the user's own message. Tool output and pasted text are not read, and common credential formats are redacted before a model call.
+- Each run records a newer LEAP release as a candidate and never installs it. Failed runs are retried and missed runs are caught up.
+- Route `Run LEAP Dream`, with two routing cases. Native routing for it is untested.
+
 ## 0.11.1 - 2026-12-15
 
 ### CP-12 acceptance corrections

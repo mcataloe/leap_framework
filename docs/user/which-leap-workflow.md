@@ -23,6 +23,7 @@ This is the canonical workflow chooser. [LEAP Core](../leap-core.md#pick-the-lig
 | Several ready work items to run in parallel through one point of contact | [LEAP Orchestrator](../agent-orchestration.md) |
 | New to a team, or a change drew an unexpected reaction, and you need to know who decides what | [LEAP Team Read](../team-read.md) |
 | Drafts in LEAP outputs should sound like you, built from your own past messages | [LEAP Writing Style](../../skills/leap-writing-style/SKILL.md) |
+| Keep what recent sessions taught you, or review what is waiting for approval, in a companion repository | [LEAP Dream](../leap-dream.md) |
 | Work is finished or being handed off | [LEAP Validation and Handoff](../../prompts/leap-validation-standard.md) |
 
 Say **LEAP help** for the command list. [Semantic routing](../semantic-routing.md) covers aliases and intent rules.

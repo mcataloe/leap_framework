@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.12.0 - 2026-12-23
+
+### LEAP Dream Skill
+
+- Install the `leap-dream` Skill with the other LEAP Skills.
+
 ## 0.11.1 - 2026-12-15
 
 - Route story and plan mismatches from the reviewer to the coordinator through the shared question handoff.

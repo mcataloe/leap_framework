@@ -128,9 +128,10 @@ Draft proactive follow-ups by default: https://github.com/mcataloe/leap_framewor
 - `docs/`: doctrine, user and maintainer guidance, examples
 - `prompts/`: operational Prompt standards for workflows not yet moved into Skills
 - `templates/`: request, Skill-definition, and pull request templates
-- `skills/`: optional native Skills: the `leap` navigator, `leap-discovery`, `leap-pressure-test`, the `leap-recon` and `leap-scrum-master` workflow Skills (each with its canonical standard and templates in `references/`), and `leap-writing-style`. Call these Skills, not tools.
+- `skills/`: optional native Skills: the `leap` navigator, `leap-discovery`, `leap-pressure-test`, the `leap-recon` and `leap-scrum-master` workflow Skills (each with its canonical standard and templates in `references/`), `leap-writing-style`, and `leap-dream`. Call these Skills, not tools.
 - `examples/`, `schemas/`: example artifacts and permissive metadata schemas
 - `tests/`: dependency-free validation scripts and routing evaluation cases
+- `scripts/setup_repos.py`, `scripts/leap_dream.py`: create and maintain companion and personal repositories, and run [LEAP Dream](docs/leap-dream.md). Their starters are in `templates/repos/`
 - `scripts/release.py`: version bumps and releases ([Releasing](docs/maintainer/releasing.md))
 
 ## Commands

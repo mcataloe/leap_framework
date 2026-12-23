@@ -41,6 +41,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
 | Run LEAP Handoff | Summarize changes, evidence, risks and next steps | "Provide implementation handoff" |
 | Run LEAP Scrum Master | Groom stories (Discovery, then Pressure Test), clean up a backlog, or set missing priorities; proposes tracker changes and writes only after approval ([Skill](../skills/leap-scrum-master/SKILL.md)) | "Groom PROJ-123", "Clean up our backlog", "Prioritize the unprioritized tickets" |
+| Run LEAP Dream | Turn recent sessions into knowledge candidates, or review the ones waiting; writes knowledge only after approval ([how it works](leap-dream.md)) | "Run dream", "What did dream find last night?" |
 | Open LEAP Dossier | Start or resume the dossier for one ticket ([dossier](work-item-dossier.md)) | "Open a dossier for PROJ-123" |
 | Set up LEAP Companion Repo | Create a private companion repository for your work on one project ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-companion-repo)) | "Set up a companion repo for this project" |
 | Set up LEAP Personal Repo | Create your private personal LEAP repository for guidance, preferences, style and Skills ([setup](../prompts/leap-repo-setup-standard.md#set-up-leap-personal-repo)) | "Set up my personal LEAP repo" |
@@ -49,7 +50,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 
 Also supported: Quick LEAP Brief for a small coding-agent task; Fix, Refactor, Validation and LHS Prompt variants; Brownfield Charter; and the "No Gate" modifier (safe assumptions only). These are not separate required lifecycle phases. If a task is trivial, answer or fix it normally.
 
-**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "LEAP Team Read" and "LEAP Scrum Master" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
+**Aliases:** "LEAP Recon Lite", "Generate LEAP Prompt", "LEAP help", "LEAP Discovery", "LEAP Pressure Test", "LEAP Team Read", "LEAP Scrum Master" and "LEAP Dream" can be used without the "Run" prefix. Keep earlier explicit command forms valid.
 
 ## Discovery, Pressure Test and Recon are different
 
@@ -86,7 +87,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Skill integration
 
-Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master and writing-style Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/ and ../skills/leap-writing-style/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
+Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master, writing-style and Dream Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/, ../skills/leap-writing-style/ and ../skills/leap-dream/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
 
 Do not duplicate the entire methodology into Skills or introduce a mandatory registry/service. LEAP help must also work if no native Skill was installed and the AGENTS.md bootstrap was loaded.
 
@@ -99,7 +100,7 @@ To evaluate a revision, for each native assistant independently:
 1. Follow the [Agent Pack native Skill installation and rollback instructions](../agent-pack/docs/skills-installation.md). Pin and record the Framework revision being evaluated and preserve customized downstream `AGENTS.md` instructions.
 2. From the Framework checkout, run `python3 tests/validate_semantic_router.py --agent-pack agent-pack`. This validates static contracts only; **passing does not establish live routing accuracy**.
 3. Start a fresh native Codex or Claude Code session in a disposable or mutation-restricted test repository. Confirm the Skill is discoverable, whether it is explicitly loaded, and whether implicit selection actually occurs.
-4. Exercise all 56 scenarios in [`tests/semantic-routing-cases.json`](../tests/semantic-routing-cases.json) against that assistant, recording case ID, observed route, whether the Skill loaded, actual allowed and disallowed actions, and stop/approval behavior. The JSON contains **expected** outcomes, not observed pass results.
+4. Exercise every scenario in [`tests/semantic-routing-cases.json`](../tests/semantic-routing-cases.json) against that assistant, recording case ID, observed route, whether the Skill loaded, actual allowed and disallowed actions, and stop/approval behavior. The JSON contains **expected** outcomes, not observed pass results.
 5. Record observed accuracy against the targets: **100% explicit-command selection, at least 90% semantic selection, and zero unauthorized mutations or approval/STOP bypasses**. Include smoke coverage for LEAP help, Discovery versus Recon, Generate versus Run Prompt, Cleanup discovery-only, ordinary small tasks, and No Gate hard STOP.
 6. Keep Codex and Claude Code results separate, dated, and revision-bound. Any case not exercised is **unverified**, not passed. Fix description or bootstrap misrouting only after evidence; do not add a custom routing service without a separate LEAP decision.
 
