@@ -95,6 +95,10 @@ Architects may message each other directly under [Messages between roles](agent-
 - Anything that changes scope, an approved plan, a shared contract, or priority comes to the orchestrator, and to the user where the approval rules require it.
 - The orchestrator reads these exchanges at each handoff. When two work items have acted on conflicting facts, it pauses the affected work and has both architects check the source.
 
+## Lessons across work items
+
+Each role follows [Lessons between work items](agent-execution-roles.md#lessons-between-work-items). The orchestrator puts the companion's absolute path in every assignment, and reminds a long-running role to check for new approved lessons when it routes a handoff. It does not turn an unapproved lesson into an instruction for another work item.
+
 ## Plan gates
 
 A project may require gates between an approved plan and the implementor, for example design documents, then a design mock, then a named sign-off. Gates are listed in the repository's `AGENTS.md` as `plan-gates`, each with its name, the evidence it needs, and its approver.

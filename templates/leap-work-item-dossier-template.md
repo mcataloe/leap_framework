@@ -92,7 +92,7 @@ Not run: <check — why — risk>
 
 ## Pain points
 
-- <date> <what was slow, confusing or broken> — lesson: <if any>
+- <date> [<role>] <what was slow, confusing or broken> — lesson: <what to do instead, if any> — evidence: <command, commit or link>
 
 ## Handoff log
 

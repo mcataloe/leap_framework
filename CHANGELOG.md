@@ -2,6 +2,18 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.14.0 - 2026-12-23
+
+### Lessons across work items
+
+- Agents record every lesson that has evidence in the dossier's Pain points, with no limit, and load the approved ones for their role when they start and at each phase boundary. See [Lessons between work items](docs/agent-execution-roles.md#lessons-between-work-items).
+- LEAP Dream reads each recorded lesson whole. Before, it cut long dossiers and could miss them.
+- LEAP Dream no longer keeps only 10 candidates per run. The rest were lost, because their sessions were then marked as read.
+- A finding that repeats a waiting or approved entry adds evidence and a count to it. Reading the same source again changes nothing.
+- Entries record the roles they are for. `leap_dream.py lessons --role <role> --since <date>` lists them.
+- Add the `framework` scope: approving such a candidate drafts a proposal for LEAP without its evidence and sends nothing.
+- Existing knowledge and candidate files keep working.
+
 ## 0.13.0 - 2026-12-23
 
 ### Communication between agents

@@ -11,6 +11,7 @@ Owner: {{OWNER}}. Private. How I work with LEAP on any project. Nothing project-
 | `skills/` | Skills used everywhere. Companions pick them up on `sync` |
 | `knowledge/` | Approved lessons that apply to every project |
 | `candidates/` | Lessons waiting for approval |
+| `leap-proposals/` | Drafts of approved suggestions for LEAP, created when there is one. Nothing is sent |
 | `.leap/` | Managed by LEAP |
 
 ## Load it in every session (optional)

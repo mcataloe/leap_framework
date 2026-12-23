@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.14.0 - 2026-12-23
+
+### Lessons across work items
+
+- The role templates load approved lessons at the start and at each phase boundary, and record new ones in the dossier.
+
 ## 0.13.0 - 2026-12-23
 
 ### Communication between agents

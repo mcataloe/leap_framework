@@ -33,6 +33,8 @@ No automatic approval of protected changes is implied. Avoid duplicative reruns 
 
 ## Lesson promotion: evidence before new rules
 
+In a companion repository, [LEAP Dream](https://github.com/mcataloe/leap_framework/blob/main/docs/leap-dream.md#lessons) does steps 1 to 3 and a person does step 4. Elsewhere, use the [lesson template](../templates/execution/lesson-candidate.md).
+
 1. Record a candidate from a real observed correction or repeated friction.
 2. Determine whether its impact is task-only, project-wide, or broadly portable.
 3. Search existing instructions for overlap or contradiction; revise or consolidate rather than accumulate.

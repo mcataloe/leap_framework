@@ -17,17 +17,41 @@ It is not an audit of an assistant's instructions, and it never edits an assista
 
 | Stage | Done by | Result |
 |---|---|---|
-| Collect | Script | The user's messages, assistant replies, saved memory notes, changed handoffs and the user's commit subjects since the last run, redacted |
+| Collect | Script | Lessons recorded in dossiers, the user's messages, assistant replies, saved memory notes, changed handoffs and the user's commit subjects since the last run, redacted |
 | Extract | A mid-tier model per assistant | Findings with evidence. Each assistant reads only its own sessions |
-| Reconcile | One strong model | Add, update, merge or retire proposals against approved knowledge |
-| Check | Script | Drops proposals with missing evidence, unknown targets or repeated wording. At most 10 per run |
-| Approve | A person | Approved entries in `knowledge/`, listed in its index |
+| Reconcile | One strong model | Add, update, merge or retire proposals against approved knowledge, and repeats of what is already known |
+| Check | Script | Drops proposals with missing evidence, unknown targets or wording that was rejected. Nothing is dropped for length; the summary lists ten and counts the rest |
+| Approve | A person | Approved entries in `knowledge/`, listed in its index, or a draft proposal for LEAP |
 
 `run` writes only to `candidates/` and `.leap/state.json`. A project finding goes to the companion. A finding that holds on any project goes to the personal repository, when `.leap/local.md` names one. Without one it waits in the companion, and approval is refused until you add a personal repository or change the candidate's `Scope` line to `project`.
 
+## Lessons
+
+Each lesson lives in one place, the narrowest where it is true. Every move needs approval.
+
+| Scope | True for | Approved into |
+|---|---|---|
+| `project` | This project | The companion's `knowledge/` |
+| `personal` | This developer, on any project | The personal repository's `knowledge/` |
+| `framework` | Anyone using LEAP | A draft in the personal repository's `leap-proposals/` |
+
+- **Recording.** Agents write lessons in a dossier's [Pain points](work-item-dossier.md#lessons). Dream reads each one whole, however long the dossier is.
+- **Repeats.** A lesson that is already waiting or approved adds evidence to that entry instead of a second one. Reading the same dossier or session again adds nothing. Repeats of an approved entry are kept in `candidates/repeats.jsonl` and join the entry at its next approved change. A repeat from another role widens a waiting candidate to that role; for an approved entry, dream proposes an update. The script recognizes identical wording; the reconcile model recognizes other wording and can miss it.
+- **Counting.** "Seen 3 times" means three separate tickets or sessions. A session that names a ticket counts together with that ticket's dossier. Dream sees only the part of a session it is reading, so a session that named its ticket earlier can count separately.
+- **LEAP proposals are never sent.** Approving one writes a draft without its evidence. Approval is refused when the text contains the companion's, personal repository's or a project folder's name, a ticket key, a home path or a URL. That check cannot recognize every private detail, so read the draft before you post it: LEAP is public.
+- **Several projects.** Dream compares one companion with the personal repository. It does not notice that two companions hold the same lesson.
+
+List the approved entries for a role, from both repositories. This reads only:
+
+```bash
+python3 .leap/framework/scripts/leap_dream.py lessons --role implementor --since 2026-01-31
+```
+
+`--since` takes the date of the last check. Entries carry a date, not a time, so entries from that day are shown again. From another folder, add `--repo <companion>`.
+
 ## Rules it enforces
 
-- **Rules come from the user.** A proposed rule must cite the user's own message. Assistant replies can support a fact or a lesson only.
+- **Rules come from the user.** A proposed rule must cite the user's own message. Assistant replies and lessons recorded by agents can support a fact or a lesson only.
 - **Tool output and pasted text are never read.** They hold most of the secrets and most of the text written by someone else.
 - **Common credential formats and email addresses are redacted** before any model call. Redaction is pattern matching and can miss an unusual format, so review candidates before committing them.
 - **Raw transcripts are not stored** in the repository. A candidate cites the session and line instead.
