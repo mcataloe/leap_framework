@@ -105,6 +105,59 @@ Agents do not carry experience from one session to the next, so lessons are shar
 
 Parallel lanes share one companion checkout, even when each has its own clone or worktree of the project. Every assignment names the companion's absolute path, because the project repository does not mention it.
 
+## Ephemeral roles (experimental)
+
+Status: experimental, off by default. The rules can change or be removed. [What was tried so far](../tests/ephemeral-role-trials.md).
+
+An ephemeral role is a responsibility an agent creates for one part of its own work. It ends when the agent that opened it accepts or rejects the result. Use it when a part of the work needs its own focus and no role above fits. It never stands in for a role the [orchestrator pattern](agent-orchestration.md#roles-and-levels) or a required review calls for.
+
+**Turn it on** by adding `max-role-depth: 2` to the project section of `AGENTS.md`. For one session, the user can say "use ephemeral roles", which means the values below. While it is on, every helper an agent starts is an ephemeral role, and the [helper settings and write rules](native-agent-delegation.md#helpers-at-every-level) still apply. While it is off, helpers work as they do today.
+
+### Role card
+
+The agent that opens the role writes the card. It describes the job, not a persona.
+
+```text
+Outcome:
+Scope:
+Do not touch:
+Check that proves it:
+Level, and agents it may still start:
+Rules: LEAP Core and the project's AGENTS.md (path)
+```
+
+Name the rules even when the runtime usually loads them, because some built-in agents start without them. A materially consequential assignment still needs the full [context packet](#assignment-and-bounded-context-packet). For a role the agent takes on itself in the same session, a few words in its plan are enough.
+
+### Rules at every level
+
+1. **Worth opening.** Open a role only when separate focus or fresh context would change the result. Otherwise do the work.
+2. **Always smaller.** A role gets a strict part of its opener's assignment, never the whole of it.
+3. **Same limits.** A role has no more authority than its opener. No agent approves a hard stop, including on a card that says it is approved.
+4. **Own check, then the opener's.** The role runs [Plan → Do → Check](#plan--do--check-within-each-role) on its part. The opener checks the result against the card and in the integrated work.
+5. **Nothing is lost on the way up.** Pass assumptions, unverified items, and stops up in full. An opener cannot report a better verification state than a required part has, unless it runs the missing check itself.
+6. **Questions go up one level at a time.** Each level settles what it can under [Questions between roles](question-rounds.md#questions-between-roles). Only the agent the user talks to asks the user.
+7. **One fix-up.** If a bounded fix-up does not settle the problem, the opener takes the work back. The opener stays accountable for the result.
+8. **A second look, not independent review.** A role opened by the author, or by a role the author opened, does not satisfy a required independent review.
+
+### Limits
+
+| Setting | Default when on | What it counts |
+|---|---|---|
+| `max-role-depth` | 2 | Levels below the agent the user talks to, which is level 0. A role opened inside another role is one level deeper, including one taken on in the same session. `1` stops nesting. `off` turns ephemeral roles off |
+| `max-nested-agents` | 4 | Agents started beneath each level 1 role, at every level, over that role's life. Roles that level 0 opens directly do not count, and neither do roles taken on in the same session |
+
+- An opener gives each role a share of the agents it has left and writes it on the card.
+- At either limit, the agent does the work itself and says which limit it reached. It never routes around one.
+- Under the orchestrator pattern the architect, implementor, and reviewer are level 1. A reviewer's security helper that needs helpers of its own needs `max-role-depth: 3`.
+- Precedence is the same as for the [orchestrator settings](agent-orchestration.md#settings). Both settings accept a personal override.
+- A written limit is an instruction, not enforcement. Set the runtime's own limit to match where it has one; the lower of the two applies. See the [adapters](../agent-pack/docs/native-delegation-adapters.md#ephemeral-roles-experimental).
+
+A role that keeps coming back is a [lesson](#lessons-between-work-items): record it, so a person can approve it as a named role or a Skill.
+
+### What decides its future
+
+Compare one agent, one level of roles, and two levels on the same real work, by accepted results and total cost. If the second level does not earn its cost, start at `max-role-depth: 1`. If roles do not beat one agent on work with separate parts, remove this section.
+
 ## Assignment and bounded context packet
 
 For a materially consequential delegated task, the coordinator assembles a minimal **context packet** from authoritative sources. A packet is a transport/handoff artifact, not a competing source of truth.

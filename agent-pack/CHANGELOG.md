@@ -2,6 +2,13 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.15.0 - 2026-12-23
+
+### Ephemeral roles (experimental)
+
+- The orchestrator, architect, implementor and reviewer templates open helpers as ephemeral roles when a repository sets `max-role-depth`.
+- The delegation adapters show how the depth setting maps to Claude Code, Codex, VS Code and Gemini CLI, and give Claude Code's current limit on agents running at once.
+
 ## 0.14.0 - 2026-12-23
 
 ### Lessons across work items

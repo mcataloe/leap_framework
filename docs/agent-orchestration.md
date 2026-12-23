@@ -232,6 +232,8 @@ The orchestrator tells the user when a decision request, intake list, or approva
 
 `landing: local` requires `approval-signal: orchestrator`; any other combination is a configuration error to raise with the user.
 
+`max-role-depth` and `max-nested-agents` belong to the experimental [ephemeral roles](agent-execution-roles.md#limits) and are off unless the repository or the user turns them on.
+
 Precedence, highest first:
 
 1. [Program profile](program-profile.md) constants, which nothing relaxes.
