@@ -64,9 +64,10 @@ A workflow Skill does not add a lifecycle phase. It is the same workflow, packag
 
 Rules for a workflow Skill:
 
-- Keep `SKILL.md` short: when to use it, boundaries, the procedure, the question format, the output and verification. Put the full standard and templates in `references/`.
+- Keep `SKILL.md` short: when to use it, boundaries, the procedure, when to ask, the output and verification. Put the full standard and templates in `references/`.
 - Make the folder self-contained. The rules inside it must be enough to run the workflow. Links that leave the folder are optional detail, and the Skill says so.
 - Install the whole folder, not `SKILL.md` alone.
+- A Skill that asks the user questions carries the shared [question format](question-rounds.md#question-format) as `references/question-format.md`. The framework check keeps every copy identical to the canonical text.
 - Describe it for explicit use: the user names the workflow, or the [`leap`](../skills/leap/SKILL.md) navigator routes to it. The navigator stays the one implicit entry point.
 - When a workflow moves into a Skill, leave a redirect at the old path for at least one release.
 

@@ -41,11 +41,9 @@ In Recon Lite, the Discovery and Pressure Test passes can be a few lines each, b
 
 Ask only questions that passed steps 3 and 4. Never ask what the sweep or an earlier answer settled, two questions that decide the same thing, or a question for its own sake. Zero questions is a valid round.
 
-Use one round format:
+Load [references/question-format.md](references/question-format.md) before writing a question. It has the round format and the option test. List only options an informed owner could really pick. If one course is left, assume and disclose it, or request approval when it needs it.
 
-- Open with `Round <n> of about <m>. Checked: <sources read>.` Revise `m` after each answer and say why it changed.
-- Ask at most five numbered questions per round. Give each one neutral lettered options and a `Changes:` line saying what its answer changes. After the options, add a `Recommended:` line and then a `Would reverse it:` line.
-- Stop when more answers would not change the result. If the user declines, state your assumptions and continue.
+Revise the round estimate after each answer and say why it changed. Stop when more answers would not change the result. If the user declines, state your assumptions and continue.
 
 ## Output
 

@@ -36,6 +36,8 @@ A question is material only when the answer could change one or more of the foll
 
 If the missing information would only affect naming, wording, formatting, ordering, tone, minor preference, or polish, do not ask. Make a reasonable assumption when needed and proceed.
 
+The same discipline applies to the answers. A plausible answer is one that passes the [option test](question-rounds.md#option-test): an informed owner could pick it, no other answer beats it, and it leads somewhere different. If only one answer passes, the evidence has settled the item. Do not ask it as a choice: ASSUME and disclose when that is safe, or request approval when the action needs it.
+
 The expected result of Materiality Gate is often zero questions.
 
 ## Decision model
@@ -81,7 +83,7 @@ An item may be **material, discoverable, and safely assumable** at the same time
 
 Ask only unresolved material questions whose answers are needed for the next safe gate decision.
 
-Ask in [LEAP question rounds](question-rounds.md): at most five questions per round, each with what its answer changes, and a round estimate revised after each answer. Every workflow uses that format and limit.
+Ask in [LEAP question rounds](question-rounds.md): at most five questions per round, each with what its answer changes and only options that pass the option test, and a round estimate revised after each answer. Every workflow uses that format and limit.
 
 Never ask what an approved source, an earlier answer or an earlier round already settled, and never ask two questions that decide the same thing.
 

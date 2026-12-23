@@ -26,7 +26,7 @@ Do not use for text in a team, brand or legal voice, for imitating anyone other 
 ## Procedure: build or refresh a profile
 
 1. **Sweep.** List the approved sources at your disposal and what each holds. Prefer recent text and a spread of channels and audiences: for example 20 to 50 messages per channel where that many exist. Record the sample size per channel and the date range.
-2. **Ask only what the sweep cannot settle.** Use [LEAP question rounds](../../docs/question-rounds.md). Typical material questions: which sources to exclude, which audiences differ (manager, team, customer), and whether any older style should be dropped. Zero questions is normal.
+2. **Ask only what the sweep cannot settle.** Use the format and option test in [references/question-format.md](references/question-format.md). [LEAP question rounds](../../docs/question-rounds.md) has the full rules. Typical material questions: which sources to exclude, which audiences differ (manager, team, customer), and whether any older style should be dropped. Zero questions is normal.
 3. **Extract patterns per channel and audience.**
    - Register and warmth; how direct they are; how they disagree.
    - Openings, closings, greetings and sign-offs.

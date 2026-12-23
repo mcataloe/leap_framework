@@ -11,13 +11,14 @@ END_LEAP_DOC_METADATA
 
 The one format for every LEAP question to the user. It applies to every workflow and Skill that asks: Discovery, Recon and Recon Lite, Charter, Prompt generation, Pressure Test, Governance, Cleanup, orchestrator decision requests, repository setup, and the writing-style Skill. A workflow may ask fewer questions than this allows. It never uses another format or a higher limit.
 
-The [Materiality Gate](materiality-gate.md) decides **whether** to ask. This page decides **how**.
+The [Materiality Gate](materiality-gate.md) decides **whether** to ask. This page decides **how**, including the [option test](#option-test) that every listed answer must pass.
 
 ## Before a round
 
 1. **Sweep the evidence first.** Use everything already at your disposal and approved for the task, as the [Discovery evidence sweep](user/leap-discovery.md#leap-discovery-non-mutating-by-default) describes: the conversation and earlier answers, project memory or companion, the repository and its docs, the tracker, connected tools, and current external sources the project allows.
 2. **Gate every question.** Each question passes the Materiality Gate on its own: a plausible answer would change scope, risk, the recommendation, the gate decision or the next action. Inspect what is discoverable. Assume and disclose what is safely assumable. Stop on a hard stop instead of asking.
 3. **No duplicates.** Never ask what the sweep, an earlier answer or an earlier round settled. Never ask two questions that decide the same thing. Never ask for polish, confirmation, rapport or coverage.
+4. **Test the answers.** Draft the options and apply the [option test](#option-test). If only one survives, there is no question to ask.
 
 Zero questions is a valid round. Say so, state the assumptions you are proceeding on, and continue.
 
@@ -43,31 +44,68 @@ Round <n> of about <m>. Checked: <sources the sweep read>.
 
 ## Question format
 
-Number each question and put it in bold. Under it, give one `Changes:` line for what the answer changes. Give lettered options when the evidence supports a set of choices.
+This section is the reusable part of the page. A Skill that asks questions carries the same text in its folder as `references/question-format.md`, so it works when the Skill is installed on its own. Edit it here, then copy it. `tests/check_framework.py` rejects a copy that differs.
 
-- Word the options neutrally and at comparable depth, and give each its own basis. Put no recommendation markers, "preferred" labels, or attribution of who proposed an option inside the list. A combined or staged path is its own lettered option.
-- After the last option, give one `Recommended:` line naming a lettered option with its rationale, then one `Would reverse it:` line with the consideration most likely to reverse it. Compare only that question's own options. When the evidence supports no recommendation among the listed options, write `Recommended: none` and use the `Would reverse it:` line to say what would settle the comparison.
-- Never put a recommendation before or among the options.
-- Ask an open-ended question when the owner must supply a fact, value, policy, or designation and the authorized evidence gives no grounded options. Keep the `Changes:` line and say what remains paused or what safe assumption applies while the answer is pending. A ready decision stays in the round even if it needs this format.
+<!-- LEAP_QUESTION_FORMAT_BEGIN -->
 
-Layout, where the output renders Markdown: indent each option as a list item that starts with its bold letter, with a blank line between options. Put `Recommended:` and `Would reverse it:` in a quote block, in italics with bold labels. Separate questions with a horizontal rule. Where Markdown does not render, keep the same order.
+Open the round with `Round <n> of about <m>. Checked: <sources read>.` Ask at most five questions and list any others as held. Zero questions is a valid round.
+
+Each question has these parts, in this order:
+
+| Part | Holds | When |
+|---|---|---|
+| Question | A number and one decision, in bold | Always |
+| `Changes:` | What the answer changes | Always |
+| Options | Lettered choices, each with what it gains and what it gives up | Two or more choices pass the option test |
+| `Ruled out:` | A choice the reader would expect to see, and the evidence against it | Only when its absence would surprise them |
+| `Recommended:` | One letter and why, or `none` | With options |
+| `Would reverse it:` | What is most likely to change the recommendation or, after `none`, what would settle it | With options |
+| `Working assumption if unanswered:` | The safe assumption that applies, or what stays paused | Open-ended questions |
+
+### Option test
+
+Materiality applies to the answers as well as the question. List an option only when all three are true:
+
+1. **An informed owner could pick it.** On the evidence you have, you can name a priority or condition that would make it the best choice.
+2. **No other option beats it.** Drop an option when another is at least as good on everything that matters to this decision and better on something. That includes a bare version of an option that is listed with a sensible safeguard. When every option should have the safeguard, state it once as an assumption.
+3. **It leads somewhere different.** Picking it changes what happens next.
+
+As a quick check, read the gains and gives-up side by side. If one option gives up nothing, or another gains nothing, the list fails the test.
+
+Then count what is left:
+
+- **Two or more:** ask. Two real options are better than four padded ones.
+- **One:** look once more for a real alternative. If there is none, do not ask. When it is safe to assume, state it as an assumption with what ruled the others out, and continue. When it needs approval, at a hard stop or on a decision reserved to an owner, send an approval request for that one action: what it covers and what happens if it is declined. Do not invent alternatives to it.
+- **None:** ask an open-ended question when the owner must supply a fact, value, policy, or designation and the evidence gives no grounded options.
+
+Do not overcorrect:
+
+- Rule an option out with evidence, not preference. Never drop a real contender because you do not recommend it.
+- Never add an option, or make a weak one sound stronger, to balance the list.
+- Keep an option the user raised, or say under `Ruled out:` why it is gone.
+- A clear recommendation is still welcome. The test is whether the other options are real choices, not whether the decision is close.
+
+### Wording and layout
+
+- Word the options neutrally and at comparable depth. Put no recommendation markers, "preferred" labels, or attribution of who proposed an option inside the list, and no recommendation before or among the options.
+- A combined or staged path is its own lettered option and must pass the test too. If it beats one of its parts outright, drop that part.
+- `Recommended:` names one lettered option and compares only that question's own options.
+- Where Markdown renders, indent each option as a list item that starts with its bold letter, with a blank line between options. Put `Recommended:` and `Would reverse it:` in a quote block, in italics with bold labels. Separate questions with a horizontal rule. Elsewhere, keep the same order.
 
 ```markdown
-Round 1 of about 2. Checked: AGENTS.md, src/session/, open PRs, issue #41.
+Round 1 of about 2. Checked: AGENTS.md, src/session/, deploy config, open PRs, issue #41.
 
 **1. Where should session state live?**
 
 Changes: the infrastructure Build Unit and the latency checks.
 
-  - **a.** In-process memory, because it is fastest and needs no new infrastructure.
+  - **a.** A managed cache. Gains: fast reads, and room to grow without rework. Gives up: a new service to run and monitor before launch.
 
-  - **b.** A managed cache, because it survives restarts and scales across instances.
+  - **b.** A database table. Gains: nothing new to run, and existing backups cover it. Gives up: a database read on every request, and a later migration if load grows.
 
-  - **c.** A database table, because it reuses existing storage and backups.
+Ruled out: in-process memory, because the deploy config runs two instances and sessions would not be shared.
 
-  - **d.** Start with the database table, then move to a managed cache if latency targets are missed.
-
-> _**Recommended: d.** It needs no new infrastructure now and leaves a staged path if load grows._
+> _**Recommended: b.** Expected launch load is low, and it adds nothing to operate._
 >
 > _**Would reverse it:** a latency target the database cannot meet at launch._
 
@@ -79,6 +117,10 @@ Changes: whether expiry is a hard stop for this Build Unit.
 
 Working assumption if unanswered: the security owner named in AGENTS.md.
 ```
+
+<!-- LEAP_QUESTION_FORMAT_END -->
+
+A ready decision stays in the round even when it needs the open-ended form.
 
 ## Questions between roles
 
@@ -106,7 +148,7 @@ Every question gets the sender's own check. Some also need an independent check 
 An approval request is not a question. It goes to its approver as soon as it is known and does not wait for this check. The reviewer must be independent of the sender, and a self-check is never reported as independent.
 
 - Give the reviewer the complete proposed message, including the opening round line and any options, recommendation, or held items the recipient would see. Include the decision owner, the stakes, authorized source references, and material assumptions. Where practical, let the reviewer read the authorized evidence before seeing the recommendation.
-- The reviewer looks for questions already answered, decisions left out, and safe alternatives to asking. Fix format gaps with the applicable question format and keep ready decisions in the batch. A review finding that would add work or an approval needs an applicable rule and a trigger established by the case. The sender checks that basis before adopting the finding. The sender stays accountable, and the owner still decides.
+- The reviewer looks for questions already answered, decisions left out, safe alternatives to asking, options that fail the [option test](#option-test), and real contenders left off the list. Fix format gaps with the applicable question format and keep ready decisions in the batch. A review finding that would add work or an approval needs an applicable rule and a trigger established by the case. The sender checks that basis before adopting the finding. The sender stays accountable, and the owner still decides.
 - Record what review actually happened, by whom, and on what basis it counts as independent.
 - When a required independent reviewer is not available, do not send. Leave the check open, report it to the authorized recipient, and keep the gated action paused. A new evidence request needs its own credible source and authorized route. When the review is optional and the policy allows a self-check fallback, use it and record it as a self-check.
 
@@ -118,7 +160,7 @@ Before you send a round, check it and fix anything that fails. If a check cannot
 2. Every question passed the Materiality Gate and has a `Changes:` line.
 3. No question repeats something already settled, and no two decide the same thing.
 4. There are no more than five questions.
-5. The question uses grounded options with a recommendation and reversal condition, or the open-ended format above.
+5. Each question has two or more options that pass the option test, with a recommendation and reversal condition, or uses the open-ended format. No real contender was dropped without a reason.
 6. Nothing claims a source was read that was not, and no approval, owner, date or decision was invented.
 
 Discovery's [pre-return QA pass](user/leap-discovery.md#pre-return-qa-pass) adds its own checks for the Domain / Concept Brief.

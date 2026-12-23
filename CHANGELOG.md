@@ -2,6 +2,19 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.15.0 - 2026-12-23
+
+### Material answers
+
+- LEAP questions now test the answers as well as the question. An option is listed only when an informed owner could pick it, no other option beats it, and it leads somewhere different. See the [option test](docs/question-rounds.md#option-test).
+- When one option survives, LEAP does not ask. It states the answer as an assumption with what ruled the others out, or sends an approval request when the action needs one.
+- Each option says what it gains and what it gives up. `Ruled out:` names an answer the reader would expect and the evidence against it.
+- Guard against overcorrecting: no invented balance, no real contender dropped because it is not recommended, and clear recommendations stay.
+- Replace the format's own example, which listed a database table next to the same table with a fallback.
+- Make the question format one reusable block. The five Skills that ask questions carry an identical copy as `references/question-format.md`, so they work when installed alone, and the framework check rejects a copy that differs. This replaces the shortened versions in `leap-recon` and `leap-scrum-master`.
+- The independent question reviewer also looks for weak options and missing contenders.
+- Add scenarios O53 to O55.
+
 ## 0.14.0 - 2026-12-23
 
 ### Lessons across work items
