@@ -2,6 +2,13 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.12.1 - 2026-12-23
+
+### LEAP Dream corrections
+
+- Keep a merge proposal that reuses the wording of an entry it merges. It was dropped as a repeat.
+- Record each candidate's scope. A personal finding saved while no personal repository was configured now waits for one, instead of being approved into the project's knowledge.
+
 ## 0.12.0 - 2026-12-23
 
 ### Companion repositories and LEAP Dream

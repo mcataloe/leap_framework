@@ -387,6 +387,7 @@ def write_knowledge(repo: Path, entries: dict[str, dict], topics: set[str]) -> N
 
 def read_candidates(repo: Path) -> dict[str, dict]:
     found = {}
+    home = "personal" if read_lock(repo)["kind"] == "personal" else "project"
     for path in sorted((repo / "candidates").glob("*.md")):
         text = path.read_text(encoding="utf-8")
         key = field(text, "ID")
@@ -395,6 +396,7 @@ def read_candidates(repo: Path) -> dict[str, dict]:
             found[key] = {
                 "path": path, "title": one_line(title.group(1), 80) if title else key,
                 "action": field(text, "Action"), "type": field(text, "Type"), "topic": field(text, "Topic"),
+                "scope": field(text, "Scope") or home,  # 0.12.0 candidates have no scope line.
                 "targets": re.findall(r"k-[0-9a-f]{8}", field(text, "Targets")),
                 "statement": one_line(section(text, "Statement"), 10_000),
                 "evidence": re.findall(r"^- (.+)$", section(text, "Evidence"), re.M),
@@ -409,7 +411,7 @@ def read_rejected(repo: Path) -> list[dict]:
 
 def candidate_text(key: str, op: dict, day: str, models: str) -> str:
     evidence = "\n".join(f"- {line}" for line in op["evidence"]) or "- the entries it merges"
-    return (f"# {op['title']}\n\n- ID: {key}\n- Action: {op['action']}\n- Type: {op['type']}\n- Topic: {op['topic']}\n"
+    return (f"# {op['title']}\n\n- ID: {key}\n- Action: {op['action']}\n- Type: {op['type']}\n- Scope: {op['scope']}\n- Topic: {op['topic']}\n"
             f"- Targets: {', '.join(op['targets']) or 'none'}\n- Found: {day} by {models}\n- Status: waiting for approval\n\n"
             f"## Statement\n\n{op['statement']}\n\n## Why\n\n{op['reason']}\n\n## Evidence\n\n{evidence}\n")
 
@@ -428,11 +430,15 @@ def valid_operations(proposed: list[dict], findings: dict[str, dict], knowledge:
         statement = one_line(op["statement"], MAX_STATEMENT_CHARS)
         count_ok = {"add": len(targets) == 0, "update": len(targets) == 1,
                     "retire": len(targets) == 1, "merge": len(targets) >= 2}[op["action"]]
+        # A merge may keep the wording of an entry it replaces. Repeating any other entry adds nothing.
+        replaced = targets if op["action"] == "merge" else []
+        repeats = settled | {normalized(entry["statement"]) for scope, entries in knowledge.items()
+                             for key, entry in entries.items() if scope != op["scope"] or key not in replaced}
         rule_ok = op["type"] != "rule" or op["action"] in ("merge", "retire") or any(f["type"] == "rule" for f in cited)
         if (not count_ok or not rule_ok or not statement or not op["title"].strip()
                 or (not cited and op["action"] != "merge")
                 or any(t not in knowledge[op["scope"]] or t in claimed for t in targets)
-                or (op["action"] != "retire" and normalized(statement) in settled)):
+                or (op["action"] != "retire" and normalized(statement) in repeats)):
             continue
         claimed.update(targets)
         settled.add(normalized(statement))
@@ -498,7 +504,7 @@ def update_notice(repo: Path) -> str:
 
 
 def summary(repo: Path, state: dict, notes: list[str]) -> str:
-    pending = [(scope, key, value) for scope, root in scope_repos(repo).items()
+    pending = [(value["scope"], key, value) for root in scope_repos(repo).values()
                for key, value in read_candidates(root).items()]
     lines = ["# Dream summary", "", f"- Last run: {state.get('last_run', 'never')} ({state.get('result', 'not run')})",
              f"- Last success: {state.get('last_success', 'never')}", f"- Waiting for approval: {len(pending)}"]
@@ -572,7 +578,8 @@ def run(repo: Path, days: float | None, collect_only: bool, check_update: bool, 
     try:
         if findings:
             knowledge = {scope: read_knowledge(repos[scope]) if scope in repos else {} for scope in SCOPES}
-            pending = [{"scope": s, "statement": c["statement"]} for s, r in repos.items() for c in read_candidates(r).values()]
+            pending = [{"scope": c["scope"], "statement": c["statement"]}
+                       for root in repos.values() for c in read_candidates(root).values()]
             rejected = [entry for root in repos.values() for entry in read_rejected(root)]
             payload = {
                 "findings": [{"id": key, **{k: v for k, v in f.items() if k != "evidence"}} for key, f in findings.items()],
@@ -583,8 +590,7 @@ def run(repo: Path, days: float | None, collect_only: bool, check_update: bool, 
             answer = model(*reconcile, RECONCILE_PROMPT.format(limit=MAX_CANDIDATES) + "\nINPUT\n"
                            + json.dumps(payload, ensure_ascii=False), OPERATIONS_SCHEMA, budget)
             settled = {normalized(text) for text in (
-                *(p["statement"] for p in pending), *(r.get("statement", "") for r in rejected),
-                *(e["statement"] for entries in knowledge.values() for e in entries.values()))}
+                *(p["statement"] for p in pending), *(r.get("statement", "") for r in rejected))}
             operations, dropped = valid_operations(answer.get("operations", []), findings, knowledge, settled)
             if dropped:
                 notes.append(f"{dropped} proposals dropped by the checks")
@@ -624,7 +630,11 @@ def locate(repo: Path, key: str) -> tuple[Path, dict]:
 
 
 def approve(repo: Path, key: str) -> str:
-    root, candidate = locate(repo, key)
+    _, candidate = locate(repo, key)
+    root = scope_repos(repo).get(candidate["scope"])
+    if root is None:
+        raise ValueError(f"{key}: no {candidate['scope']} repository is configured here; add one to .leap/local.md, "
+                         "or edit the candidate's Scope line")
     entries = read_knowledge(root)
     action, targets = candidate["action"], candidate["targets"]
     missing = [target for target in targets if target not in entries]

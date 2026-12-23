@@ -207,6 +207,53 @@ class DreamTests(unittest.TestCase):
 
     # --- failures and catching up
 
+    def test_merge_may_keep_the_wording_of_an_entry_it_merges(self):
+        entry = {"topic": "qa", "title": "t", "type": "rule", "updated": "2026-01-01", "evidence": []}
+        ids = ("k-00000001", "k-00000002", "k-00000003")
+        dream.write_knowledge(self.repo, {key: {**entry, "statement": f"Rule {key[-1]}."} for key in ids}, {"qa"})
+        findings = [self.finding(statement="QA moves tickets.")]
+
+        def candidates(*operations):
+            self.claude_line("move it to In QA")
+            self.run_dream(self.model(findings, operations), days=1)
+            return [c["statement"] for c in dream.read_candidates(self.repo).values()]
+
+        # Wording that belongs to an entry outside the merge, or an update that changes nothing, is still a repeat.
+        self.assertEqual(candidates(self.operation("merge", "Rule 3.", ids[:2], ())), [])
+        self.assertEqual(candidates(self.operation("update", "Rule 1.", ids[:1])), [])
+        self.assertEqual(candidates(self.operation("merge", "Rule 1.", ids[:2], ())), ["Rule 1."])
+        self.assertEqual(candidates(self.operation("merge", "Rule 1.", ids[:2], ())), ["Rule 1."])
+        key, _ = self.only_candidate()
+        dream.approve(self.repo, key)
+        self.assertEqual(sorted(dream.read_knowledge(self.repo)), [ids[0], ids[2]])
+
+    def test_personal_finding_waits_for_a_personal_repository(self):
+        local = self.repo / ".leap/local.md"
+        linked = local.read_text()
+        local.write_text(linked.replace(f"- personal: {self.personal}\n", ""))
+        self.claude_line("always, on any project")
+        _, output = self.run_dream(self.model([self.finding(scope="personal")], [self.operation(scope="personal")]))
+        self.assertIn("add (personal)", output)
+        key, _ = self.only_candidate()
+        with self.assertRaisesRegex(ValueError, "personal repository"):
+            dream.approve(self.repo, key)
+        self.assertEqual(dream.read_knowledge(self.repo), {})
+        self.only_candidate()  # Still waiting.
+        local.write_text(linked)
+        dream.approve(self.repo, key)
+        self.assertEqual(dream.read_knowledge(self.repo), {})
+        self.assertEqual(len(dream.read_knowledge(self.personal)), 1)
+        self.assertEqual(dream.read_candidates(self.repo), {})
+
+    def test_candidate_without_a_scope_belongs_to_its_repository(self):
+        self.claude_line("always, on any project")
+        self.run_dream(self.model([self.finding(scope="personal")], [self.operation(scope="personal")]))
+        key, candidate = self.only_candidate(self.personal)
+        text = candidate["path"].read_text()
+        candidate["path"].write_text(text.replace("- Scope: personal\n", ""))
+        dream.approve(self.repo, key)
+        self.assertEqual(len(dream.read_knowledge(self.personal)), 1)
+
     def test_failed_reconcile_reads_the_same_sessions_again(self):
         self.claude_line("move it to In QA")
         code, output = self.run_dream(self.model([self.finding()], fail=["reconcile"]))
