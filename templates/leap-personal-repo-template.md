@@ -19,6 +19,7 @@ The [starter folder](repos/personal/) is the source of these files. `scripts/set
   skills/          personal Skills, one folder each with a SKILL.md
   knowledge/       approved lessons that apply to every project
   candidates/      lessons waiting for approval, proposed by LEAP Dream
+  leap-proposals/  drafts of approved suggestions for LEAP, created when there is one
   .leap/           managed by LEAP: lock.json, framework/ (pinned copy), local.md (this machine)
 ```
 

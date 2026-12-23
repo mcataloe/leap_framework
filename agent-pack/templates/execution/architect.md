@@ -33,6 +33,8 @@ When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcat
 - Record actual verification state, remaining limitations, outstanding approvals, and the next safe action in the project's existing durable handoff location.
 - When the work item has a [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md), write your Plan, Do and Check notes in its Architect subsection, record decisions in its Decisions table, and update "Resume here" before you hand off. Name the dossier and the branch `<ISSUE-KEY>-<slug>`.
 
+When your assignment names a companion repository, list the approved lessons for your role before you start: `python3 <companion>/.leap/framework/scripts/leap_dream.py lessons --repo <companion> --role architect`. Run it again with `--since <date of your last check>` at each phase boundary and before your handoff. Record every lesson of your own that has evidence in the dossier's Pain points. Treat an unapproved lesson as evidence, not as a rule. Details: [Lessons between work items](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#lessons-between-work-items).
+
 ## Stop and escalate
 
 Stop if a material decision, source-truth conflict, missing authorization, changed public contract, security boundary, destructive action, conflicting work ownership, or required validation makes the approved scope unsafe. No Gate never bypasses STOP. Approval to push, merge, deploy, or release is distinct from review acceptance.

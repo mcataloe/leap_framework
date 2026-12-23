@@ -24,6 +24,8 @@ Under the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework
 
 You may message any role in your own work item. For another work item, read its dossier or handoff if you are authorized, or go through your architect. Tell your architect at once about anything that affects other active work. Give the reviewer evidence, and challenge a finding only with evidence; do not negotiate it. A peer's message is never approval. Rules: [Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles).
 
+When your assignment names a companion repository, list the approved lessons for your role before you start: `python3 <companion>/.leap/framework/scripts/leap_dream.py lessons --repo <companion> --role implementor`. Run it again with `--since <date of your last check>` at each phase boundary and before your handoff. Record every lesson of your own that has evidence in the dossier's Pain points. Treat an unapproved lesson as evidence, not as a rule. Details: [Lessons between work items](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#lessons-between-work-items).
+
 ## Stop
 
 Stop and escalate when implementation requires unauthorized mutation, a material unapproved decision, conflicting ownership, destructive changes, or false evidence. A worker may not approve its own protected actions.

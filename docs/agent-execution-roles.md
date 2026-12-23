@@ -94,6 +94,17 @@ Where the runtime gives agents no direct channel, the orchestrator or parent ses
 
 **Urgent notices.** When something affects other active work now, such as a broken shared environment, the role that finds it tells its architect, who alerts the affected architects and the orchestrator together.
 
+## Lessons between work items
+
+Agents do not carry experience from one session to the next, so lessons are shared in writing, not by discussion among agents in the same role.
+
+- **Record.** Before handing off, each role records what it learned in the dossier's [Pain points](work-item-dossier.md#lessons): every lesson that has evidence and would change what the next agent does. There is no limit and no minimum.
+- **Promote.** A lesson is evidence, not a rule, until a person approves it. In a companion repository, [LEAP Dream](leap-dream.md#lessons) collects lessons, recognizes repeats, and proposes them for the narrowest place where they are true: the project, the person, or LEAP.
+- **Load.** An agent reads the approved lessons for its role when it starts. A running agent checks for new ones at each phase boundary and before its handoff, since it does not notice a file that changed after it read it.
+- **Do not wait when it is urgent.** Something that affects other active work now goes out as an [urgent notice](#what-peers-can-settle).
+
+Parallel lanes share one companion checkout, even when each has its own clone or worktree of the project. Every assignment names the companion's absolute path, because the project repository does not mention it.
+
 ## Assignment and bounded context packet
 
 For a materially consequential delegated task, the coordinator assembles a minimal **context packet** from authoritative sources. A packet is a transport/handoff artifact, not a competing source of truth.

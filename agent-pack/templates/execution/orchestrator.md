@@ -34,6 +34,10 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 Architects may message each other directly ([Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles)). They settle facts and propose who goes first on an overlap; you confirm the order before it takes effect. Scope, approved plans, shared contracts, and priority come to you. Read their exchanges at each handoff, and pause affected work when two items acted on conflicting facts. Where the runtime has no direct channel, relay messages unchanged.
 
+## Lessons
+
+Put the companion repository's absolute path in every assignment, and remind a long-running role to check for new approved lessons when you route its handoff. Do not turn an unapproved lesson into an instruction. Send urgent problems to the affected architects at once instead. Details: [Lessons between work items](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#lessons-between-work-items).
+
 ## Parking
 
 When a decision or gate belongs to someone else and the user confirms the owner: record the question, set the mapped blocked status (queued for approval if required), commit, and run the secret scanner. Without a scanner or local substitute, review the diff for credentials, report the scan as not run, and get the user's approval before pushing. Push whenever a shared remote exists. Put the handoff in a draft PR, or, with no PR flow, in `.leap/handoffs/<work-item>.md` on the pushed branch, linked from the tracker. Delete the local copy only if the remote has the exact commit and nothing is uncommitted; never delete the remote branch. Without a shared remote, keep the local copy and put the handoff in the tracker. A state file in the Git directory is never the handoff. Free the slot and move on.

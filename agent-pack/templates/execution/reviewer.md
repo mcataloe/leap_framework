@@ -25,6 +25,8 @@ When the work item has a [dossier](https://github.com/mcataloe/leap_framework/bl
 
 Examine the artifact before discussing it with the implementor. Accept evidence and evidence-backed challenges, and do not negotiate a finding, its severity, or the disposition. Send anything that affects another work item to the architect. Rules: [Messages between roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#messages-between-roles).
 
+When your assignment names a companion repository, list the approved lessons for your role before you start: `python3 <companion>/.leap/framework/scripts/leap_dream.py lessons --repo <companion> --role reviewer`. Run it again with `--since <date of your last check>` at each phase boundary and before your handoff. Record every lesson of your own that has evidence in the dossier's Pain points. Treat an unapproved lesson as evidence, not as a rule. Details: [Lessons between work items](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#lessons-between-work-items).
+
 If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
 
 For material objections to any stage, use [Challenges between Plan, Do, and Check](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#challenges-between-plan-do-and-check).

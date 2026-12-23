@@ -35,7 +35,7 @@ def validate_framework() -> int:
         "Architect / coordinator", "Implementor", "Reviewer", "Human approver",
         "Materiality Gate", "source-of-truth", "Execution verified",
         "human approval", "independent review",
-        "## Messages between roles", "Loop limit", "Reviewer independence",
+        "## Messages between roles", "## Lessons between work items", "Loop limit", "Reviewer independence",
     ):
         assert marker.lower() in doc.lower(), f"Missing role contract marker: {marker}"
 

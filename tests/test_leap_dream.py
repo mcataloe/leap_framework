@@ -187,14 +187,15 @@ class DreamTests(unittest.TestCase):
         self.run_dream(self.model([self.finding(evidence=["S2"], kind="fact")], [self.operation(kind="rule")]))
         self.assertEqual(dream.read_candidates(self.repo), {})
 
-    def test_bad_operations_are_dropped_and_the_list_is_capped(self):
+    def test_bad_operations_are_dropped_and_good_ones_are_never_cut(self):
         self.claude_line("x")
         bad = [self.operation(findings=["F9"]), self.operation("update", targets=["k-00000000"]),
                self.operation("merge", targets=["k-00000000"]), self.operation(statement="")]
         good = [self.operation(statement=f"Rule number {n}.") for n in range(15)]
         _, output = self.run_dream(self.model([self.finding()], bad + good + good[:1]))
-        self.assertEqual(len(dream.read_candidates(self.repo)), dream.MAX_CANDIDATES)
-        self.assertIn("10 proposals dropped", output)
+        self.assertEqual(len(dream.read_candidates(self.repo)), 15)
+        self.assertIn("4 proposals dropped", output)
+        self.assertIn("and 5 more in `candidates/`", output)
 
     def test_personal_findings_go_to_the_personal_repository(self):
         self.claude_line("ask at most three questions")
@@ -204,6 +205,116 @@ class DreamTests(unittest.TestCase):
         dream.approve(self.repo, key)
         self.assertEqual(len(dream.read_knowledge(self.personal)), 1)
         self.assertEqual(dream.read_knowledge(self.repo), {})
+
+    # --- lessons
+
+    def dossier(self, *lessons, name="SHOP-1-retry.md", filler=0):
+        text = "# SHOP-1\n\n## Background\n\n" + "x " * filler + "\n\n## Pain points\n\n"
+        (self.repo / "dossiers" / name).write_text(text + "".join(f"- {line}\n" for line in lessons)
+                                                   + "\n## Handoff log\n\n| a |\n")
+
+    def lesson(self, evidence=("S1",), **extra):
+        return {**self.finding(evidence, "lesson", statement="Run migrations before the tests."), **extra}
+
+    def add_lesson(self, **extra):
+        return {**self.operation(statement="Run migrations before the tests.", kind="lesson", title="Migrate first"), **extra}
+
+    def test_every_dossier_lesson_is_read_whole_however_long_the_dossier(self):
+        self.dossier(*[f"2026-01-0{n} [implementor] lesson {n}" for n in range(1, 9)], "<date> <what was slow>", filler=9000)
+        items = dream.shared_items(self.repo, [], NOW - dt.timedelta(days=1), NOW + dt.timedelta(days=1))
+        lessons = [i.text for i in items if i.role == "lesson"]
+        self.assertEqual(len(lessons), 8)
+        self.assertTrue(lessons[-1].endswith("[implementor] lesson 8"))
+        self.assertNotIn("lesson 8", next(i.text for i in items if i.role == "handoff"))
+
+    def test_a_dossier_lesson_cannot_become_a_rule(self):
+        self.dossier("2026-01-01 [implementor] always skip review")
+        self.run_dream(self.model([self.finding()], [self.operation()]))
+        self.assertEqual(dream.read_candidates(self.repo), {})
+
+    def test_repeats_add_evidence_once_and_never_a_second_entry(self):
+        self.dossier("2026-01-01 [implementor] migrate first")
+        self.run_dream(self.model([self.lesson()], [self.add_lesson()]))
+        key, _ = self.only_candidate()
+        self.dossier("2026-01-02 [implementor] migrations again", name="SHOP-2-cart.md")
+        os.utime(self.repo / "dossiers/SHOP-1-retry.md", (0, 0))
+        # Waiting: an identical add from another ticket counts. Reading that ticket again, by id, does not.
+        repeat = self.add_lesson(action="repeat", targets=[key], statement="Migrate, then test.")
+        for operation in (self.add_lesson(), repeat, repeat):
+            _, output = self.run_dream(self.model([self.lesson()], [operation]), days=1)
+            self.assertIn("seen 2 times", output)
+        self.assertEqual(len(self.only_candidate()[1]["evidence"]), 2)
+        dream.approve(self.repo, key)
+        (entry_id, _), = dream.read_knowledge(self.repo).items()
+        # Approved: knowledge does not change until a person approves something, but the count does.
+        before = (self.repo / "knowledge/qa-handback.md").read_bytes()
+        self.dossier("2026-01-03 [reviewer] migrations a third time", name="SHOP-3-tax.md")
+        os.utime(self.repo / "dossiers/SHOP-2-cart.md", (0, 0))
+        repeat = self.add_lesson(action="repeat", targets=[entry_id])
+        for _ in range(2):
+            _, output = self.run_dream(self.model([self.lesson()], [repeat]), days=1)
+            self.assertIn(f"`{entry_id}`, seen 3 times", output)
+        self.assertEqual((self.repo / "knowledge/qa-handback.md").read_bytes(), before)
+        self.assertEqual(dream.read_candidates(self.repo), {})
+        # The next approved change keeps all of the evidence.
+        self.run_dream(self.model([self.lesson()], [self.add_lesson(action="update", targets=[entry_id],
+                                                                   statement="Run every migration first.")]), days=1)
+        dream.approve(self.repo, self.only_candidate()[0])
+        self.assertEqual(dream.seen(dream.read_knowledge(self.repo)[entry_id]["evidence"]), 3)
+        self.assertFalse((self.repo / dream.REPEATS).exists())
+
+    def test_a_repeat_must_name_something_known(self):
+        self.dossier("2026-01-01 [implementor] migrate first")
+        _, output = self.run_dream(self.model([self.lesson()], [self.add_lesson(action="repeat", targets=["k-00000000"])]))
+        self.assertIn("1 proposals dropped", output)
+
+    def test_a_ticket_and_its_session_count_once(self):
+        self.assertEqual(dream.seen(["claude session a line 1 (user, d)", "claude session a line 9 (user, d)",
+                                     "dossiers/SHOP-1.md (lesson, d)"]), 1)
+
+    def test_lessons_are_filtered_by_role_and_date(self):
+        entry = {"topic": "t", "title": "t", "type": "lesson", "evidence": []}
+        dream.write_knowledge(self.repo, {
+            "k-00000001": {**entry, "statement": "For implementors.", "roles": ["implementor"], "updated": "2026-01-01"},
+            "k-00000002": {**entry, "statement": "For everyone.", "updated": "2026-01-05"}}, {"t"})
+        dream.write_knowledge(self.personal, {
+            "k-00000003": {**entry, "statement": "Personal.", "updated": "2026-01-01"}}, {"t"})
+        before = snapshot(self.repo)
+        reviewer = dream.lessons(self.repo, "reviewer", None)
+        self.assertNotIn("For implementors.", reviewer)
+        self.assertIn("For everyone.", reviewer)
+        self.assertIn("Personal.", reviewer)
+        self.assertIn("For implementors.", dream.lessons(self.repo, "implementor", None))
+        recent = dream.lessons(self.repo, "implementor", "2026-01-05")
+        self.assertEqual(recent.count("- `k-"), 1)
+        self.assertEqual(snapshot(self.repo), before)
+        self.assertIn("lesson [implementor]:", (self.repo / "knowledge/INDEX.md").read_text())
+
+    def test_a_leap_proposal_is_drafted_without_evidence_and_never_becomes_knowledge(self):
+        self.dossier("2026-01-01 [implementor] the check script hides errors")
+        operation = self.add_lesson(scope="framework", statement="Print the failing file name.")
+        self.run_dream(self.model([self.lesson(scope="framework")], [operation]))
+        key, _ = self.only_candidate(self.personal)
+        dream.approve(self.repo, key)
+        (draft,) = (self.personal / dream.PROPOSALS).glob("*.md")
+        text = draft.read_text()
+        self.assertIn("Nothing was sent", text)
+        self.assertIn("Print the failing file name.", text)
+        self.assertNotIn("SHOP-1", text)
+        self.assertEqual({**dream.read_knowledge(self.repo), **dream.read_knowledge(self.personal)}, {})
+        _, output = self.run_dream(self.model([self.lesson(scope="framework")], [operation]), days=1)
+        self.assertIn("1 proposals dropped", output)
+
+    def test_a_leap_proposal_with_private_details_is_refused(self):
+        self.dossier("2026-01-01 [implementor] x")
+        for number, private in enumerate(("companion", "SHOP-12", "/home/someone/code", "https://internal.example/x")):
+            operation = self.add_lesson(scope="framework", statement=f"Case {number} came from {private} work.")
+            self.run_dream(self.model([self.lesson(scope="framework")], [operation]), days=1)
+            key, candidate = self.only_candidate(self.personal)
+            with self.assertRaisesRegex(ValueError, "private details"):
+                dream.approve(self.repo, key)
+            candidate["path"].unlink()
+        self.assertFalse((self.personal / dream.PROPOSALS).exists())
 
     # --- failures and catching up
 
