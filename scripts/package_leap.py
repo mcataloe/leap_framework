@@ -45,6 +45,8 @@ def source_files(source: Path, ref: str) -> tuple[str, str, dict[str, bytes]]:
         header, name = record.decode("utf-8").split("\t", 1)
         mode, kind, blob = header.split()
         parts = name.split("/")
+        if "__pycache__" in parts:  # 0.14.0 to 0.16.1 shipped one by mistake
+            continue
         if (
             mode not in {"100644", "100755"} or kind != "blob"
             or any(not part or part.startswith(".") or part.strip() != part for part in parts)

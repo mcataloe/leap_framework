@@ -281,7 +281,8 @@ def sync(repo: Path) -> list[str]:
 
 def pin_problems(repo: Path, lock: dict) -> list[str]:
     present = folder_files(repo / FRAMEWORK)
-    problems = [f"{FRAMEWORK}/{name} is missing" for name in lock["files"] if name not in present]
+    problems = [f"{FRAMEWORK}/{name} is missing" for name in lock["files"]
+                if name not in present and "__pycache__" not in name.split("/")]
     for name, content in present.items():
         if name not in lock["files"]:
             problems.append(f"{FRAMEWORK}/{name} is not part of the pinned version")

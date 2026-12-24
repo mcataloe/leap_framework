@@ -18,6 +18,7 @@ Checks:
     docs/execution-routing.md and the LEAP Core copies (STATE_DEFINITION_ALLOWED)
   - every Skill that asks questions carries the canonical question format from
     docs/question-rounds.md, unchanged, in references/question-format.md
+  - no compiled Python file is tracked in Git
   - with --agent-pack: the pack's global and combined templates embed the same
     LEAP Core text
 """
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -189,6 +191,15 @@ def check_question_format() -> None:
             fail(f"{rel}: missing; this Skill asks questions and must carry the format")
 
 
+def check_compiled_files() -> None:
+    """A tracked compiled file reaches every pinned copy, where Git ignores it and the pin check fails."""
+    if not (ROOT / ".git").exists():
+        return
+    listed = subprocess.run(["git", "ls-files", "*.pyc"], cwd=ROOT, capture_output=True, text=True, check=True)
+    for name in listed.stdout.splitlines():
+        fail(f"{name}: compiled file is tracked; run git rm --cached on it")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent-pack", type=Path, help="path to a leap_agent_pack checkout")
@@ -198,6 +209,7 @@ def main() -> int:
     check_workflow_coverage()
     check_skills()
     check_question_format()
+    check_compiled_files()
 
     core_doc = (ROOT / "docs/leap-core.md").read_text(encoding="utf-8")
     m = CORE_MARKERS.search(core_doc)
