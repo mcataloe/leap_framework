@@ -1,10 +1,10 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: global
-  version: 0.16.1
+  version: 0.16.2
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
-  last_updated: 2026-12-23
+  last_updated: 2026-12-24
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE
 -->

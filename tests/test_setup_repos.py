@@ -158,6 +158,26 @@ class SetupReposTests(unittest.TestCase):
         self.assertIn("Newer.", (self.companion / ".claude/skills/leap/SKILL.md").read_text())
         self.assertIn("PASS", self.cli("check", "--repo", self.companion))
 
+    def test_compiled_files_in_a_release_neither_break_nor_block_a_repository(self):
+        self.create()
+        newer = self.newer_framework()
+        compiled = "scripts/__pycache__/leap_dream.cpython-314.pyc"
+        (newer / compiled).parent.mkdir(exist_ok=True)
+        (newer / compiled).write_bytes(b"compiled")
+        git(newer, "add", "--all", "--force")
+        git(newer, "commit", "--quiet", "-m", "Compiled")
+        update = ("update", "--repo", self.companion, "--source", newer, "--ref", "HEAD")
+        self.assertNotIn("__pycache__", self.cli(*update, "--apply"))
+        self.assertIn("PASS", self.cli("check", "--repo", self.companion))
+        # 0.14.0 to 0.16.1 recorded such a file. Those repositories must pass and be able to update.
+        path = self.companion / ".leap/lock.json"
+        lock = json.loads(path.read_text())
+        lock["files"][compiled] = "0" * 64
+        path.write_text(json.dumps(lock))
+        self.assertIn("PASS", self.cli("check", "--repo", self.companion))
+        self.cli(*update, "--apply")
+        self.assertNotIn(compiled, json.loads(path.read_text())["files"])
+
     def test_update_refuses_an_edited_pin_and_rolls_back_on_failure(self):
         self.create()
         newer = self.newer_framework()

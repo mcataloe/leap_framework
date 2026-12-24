@@ -2,6 +2,14 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.16.2 - 2026-12-24
+
+### Compiled file in the release
+
+- Remove a compiled Python file that 0.14.0 to 0.16.1 shipped by mistake. A companion or personal repository that installed one of those versions fails `setup_repos.py check` and refuses to update.
+- Setup and packaging skip compiled files, and the framework check rejects a tracked one.
+- To repair a repository that is already on one of those versions, run the update from a Framework checkout at this version or later: `python3 scripts/setup_repos.py update --repo <repository> --apply`.
+
 ## 0.16.1 - 2026-12-23
 
 ### Merge policy for this repository
