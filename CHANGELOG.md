@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.17.0 - 2026-12-25
+
+### Closeout after landing
+
+- Add [Closeout](docs/agent-orchestration.md#closeout): after a work item lands, its architect removes the branches, checkouts, local instances and temporary files it created, and records what was removed or kept. Before, LEAP covered this only for parked work.
+- Agents list what they create in the dossier's new [Resources](docs/work-item-dossier.md#resources) section, so a lost session leaves a list.
+- The request for approval to land names closeout, and approving it covers listed resources that pass every check. Anything else is kept and reported. Unmerged work always needs its own approval.
+- The orchestrator reports leftovers that no work item owns before a session ends.
+- Add scenarios O56 to O61.
+
 ## 0.16.2 - 2026-12-24
 
 ### Compiled file in the release

@@ -46,6 +46,10 @@ Charter for existing projects. It inspects repo reality, reconciles docs, and cl
 
 Canonical, Supporting, Current but poorly organized, Partially useful, Stale, Conflicting, Duplicate, Completed implementation plan, Misleading, Archived, or Unknown. See the [classification table](leap-charter.md#legacy-document-classification).
 
+## Closeout
+
+Removing the branches, checkouts, local instances and other resources one work item created, after it lands or is abandoned. It is separate from LEAP Cleanup. See [Closeout](agent-orchestration.md#closeout).
+
 ## LEAP Cleanup
 
 A Governance workflow that inventories obsolete artifacts and proposes an exact decommission set. `Run LEAP Cleanup` is discovery-only until that set is approved. See [LEAP Repository Cleanup](repository-cleanup.md).

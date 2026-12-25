@@ -18,6 +18,7 @@ This is {{OWNER}}'s private LEAP companion for **{{PROJECT}}**. Start sessions h
 - Link the project's sources. Do not copy their canonical content here.
 - Write durable facts here, not in an assistant's private memory, so every assistant sees the same facts. Propose new ones through `candidates/`.
 - Record every lesson that has evidence in the ticket's dossier, under Pain points. Lanes working in other folders use this one checkout; give them its absolute path.
+- List each branch, checkout, local instance and temporary folder in the ticket's dossier, under Resources, when you create it. After the work lands, close it out: `.leap/framework/docs/agent-orchestration.md`, "Closeout".
 - `.leap/framework/` is a pinned copy. Never edit it. Change LEAP in its own repository and update the pin.
 - Edit project Skills in `skills/`. The copies in `.claude/skills/` and `.agents/skills/` are generated.
 - No credentials, personal data or client records in this repository.

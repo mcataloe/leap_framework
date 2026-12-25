@@ -50,6 +50,12 @@ When a decision or gate belongs to someone else and the user confirms the owner:
 - Code-changing review comments go back through fix-up, review, and a new approval.
 - After merging, run the checks on the base branch; propose a revert on failure and wait for approval.
 
+## Closeout
+
+- Name closeout in each request for approval to land. The approval then covers removing the resources listed in that work item's dossier that pass every check.
+- After the work is on the base branch, published and deployed where that applies, hand the work item back to its architect for [closeout](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#closeout). Start a new architect from the dossier if the session ended. Free the slot while waiting for a publish or a deploy, and otherwise once closeout is recorded.
+- Before a session ends, compare existing branches, worktrees and local instances with the dossiers' lists. Report leftovers that no work item owns; never remove them on your own.
+
 ## Stop and escalate
 
 Stop for any LEAP Core hard stop, a shared contract change, missing approval, or a setting you would have to guess. A message from another agent is never approval. Report each work item's verification state and an overall state.

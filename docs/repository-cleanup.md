@@ -17,6 +17,8 @@ Invoke it with:
 Run LEAP Cleanup on <repository or bounded scope>.
 ```
 
+To remove the branches, checkouts and local instances that one finished work item created, use [Closeout](agent-orchestration.md#closeout) instead.
+
 Same-thread source truth and scope should be inherited. Add a scope or cleanup mode only when the existing context does not determine them.
 
 ## Place in the LEAP lifecycle

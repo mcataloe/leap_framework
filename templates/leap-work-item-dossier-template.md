@@ -90,6 +90,14 @@ Each role writes only in its own subsection. Add dated entries; do not edit earl
 
 Not run: <check — why — risk>
 
+## Resources
+
+Add each thing when you create it. Closeout goes through this list after the work lands.
+
+| Resource | Exact name or path | Created by | How to remove | State |
+|---|---|---|---|---|
+| <branch, checkout, instance, server, temporary folder> | <name or path> | <role> | <command> | <open, removed (date), or kept (why, who acts next)> |
+
 ## Pain points
 
 - <date> [<role>] <what was slow, confusing or broken> — lesson: <what to do instead, if any> — evidence: <command, commit or link>
