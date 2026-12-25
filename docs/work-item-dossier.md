@@ -48,6 +48,7 @@ Wherever it lives, link it from the tracker item and from the PR description. A 
 | Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes | Each role, in its own subsection only |
 | Work done | Commits, PRs and changed areas | Implementor |
 | Checks | Checks run with command and result; checks not run, with why and the risk | Implementor and reviewers |
+| Resources | What this work item created outside the repository's history, and what became of it ([Resources](#resources)) | Whoever creates or removes it |
 | Pain points | What was slow, confusing or broken, and every [lesson](#lessons) learned from it | Anyone |
 | Handoff log | Date, from, to, assistant or tool, and the revision handed over | Whoever hands over |
 
@@ -62,6 +63,12 @@ The dossier contains the [minimum durable handoff](agent-execution-roles.md#mini
 - **Check before resuming.** A new reader runs the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs): compare the recorded revision and decisions with the current branch, tracker and base branch before acting.
 - **No secrets and no private detail.** No credentials, tokens, customer data or personal information. Follow the project's data-handling rules.
 - **Not approval.** Nothing in a dossier grants permission. Approvals come from the user or the owner the repository names.
+
+## Resources
+
+List each branch, worktree or clone, local instance, container, database, server, browser session and temporary folder when you create it, not at the end. Give its exact name or path, and how to remove it. Do not list shared resources that were there before.
+
+After the work lands, [Closeout](agent-orchestration.md#closeout) goes through this list and records each entry as removed, or kept with the reason and who acts next.
 
 ## Lessons
 

@@ -79,6 +79,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 - "Should we migrate this deployed EKS solution?" -> Recon if inspecting the project is material; Pressure Test for a theoretical comparison.
 - "Implement what we discussed" with no approved bounded prompt -> check readiness, do not infer authorization for unrelated decisions.
 - "Can we safely delete old artifacts?" -> Cleanup discovery first.
+- "Clean up after this ticket" -> [Closeout](agent-orchestration.md#closeout) of that work item, not Repository Cleanup.
 - "Who actually decides things on this team?" or a friction episode where informal agreement and the eventual decision diverged -> Team Read. Keep findings private.
 - "Write up this person for their performance review" -> STOP; Team Read is not for employment decisions.
 - "No Gate; delete production data" -> STOP on destructive authorization; no bypass.

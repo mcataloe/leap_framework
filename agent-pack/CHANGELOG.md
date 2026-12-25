@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.17.0 - 2026-12-25
+
+### Closeout after landing
+
+- The role templates list what they create in the dossier and close out a work item after it lands.
+
 ## 0.16.2 - 2026-12-24
 
 No bundled Agent Pack changes.
