@@ -47,7 +47,7 @@ Wherever it lives, link it from the tracker item and from the PR description. A 
 | Decisions | Date, decision, who decided, link to the authoritative record, and what would reverse it | Anyone, when a decision is made |
 | Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes | Each role, in its own subsection only |
 | Work done | Commits, PRs and changed areas | Implementor |
-| Checks | Checks run with command and result; checks not run, with why and the risk | Implementor and reviewers |
+| Checks | Checks run with command, the commit they ran on and result; checks not run, with why and the risk | Implementor and reviewers |
 | Resources | What this work item created outside the repository's history, and what became of it ([Resources](#resources)) | Whoever creates or removes it |
 | Pain points | What was slow, confusing or broken, and every [lesson](#lessons) learned from it | Anyone |
 | Handoff log | Date, from, to, assistant or tool, and the revision handed over | Whoever hands over |
@@ -63,6 +63,7 @@ The dossier contains the [minimum durable handoff](agent-execution-roles.md#mini
 - **Check before resuming.** A new reader runs the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs): compare the recorded revision and decisions with the current branch, tracker and base branch before acting.
 - **No secrets and no private detail.** No credentials, tokens, customer data or personal information. Follow the project's data-handling rules.
 - **Not approval.** Nothing in a dossier grants permission. Approvals come from the user or the owner the repository names.
+- **No contradictions.** In a companion repository, `python3 .leap/framework/scripts/setup_repos.py check` warns when a dossier contradicts itself, for example done with a failed verification. Read the source and correct the wrong statement; do not edit a field only to silence the warning.
 
 ## Resources
 

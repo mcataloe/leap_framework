@@ -34,7 +34,8 @@ class VersionEventTests(unittest.TestCase):
         shutil.copytree(ROOT / "agent-pack", self.root / "agent-pack",
                         ignore=shutil.ignore_patterns(".git", "__pycache__"))
         (self.root / "CHANGELOG.md").write_text(
-            "# Changelog\n\n## Unreleased - Fixture\n\n- Example Framework change.\n", encoding="utf-8")
+            "# Changelog\n\n## Unreleased - Fixture\n\n- Example Framework change.\n\n"
+            "To upgrade: nothing to do.\n", encoding="utf-8")
         (self.root / "agent-pack/CHANGELOG.md").write_text(
             f"# Changelog\n\n## {FIXTURE_VERSION} - Unreleased\n\n- Example Agent Pack change.\n",
             encoding="utf-8")
@@ -81,8 +82,8 @@ class VersionEventTests(unittest.TestCase):
         self.commit("feature.py")
         log = self.root / "CHANGELOG.md"
         text = log.read_text(encoding="utf-8")
-        log.write_text(text.replace("\n## ", "\n## Unreleased - Feature\n\nNew capability.\n\n## ", 1),
-                       encoding="utf-8")
+        feature = "\n## Unreleased - Feature\n\nNew capability.\n\nTo upgrade: nothing to do.\n\n## "
+        log.write_text(text.replace("\n## ", feature, 1), encoding="utf-8")
         with self.assertRaisesRegex(SystemExit, "1"):
             release.change_version(self.root, DATE, kind="minor", release=True, expect="0.0.0")
         next_version = release.change_version(self.root, DATE, kind="minor", release=True, expect=baseline)

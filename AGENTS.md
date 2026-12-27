@@ -155,7 +155,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 - Keep `docs/leap-core.md` under 650 words. A new Core rule must name the real failure it prevents.
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
-- Record every qualifying Framework change in `CHANGELOG.md` and prepare its stable version with the change. Follow [Releasing](docs/maintainer/releasing.md) before landing on `main`.
+- Record every qualifying Framework change in `CHANGELOG.md`, with its `To upgrade:` line, and prepare its stable version with the change. Follow [Releasing](docs/maintainer/releasing.md) before landing on `main`.
 - Follow the [version recommendation policy](docs/version-policy.md) and lead with the full release version and bump type.
 
 ## Project stop conditions

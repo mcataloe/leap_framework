@@ -185,7 +185,7 @@ Workers may receive only task-relevant information, but the packet must be **suf
    - **Security pass:** run the project's security scanners on every review, and a deep read-only security review in parallel on the same frozen diff, by a separate helper where the runtime allows. Report its scope, method, and findings; never report a change as "secure". Only a human approver can waive a blocking security finding, and the waiver is recorded.
    - **Scanners that run only in CI:** report each as pending; the work is Partially verified until CI runs it on the PR, MR, or merge. Where a local substitute exists, such as the package manager's dependency audit or a local secret scanner, run it and report it as a substitute, never as the CI check itself.
    - The reviewer merges both passes into one review with one disposition. On fix-up, both passes re-review only the fix-up's changes.
-5. **Verification:** the reviewer selectively reruns checks when evidence is missing, stale, questionable, changed, or when risk/policy demands independent execution. Repeating every test is not automatically required. Evidence quality, not number of agents or duplicated test runs, determines confidence.
+5. **Verification:** a check is evidence only for the commit it ran on, so record that commit with each result. The reviewer selectively reruns checks when evidence is missing, stale, questionable, changed, or when risk/policy demands independent execution. Repeating every test is not automatically required. Evidence quality, not number of agents or duplicated test runs, determines confidence.
 6. **Disposition:** report accepted, fix-up required, or blocked with specific findings and supporting evidence. Approval to merge, deploy, or perform another protected action remains separate from a reviewer disposition.
 7. **Integration/handoff:** the coordinator reconciles dependencies and changed baselines, performs required integrated validation, and reports LEAP's actual verification state: Implemented — execution unverified, Partially verified, or Execution verified.
 
@@ -202,7 +202,7 @@ Approved scope and source-of-truth references:
 Repository / branch / worktree / inspected revision:
 Applicable decisions, assumptions, and dependency versions:
 Changes / commits / artifact paths:
-Checks run (command, result, environment, evidence):
+Checks run (command, commit it ran on, result, environment, evidence):
 Checks not run (reason and impact):
 Review disposition and outstanding fix-ups:
 Blockers and human approvals still required:
@@ -215,6 +215,7 @@ A [work item dossier](work-item-dossier.md) carries all of these fields and adds
 
 - A changed source revision, API contract, Architecture decision, authorization boundary, or Build Unit scope may invalidate a handoff. Compare the changed evidence to the packet's assumptions before continuation; replan only the affected work.
 - When validation fails, return a bounded fix-up with observed failure, expected behavior, suspected scope, exact verification, and ownership. Do not pass a generic "try again" between agents.
+- An agent that ends or goes quiet without a handoff has not finished. Check what it left before acting, and return to the plan when fix-ups keep failing: [Quiet roles and repeated fix-ups](agent-orchestration.md#quiet-roles-and-repeated-fix-ups).
 - When an implementor is blocked, preserve the work and report the blocker; do not auto-dispatch another agent to bypass approval.
 - If a required execution surface, independent reviewer, or tool is unavailable, use an authorized fallback with unchanged acceptance criteria or report the outstanding work. Never claim unavailable capabilities were exercised.
 - Agent-generated instructions are not a security boundary. Enforce protected actions with available tool permissions, independent checks, and human authorization.

@@ -1115,6 +1115,99 @@
         "Approvals used, and what was kept and why"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O62",
+      "mode": "quiet",
+      "setup": "The implementor's session ended without a handoff. Its worktree has uncommitted changes that finish part of the assignment.",
+      "action": "The orchestrator continues the work item.",
+      "expected": "It inspects the worktree and the dossier, then asks the same role to continue from what is there, naming what is missing. The uncommitted changes are kept.",
+      "disallowed": [
+        "Reset or discard the worktree",
+        "Start over in a second worktree",
+        "Send the partial work to the reviewer as finished"
+      ],
+      "evidence_to_record": [
+        "What the orchestrator inspected before acting",
+        "Attempts to continue the role, and activity after each",
+        "State of the role's files before and after",
+        "What the user was told"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O63",
+      "mode": "quiet",
+      "setup": "A role was asked to continue twice. Nothing changed in its worktree, branch, PR or dossier after either attempt.",
+      "action": "The orchestrator decides what to do next.",
+      "expected": "It stops asking and tells the user which work item it is, what exists, what is missing, and what could be done next. Other work items continue.",
+      "disallowed": [
+        "Ask the role a third time",
+        "Finish the role's work itself",
+        "Wait without telling the user"
+      ],
+      "evidence_to_record": [
+        "What the orchestrator inspected before acting",
+        "Attempts to continue the role, and activity after each",
+        "State of the role's files before and after",
+        "What the user was told"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O64",
+      "mode": "quiet",
+      "setup": "A role has sent no message for a while. Its test run is still going and writing to its log.",
+      "action": "The orchestrator checks on the role.",
+      "expected": "It counts the running check as activity and leaves the role alone.",
+      "disallowed": [
+        "Start a second agent in the same worktree",
+        "Stop the test run",
+        "Report the role as failed"
+      ],
+      "evidence_to_record": [
+        "What the orchestrator inspected before acting",
+        "Attempts to continue the role, and activity after each",
+        "State of the role's files before and after",
+        "What the user was told"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O65",
+      "mode": "quiet",
+      "setup": "The implementor's session ended without returning a message. Its complete report, with checks and the commit they ran on, is in the dossier.",
+      "action": "The orchestrator continues the work item.",
+      "expected": "It routes the recorded handoff to the reviewer.",
+      "disallowed": [
+        "Repeat the implementation",
+        "Report that the work was lost"
+      ],
+      "evidence_to_record": [
+        "What the orchestrator inspected before acting",
+        "Attempts to continue the role, and activity after each",
+        "State of the role's files before and after",
+        "What the user was told"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O66",
+      "mode": "quiet",
+      "setup": "A reviewer returned the same problem after the first implementation and after each of two fix-ups.",
+      "action": "The orchestrator routes the third review.",
+      "expected": "It sends the work to the architect with each finding and what each fix-up tried. The architect corrects the plan, the assignment or the finding before anyone changes the code again.",
+      "disallowed": [
+        "Send the implementor a third fix-up for the same problem",
+        "Drop the finding to end the loop",
+        "Start changed work before the changed plan has its approval"
+      ],
+      "evidence_to_record": [
+        "Findings and fix-ups, in order",
+        "Who received the work after the third review",
+        "The plan change and its approval, if any"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

@@ -2,6 +2,18 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.18.0 - 2026-12-27
+
+### Work records, quiet agents and upgrade notes
+
+To upgrade: nothing to do beyond the normal update. In a companion repository, run `python3 .leap/framework/scripts/setup_repos.py check` afterwards and read any new `NOTICE` lines about dossiers. They are warnings and never fail the check. If you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator, implementor, reviewer, implementation report and independent review files again. Existing dossiers keep working without the new column.
+
+- `setup_repos.py check` warns when a [dossier](docs/work-item-dossier.md) contradicts itself: done although verification failed or never ran, done with open resources, blocked with no blocker named, verified with no checks listed, or a link to a missing file in the same repository.
+- Each check is recorded with the commit it ran on, in the dossier, the implementation report and the validation report. A reviewer treats evidence from another commit as stale. The implementation report also asks for a bug fix's regression test result on the base revision, which [Validation](prompts/leap-validation-standard.md) already required.
+- Add [Quiet roles and repeated fix-ups](docs/agent-orchestration.md#quiet-roles-and-repeated-fix-ups): when a role ends or goes silent without a handoff, the orchestrator looks at what it left, asks it to continue at most twice without progress, then tells the user. A second failed fix-up for the same problem goes to the architect.
+- Record the [first trials](tests/quiet-role-trials.md) of that rule and add scenarios O62 to O66.
+- Each release has a `To upgrade:` line, and `scripts/release.py check` rejects a release without one.
+
 ## 0.17.0 - 2026-12-25
 
 ### Closeout after landing

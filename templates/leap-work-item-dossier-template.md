@@ -85,8 +85,10 @@ Each role writes only in its own subsection. Add dated entries; do not edit earl
 
 ## Checks
 
-| Check | Command | Environment | Result | Run by |
-|---|---|---|---|---|
+| Check | Command | Revision | Environment | Result | Run by |
+|---|---|---|---|---|---|
+
+<Revision: the exact commit the check ran on. Add "+ uncommitted" if the files differed from it.>
 
 Not run: <check — why — risk>
 

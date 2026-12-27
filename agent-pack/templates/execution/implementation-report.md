@@ -10,10 +10,11 @@
 - Deviations from the approved scope or assumptions:
 
 ## Verification
-| Check / command | Environment | Observed result | Evidence path or reference | Status |
-|---|---|---|---|---|
-| <exact command> | <where executed> | <exit code / findings> | <log/path> | passed / failed / not run |
+| Check / command | Revision tested | Environment | Observed result | Evidence path or reference | Status |
+|---|---|---|---|---|---|
+| <exact command> | <commit; add "+ uncommitted" if the files differed from it> | <where executed> | <exit code / findings> | <log/path> | passed / failed / not run |
 
+- For a bug fix, the regression test's result on the base revision (it must fail there) and on the change:
 - Checks not performed and why:
 - Integration / public-contract / migration validation required:
 - Verification state: Execution verified / Partially verified / Implemented — execution unverified / Failed

@@ -400,7 +400,8 @@ def cmd_check(root: Path) -> str:
     if final:
         if heading not in changelog(root).read_text(encoding="utf-8").splitlines():
             fail(f"CHANGELOG.md: missing {heading!r}")
-        notes(root, version)
+        if not re.search(r"^(- )?To upgrade: *\S", notes(root, version), re.M):
+            fail(f"CHANGELOG.md: {version} has no 'To upgrade:' line")
         notes(pack, version)
     return version
 
@@ -433,7 +434,7 @@ def cmd_selftest() -> None:
         introduction = text[:section_start + 1]
         existing_sections = text[section_start + 1:]
         path.write_text(
-            introduction + "## Unreleased - Release self-test\n\nScratch release notes.\n\n" + existing_sections,
+            introduction + "## Unreleased - Release self-test\n\nScratch release notes.\n\nTo upgrade: nothing to do.\n\n" + existing_sections,
             encoding="utf-8",
         )
         released = run("release", "--date", "2000-01-01")

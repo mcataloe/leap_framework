@@ -111,13 +111,19 @@ class SharedReleaseTests(unittest.TestCase):
         intro, heading, sections = framework_log.read_text(encoding="utf-8").partition("\n## ")
         self.assertTrue(heading)
         framework_log.write_text(
-            intro + "\n## Unreleased - Test changes\n\nScratch notes.\n" + heading + sections,
+            intro + "\n## Unreleased - Test changes\n\nScratch notes.\n\nTo upgrade: nothing to do.\n" + heading + sections,
             encoding="utf-8",
         )
         version = self.success("release", "--date", "2000-02-29", pack=True).strip()
         self.assertEqual(self.success("tag").strip(), f"leap-framework-v{version}")
         self.assertEqual(self.success("tag", pack=True), self.success("tag"))
         self.success("check")
+        prepared = framework_log.read_text(encoding="utf-8")
+        framework_log.write_text(prepared.replace("To upgrade: nothing to do.\n", "", 1), encoding="utf-8")
+        result = self.invoke("check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no 'To upgrade:' line", result.stdout + result.stderr)
+        framework_log.write_text(prepared, encoding="utf-8")
         self.assertIn(f"release selftest: PASS ({version} ->", self.success("selftest"))
         self.assertIn(f"### {candidate}", self.success("notes", pack=True))
         self.assertIn("0.3.0-candidate.1", pack_log.read_text(encoding="utf-8"))
