@@ -26,7 +26,7 @@ This is {{OWNER}}'s private LEAP companion for **{{PROJECT}}**. Start sessions h
 ## Commands
 
 ```bash
-python3 .leap/framework/scripts/setup_repos.py check      # is this repository intact?
+python3 .leap/framework/scripts/setup_repos.py check      # is this repository intact, and do its dossiers add up?
 python3 .leap/framework/scripts/setup_repos.py sync       # after editing skills/, or after a clone
 python3 .leap/framework/scripts/setup_repos.py update     # preview a newer LEAP; --apply installs it
 python3 .leap/framework/scripts/leap_dream.py status      # what is waiting

@@ -55,9 +55,10 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 | Plan gate | Waiting on its approver | Waiting on the user, or parked when the approver is someone else |
 | Implementor | Report with evidence | Reviewer |
 | Implementor | Question or blocker | Its architect first; the user only through the orchestrator |
-| Reviewer | Needs fix-up | Implementor, with a bounded fix-up |
+| Reviewer | Needs fix-up | Implementor, with a bounded fix-up; the architect after a [second failed fix-up](#quiet-roles-and-repeated-fix-ups) |
 | Reviewer | Story and plan disagree, or a design question | Architect |
 | Architect | Fact, notice or overlap to raise with another work item | That work item's architect ([Between work items](#between-work-items)) |
+| Any role | Ends or goes quiet without a handoff, question or blocker | Orchestrator checks durable state first ([Quiet roles](#quiet-roles-and-repeated-fix-ups)) |
 | Any role | Material challenge to a plan, implementation, or review finding | Route through the orchestrator using [Challenges between Plan, Do, and Check](agent-execution-roles.md#challenges-between-plan-do-and-check) |
 | Reviewer | Approved | Orchestrator: ready for the user's review ([Landing](#landing)) |
 | User | Approves the head commit | Orchestrator lands it |
@@ -78,6 +79,19 @@ Durable state is, in order of preference:
 Each work item also keeps a [dossier](work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch. The orchestrator opens it from the [template](../templates/leap-work-item-dossier-template.md) at intake, and each role updates its own notes and "Resume here" before returning a handoff. Where the dossier is the committed handoff file, `<work-item>` is that name.
 
 A state file inside the Git directory (for example under `.git/`) does not count. It survives a lost session, but not removal of the worktree or clone, and no one else can see it. Use it only as a local cache. Git-ignore `.leap/local.md` only, not the whole `.leap/` folder, so handoff files can be committed.
+
+## Quiet roles and repeated fix-ups
+
+**A role goes quiet** when its session ends, or it stops reporting, without a handoff, a question or a blocker. Silence is neither completion nor failure. The orchestrator looks for quiet roles whenever it routes a handoff, and before it reports progress or stops to wait.
+
+1. **Look first.** Compare the dossier, the branch and its worktree (including uncommitted changes), and the PR with what they held before. A check that is still running is activity, not silence.
+2. **If a complete handoff is already in durable state,** route it as usual.
+3. **Otherwise ask the same role to continue** from what it left, and name what is there and what is missing. If its session cannot continue, start a new one for the same role in the same worktree, once the old one has ended.
+4. **After two attempts in a row with no new activity, stop.** Tell the user which work item it is, what exists, what is missing, and what could be done next. The item then waits on the user, and other work items continue.
+
+The orchestrator does not discard or redo a quiet role's work, finish it itself, or report it as done. Work without its checks stays Implemented — execution unverified.
+
+**Fix-ups that keep failing.** When a second fix-up for the same problem fails review, the implementor does not get a third. The work goes to the architect with each finding and what each fix-up tried. The architect decides whether the plan, the assignment or the finding is wrong, and returns a corrected one. A changed plan needs its approval and [plan gates](#plan-gates) again. If the next fix-up fails too, the orchestrator tells the user. A finding about a different problem starts its own count.
 
 ## Questions and decision requests
 

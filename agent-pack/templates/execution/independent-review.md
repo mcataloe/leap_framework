@@ -10,8 +10,8 @@
 - Applicable Architecture, contract, security, and data constraints:
 
 ## Evidence review
-- Implementor checks inspected (command, result, evidence):
-- Checks rerun **by reviewer** (exact commands, environment, observed results):
+- Implementor checks inspected (command, commit it ran on, result, evidence):
+- Checks rerun **by reviewer** (exact commands, commit, environment, observed results):
 - Checks *not* rerun and reason:
 - Risks, negative cases, compatibility, and material gaps assessed:
 

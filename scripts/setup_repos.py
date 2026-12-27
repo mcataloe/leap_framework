@@ -6,7 +6,7 @@
                            [--personal DIR] [--name PROJECT] [--owner NAME]
   setup_repos.py local     [--repo DIR] --project CHECKOUT [--personal DIR]
   setup_repos.py sync      [--repo DIR]      copy Skills to where assistants look
-  setup_repos.py check     [--repo DIR]      verify the pin, copies and layout
+  setup_repos.py check     [--repo DIR]      verify the pin, copies and layout, and that no dossier contradicts itself
   setup_repos.py update    [--repo DIR] [--ref REF] [--apply]
 
 Each repository carries a pinned copy of the Framework in .leap/framework/, so it
@@ -28,6 +28,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Iterator
+from urllib.parse import unquote
 
 from package_leap import REPOSITORY, ROOT, git, json_bytes, source_files
 
@@ -301,6 +302,60 @@ def core_notice(repo: Path, files: dict[str, bytes]) -> str | None:
     return None
 
 
+def section(text: str, title: str) -> str:
+    match = re.search(rf"^## {title}[ \t]*$\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return match.group(1) if match else ""
+
+
+def table_rows(text: str) -> list[list[str]]:
+    """The body rows of a section's Markdown table, without rows still holding template text."""
+    lines = [line.strip() for line in text.splitlines() if line.strip().startswith("|")]
+    rows = [[cell.strip(" *_`") for cell in line.strip("|").split("|")] for line in lines[2:]]
+    return [cells for cells in rows if any(cells) and not cells[0].startswith("<")]
+
+
+def dossier_contradictions(path: Path, repo: Path) -> list[str]:
+    """Statements in one dossier that cannot both be true. An unfilled field is not one."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    resume = section(text, "Resume here")
+
+    def field(name: str) -> str:
+        match = re.search(rf"^- {name}:[ \t]*(.*(?:\n[ \t]+\S.*)*)", resume, re.M)
+        value = match.group(1).strip(" *_`") if match else ""
+        return "" if value.startswith("<") else value
+
+    found = []
+    status, state = field("Status").lower(), field("Verification state")
+    done = re.match(r"done\b", status)
+    if done and re.match(r"failed|implemented|not yet implemented", state, re.I):
+        found.append(f"status is done, but the verification state is {state}")
+    if done:
+        left = [cells[1] if len(cells) > 1 else cells[0] for cells in table_rows(section(text, "Resources"))
+                if re.match(r"open\b", cells[-1], re.I)]
+        if left:
+            found.append(f"status is done, but resources are still open: {', '.join(left)}")
+    blockers = field("Blockers and approvals still needed")
+    if re.match(r"blocked\b", status) and re.fullmatch(r"(none|n/a|-)?\.?", blockers, re.I):
+        found.append("status is blocked, but no blocker is named")
+    if re.match(r"execution verified\b", state, re.I) and not table_rows(section(text, "Checks")):
+        found.append("the verification state is Execution verified, but Checks lists none")
+    prose = re.sub(r"^```.*?^```|`[^`\n]*`", "", text, flags=re.M | re.S)
+    for target in dict.fromkeys(re.findall(r"\]\(([^)<>\s]+)", prose)):
+        name = unquote(target.partition("#")[0])
+        if not name or re.match(r"[a-z][a-z0-9+.-]*:|/", name, re.I):
+            continue
+        # Only links inside this repository resolve the same way on every machine.
+        linked = Path(os.path.normpath(path.parent / name))
+        if linked.is_relative_to(repo) and not linked.exists():
+            found.append(f"it links to a file that does not exist: {target}")
+    return found
+
+
+def dossier_notices(repo: Path) -> list[str]:
+    paths = sorted(p for p in (repo / "dossiers").glob("*.md") if p.name != "README.md" and p.is_file())
+    return [f"dossiers/{path.name}: {found}" for path in paths for found in dossier_contradictions(path, repo)]
+
+
 def check(repo: Path) -> tuple[list[str], list[str]]:
     lock = read_lock(repo)
     problems = pin_problems(repo, lock)
@@ -315,7 +370,7 @@ def check(repo: Path) -> tuple[list[str], list[str]]:
         if stale:
             notices.append(f"{base} is out of date ({', '.join(stale)}); run: setup_repos.py sync")
     notice = core_notice(repo, folder_files(repo / FRAMEWORK))
-    return problems, notices + ([notice] if notice else [])
+    return problems, notices + ([notice] if notice else []) + dossier_notices(repo)
 
 
 def release_notes(changelog: str, current: str, target: str) -> str:

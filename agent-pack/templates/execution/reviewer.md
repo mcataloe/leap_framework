@@ -14,7 +14,7 @@ Do not rely only on the implementor's narrative or unstated assumptions.
 ## Procedure
 
 1. Examine the actual diff against intended behavior, contract compatibility, test coverage, access controls, data integrity, error handling, and negative cases that are material.
-2. Evaluate evidence validity and freshness. Selectively rerun tests where missing, stale, doubtful, changed, or independently required by policy. State precisely which checks **you** actually ran.
+2. Evaluate evidence validity and freshness. Compare the commit each check ran on with the commit under review: evidence from another commit, from uncommitted files, or with no commit named is stale unless you confirm that nothing the check covers has changed. For a bug fix, look for the regression test failing on the base revision. Selectively rerun tests where missing, stale, doubtful, changed, or independently required by policy. State precisely which checks **you** actually ran.
 3. Assess deviations from approved decisions, out-of-scope changes, and unresolved blockers.
 4. Return a clear **review disposition**: accepted for the scoped engineering review, fix-up required, or blocked. Include evidence and bounded remediation if rejected.
 5. Keep review disposition separate from merge/deploy/release approval, which may require human authorization.

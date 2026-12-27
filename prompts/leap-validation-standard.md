@@ -61,8 +61,8 @@ Non-goals respected: yes / no — <detail>
 |---|---|---|
 
 ## 4. Checks Run
-| Check | Command | Result |
-|---|---|---|
+| Check | Command | Revision | Result |
+|---|---|---|---|
 
 ## 5. Checks Not Run
 | Check | Why | Risk |

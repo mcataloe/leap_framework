@@ -81,7 +81,7 @@ If the companion is missing or inaccessible, use verified project guidance for w
 
 | Command, run in the repository | Does |
 |---|---|
-| `python3 .leap/framework/scripts/setup_repos.py check` | Verifies the pin, the Skill copies and the layout |
+| `python3 .leap/framework/scripts/setup_repos.py check` | Verifies the pin, the Skill copies and the layout. In a companion, it also warns when a dossier contradicts itself |
 | `python3 .leap/framework/scripts/setup_repos.py sync` | Copies Framework, personal and project Skills to where assistants look |
 | `python3 .leap/framework/scripts/setup_repos.py update` | Previews the latest release. `--apply` installs it, changing only `.leap/` and the Skill copies |
 

@@ -24,6 +24,8 @@ Upgrades are manual. Never overwrite project guidance automatically.
 4. Copy the template's `source`, `version`, and `last_updated` metadata. Keep your `local_modification_notes`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 
+Each release since 0.18.0 has a `To upgrade:` line in the [Framework changelog](../../CHANGELOG.md). Read those lines from your version to the new one. For a companion or personal repository, `setup_repos.py update` prints them before it changes anything. The version steps below cover only the early candidates.
+
 ### Migrate from the standalone Agent Pack
 
 1. Record the standalone tag or commit you use today and pin a Framework release or reviewed commit containing `agent-pack/`. Save a downstream baseline in Git. Back up any global instruction files outside the repository separately.

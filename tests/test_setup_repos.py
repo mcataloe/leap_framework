@@ -1,6 +1,7 @@
 """Regression checks for personal and companion repository setup."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -140,6 +141,68 @@ class SetupReposTests(unittest.TestCase):
         edited.write_text("edited here")
         self.assertIn("was edited", self.cli("sync", "--repo", self.companion, ok=False))
         self.assertEqual(edited.read_text(), "edited here")
+
+    def template(self):
+        text = (ROOT / "templates/leap-work-item-dossier-template.md").read_text(encoding="utf-8")
+        return text.split("```markdown\n", 1)[1].rsplit("```", 1)[0]
+
+    def dossier(self, **changes):
+        """The shipped template, filled in the way a role fills it."""
+        text = self.template()
+        fields = {"Status": "done", "Verification state": "Execution verified",
+                  "Blockers and approvals still needed": "None", **changes.pop("fields", {})}
+        for name, value in fields.items():
+            text, count = re.subn(rf"^- {name}: .*$", lambda _: f"- {name}: {value}", text, flags=re.M)
+            self.assertEqual(count, 1, name)
+        rows = {"Checks": "| Unit | `make test` | CI | passed | reviewer |",
+                "Resources": "| branch | GH-1-one-two | architect | git branch -d | removed (2026-01-02) |", **changes}
+        for title, row in rows.items():
+            text, count = re.subn(rf"(^## {title}\n.*?^\|---[-|]*\n)", lambda m: m[1] + row + "\n", text,
+                                  count=1, flags=re.M | re.S)
+            self.assertEqual(count, 1, title)
+        return text
+
+    def check_dossier(self, text):
+        path = self.companion / "dossiers/GH-1-one-two.md"
+        path.write_text(text, encoding="utf-8")
+        output = self.cli("check", "--repo", self.companion)  # A warning never fails the check.
+        self.assertTrue(output.endswith("PASS\n"), output)
+        return [line for line in output.splitlines() if line.startswith("NOTICE   dossiers/")]
+
+    def test_check_warns_when_a_dossier_contradicts_itself(self):
+        self.create()
+        state = "Verification state"
+        for text, expected in (
+            (self.dossier(fields={state: "Failed"}), "verification state is Failed"),
+            (self.dossier(fields={state: "Implemented — execution unverified"}), "Implemented — execution unverified"),
+            (self.dossier(Resources="| server | web-1 | implementor | stop web-1 | open |"), "still open: web-1"),
+            (self.dossier(fields={"Status": "blocked", state: "not yet implemented"}), "no blocker is named"),
+            (self.dossier(Checks="| | | | | |"), "Checks lists none"),
+            (self.dossier() + "\n[plan](../research/gone.md#part)\n", "does not exist: ../research/gone.md#part"),
+        ):
+            with self.subTest(expected):
+                notices = self.check_dossier(text)
+                self.assertEqual(len(notices), 1, notices)
+                self.assertIn("GH-1-one-two.md", notices[0])
+                self.assertIn(expected, notices[0])
+
+    def test_check_accepts_consistent_and_unfinished_dossiers(self):
+        self.create()
+        state, blockers = "Verification state", "Blockers and approvals still needed"
+        links = ("\n[a](README.md) [b](https://example.com/x) [c](#checks) [d](mailto:a@example.com) "
+                 "[e](../../elsewhere/file.md) [f](<TBD>) `[g](gone.md)`\n")
+        for name, text in {
+            "complete": self.dossier() + links,
+            "accepted with a pending check": self.dossier(fields={state: "Partially verified"}),
+            "in progress": self.dossier(fields={"Status": "implementing", state: "not yet implemented"},
+                                        Resources="| server | web-1 | implementor | stop web-1 | open |"),
+            "blocked": self.dossier(fields={"Status": "blocked", state: "Failed", blockers: "\n  - owner's answer"}),
+            "untouched template": self.template(),
+            "before Resources existed": re.sub(r"^## Resources$.*?(?=^## )", "", self.dossier(), flags=re.M | re.S),
+            "empty": "",
+        }.items():
+            with self.subTest(name):
+                self.assertEqual(self.check_dossier(text), [])
 
     def test_update_previews_then_changes_only_managed_files(self):
         self.create()

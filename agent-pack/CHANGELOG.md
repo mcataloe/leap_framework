@@ -2,6 +2,14 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.18.0 - 2026-12-27
+
+### Work records, quiet agents and upgrade notes
+
+- The orchestrator template covers roles that go quiet and fix-ups that keep failing.
+- The implementor, reviewer, implementation report and independent review templates record the commit each check ran on.
+- The upgrade guide points to the `To upgrade:` line in each Framework release.
+
 ## 0.17.0 - 2026-12-25
 
 ### Closeout after landing

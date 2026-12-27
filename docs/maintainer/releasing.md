@@ -7,6 +7,8 @@ A qualifying push to `main` carries one stable release number, whether it is a p
 1. Read the current version on `main` in [`VERSION.md`](../../VERSION.md) and check the [published tags](https://github.com/mcataloe/leap_framework/tags).
 2. Apply the [version recommendation policy](../version-policy.md). Lead with the full release version and bump type, such as **0.3.1 (patch)**, and record the impact and reason in the change's pull request or direct-push commit.
 3. Record the changes in [`CHANGELOG.md`](../../CHANGELOG.md) under `## Unreleased - <topic>`. Record any bundled Agent Pack changes in its changelog.
+
+   Add one line that starts with `To upgrade:` for people who already use LEAP. Name what they must do beyond the normal update, such as a section to copy or a setting to add, and how to check that it worked. Write `To upgrade: nothing to do.` when that is true. The update preview shows these lines, and `scripts/release.py check` rejects a release without one.
 4. Include the result of `python3 -B scripts/release.py release --next patch --expect 0.3.0` in the same change. Substitute the selected bump and inspected stable version. The shared writer rolls up the notes and updates the Framework and bundled Agent Pack records together.
 5. Run the checks in [`AGENTS.md`](../../AGENTS.md). GitHub repeats the version check against the pull request's merge preview and against the original push to `main`.
 
