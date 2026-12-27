@@ -100,7 +100,7 @@ class WorkspaceSetupTests(unittest.TestCase):
         intro, heading, sections = changelog.read_text(encoding="utf-8").partition("\n## ")
         self.assertTrue(heading)
         changelog.write_text(
-            intro + "\n## Unreleased - Workspace lifecycle test\n\nSynthetic release notes.\n"
+            intro + "\n## Unreleased - Workspace lifecycle test\n\nSynthetic release notes.\n\nTo upgrade: nothing to do.\n"
             + heading + sections, encoding="utf-8",
         )
         candidate_commit = self.commit_fixture(framework, "Candidate fixture")
