@@ -17,6 +17,7 @@ To upgrade: in each companion repository, run `python3 .leap/framework/scripts/s
 - Add the [`leap-orchestrator`](skills/leap-orchestrator/SKILL.md) Skill: `trial`, `run`, `status`, `stop`, `hard-stop` and `refresh`. Its preflight finds the companion and project, or refuses with what is missing and how to set it up, and writes nothing.
 - The pattern adds [delegated answers](docs/agent-orchestration.md#delegated-answers-optional) (off by default, with its ask list and tripwire as settings), waiting on the user's own action with a `parked-label`, an optional local coordinator hook, and [Running and stopping](docs/agent-orchestration.md#running-and-stopping).
 - Add scenarios O67 to O81.
+- The repository's own check no longer downloads the retired standalone Agent Pack. `scripts/check.py` checks the bundled one.
 
 ## 0.18.0 - 2026-12-27
 
