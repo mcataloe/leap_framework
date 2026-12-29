@@ -46,7 +46,9 @@ Populate the project section:
   owner chooses them. Record plan
   gates (for example a design sign-off) only from documented process, with
   their evidence and approver. With no PR or MR flow, set landing: local and
-  approval-signal: orchestrator. Git-ignore .leap/local.md only, not .leap/.
+  approval-signal: orchestrator. Add no .leap/ folder to the project:
+  work item files and personal overrides live in the developer's companion
+  repository.
 
 Editing rules:
 - Edit only the project section. Preserve every marker exactly.

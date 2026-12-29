@@ -35,7 +35,7 @@ A user may type "LEAP help", "what can LEAP do?", or "which LEAP command?" to se
 | Run LEAP Prompt | Execute an approved bounded implementation prompt | "Implement the approved Build Unit" |
 | Generate LEAP LHS | Plan staged multi-Build-Unit execution | "Create staged instructions across services" |
 | Run LEAP LHS | Execute an approved staged prompt | "Run the approved staged plan" |
-| Run LEAP Orchestrator | Run several ready work items in parallel through one point of contact ([pattern](agent-orchestration.md)) | "Orchestrate these three issues" |
+| Run LEAP Orchestrator | Run several ready work items in parallel through one point of contact ([pattern](agent-orchestration.md); [`leap-orchestrator`](../skills/leap-orchestrator/SKILL.md) Skill) | "Orchestrate these three issues" |
 | Run LEAP Governance | Reconcile documentation, framework or adoption drift | "Find conflicting source-of-truth docs" |
 | Run LEAP Cleanup | Inventory obsolete artifacts and propose a decommission set; require approval before mutation | "Remove obsolete Lambda references" |
 | Run LEAP Validation | Verify against acceptance criteria, tests and docs | "Check the result against the brief" |
@@ -88,7 +88,7 @@ Recon remains source-grounded with Baseline Freshness Check, current repository 
 
 ## Skill integration
 
-Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master, writing-style and Dream Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/, ../skills/leap-writing-style/ and ../skills/leap-dream/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
+Native Skills are optional entry points. A canonical ready-to-use LEAP routing Skill is stored at ../skills/leap/SKILL.md, with the Discovery, Pressure Test, Recon, Scrum Master, Orchestrator, writing-style and Dream Skills beside it in ../skills/leap-discovery/, ../skills/leap-pressure-test/, ../skills/leap-recon/, ../skills/leap-scrum-master/, ../skills/leap-orchestrator/, ../skills/leap-writing-style/ and ../skills/leap-dream/. They are distributed, without rewriting its core, by Agent Pack instructions. Its description is a useful signal, not a guarantee that the native agent will invoke it. The project AGENTS.md remains responsible for local source truth, permissions and validation.
 
 Do not duplicate the entire methodology into Skills or introduce a mandatory registry/service. LEAP help must also work if no native Skill was installed and the AGENTS.md bootstrap was loaded.
 

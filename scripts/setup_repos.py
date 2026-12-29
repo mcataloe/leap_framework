@@ -8,10 +8,12 @@
   setup_repos.py sync      [--repo DIR]      copy Skills to where assistants look
   setup_repos.py check     [--repo DIR]      verify the pin, copies and layout, and that no dossier contradicts itself
   setup_repos.py update    [--repo DIR] [--ref REF] [--apply]
+  setup_repos.py orchestration [--repo DIR]  add the orchestrator's bindings and state folder to a companion
 
 Each repository carries a pinned copy of the Framework in .leap/framework/, so it
 keeps working offline. LEAP changes only .leap/ and the generated Skill copies.
-Everything else belongs to the repository's owner after setup.
+Everything else belongs to the repository's owner after setup. A companion is also
+where the orchestrator works: nothing here writes into the project's repositories.
 """
 
 from __future__ import annotations
@@ -37,6 +39,9 @@ LOCK = ".leap/lock.json"
 LOCAL = ".leap/local.md"
 SKILLS_RECORD = ".leap/skills.json"
 SKILL_DIRS = (".claude/skills", ".agents/skills")
+BINDINGS = "orchestration/bindings.md"
+STATE = ".leap/orchestration"
+STATE_IGNORE = b"# Orchestrator state for this machine only. Written by setup_repos.py.\n*\n"
 STARTERS = "templates/repos"
 GLOBAL_AGENTS = "agent-pack/templates/separated/global/AGENTS.md"
 TAG = re.compile(r"refs/tags/(leap-framework-v(\d+)\.(\d+)\.(\d+))$")
@@ -210,6 +215,8 @@ def create(kind: str, path: Path, ref: str, source: str | None, values: dict[str
     tree.update({f"{FRAMEWORK}/{name}": content for name, content in files.items()})
     tree[LOCK] = lock_bytes(kind, values["NAME"], ref, commit, version, files)
     tree[LOCAL] = local_text(projects, personal).encode("utf-8")
+    if kind == "companion":
+        tree[f"{STATE}/.gitignore"] = STATE_IGNORE
     path.parent.mkdir(parents=True, exist_ok=True)
     # Build beside the target and move it into place, so a failure leaves nothing half made.
     staging = Path(tempfile.mkdtemp(prefix=f".{path.name}.", dir=path.parent))
@@ -369,6 +376,8 @@ def check(repo: Path) -> tuple[list[str], list[str]]:
                  if digest(folder_files(repo / base / name)) != digest(files)]
         if stale:
             notices.append(f"{base} is out of date ({', '.join(stale)}); run: setup_repos.py sync")
+    if lock["kind"] == "companion" and not (repo / BINDINGS).is_file():
+        notices.append(f"{BINDINGS} is missing; to use the orchestrator, run: setup_repos.py orchestration")
     notice = core_notice(repo, folder_files(repo / FRAMEWORK))
     return problems, notices + ([notice] if notice else []) + dossier_notices(repo)
 
@@ -435,6 +444,45 @@ def update(repo: Path, ref: str | None, source: str | None, apply: bool) -> list
     return lines + ["", "Installed. Review and commit the change."] + ([notice] if notice else [])
 
 
+def ensure_state(repo: Path) -> bool:
+    """Create the git-ignored orchestrator state folder. Its own .gitignore keeps the owner's untouched."""
+    state = repo / STATE
+    if state.is_symlink() or (state.exists() and not state.is_dir()):
+        raise ValueError(f"{state} is not a folder; move it first")
+    state.mkdir(exist_ok=True)
+    try:
+        with (state / ".gitignore").open("xb") as stream:
+            stream.write(STATE_IGNORE)
+    except FileExistsError:
+        return False
+    return True
+
+
+def orchestration(repo: Path) -> list[str]:
+    """Add the bindings starter and the state folder to an existing companion. Never overwrites."""
+    lock = read_lock(repo)
+    if lock["kind"] != "companion":
+        raise ValueError(f"the orchestrator works from a companion repository, not a {lock['kind']} one: {repo}")
+    starter = repo / FRAMEWORK / STARTERS / "companion" / BINDINGS
+    if not starter.is_file():
+        raise ValueError(f"LEAP {lock['framework']['version']} has no orchestrator bindings; "
+                         "update the pin first: setup_repos.py update --apply")
+    lines = []
+    bindings = repo / BINDINGS
+    if bindings.is_symlink() or (bindings.exists() and not bindings.is_file()):
+        raise ValueError(f"{bindings} is not a regular file; move it first")
+    if bindings.is_file():
+        lines.append(f"Kept     {BINDINGS}")
+    else:
+        text = starter.read_text(encoding="utf-8").replace("{{PROJECT}}", lock["name"])
+        bindings.parent.mkdir(exist_ok=True)
+        with bindings.open("x", encoding="utf-8") as stream:
+            stream.write(text)
+        lines.append(f"Created  {BINDINGS}: fill in its TBD lines, then commit it")
+    lines.append(f"{'Created ' if ensure_state(repo) else 'Kept    '} {STATE}/ (git-ignored)")
+    return lines
+
+
 def checkouts(paths: list[Path]) -> list[Path]:
     resolved = []
     for path in paths:
@@ -471,7 +519,7 @@ def main() -> int:
     sub.add_argument("--repo", type=Path, default=Path("."))
     sub.add_argument("--project", type=Path, action="append", default=[])
     sub.add_argument("--personal", type=Path)
-    for name in ("sync", "check", "update"):
+    for name in ("sync", "check", "orchestration", "update"):
         sub = commands.add_parser(name)
         sub.add_argument("--repo", type=Path, default=Path("."))
     sub.add_argument("--ref", help="release tag or commit (default: the latest release)")
@@ -497,6 +545,10 @@ def main() -> int:
             with (repo / LOCAL).open("x", encoding="utf-8") as stream:
                 stream.write(text)
             print(f"Created {repo / LOCAL}")
+            if read_lock(repo)["kind"] == "companion" and ensure_state(repo):
+                print(f"Created {repo / STATE}/")
+        elif args.command == "orchestration":
+            print("\n".join(orchestration(repo)))
         elif args.command == "sync":
             print("Skills: " + ", ".join(sync(repo)))
         elif args.command == "update":

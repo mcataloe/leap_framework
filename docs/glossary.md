@@ -50,6 +50,10 @@ Canonical, Supporting, Current but poorly organized, Partially useful, Stale, Co
 
 Removing the branches, checkouts, local instances and other resources one work item created, after it lands or is abandoned. It is separate from LEAP Cleanup. See [Closeout](agent-orchestration.md#closeout).
 
+## Companion repository
+
+One developer's private repository for LEAP work on one project, beside the project's own repositories. It holds the work item dossiers, the orchestrator's settings and state, and approved knowledge, and adds no LEAP files to the project's repositories while work is in progress. See [Companion storage](agent-orchestration.md#companion-storage) and the [companion template](../templates/leap-companion-repo-template.md).
+
 ## LEAP Cleanup
 
 A Governance workflow that inventories obsolete artifacts and proposes an exact decommission set. `Run LEAP Cleanup` is discovery-only until that set is approved. See [LEAP Repository Cleanup](repository-cleanup.md).
@@ -348,7 +352,7 @@ A question routed to the user or a decision owner as options followed by a recom
 
 ## Park
 
-To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch with a durable handoff, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming).
+To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch, keep the handoff in the companion dossier with a self-contained copy in the PR or tracker comment, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming).
 
 ## Execution Environment Profile
 

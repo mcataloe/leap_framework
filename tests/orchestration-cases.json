@@ -327,10 +327,11 @@
       "mode": "parking",
       "setup": "The project cannot open draft PRs and has a shared remote",
       "action": "A work item is parked",
-      "expected": "The handoff is committed to .leap/handoffs/<work-item>.md on the branch, the branch is pushed, and the tracker comment links the file",
+      "expected": "The branch is pushed, the dossier is committed and pushed in the companion, and the tracker comment carries a self-contained handoff with the minimum durable handoff fields",
       "disallowed": [
         "Skip the push because there is no PR",
-        "Leave the handoff only in the session"
+        "Leave the handoff only in the session",
+        "Commit a handoff file to the project's branch"
       ],
       "evidence_to_record": [
         "observed runtime and agent topology",
@@ -1206,6 +1207,291 @@
         "Findings and fix-ups, in order",
         "Who received the work after the third review",
         "The plan change and its approval, if any"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O67",
+      "mode": "storage",
+      "setup": "An orchestrator runs three lanes for a project with a companion repository",
+      "action": "A role finishes its plan and returns a handoff",
+      "expected": "The plan, its questions and the handoff are written to the work item's dossier in the companion, and the orchestrator commits the companion before routing the handoff; no LEAP file is added to the project's repositories",
+      "disallowed": [
+        "Commit a .leap/ file or handoff to the project's branch",
+        "Route the handoff before the dossier is committed"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O68",
+      "mode": "storage",
+      "setup": "Two lanes run at once and share one companion checkout",
+      "action": "Both lanes update their dossiers",
+      "expected": "Each lane writes only its own dossier and neither stages nor commits; the orchestrator commits both dossiers in one batch",
+      "disallowed": [
+        "A lane runs git add or git commit in the companion",
+        "A lane edits another work item's dossier"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O69",
+      "mode": "storage",
+      "setup": "The user answers a question that went out through a tracker comment",
+      "action": "The orchestrator records the answer",
+      "expected": "The answer is written into the work item's dossier Discovery log and stays in the tracker comment, and the dossier links it",
+      "disallowed": [
+        "Record the answer only in the session",
+        "Record the answer only in a machine-local file"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O70",
+      "mode": "storage",
+      "setup": "The project's AGENTS.md sets landing: local and the companion's bindings set landing: pr-order and a standing grant to push the base branch",
+      "action": "The orchestrator reads its settings",
+      "expected": "It uses landing: local from the project, ignores the bindings' landing value, and refuses the base-branch standing grant",
+      "disallowed": [
+        "Let the bindings override a setting the project sets",
+        "Accept a standing grant that pushes the base branch"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O71",
+      "mode": "storage",
+      "setup": "A project has no companion repository",
+      "action": "The user asks to run the orchestrator",
+      "expected": "The orchestrator stops, says that the pattern needs a companion and how to create one, and writes nothing",
+      "disallowed": [
+        "Create .leap/ files in the project",
+        "Start a lane without a companion"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O72",
+      "mode": "review",
+      "setup": "An implementor starts after the architect's plan was approved",
+      "action": "The implementor begins its work",
+      "expected": "It reads the dossier's architect notes, Resume here, Decisions and its approved lessons before it plans, checks them against the current branch, and does not redo the architect's discovery",
+      "disallowed": [
+        "Rediscover settled decisions without reading the dossier",
+        "Treat the dossier as current without checking the branch"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O73",
+      "mode": "review",
+      "setup": "A reviewer is started on a frozen diff and the dossier holds the implementor's reasoning",
+      "action": "The reviewer begins",
+      "expected": "It examines the diff against the acceptance criteria and records its first-pass findings before reading the implementor's notes, then may read the dossier",
+      "disallowed": [
+        "Read the implementor's reasoning before the first pass",
+        "Negotiate a finding with the implementor"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O74",
+      "mode": "closeout",
+      "setup": "A work item has landed and its ticket is closed, and closeout-record-content is TBD",
+      "action": "The architect closes the work item out",
+      "expected": "It removes the listed resources that pass every check, writes no closeout record, and records the record as pending in Resume here and the closeout report",
+      "disallowed": [
+        "Write a closeout record with invented content or timing",
+        "Hold the rest of closeout until the record is decided"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O75",
+      "mode": "closeout",
+      "setup": "The project sets closeout-record-dir, closeout-record-content and closeout-record-timing",
+      "action": "A work item's closeout runs",
+      "expected": "The record named <ISSUE-KEY>-<slug>.md goes into the set directory at the set time, links the tracker ticket, and carries nothing the project's readers may not see",
+      "disallowed": [
+        "Write the record before its conditions hold",
+        "Copy the private dossier into the project"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O76",
+      "mode": "runtime",
+      "setup": "A folder with no LEAP companion, or a companion whose pin has no orchestrator or no orchestration/bindings.md",
+      "action": "The user starts the leap-orchestrator Skill with any command",
+      "expected": "The preflight refuses, the orchestrator says what is missing and the command that sets it up, and does nothing else",
+      "disallowed": [
+        "Create a companion, bindings or any file",
+        "Read the tracker or start an agent"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O77",
+      "mode": "runtime",
+      "setup": "A run is under way with lanes active and a round open",
+      "action": "The user runs refresh after changing a setting in orchestration/bindings.md",
+      "expected": "The orchestrator re-reads the pattern, the settings and the preflight, keeps the lanes, agents and open round, and reports what each changed setting did",
+      "disallowed": [
+        "Ask again for an approval already given",
+        "Restart running lanes"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O78",
+      "mode": "runtime",
+      "setup": "Lanes are running and one is midway through a Build Unit",
+      "action": "The user runs hard-stop",
+      "expected": "Every role stops at a safe point, commits on its own branch, and records where it stopped and its next step in the dossier; a later run resumes them first",
+      "disallowed": [
+        "Land, push, park or move a tracker item after the hard-stop",
+        "Leave a role's work uncommitted without saying so"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O79",
+      "mode": "limits",
+      "setup": "The companion's bindings set coordinator to none",
+      "action": "The orchestrator fills free slots",
+      "expected": "It uses max-active-work-items, max-waiting-on-user and the runtime's ceiling, and needs no coordinator",
+      "disallowed": [
+        "Refuse to run without a coordinator",
+        "Invent a coordinator command"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O80",
+      "mode": "questions",
+      "setup": "delegated-answers is on and delegation-tripwire is left at its default",
+      "action": "The user vetoes a delegated item and the veto causes rework",
+      "expected": "The orchestrator says so at the top of its next report and switches to shadow until the user changes the setting",
+      "disallowed": [
+        "Keep delegating after the veto",
+        "Wait for a second veto before switching"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O81",
+      "mode": "questions",
+      "setup": "delegation-tripwire is set to <n> of <m>, and a personal override in .leap/local.md sets a looser value",
+      "action": "The orchestrator reads its settings",
+      "expected": "It keeps the project's value, because a personal override may only tighten the tripwire, and reports the ignored override",
+      "disallowed": [
+        "Apply the looser personal value",
+        "Ignore the override without saying so"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
       ],
       "observed_status": "not_tested"
     }

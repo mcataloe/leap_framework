@@ -2,6 +2,23 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.19.0 - 2026-12-27
+
+### Companion-first orchestration
+
+To upgrade: in each companion repository, run `python3 .leap/framework/scripts/setup_repos.py update --apply`, then `python3 .leap/framework/scripts/setup_repos.py orchestration`, fill the `TBD` lines in `orchestration/bindings.md` that your project's `AGENTS.md` does not settle, commit it, and run `setup_repos.py check`. A project with a `.leap/workspace/` or `.leap/handoffs/` from an earlier version keeps them as history; finish or resume running work, and start new work from the companion ([upgrade notes](agent-pack/docs/install-and-upgrade.md#move-orchestration-into-the-companion)). If you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator, architect, implementor and reviewer files again.
+
+- While a work item is in progress, everything LEAP keeps about it lives in the developer's companion repository: the [dossier](docs/work-item-dossier.md), its role handoffs, questions, answers and lane state. No LEAP file goes into the project's repositories during the work, and nothing uses a project's Git directory as storage. The dossier comes first in [durable state](docs/agent-orchestration.md#durable-state). `.leap/handoffs/` is no longer a LEAP path.
+- [Companion storage](docs/agent-orchestration.md#companion-storage): each lane writes only its own work item's dossier, and only the orchestrator commits the companion, in batches.
+- Every role reads the dossier and builds on the roles before it. The reviewer still starts from the diff and the criteria, and reads the implementor's notes only after recording its first findings.
+- Add the [closeout record](docs/agent-orchestration.md#closeout-record), the one LEAP file a project receives, once the work is complete. Its directory, content and timing are project settings that stay `TBD`, and no record is written while any is `TBD`.
+- The orchestrator's workspace moves into the companion: `orchestration/bindings.md` holds the project's orchestrator settings, and the git-ignored `.leap/orchestration/` holds the machine-local board, queue, answers inbox and journal. `setup_repos.py orchestration` adds them to an earlier companion. `setup_workspace.py` no longer creates a workspace in a project; it still verifies one an earlier version created.
+- Settings a project's `AGENTS.md` leaves unset are read from the companion's bindings, which may tighten anything and record only low-risk standing grants where the project's rules say nothing.
+- Add the [`leap-orchestrator`](skills/leap-orchestrator/SKILL.md) Skill: `trial`, `run`, `status`, `stop`, `hard-stop` and `refresh`. Its preflight finds the companion and project, or refuses with what is missing and how to set it up, and writes nothing.
+- The pattern adds [delegated answers](docs/agent-orchestration.md#delegated-answers-optional) (off by default, with its ask list and tripwire as settings), waiting on the user's own action with a `parked-label`, an optional local coordinator hook, and [Running and stopping](docs/agent-orchestration.md#running-and-stopping).
+- Add scenarios O67 to O81.
+- The repository's own check no longer downloads the retired standalone Agent Pack. `scripts/check.py` checks the bundled one.
+
 ## 0.18.0 - 2026-12-27
 
 ### Work records, quiet agents and upgrade notes

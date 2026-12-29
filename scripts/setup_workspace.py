@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Set up a pinned LEAP onboarding workspace in an existing Git project."""
+"""Verify an orchestrator workspace that an earlier LEAP version created in a project.
+
+Since 0.19.0 the orchestrator works from the developer's companion repository and
+nothing is written into the project. This script no longer creates a workspace: it
+verifies an existing one, which stays in place as history, and points new work to
+`setup_repos.py companion` and `setup_repos.py orchestration`.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +18,13 @@ from pathlib import Path
 from package_leap import ROOT, git, json_bytes, source_files
 
 WORKSPACE = Path(".leap/workspace")
+MOVED = (
+    "LEAP 0.19.0 and later keep the orchestrator's workspace in your companion repository, "
+    "not in the project, and nothing was written. Create a companion with "
+    "`python3 scripts/setup_repos.py companion --path <companion> --ref <release tag> --project <checkout>`, "
+    "or in an existing companion run `python3 .leap/framework/scripts/setup_repos.py orchestration`. "
+    "See agent-pack/docs/install-and-upgrade.md, \"Move orchestration into the companion\"."
+)
 ORCHESTRATOR = """# Orchestrator onboarding
 
 1. Read [workspace settings](workspace.json), the project rules named there, and
@@ -85,38 +98,8 @@ def check_existing(workspace: Path, files: dict[Path, bytes]) -> None:
             raise ValueError(f"existing workspace differs at {path}; preserve it before setting up another pin")
 
 
-def write_workspace(workspace: Path, files: dict[Path, bytes]) -> None:
-    workspace.mkdir()
-    dirs = [workspace]
-    written = []
-    try:
-        for relative, content in files.items():
-            target = workspace / relative
-            missing = []
-            parent = target.parent
-            while not parent.exists():
-                missing.append(parent)
-                parent = parent.parent
-            for directory in reversed(missing):
-                directory.mkdir()
-                dirs.append(directory)
-            with target.open("xb") as stream:
-                written.append(target)
-                stream.write(content)
-    except (OSError, KeyboardInterrupt):
-        # Roll back files created by this attempt. Preserve any concurrent additions.
-        for path in reversed(written):
-            path.unlink(missing_ok=True)
-        for directory in reversed(dirs):
-            try:
-                directory.rmdir()
-            except OSError:
-                break
-        raise
-
-
 def setup(project: Path, framework: Path, ref: str, rules: str, tracker: str,
-          decision_channel: str) -> tuple[Path, bool]:
+          decision_channel: str) -> Path:
     project = project.resolve(strict=True)
     git_root = Path(os.fsdecode(git(project, "rev-parse", "--show-toplevel")).strip()).resolve()
     if project != git_root:
@@ -130,16 +113,10 @@ def setup(project: Path, framework: Path, ref: str, rules: str, tracker: str,
     workspace = project / WORKSPACE
     if workspace.parent.is_symlink() or workspace.is_symlink():
         raise ValueError(f"workspace path includes a symlink: {workspace}")
-    files = workspace_files(framework, ref, rules, tracker, decision_channel)
-    workspace.parent.mkdir(exist_ok=True)
-    try:
-        write_workspace(workspace, files)
-    except FileExistsError as error:
-        if error.filename != str(workspace):
-            raise
-        check_existing(workspace, files)
-        return workspace, False
-    return workspace, True
+    if not workspace.is_dir():
+        raise ValueError(MOVED)
+    check_existing(workspace, workspace_files(framework, ref, rules, tracker, decision_channel))
+    return workspace
 
 
 def main() -> int:
@@ -152,16 +129,16 @@ def main() -> int:
                         help="where the orchestrator presents decisions")
     args = parser.parse_args()
     try:
-        directory, created = setup(args.project, ROOT, args.ref, args.project_rules,
-                                   args.tracker, args.decision_channel)
+        directory = setup(args.project, ROOT, args.ref, args.project_rules,
+                          args.tracker, args.decision_channel)
     except subprocess.CalledProcessError as error:
         print(f"workspace: {error.stderr.decode('utf-8', errors='replace').strip()}", file=sys.stderr)
         return 1
     except (OSError, ValueError) as error:
         print(f"workspace: {error}", file=sys.stderr)
         return 1
-    print(f"{'Created' if created else 'Verified existing'} workspace: {directory}")
-    print(f"Open in the orchestrator session: {directory / 'ORCHESTRATOR.md'}")
+    print(f"Verified existing workspace: {directory}")
+    print("Keep it as history. New orchestrator work runs from your companion repository.")
     return 0
 
 

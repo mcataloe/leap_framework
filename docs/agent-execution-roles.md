@@ -64,6 +64,7 @@ One set of rules covers every message between agents: up to a coordinator, down 
 - **Inside one work item,** any role may message any other.
 - **Between work items,** the architects talk to each other. An implementor or reviewer sends its own architect what another work item needs to know, because the architect can see what the answer changes.
 - **Reading needs no message.** Any role may read another work item's dossier or handoff when it is authorized to see it. Try that before asking.
+- **Each role builds on the ones before it.** Every role on a work item can read its whole [dossier](work-item-dossier.md). Before it starts, a role reads the earlier roles' notes, "Resume here", the Decisions and the approved lessons for its role, and uses them instead of working them out again. It still checks them against current sources, as [stale handoffs](#changes-failures-and-stale-handoffs) require.
 - **The orchestrator stays informed.** It can read every exchange in durable state, and it receives anything peers cannot settle.
 
 Where the runtime gives agents no direct channel, the orchestrator or parent session relays the message unchanged. The rules stay the same.
@@ -90,7 +91,7 @@ Where the runtime gives agents no direct channel, the orchestrator or parent ses
 
 **Loop limit.** A peer exchange is one question and one focused follow-up. If that does not settle it, send it up with the evidence from both sides. New evidence can reopen it; repeating a position cannot.
 
-**Reviewer independence.** The reviewer examines the artifact before discussing it with the implementor. The implementor may supply evidence or challenge a finding with evidence. The two do not negotiate a finding, its severity, or the disposition.
+**Reviewer independence.** The reviewer may read the dossier, but it starts from the diff and the acceptance criteria. It records its first-pass findings before it reads the implementor's notes or reasoning, and it examines the artifact before discussing it with the implementor. The implementor may supply evidence or challenge a finding with evidence. The two do not negotiate a finding, its severity, or the disposition.
 
 **Urgent notices.** When something affects other active work now, such as a broken shared environment, the role that finds it tells its architect, who alerts the affected architects and the orchestrator together.
 
@@ -103,7 +104,7 @@ Agents do not carry experience from one session to the next, so lessons are shar
 - **Load.** An agent reads the approved lessons for its role when it starts. A running agent checks for new ones at each phase boundary and before its handoff, since it does not notice a file that changed after it read it.
 - **Do not wait when it is urgent.** Something that affects other active work now goes out as an [urgent notice](#what-peers-can-settle).
 
-Parallel lanes share one companion checkout, even when each has its own clone or worktree of the project. Every assignment names the companion's absolute path, because the project repository does not mention it.
+Parallel lanes share one companion checkout, even when each has its own clone or worktree of the project. Every assignment names the companion's absolute path, because the project repository does not mention it. Each lane writes only its own work item's dossier, and only the orchestrator commits the companion ([Companion storage](agent-orchestration.md#companion-storage)).
 
 ## Ephemeral roles (experimental)
 
@@ -179,7 +180,7 @@ Workers may receive only task-relevant information, but the packet must be **suf
 1. **Preflight:** reconcile current code, branch/PR state, scope, dependencies, approval, and required verification before work. Use the [Materiality Gate](materiality-gate.md) for consequential uncertainty.
 2. **Isolation:** assign disjoint mutable ownership or separate worktrees with an explicit integration owner. Do not run conflicting writes concurrently. The runtime's actual isolation must be verified, not assumed from instructions.
 3. **Implementation:** perform the approved task and preserve a record of observed actions. Record checks with exact command, environment or surface, outcome, and relevant log reference; state checks not run and why.
-4. **Review:** give the reviewer the approved requirements, relevant decisions, source revision, diff/commits, and evidence. Independent review requires independent examination of the artifact. A separate session or agent is desirable for consequential work, but a different model is not required.
+4. **Review:** give the reviewer the approved requirements, relevant decisions, source revision, diff/commits, and evidence first; the implementor's notes and reasoning follow its first pass ([Reviewer independence](#what-peers-can-settle)). Independent review requires independent examination of the artifact. A separate session or agent is desirable for consequential work, but a different model is not required.
    - **Story check:** compare the behavior with the acceptance criteria of the story or work item, its settled decisions, and the plan. When the story and the plan disagree, send a question to the coordinator; do not issue a fix-up for a design question.
    - **Patterns:** check that the change follows the repository's existing patterns and conventions.
    - **Security pass:** run the project's security scanners on every review, and a deep read-only security review in parallel on the same frozen diff, by a separate helper where the runtime allows. Report its scope, method, and findings; never report a change as "secure". Only a human approver can waive a blocking security finding, and the waiver is recorded.

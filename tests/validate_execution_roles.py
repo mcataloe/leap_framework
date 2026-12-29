@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_MODES = {"single", "coordination", "review", "handoff", "safety", "evidence", "learning"}
 ORCHESTRATION_MODES = {
     "limits", "overlap", "questions", "parking", "landing", "closeout", "review", "runtime", "safety", "intake", "gates",
-    "quiet",
+    "quiet", "storage",
 }
 REQUIRED_CASE_FIELDS = {
     "id", "mode", "setup", "action", "expected", "disallowed",
@@ -80,7 +80,7 @@ def validate_orchestration() -> int:
         "minimum durable handoff", "max-active-work-items", "max-waiting-on-user",
         "approval-signal", "head commit", "never delete the remote branch",
         "no project content", "never approval", "not_tested", "intake list",
-        "plan-gates", ".leap/handoffs/", "user's own step", "shared number sequences",
+        "plan-gates", "## Companion storage", "only the orchestrator commits the companion", "user's own step", "shared number sequences",
         "caps work items, not agents", "max-agents-per-session", "Resume before starting",
         "tracker-approval-bundles", "phase boundary", "covers only what its request named",
         "go out in rounds", "fixed template", "## Between work items", "## Closeout", "## Quiet roles and repeated fix-ups",

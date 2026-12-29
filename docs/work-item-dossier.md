@@ -28,13 +28,14 @@ Name the dossier and the work item's Git branch the same way:
 
 ## Where it lives
 
-The dossier is kept locally and remotely: commit it and push it.
+The dossier is kept locally and remotely: commit it and push it. A dossier only on one machine is not durable.
 
-1. In the developer's [companion repository](../templates/leap-companion-repo-template.md), at `dossiers/<ISSUE-KEY>-<slug>.md`, when the project permits keeping project material outside its repositories.
-2. Otherwise, on the work item's branch as its committed handoff file, `.leap/handoffs/<ISSUE-KEY>-<slug>.md`, the path the [orchestrator pattern](agent-orchestration.md#durable-state) uses, when the project allows it in the repository.
-3. Otherwise, wherever the project keeps work item notes. Link the dossier from the tracker item and the PR.
+1. In the developer's [companion repository](../templates/leap-companion-repo-template.md), at `dossiers/<ISSUE-KEY>-<slug>.md`. The [orchestrator pattern](agent-orchestration.md#companion-storage) requires this.
+2. Otherwise, for work without an orchestrator, wherever the project keeps work item notes outside its repositories, such as the tracker or a wiki.
 
-Wherever it lives, link it from the tracker item and from the PR description. A dossier only on one machine is not durable.
+Never put it in the project's repositories while the work is in progress. After the work is closed out, the project may keep a [closeout record](agent-orchestration.md#closeout-record) of it there.
+
+Link the dossier from the tracker item and the PR description where their readers can open it. Where they cannot, because the companion is private, put a short summary there instead.
 
 ## What it holds
 
@@ -42,7 +43,7 @@ Wherever it lives, link it from the tracker item and from the PR description. A 
 |---|---|---|
 | Resume here | Status, where the work stopped, the next safe action and who takes it, open blockers and approvals | Whoever touched it last, every time |
 | Background | Why the work exists, the request in its owner's words, links to the tracker and sources | Architect, at the start |
-| Discovery | What the evidence sweep settled, Known / Assumed / Unknown / Contested / Needs Decision, and each question round with its answers | Architect, or whoever runs Discovery or Recon |
+| Discovery | What the evidence sweep settled, Known / Assumed / Unknown / Contested / Needs Decision, and each question round with its answers. This is where every answer is recorded | Architect, or whoever runs Discovery or Recon; the orchestrator records answers |
 | Pressure Test | The proposal tested, the strongest challenges, the falsifier and the disposition | Whoever runs the Pressure Test |
 | Decisions | Date, decision, who decided, link to the authoritative record, and what would reverse it | Anyone, when a decision is made |
 | Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes | Each role, in its own subsection only |
@@ -59,6 +60,7 @@ The dossier contains the [minimum durable handoff](agent-execution-roles.md#mini
 - **Link, do not copy.** Tracker items, PRs, decision records, contracts and Recon outputs stay authoritative where they live. The dossier links them and summarizes only what the next person needs.
 - **Append, do not rewrite.** Add dated entries. Correct a wrong entry by adding a correction that names it. "Resume here" is the one section you replace.
 - **Each role writes its own notes.** A reviewer never edits the implementor's notes; it adds its own.
+- **Every role reads it.** A role starting work reads the earlier roles' notes, "Resume here", the Decisions and its approved lessons, and builds on them. The reviewer reads the implementor's notes only after its first pass on the diff and the criteria ([Reviewer independence](agent-execution-roles.md#what-peers-can-settle)).
 - **Update before stopping.** Before any session ends or work passes to another role or assistant, update "Resume here" and add a handoff log entry.
 - **Check before resuming.** A new reader runs the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs): compare the recorded revision and decisions with the current branch, tracker and base branch before acting.
 - **No secrets and no private detail.** No credentials, tokens, customer data or personal information. Follow the project's data-handling rules.

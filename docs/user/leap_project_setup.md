@@ -51,7 +51,7 @@ Add the [LEAP pull request template](../../templates/leap-pull-request-template.
 
 ## Onboard with a project companion
 
-A project companion is an optional file for your project-specific LEAP preferences and links to the project's own sources. It can live in a project you own or in an approved workspace outside the checkout. An external companion needs no files added to the project repository. Use a separate Git repository for the companion if you need its own history or access controls and the project permits that storage.
+A project companion is an optional file for your project-specific LEAP preferences and links to the project's own sources. It can live in a project you own or in an approved workspace outside the checkout. An external companion needs no files added to the project repository. The [orchestrator pattern](../agent-orchestration.md#companion-storage) requires a companion repository and keeps every work item's material there while the work is in progress. Use a separate Git repository for the companion if you need its own history or access controls and the project permits that storage.
 
 | Where | What belongs there |
 |---|---|
@@ -84,39 +84,20 @@ If the companion is missing or inaccessible, use verified project guidance for w
 | `python3 .leap/framework/scripts/setup_repos.py check` | Verifies the pin, the Skill copies and the layout. In a companion, it also warns when a dossier contradicts itself |
 | `python3 .leap/framework/scripts/setup_repos.py sync` | Copies Framework, personal and project Skills to where assistants look |
 | `python3 .leap/framework/scripts/setup_repos.py update` | Previews the latest release. `--apply` installs it, changing only `.leap/` and the Skill copies |
+| `python3 .leap/framework/scripts/setup_repos.py orchestration` | Adds the orchestrator's `orchestration/bindings.md` and its git-ignored state folder to a companion that predates them. Never overwrites |
 
 In a companion, [LEAP Dream](../leap-dream.md) turns recent sessions into knowledge you approve.
 
-## Set up an orchestrator workspace
+## Set up the orchestrator
 
-Use a reviewed Framework checkout and a project with an existing project rules file.
-Run this from the Framework checkout with your project's tracker and decision channel.
+The [orchestrator](../agent-orchestration.md) works from your companion repository, and writes nothing into the project's repositories while work is in progress. Its workspace is the companion itself, with one pinned Framework copy in `.leap/framework/`.
 
-```bash
-python3 -B scripts/setup_workspace.py --project /path/to/project --ref HEAD \
-  --tracker "https://github.com/owner/project/issues" --decision-channel "orchestrator session"
-```
+1. Create the companion as above, or update an existing one to this release: `python3 .leap/framework/scripts/setup_repos.py update --apply`.
+2. In a companion created before this release, run `python3 .leap/framework/scripts/setup_repos.py orchestration`. A new companion already has its files.
+3. Fill the `TBD` lines in `orchestration/bindings.md` that your project's own `AGENTS.md` does not settle: the tracker, the base branch of each repository, the tracker statuses. Use references that contain no credentials. Commit the file.
+4. Start the [`leap-orchestrator`](../../skills/leap-orchestrator/SKILL.md) Skill with `/leap-orchestrator trial` from the companion or a project checkout. It refuses, and says what is missing, when the project has no companion or the companion's pin predates the orchestrator.
 
-Use `--project-rules CLAUDE.md` when that is the project's primary instruction file.
-The command keeps that file in place and creates `.leap/workspace/` with the
-pinned Framework references, workspace settings, and onboarding for the
-orchestrator and lane architect. Repeating the command checks the existing setup.
-To change the pin or settings, record the commit and settings from
-`.leap/workspace/workspace.json` and the Framework checkout revision that
-created that workspace. Move `.leap/workspace/` aside and run setup with the
-new values. Repeat the new setup command to verify the replacement. Keep
-project handoffs in their existing location.
-
-To roll back, move the replacement workspace aside and restore the saved
-directory to `.leap/workspace/`. Use the setup script from the original
-Framework checkout revision with the saved pin and settings to verify the
-restored workspace.
-
-Open the project in your agent and give the orchestrator
-`.leap/workspace/ORCHESTRATOR.md` as its kickoff. Start with one approved intake.
-Use the agent's existing account and connector settings to verify tracker access
-and follow the project's approval rules for external actions. Use tracker and
-channel references that contain no credentials.
+`scripts/setup_workspace.py` no longer creates `.leap/workspace/` in a project. It still verifies a workspace an earlier version created there; keep that folder, and any `.leap/handoffs/` files, as history. [Upgrade notes](../../agent-pack/docs/install-and-upgrade.md#move-orchestration-into-the-companion).
 
 ## Step 4: Run the first LEAP workflow
 

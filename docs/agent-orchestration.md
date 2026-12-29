@@ -17,7 +17,9 @@ The orchestrator pattern lets one agent act as the user's single point of contac
 
 One agent remains LEAP's default ([Agent Execution Roles](agent-execution-roles.md), [Native Multi-Agent Delegation](native-agent-delegation.md)). Use this pattern only when several independent work items are ready at once and the runtime, permissions, and data-handling rules allow delegation. Do not use it for one work item, tightly coupled changes, or work still waiting on product decisions: parallel agents then add open questions, not delivered work.
 
-Start it with `Run LEAP Orchestrator` ([Semantic routing](semantic-routing.md)). Starting it authorizes nothing beyond what the project's approval rules already allow.
+The pattern runs from the developer's [companion repository](../templates/leap-companion-repo-template.md). While a work item is in progress, everything LEAP keeps about it lives there and nothing goes into the project's repositories ([Durable state](#durable-state)). A project without a companion sets one up first.
+
+Start it with `Run LEAP Orchestrator` ([Semantic routing](semantic-routing.md)), or with the [`leap-orchestrator`](../skills/leap-orchestrator/SKILL.md) Skill: `/leap-orchestrator run`. Starting it authorizes nothing beyond what the project's approval rules already allow.
 
 ## Roles and levels
 
@@ -42,7 +44,7 @@ The user approves which work items run and in what order.
 
 Keep advisory drafts in the handoff. Admit discovered work through the existing readiness and intake approval steps. [Proactive Work Discovery](proactive-work-discovery.md)
 
-**Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. It also looks for the work item's [dossier](work-item-dossier.md). If it finds any of these, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
+**Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: the work item's [dossier](work-item-dossier.md) in the companion, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. Work started before 0.19.0 may also have a `.leap/handoffs/` file on a project branch; read it as history. If it finds any of these, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
 
 ## Work item lifecycle and handoff routing
 
@@ -67,18 +69,36 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 
 ## Durable state
 
-Every handoff is written to durable state before it is returned. A returned message alone is not a handoff. Each handoff carries the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, so another session or person can resume the work.
+Every handoff is written to the work item's dossier before it is returned, and the orchestrator commits it before routing it. A returned message alone is not a handoff. Each handoff carries the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, so another session or person can resume the work.
 
 Durable state is, in order of preference:
 
-1. the files the project already uses for plans and reports;
+1. the work item's [dossier](work-item-dossier.md) in the developer's companion repository, committed and pushed to the companion's own remote;
 2. the PR or MR;
-3. the work tracker;
-4. where the project has none of the first two, a committed handoff file on the work item's branch: `.leap/handoffs/<work-item>.md`.
+3. the work tracker.
 
-Each work item also keeps a [dossier](work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch. The orchestrator opens it from the [template](../templates/leap-work-item-dossier-template.md) at intake, and each role updates its own notes and "Resume here" before returning a handoff. Where the dossier is the committed handoff file, `<work-item>` is that name.
+The dossier is the handoff. It is named `<ISSUE-KEY>-<slug>` like the work item's branch. The orchestrator opens it from the [template](../templates/leap-work-item-dossier-template.md) at intake, and each role updates its own notes and "Resume here" before returning a handoff. The PR, MR and tracker item carry what their own readers need: links, status, and a summary where those readers cannot open the companion. They never hold a copy of the dossier.
 
-A state file inside the Git directory (for example under `.git/`) does not count. It survives a lost session, but not removal of the worktree or clone, and no one else can see it. Use it only as a local cache. Git-ignore `.leap/local.md` only, not the whole `.leap/` folder, so handoff files can be committed.
+### Companion storage
+
+While a work item is in progress, everything LEAP keeps about it lives only in the companion: the dossier, the role handoffs inside it, question rounds and answers, exchanges between work items, lane state, and the orchestrator's own state. No LEAP file goes into the project's repositories during the work. The one later exception is the [closeout record](#closeout-record), when the project sets one.
+
+| What | Where in the companion | Committed |
+|---|---|---|
+| Dossier, with role notes, questions, answers, decisions and lessons | `dossiers/<ISSUE-KEY>-<slug>.md` | Yes |
+| Project settings for the orchestrator | `orchestration/bindings.md` ([Settings](#settings)) | Yes |
+| Personal overrides, machine paths and dream settings | `.leap/local.md` | No |
+| Board, answers inbox, queue, lane index, journal | `.leap/orchestration/` | No |
+
+The machine-local files are a working cache for this session and this machine. Anything another session or person needs goes into the dossier: every answer, approval and delegated item is recorded there before a role acts on it. Nothing uses the project's Git directory (for example `.git/`) as storage. A state file there survives a lost session, but not removal of the worktree or clone, and no one else can see it.
+
+Parallel lanes share one companion checkout ([Lessons between work items](agent-execution-roles.md#lessons-between-work-items)). To avoid index-lock contention and mixed commits:
+
+- Each lane writes only its own work item's dossier, and never stages or commits in the companion.
+- Only the orchestrator commits the companion. It commits in batches: before it routes each handoff, which is when that handoff becomes durable, and before it reports or stops to wait.
+- Only [LEAP Dream](leap-dream.md)'s script writes `knowledge/` and `candidates/`.
+
+In this pattern, "the repository" means the companion for LEAP's own files and settings, and the project's repositories for code, checks and their own rules.
 
 ## Quiet roles and repeated fix-ups
 
@@ -98,9 +118,29 @@ The orchestrator does not discard or redo a quiet role's work, finish it itself,
 - Implementors ask their architect first. At every hop, follow [Questions between roles](question-rounds.md#questions-between-roles): check outgoing questions, settle what the evidence or a focused follow-up can, and forward only what remains, with the evidence already checked.
 - The architect sends unresolved questions to the orchestrator, which first tries to settle them within its authority, including from other work items' evidence. It asks the user what remains as a **decision request** in the [LEAP question rounds](question-rounds.md#question-format) format.
 - Apply the [Materiality Gate](materiality-gate.md) before asking. A hard stop stays a hard stop.
-- The answer is written into the file, PR, or tracker item the question came from, so the role reads the decision from source.
+- The answer is recorded in the work item's dossier, in its Discovery log, so every role reads the decision from one place. When the question went out through a tracker item or PR, the answer stays there too and the dossier links it.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
 - **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits for the overlapping evidence. If that evidence settles the waiting question, record the answer and close the owner request. Track any remaining implementation evidence separately. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
+
+### Delegated answers (optional)
+
+`delegated-answers` lets a material question to the user go ahead on its recommended default instead of blocking the work. It is `off` unless the project or the user turns it on (`shadow` or `on`). A question is delegated only when every check holds:
+
+1. It is not an approval, a plan gate, a landing, a tracker write, a hard stop, or a question about permissions or access.
+2. It is not someone else's business rule. Those go to their owner.
+3. It applies the recorded decisions and requirements without changing any of them.
+4. It can be undone before the user's next review (a plan gate or a landing), and nothing outward-facing, such as a published contract, a hosted migration, a message or deleted data, depends on it before then.
+5. It is not on the project's `delegation-ask-list`.
+6. It turns on no fact only the user holds, such as their plans, priorities, availability or permissions.
+7. The default reached the orchestrator unchanged from the role that raised it.
+
+The architect records the result of checks 1 to 6 with the question. A missing or incomplete record means the question is asked; the orchestrator runs check 7 and never completes the architect's record for it.
+
+A delegated answer is recorded in the dossier where the question would have been, marked delegated, and the work goes ahead on it. It reaches the user in the next round on a non-blocking **Proceeding on** list: each item stands alone, with the default it went ahead on and what a veto would change. The next plan gate or landing the user approves ratifies the list. The user can veto an item at any time; a veto counts as a changed answer and reopens the gates it affects.
+
+**Tripwire.** `delegation-tripwire` sets when delegation falls back. By default it trips on the first veto that causes rework. A project may set `<n> of <m>` instead: n vetoes that caused rework among the last m delegated items. A veto on work that has landed always trips it. When it trips, the orchestrator says so at the top of its next report and switches to `shadow` until the user changes the setting. In `shadow` every question is asked, each marked with whether it would have been delegated and, if not, which check failed.
+
+A delegated answer is never an approval. Approvals still come only from the user or the owner the repository names.
 
 ## Between work items
 
@@ -132,15 +172,24 @@ A project may require gates between an approved plan and the implementor, for ex
 
 1. Write the question to the decision channel (a tracker comment by default) and set the tracker's blocked status from the configured mapping. Never invent a status name; if no mapping exists, ask the user once.
 2. Commit the work in progress and run the project's secret scanner on it. Without a local scanner, run a local substitute if one exists. With neither, the agent reviews the diff for credentials, reports the secret scan as not run, and the push needs the user's explicit approval; no standing grant covers it.
-3. Push the branch. Pushing is required whenever the project has a shared remote, with or without a PR, so someone else can pick the work up. Put the handoff in a draft PR or MR; where the project cannot open one, put it in the committed handoff file on the pushed branch and link it from the tracker comment.
+3. Push the branch. Pushing is required whenever the project has a shared remote, with or without a PR, so someone else can pick the work up. Commit the dossier in the companion and push the companion. The companion is private, so also put a self-contained handoff, with the [minimum durable handoff](agent-execution-roles.md#minimum-durable-handoff) fields, in a draft PR or MR, or in the tracker comment where the project cannot open one. Add no handoff file to the project's branch.
 4. Delete the local copy only when the remote branch has exactly the local commit and nothing is uncommitted or stashed. Otherwise keep it and say so. Never delete the remote branch. Stop or remove the work item's other [listed resources](work-item-dossier.md#resources) only when they can be recreated from what was pushed, and update the list.
 5. Free the slot and move to the next work item on the approved intake list.
 
-Without a shared remote, or where pushing is not allowed, keep the local copy, put the handoff in the tracker comment, and skip step 4.
+Without a shared remote, or where pushing is not allowed, keep the local copy, put the self-contained handoff in the tracker comment, and skip step 4.
 
 Tracker writes follow the project's approval rules. A write waiting for approval sits in the approval queue; it does not stall the orchestrator.
 
 **Resuming.** When the tracker item leaves its blocked status, the next agent to pick it up (the orchestrator or a person) checks the handoff and the base branch for staleness before continuing, as [stale handoffs](agent-execution-roles.md#changes-failures-and-stale-handoffs) require.
+
+**Waiting on the user's own action.** Some next steps only the user can take: an environment stand-up, an access request, a change in a system no agent may reach. A command the user can run in one sitting on this machine is not one; ask for it in a round, with the exact commands. For a step only the user can take:
+
+1. Do and commit everything agents can: code, a runbook, a check script.
+2. Record the user's part in the dossier's "Resume here": the steps, the exact commands, what done looks like, and what is already done.
+3. Add the project's `parked-label` to the tracker item, keeping its other labels, and comment with the same content. Leave the tracker status as it is. These writes follow the project's approval rules, like any tracker write.
+4. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
+
+The work item resumes when the label is gone. Check what can be checked first. If the user's part is not done, put the label back with a comment saying what the check found. Otherwise comment that the work has resumed, run the stale-handoff check, merge the base branch, and continue.
 
 ## Parallel limits
 
@@ -151,6 +200,7 @@ The pattern caps work items, not agents.
 - When either limit is full, the orchestrator starts no new work item.
 - Agent counts are open by default. `max-helpers-per-agent`, `max-agents-per-work-item`, and `max-agents-per-session` are optional caps that default to `none` ([Helpers at every level](native-agent-delegation.md#helpers-at-every-level)).
 - The runtime's own concurrency ceiling still applies. When it is hit, agents wait or work sequentially, and the orchestrator reports it.
+- An optional local concurrency coordinator may supply the lane and helper budget and a per-slot check (`coordinator`). When one is set, a work item starts only after its slot check passes, and helpers start only within its helper budget. Without one, the limits above and the runtime's ceiling apply. LEAP defines only this hook, not the coordinator.
 
 ## Overlap claims
 
@@ -193,7 +243,7 @@ The user's approval is always bound to the exact head commit. A merge must name 
 
 Landing and publishing must stay separate steps whenever pushing the base branch deploys something. After landing, run the project's checks on the base branch. On failure, propose a revert; the revert needs approval.
 
-**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The repository records them. Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy or a [tracker approval bundle](#tracker-updates) says otherwise.
+**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy or a [tracker approval bundle](#tracker-updates) says otherwise.
 
 ## Closeout
 
@@ -218,6 +268,7 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
    - **The work is in.** The branch tip is the exact commit that was approved and merged. After a squash or a batch merge, Git does not show the branch as merged, so compare the tip with the merged PR's head commit or compare the content. A deleted remote branch is not proof.
 3. Remove it with the project's own command where there is one. Use the narrowest command that names the resource. Never prune or reset shared resources.
 4. Confirm that it is gone. Then record in the dossier what was removed, and what was kept, why, and who acts next. Update "Resume here", so it does not describe things that no longer exist.
+5. Write the [closeout record](#closeout-record) when the project sets one, or record it as pending.
 
 **What it may remove.** The request for approval to land names closeout, so approving the landing also approves removing the listed resources that pass every check. This includes the merged remote branch, unless the project keeps merged branches. A resource that fails a check, or that is not on the list, is kept and reported. Removing it needs the user's approval, naming that resource. An older work item without a list gets a proposed one, and nothing is removed until the user confirms it.
 
@@ -226,6 +277,25 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
 **The orchestrator's part.** It frees the slot once closeout is recorded; a kept resource with a reason does not hold the slot. Before a session ends, it compares the existing branches, worktrees and local instances with the dossiers' lists, and reports leftovers that no work item owns. It never removes those on its own.
 
 **If the work comes back.** A fix after closeout starts from a new checkout of the current base branch, in the same dossier.
+
+### Closeout record
+
+When the work is complete, its tracker ticket is closed out and its code is on the project's default branch, a record of the work goes into the project, so other people and agents can read what was done. It is the only LEAP file the project receives ([Companion storage](#companion-storage)).
+
+| Setting | Controls | Default |
+|---|---|---|
+| `closeout-record-dir` | The project directory the record goes in, set per project | `TBD` |
+| `closeout-record-content` | What the record contains and in what format | `TBD` (TBD-1 below) |
+| `closeout-record-timing` | When and on which branch it is committed | `TBD` (TBD-2 below) |
+
+- The record is named `<ISSUE-KEY>-<slug>.md`, like the dossier and the branch. It links the tracker ticket, and the ticket links it.
+- While any of the three settings is `TBD`, the architect writes no record. It records the closeout record as pending in the dossier's "Resume here" and in its closeout report, and nothing about the record is guessed. The rest of closeout goes ahead.
+- The record follows the dossier's rules on secrets and private detail. It carries only what the project's readers may see, and links nothing they cannot open. Committing it follows the project's own approval rules.
+
+Open decisions, for the repository owner only:
+
+- **TBD-1, content.** Is the record an AI-and-human summary of the changes, questions, answers and decisions? If so, what does it contain, in what format, and does a human review it before it ships?
+- **TBD-2, timing.** Does it ship as the last commit on the work item's branch before landing, or as its own commit on the default branch after the ticket closes?
 
 Without an orchestrator, whoever lands the work closes it out in the same way.
 
@@ -255,11 +325,28 @@ Bundles cover status moves, plus a comment only when the repository records its 
 
 The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing.
 
+## Running and stopping
+
+A run moves through these modes. Each is a user command, and none relaxes a gate, an approval or a hard stop.
+
+| Command | Does |
+|---|---|
+| `trial` | A rehearsal that is read-only outside the companion: architects plan the top items without project edits or commits, tracker or design writes, or taking numbers. Their plans, questions and answers go in the companion's dossiers, marked as a trial. The questions go to the user as one round. Answers carry over into a later run; approvals do not, and are asked again. |
+| `run` | Intake, then lanes, rounds, gates, parking and landing. Work items halted earlier resume first. |
+| `status` | Reports each work item's stage, what it waits on, its next safe action and verification state, and what waits on the user. Changes nothing but the board. |
+| `stop` | Winds the run down: no new work items start, and the started ones finish through every gate, review and landing, or park. Then closeout and a final report. |
+| `hard-stop` | Halts now. Every running role stops at a safe point, commits its work, and records where it stopped and its next step in the dossier. Nothing lands, pushes, parks or moves in the tracker. A landing already under way finishes. A later `run` resumes the halted work items first. |
+| `refresh` | Re-reads these rules and the settings mid-run, then the preflight. Keeps the lanes, running agents and any open round; asks nothing already approved. Reports what each changed setting did. |
+
+The user may also hold, pause or stop one work item. A held item does not start; a paused one gives up its slot at its next handoff; a stopped one halts like `hard-stop`. The [`leap-orchestrator`](../skills/leap-orchestrator/SKILL.md) Skill runs these commands.
+
 ## Notifications
 
 The orchestrator tells the user when a decision request, intake list, or approval is waiting. Full summaries appear only on the user's own machine. Anything sent off the machine carries no project content (for example "work item 3: one question waiting"). Channels are runtime adapter concerns.
 
 ## Settings
+
+Each setting is read from the place in the project's `AGENTS.md` that the table names. A setting the project leaves unset is read from the companion's `orchestration/bindings.md`, one `- <setting>: <value>` line each, so a project that has not adopted LEAP needs no change. Anything still unset takes the default, and a `TBD` default is a setting the orchestrator must not guess.
 
 | Setting | Default | Set in | Personal override |
 |---|---|---|---|
@@ -278,6 +365,18 @@ The orchestrator tells the user when a decision request, intake list, or approva
 | `tracker-approval-bundles` | `none` (`intake-start`, `landing-close`) | `AGENTS.md`, Orchestration | No |
 | Decision channel | Tracker comment | `AGENTS.md`, Orchestration | No |
 | Standing grants | None | `AGENTS.md`, Orchestration | No |
+| `parked-label` | `TBD`: the label that marks a work item [waiting on the user's own action](#waiting-parking-and-resuming) | `AGENTS.md`, Orchestration | No |
+| `delegated-answers` | `off` (`off`, `shadow`, `on`) ([Delegated answers](#delegated-answers-optional)) | `AGENTS.md`, Orchestration | Yes, tighten only |
+| `delegation-ask-list` | Definitions the project's results depend on, record identity, data model changes, roles and permissions | `AGENTS.md`, Orchestration | Yes, add only |
+| `delegation-tripwire` | The first veto that causes rework (`<n> of <m>` to allow more); a veto on landed work always trips it | `AGENTS.md`, Orchestration | Yes, tighten only |
+| `coordinator` | `none`: an optional local command that supplies the lane and helper budget and a per-slot check ([Parallel limits](#parallel-limits)) | Companion bindings | Yes |
+| `tracker`, `intake-query` | `TBD`: the tracker and the query for eligible work items | `AGENTS.md`, Orchestration | No |
+| `labels` | `none`: labels added to each work item the orchestrator starts | `AGENTS.md`, Orchestration | No |
+| `branch-pattern`, `worktree-root` | `<ISSUE-KEY>-<slug>`; `TBD` | `AGENTS.md`, "Branches and commits" | No |
+| `companion-push` | `ask` (`ask`, `after-commit`, `off`): `ask` asks before the first push of the companion in a run, and the yes covers that run | Companion bindings | Yes |
+| `design-tool` | `none`: the design tool a design gate uses, one lane at a time | `AGENTS.md`, Orchestration | No |
+| `number-sequences`, `shared-resources` | `none`: the [shared numbers and runtime resources](#overlap-claims) lanes claim | `AGENTS.md`, Orchestration | No |
+| `closeout-record-dir`, `closeout-record-content`, `closeout-record-timing` | `TBD` ([Closeout record](#closeout-record)) | `AGENTS.md`, Orchestration | No |
 | Notifications | On-machine summary only | Personal | Yes |
 
 `landing: local` requires `approval-signal: orchestrator`; any other combination is a configuration error to raise with the user.
@@ -287,9 +386,10 @@ The orchestrator tells the user when a decision request, intake list, or approva
 Precedence, highest first:
 
 1. [Program profile](program-profile.md) constants, which nothing relaxes.
-2. The repository's `AGENTS.md`: the team's defaults.
-3. Personal overrides in a git-ignored `.leap/local.md`. They may change only the settings marked "Yes" above, may tighten anything, and may not add standing grants or change `approval-signal`.
-4. A per-session change the agent has confirmed with the user.
+2. The project's `AGENTS.md`: the team's defaults.
+3. The companion's `orchestration/bindings.md`: the developer's settings for this project. It fills only what the project leaves unset, and may tighten anything. It may record standing grants only where the project's own rules say nothing about them, only of the kinds [Landing](#landing) allows, and never one that pushes the base branch or deploys.
+4. Personal overrides in the companion's git-ignored `.leap/local.md`. They may change only the settings marked "Yes" above, may tighten anything, and may not add standing grants or change `approval-signal`.
+5. A per-session change the agent has confirmed with the user.
 
 ## Hard stops and approvals
 
