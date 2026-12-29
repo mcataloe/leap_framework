@@ -79,6 +79,12 @@ class OrchestratorPreflightTests(unittest.TestCase):
         self.assertEqual(Path(found["companion"]), self.companion)
         self.assertEqual(found["identity"], "project-wt (local only)")
 
+    def test_finds_the_companion_from_a_worktree_kept_elsewhere(self):
+        self.create()
+        worktree = self.root / "worktrees/ITEM-2"
+        git(self.project, "worktree", "add", "--quiet", str(worktree), "-b", "ITEM-2-lane")
+        self.assertEqual(self.preflight(cwd=worktree)["companion"], str(self.companion))
+
     def test_finds_a_companion_elsewhere_through_the_personal_repository(self):
         elsewhere = self.create(self.root / "elsewhere/project-companion")
         personal = self.root / "personal"

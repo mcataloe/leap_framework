@@ -117,15 +117,17 @@ def from_personal(personal: Path, project: Path, ident: str) -> list[Path]:
 
 
 def beside(project: Path, ident: str) -> list[Path]:
-    found = []
-    try:
-        folders = sorted(p for p in project.parent.iterdir() if p.is_dir())
-    except OSError:
-        return found
-    for folder in folders:
-        lock = lock_of(folder)
-        if lock and lock.get("kind") == "companion" and lists(folder.resolve(), project, ident):
-            found.append(folder.resolve())
+    """Companions in the folder that holds the project, or that holds a worktree's main checkout."""
+    found: list[Path] = []
+    for parent in dict.fromkeys((project.parent, main_checkout(project).parent)):
+        try:
+            folders = sorted(p.resolve() for p in parent.iterdir() if p.is_dir())
+        except OSError:
+            continue
+        for folder in folders:
+            lock = lock_of(folder)
+            if lock and lock.get("kind") == "companion" and folder not in found and lists(folder, project, ident):
+                found.append(folder)
     return found
 
 
