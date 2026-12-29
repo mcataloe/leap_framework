@@ -48,7 +48,7 @@ Read the project's `AGENTS.md` first. The companion's `orchestration/bindings.md
 
 | Command | Summary |
 |---|---|
-| `trial` | Read-only rehearsal: plan the top approved items with no edits, commits, tracker or design writes, or numbers taken. One round of their questions. |
+| `trial` | Rehearsal, read-only outside the companion: plan the top approved items with no project edits or commits, tracker or design writes, or numbers taken. Record plans and answers in the dossiers. One round of their questions. |
 | `run` | Resume halted work first, then intake, lanes, rounds, gates, parking, landing and closeout. |
 | `status` | Each work item's stage, what it waits on, its next safe action and verification state. Changes nothing but the board. |
 | `stop` | No new work items; started ones finish or park, then closeout and a final report. |

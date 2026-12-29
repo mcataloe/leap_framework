@@ -187,7 +187,7 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 1. Do and commit everything agents can: code, a runbook, a check script.
 2. Record the user's part in the dossier's "Resume here": the steps, the exact commands, what done looks like, and what is already done.
 3. Add the project's `parked-label` to the tracker item, keeping its other labels, and comment with the same content. Leave the tracker status as it is. These writes follow the project's approval rules, like any tracker write.
-4. Push and free the slot as parking does (steps 3 to 5 above), and list the work item as parked in every report until it resumes.
+4. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
 
 The work item resumes when the label is gone. Check what can be checked first. If the user's part is not done, put the label back with a comment saying what the check found. Otherwise comment that the work has resumed, run the stale-handoff check, merge the base branch, and continue.
 
@@ -331,7 +331,7 @@ A run moves through these modes. Each is a user command, and none relaxes a gate
 
 | Command | Does |
 |---|---|
-| `trial` | A read-only rehearsal: architects plan the top items without edits, commits, tracker or design writes, or taking numbers. Their questions go to the user as one round. Answers carry over into a later run; approvals do not, and are asked again. |
+| `trial` | A rehearsal that is read-only outside the companion: architects plan the top items without project edits or commits, tracker or design writes, or taking numbers. Their plans, questions and answers go in the companion's dossiers, marked as a trial. The questions go to the user as one round. Answers carry over into a later run; approvals do not, and are asked again. |
 | `run` | Intake, then lanes, rounds, gates, parking and landing. Work items halted earlier resume first. |
 | `status` | Reports each work item's stage, what it waits on, its next safe action and verification state, and what waits on the user. Changes nothing but the board. |
 | `stop` | Winds the run down: no new work items start, and the started ones finish through every gate, review and landing, or park. Then closeout and a final report. |

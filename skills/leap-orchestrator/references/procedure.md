@@ -13,7 +13,7 @@ How the [`leap-orchestrator`](../SKILL.md) Skill runs each command. The rules ar
 ## trial
 
 1. Build the intake list from `intake-query`, ranked by `intake-ranking`, and show it. The user approves which items the trial covers. If the tracker or query is `TBD`, ask for it and stop.
-2. Start one architect per approved item, up to `max-active-work-items`, each told this is a read-only trial: no edits, commits, branches, tracker or design writes, and no shared numbers taken.
+2. Start one architect per approved item, up to `max-active-work-items`, each told this is a trial, read-only outside its own dossier: no project edits, commits, branches, tracker or design writes, and no shared numbers taken.
 3. Each architect returns a plan, its claims and its questions. Record them in its dossier, marked as a trial.
 4. Check the claims for overlap, then send the remaining questions as one round.
 5. Report the plans and what a `run` would do first. Answers carry over to a later run. Approvals do not: they are asked again.
