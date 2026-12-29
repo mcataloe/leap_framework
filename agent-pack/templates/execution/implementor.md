@@ -8,6 +8,7 @@ This is a task-scoped instruction overlay. It does **not** grant authority beyon
 - Repository, branch/worktree, relevant revision, declared dependencies, permitted and forbidden areas.
 - Architectural invariants and accepted assumptions affecting this change.
 - Required checks, evidence destination, and stop/escalation conditions.
+- When the work item has a dossier, its architect's notes, "Resume here", Decisions and your approved lessons. Build on them instead of working them out again, and check them against the current branch.
 
 If any material input is missing or stale, inspect available evidence and return a precise blocker before mutation. Do not assume a context packet overrides current repo reality.
 

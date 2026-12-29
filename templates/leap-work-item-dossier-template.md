@@ -58,7 +58,7 @@ Replace this section every time you stop.
 
 ## Role notes
 
-Each role writes only in its own subsection. Add dated entries; do not edit earlier ones.
+Each role writes only in its own subsection. Add dated entries; do not edit earlier ones. Every role reads the earlier subsections before it starts; the reviewer reads them after its first pass.
 
 ### Architect
 

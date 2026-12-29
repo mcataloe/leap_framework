@@ -1,23 +1,31 @@
-"""Regression checks for pinned workspace onboarding."""
+"""Regression checks for orchestrator workspaces: in the companion since 0.19.0, never in the project."""
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/setup_workspace.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from setup_workspace import workspace_files  # noqa: E402
+
+
+def snapshot(folder):
+    return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*")
+            if p.is_file() and ".git" not in p.relative_to(folder).parts}
 
 
 class WorkspaceSetupTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(prefix="leap-workspace-test-")
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.project = self.root / "project"
         self.project.mkdir()
         subprocess.run(["git", "init", "--quiet"], cwd=self.project, check=True)
@@ -35,60 +43,62 @@ class WorkspaceSetupTests(unittest.TestCase):
 
     def run_tool(self, script, *args):
         result = subprocess.run(
-            [sys.executable, "-B", str(script), *args],
+            [sys.executable, "-B", str(script), *map(str, args)],
             cwd=self.root, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result.stdout.strip()
 
     def commit_fixture(self, checkout, message):
-        subprocess.run(["git", "add", "."], cwd=checkout, check=True)
+        subprocess.run(["git", "add", "--all"], cwd=checkout, check=True)
         subprocess.run([
             "git", "-c", "user.name=LEAP test", "-c", "user.email=leap@example.invalid",
             "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", message,
         ], cwd=checkout, check=True)
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
 
-    def snapshot_workspace(self):
-        return {
-            path.relative_to(self.workspace): path.read_bytes()
-            for path in self.workspace.rglob("*") if path.is_file()
-        }
+    def earlier_workspace(self, channel="orchestrator session"):
+        """Lay out the workspace an earlier LEAP version created in the project."""
+        files = workspace_files(ROOT, "HEAD", "AGENTS.md", "https://github.com/example/project/issues", channel)
+        for relative, content in files.items():
+            path = self.workspace / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
 
-    def test_installs_pinned_onboarding_and_preserves_project_rules(self):
+    def test_refuses_to_create_a_workspace_in_the_project(self):
+        before = snapshot(self.project)
         result = self.cli()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        config = json.loads((self.workspace / "workspace.json").read_text(encoding="utf-8"))
-        pin = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        self.assertEqual(config["framework"]["commit"], pin)
-        self.assertEqual(config["project_rules"], "AGENTS.md")
-        self.assertEqual(config["tracker"], "https://github.com/example/project/issues")
-        self.assertEqual(config["decision_channel"], "orchestrator session")
-        self.assertEqual(self.rules.read_bytes(), self.original_rules)
-        self.assertTrue((self.workspace / "ORCHESTRATOR.md").is_file())
-        self.assertTrue((self.workspace / "ARCHITECT.md").is_file())
-        reference = "docs/agent-orchestration.md"
-        pinned_bytes = subprocess.check_output(["git", "show", f"{pin}:{reference}"], cwd=ROOT)
-        self.assertEqual((self.workspace / "framework" / reference).read_bytes(), pinned_bytes)
-        self.assertFalse((self.workspace / "framework/tests").exists())
-        original = (self.workspace / "workspace.json").read_bytes()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("companion repository", result.stderr)
+        self.assertIn("nothing was written", result.stderr)
+        self.assertIn("setup_repos.py orchestration", result.stderr)
+        self.assertEqual(snapshot(self.project), before)
+        self.assertFalse((self.project / ".leap").exists())
+
+    def test_verifies_a_workspace_an_earlier_version_created_and_leaves_it_in_place(self):
+        self.earlier_workspace()
+        handoff = self.project / ".leap/handoffs/example.md"
+        handoff.parent.mkdir()
+        handoff.write_bytes(b"# Existing project handoff\n")
+        before = snapshot(self.project)
         again = self.cli()
         self.assertEqual(again.returncode, 0, again.stderr)
         self.assertIn("Verified existing workspace", again.stdout)
+        self.assertIn("history", again.stdout)
         changed = self.cli("different decision channel")
         self.assertEqual(changed.returncode, 1)
         self.assertIn("existing workspace differs", changed.stderr)
-        self.assertEqual((self.workspace / "workspace.json").read_bytes(), original)
+        self.assertEqual(snapshot(self.project), before)
+        self.assertEqual(self.rules.read_bytes(), self.original_rules)
 
-    def test_candidate_workspace_upgrades_to_release_and_rolls_back(self):
-        # Rehearse against tracked files in an isolated repository and project.
+    def test_candidate_companion_pin_upgrades_to_release_and_rolls_back(self):
+        # Rehearse against a scratch Framework repository, a project and its companion.
         framework = self.root / "framework"
-        archive = subprocess.check_output(["git", "archive", "--format=zip", "HEAD"], cwd=ROOT)
-        with ZipFile(BytesIO(archive)) as source:
-            source.extractall(framework)
+        shutil.copytree(ROOT, framework, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         subprocess.run(["git", "init", "--quiet"], cwd=framework, check=True)
+        self.commit_fixture(framework, "Fixture")
         release = framework / "scripts/release.py"
-        setup = framework / "scripts/setup_workspace.py"
+        repos = framework / "scripts/setup_repos.py"
         packager = framework / "scripts/package_leap.py"
         candidate_version = self.run_tool(release, "current")
         if "-candidate." not in candidate_version:
@@ -105,17 +115,24 @@ class WorkspaceSetupTests(unittest.TestCase):
         )
         candidate_commit = self.commit_fixture(framework, "Candidate fixture")
 
-        result = self.cli(script=setup, ref=candidate_commit)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        handoff = self.workspace.parent / "handoffs" / "example.md"
-        handoff.parent.mkdir()
+        # A project that already has history from an earlier version keeps it untouched.
+        handoff = self.project / ".leap/handoffs/example.md"
+        handoff.parent.mkdir(parents=True)
         handoff.write_bytes(b"# Existing project handoff\n")
-        before = self.snapshot_workspace()
-        self.assertEqual(json.loads(before[Path("workspace.json")])["framework"], {
-            "commit": candidate_commit, "version": candidate_version,
-        })
+        project_before = snapshot(self.project)
+
+        companion = self.root / "project-companion"
+        self.run_tool(repos, "companion", "--path", companion, "--ref", candidate_commit,
+                      "--source", framework, "--project", self.project, "--owner", "Test")
+        lock = json.loads((companion / ".leap/lock.json").read_bytes())
+        self.assertEqual(lock["framework"]["commit"], candidate_commit)
+        self.assertEqual(lock["framework"]["version"], candidate_version)
+        self.assertTrue((companion / "orchestration/bindings.md").is_file())
+        self.assertIn("PASS", self.run_tool(repos, "check", "--repo", companion))
+        pinned_before = snapshot(companion / ".leap/framework")
+
         candidate_output = self.root / "candidate"
-        self.run_tool(packager, "--ref", candidate_commit, "--output", str(candidate_output))
+        self.run_tool(packager, "--ref", candidate_commit, "--output", candidate_output)
         candidate_names = {
             f"leap-{provider}-{candidate_version}-{candidate_commit[:12]}.zip"
             for provider in ("codex", "claude")
@@ -133,21 +150,15 @@ class WorkspaceSetupTests(unittest.TestCase):
         subprocess.run(["git", "-c", "tag.gpgsign=false", "tag", tag], cwd=framework, check=True)
         release_ref = "refs/tags/" + tag
 
-        blocked = self.cli(script=setup, ref=release_ref)
-        self.assertEqual(blocked.returncode, 1)
-        self.assertIn("existing workspace differs", blocked.stderr)
-        self.assertEqual(self.snapshot_workspace(), before)
-        backup = self.workspace.rename(self.root / "previous-workspace")
-        installed = self.cli(script=setup, ref=release_ref)
-        self.assertEqual(installed.returncode, 0, installed.stderr)
-        config = json.loads((self.workspace / "workspace.json").read_bytes())
-        self.assertEqual(config["framework"], {"commit": release_commit, "version": release_version})
-        verified = self.cli(script=setup, ref=release_ref)
-        self.assertEqual(verified.returncode, 0, verified.stderr)
-        self.assertIn("Verified existing workspace", verified.stdout)
+        self.run_tool(repos, "update", "--repo", companion, "--ref", release_ref,
+                      "--source", framework, "--apply")
+        lock = json.loads((companion / ".leap/lock.json").read_bytes())
+        self.assertEqual((lock["framework"]["commit"], lock["framework"]["version"]),
+                         (release_commit, release_version))
+        self.assertIn("PASS", self.run_tool(repos, "check", "--repo", companion))
 
         release_output = self.root / "release"
-        self.run_tool(packager, "--ref", release_ref, "--output", str(release_output))
+        self.run_tool(packager, "--ref", release_ref, "--output", release_output)
         manifest_paths = {
             "codex": ".codex-plugin/plugin.json",
             "claude": ".claude-plugin/plugin.json",
@@ -163,21 +174,21 @@ class WorkspaceSetupTests(unittest.TestCase):
                     reference = "docs/agent-orchestration.md"
                     self.assertEqual(
                         bundle.read(prefix + reference),
-                        (self.workspace / "framework" / reference).read_bytes(),
+                        (companion / ".leap/framework" / reference).read_bytes(),
                     )
                     self.assertFalse(any(path.startswith(prefix + "tests/") for path in bundle.namelist()))
 
-        self.workspace.rename(self.root / "upgraded-workspace")
-        backup.rename(self.workspace)
-        restored = self.cli(script=setup, ref=candidate_commit)
-        self.assertEqual(restored.returncode, 0, restored.stderr)
-        self.assertIn("Verified existing workspace", restored.stdout)
-        self.assertEqual(self.snapshot_workspace(), before)
+        # Roll back to the candidate pin.
+        self.run_tool(repos, "update", "--repo", companion, "--ref", candidate_commit,
+                      "--source", framework, "--apply")
+        lock = json.loads((companion / ".leap/lock.json").read_bytes())
+        self.assertEqual(lock["framework"]["commit"], candidate_commit)
+        self.assertEqual(snapshot(companion / ".leap/framework"), pinned_before)
+        self.assertEqual(snapshot(self.project), project_before)
         self.assertEqual(self.rules.read_bytes(), self.original_rules)
-        self.assertEqual(handoff.read_bytes(), b"# Existing project handoff\n")
 
         rebuilt_output = self.root / "rebuilt-candidate"
-        self.run_tool(packager, "--ref", candidate_commit, "--output", str(rebuilt_output))
+        self.run_tool(packager, "--ref", candidate_commit, "--output", rebuilt_output)
         self.assertEqual(
             {path.name: path.read_bytes() for path in candidate_output.glob("*.zip")},
             {path.name: path.read_bytes() for path in rebuilt_output.glob("*.zip")},
@@ -201,3 +212,7 @@ class WorkspaceSetupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("workspace path includes a symlink", result.stderr)
         self.assertEqual(list(outside.iterdir()), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

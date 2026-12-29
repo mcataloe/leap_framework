@@ -99,6 +99,40 @@ class SetupReposTests(unittest.TestCase):
         self.assertIn("candidates/README.md", tracked)
         self.assertFalse([n for n in tracked if n.startswith((".claude/", ".agents/", ".leap/local", ".leap/skills"))])
 
+    def test_companion_carries_orchestrator_bindings_and_ignored_state(self):
+        self.create()
+        bindings = self.companion / "orchestration/bindings.md"
+        self.assertNotIn("{{", bindings.read_text())
+        self.assertIn("- closeout-record-content: TBD", bindings.read_text())
+        state = self.companion / ".leap/orchestration"
+        (state / "board.json").write_text("{}")
+        (state / "run-log.jsonl").write_text("{}\n")
+        git(self.companion, "add", "--all")
+        tracked = git(self.companion, "ls-files").splitlines()
+        self.assertIn("orchestration/bindings.md", tracked)
+        self.assertFalse([n for n in tracked if n.startswith(".leap/orchestration")])
+        self.assertEqual(git(self.project, "status", "--porcelain"), "")
+
+    def test_orchestration_adds_bindings_to_an_earlier_companion_and_never_overwrites(self):
+        self.create()
+        shutil.rmtree(self.companion / "orchestration")
+        shutil.rmtree(self.companion / ".leap/orchestration")
+        self.assertIn("setup_repos.py orchestration", self.cli("check", "--repo", self.companion))
+        out = self.cli("orchestration", "--repo", self.companion)
+        self.assertIn("Created  orchestration/bindings.md", out)
+        bindings = self.companion / "orchestration/bindings.md"
+        self.assertIn("project-companion", bindings.read_text())
+        self.assertTrue((self.companion / ".leap/orchestration/.gitignore").is_file())
+        bindings.write_text("# mine\n- tracker: kept\n")
+        self.assertIn("Kept     orchestration/bindings.md", self.cli("orchestration", "--repo", self.companion))
+        self.assertEqual(bindings.read_text(), "# mine\n- tracker: kept\n")
+        self.assertNotIn("orchestration/bindings.md is missing", self.cli("check", "--repo", self.companion))
+        personal = self.root / "personal"
+        self.cli("personal", "--path", personal, "--ref", self.commit)
+        self.assertIn("works from a companion", self.cli("orchestration", "--repo", personal, ok=False))
+        self.assertFalse((personal / "orchestration").exists())
+        self.assertEqual(git(self.project, "status", "--porcelain"), "")
+
     def test_never_writes_into_an_existing_folder_or_another_repository(self):
         self.companion.mkdir()
         (self.companion / "mine.txt").write_text("keep")

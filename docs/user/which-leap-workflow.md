@@ -20,7 +20,7 @@ This is the canonical workflow chooser. [LEAP Core](../leap-core.md#pick-the-lig
 | Bounded, implementation-ready work for an agent | [LEAP Prompt](../../templates/leap-prompt-template.md) |
 | Several Build Units with dependency order, phased commits, or rollback risk | [LEAP LHS](../leap-lhs.md) |
 | Groom tracker stories, clean stale or duplicate tickets out of a backlog, or fill in missing priorities | [LEAP Scrum Master](../../skills/leap-scrum-master/SKILL.md) |
-| Several ready work items to run in parallel through one point of contact | [LEAP Orchestrator](../agent-orchestration.md) |
+| Several ready work items to run in parallel through one point of contact | [LEAP Orchestrator](../agent-orchestration.md), with the [`leap-orchestrator`](../../skills/leap-orchestrator/SKILL.md) Skill |
 | New to a team, or a change drew an unexpected reaction, and you need to know who decides what | [LEAP Team Read](../team-read.md) |
 | Drafts in LEAP outputs should sound like you, built from your own past messages | [LEAP Writing Style](../../skills/leap-writing-style/SKILL.md) |
 | Keep what recent sessions taught you, or review what is waiting for approval, in a companion repository | [LEAP Dream](../leap-dream.md) |

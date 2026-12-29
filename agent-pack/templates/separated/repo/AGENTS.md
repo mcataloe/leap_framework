@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: repo
-  version: 0.18.0
+  version: 0.19.0
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2026-12-27
@@ -74,7 +74,7 @@ Rules that prevent a real failure in this repository: Architecture, data and mig
 
 ## Orchestration (optional)
 
-Delete this section unless the repository uses the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). Personal overrides go in a git-ignored `.leap/local.md`.
+Delete this section unless the repository uses the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). Settings this section leaves unset come from your companion repository's `orchestration/bindings.md`, and personal overrides go in the companion's git-ignored `.leap/local.md`. Work item material stays in the companion while work is in progress.
 
 - Limits: `max-active-work-items: 3`, `max-waiting-on-user: 3`
 - Helpers and agents: `helper-subagents: auto`, `max-helpers-per-agent: none`, `max-agents-per-work-item: none`, `max-agents-per-session: none`

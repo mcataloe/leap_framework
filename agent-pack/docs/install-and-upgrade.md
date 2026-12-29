@@ -26,6 +26,20 @@ Upgrades are manual. Never overwrite project guidance automatically.
 
 Each release since 0.18.0 has a `To upgrade:` line in the [Framework changelog](../../CHANGELOG.md). Read those lines from your version to the new one. For a companion or personal repository, `setup_repos.py update` prints them before it changes anything. The version steps below cover only the early candidates.
 
+## Move orchestration into the companion
+
+From 0.19.0 the [orchestrator](../../docs/agent-orchestration.md#companion-storage) works from the developer's companion repository. While a work item is in progress, its dossier, handoffs, questions, answers and the orchestrator's state live only there. Nothing new goes into the project's repositories, and `scripts/setup_workspace.py` no longer creates `.leap/workspace/` in a project.
+
+For a project that already has `.leap/handoffs/` or `.leap/workspace/`:
+
+1. **Leave the history in place.** Do not move, rewrite or delete those files. They record finished and running work, and other people's branches may point at them. The orchestrator reads an old handoff as history when it resumes that work item.
+2. **Move new work only.** Create a companion (`python3 scripts/setup_repos.py companion --path <companion> --ref <release tag> --project <checkout>`), or update an existing one with `setup_repos.py update --apply` and then run `setup_repos.py orchestration`.
+3. **Finish running work where it is,** or resume it from the companion: open its dossier there, link the old handoff from it, and write from then on only in the dossier.
+4. **Copy the workspace settings once.** Put the tracker and decision channel from `.leap/workspace/workspace.json` into the companion's `orchestration/bindings.md`. The companion's `.leap/framework/` is now the only pin; the workspace's `framework/` copy is no longer read.
+5. **Personal overrides** move from the project's `.leap/local.md` to the companion's `.leap/local.md`. The project's ignore rule for `.leap/local.md` can stay.
+
+To check it worked: `python3 .leap/framework/scripts/setup_repos.py check` in the companion passes, and `git status` in the project shows no new files after a trial run. To roll back, keep using the earlier pin: `setup_repos.py update --ref <earlier tag> --apply`.
+
 ### Migrate from the standalone Agent Pack
 
 1. Record the standalone tag or commit you use today and pin a Framework release or reviewed commit containing `agent-pack/`. Save a downstream baseline in Git. Back up any global instruction files outside the repository separately.
@@ -44,14 +58,14 @@ Additive. Markers, the managed section, and LEAP Core are unchanged.
 
 Additive. Markers, the managed section, and LEAP Core are unchanged.
 
-- **Repository files that use the Orchestration subsection:** optionally add the `intake-ranking` and plan-gates lines. A repository with no PR or MR flow sets `landing: local` with `approval-signal: orchestrator`; the user publishes the base branch. Git-ignore `.leap/local.md` only, not `.leap/`, so `.leap/handoffs/` files can be committed.
+- **Repository files that use the Orchestration subsection:** optionally add the `intake-ranking` and plan-gates lines. A repository with no PR or MR flow sets `landing: local` with `approval-signal: orchestrator`; the user publishes the base branch. Git-ignore `.leap/local.md` only, not `.leap/`, so `.leap/handoffs/` files can be committed. (Superseded in 0.19.0: see [Move orchestration into the companion](#move-orchestration-into-the-companion).)
 - **Execution overlays:** the orchestrator, architect, and reviewer overlays cover the intake list, plan gates, local landing, parking without a PR, wider claims, and scanners that run only in CI.
 
 ### From 0.2.0-candidate.3 to 0.2.0-candidate.4
 
 Additive. Markers, the managed section, and LEAP Core are unchanged. Nothing to do unless you want the new slots or the orchestrator pattern.
 
-- **Repository files:** optionally add the `Base branch:` line under "Branches and commits". Add the "Orchestration (optional)" subsection only if the repository adopts the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md); personal overrides go in a git-ignored `.leap/local.md`.
+- **Repository files:** optionally add the `Base branch:` line under "Branches and commits". Add the "Orchestration (optional)" subsection only if the repository adopts the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md); personal overrides go in a git-ignored `.leap/local.md` (the companion's, from 0.19.0).
 - **Execution overlays:** `templates/execution/orchestrator.md` is new; the architect, implementor, and reviewer overlays gain orchestrator, story-check, and security-pass guidance.
 
 ### From 0.2.0-candidate.2 to 0.2.0-candidate.3

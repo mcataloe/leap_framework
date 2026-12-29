@@ -62,7 +62,7 @@ Check that the project permits reprocessing its sessions before you use dream on
 
 ## Models
 
-Set in `.leap/local.md`, which stays on the machine:
+Set in the companion's `.leap/local.md`, which stays on the machine. The same file holds the [orchestrator's personal overrides](agent-orchestration.md#settings); a project has no `.leap/local.md` of its own.
 
 ```text
 - dream-extract-claude: sonnet medium

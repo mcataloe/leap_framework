@@ -2,6 +2,15 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.19.0 - 2026-12-27
+
+### Companion-first orchestration
+
+- The orchestrator template runs from the companion: it reads the companion's bindings and `.leap/local.md`, puts the dossier first in durable state, records answers there, and alone commits the companion. Parking adds no handoff file to the project's branch.
+- The architect, implementor and reviewer templates read the dossier and build on it; the reviewer's first pass stays on the diff and the criteria.
+- The `AGENTS.md` templates and population prompts add no `.leap/` folder to the project.
+- The upgrade guide adds [Move orchestration into the companion](docs/install-and-upgrade.md#move-orchestration-into-the-companion), and the Skills installation guide adds `leap-orchestrator`.
+
 ## 0.18.0 - 2026-12-27
 
 ### Work records, quiet agents and upgrade notes

@@ -30,6 +30,7 @@ Do not use for trivial routine edits, generic explanations, unrelated chat, or t
    - Verify work -> Validation; report completion -> Handoff.
    - Understand who decides what on a team or investigate friction over an apparent team norm -> private Team Read. Stop employment use or sharing.
    - Groom tracker stories, clean up a backlog, or set missing priorities -> the [`leap-scrum-master`](../leap-scrum-master/SKILL.md) Skill. It proposes tracker changes and writes only after approval.
+   - Run several ready work items in parallel through one point of contact -> Orchestrator, with the [`leap-orchestrator`](../leap-orchestrator/SKILL.md) Skill, run from a companion repository. It refuses where LEAP and the orchestrator are not installed.
    - Start or resume one ticket's record -> [Work item dossier](../../docs/work-item-dossier.md), named `<ISSUE-KEY>-<slug>` like its branch.
    - Set up a developer's companion or personal LEAP repository -> [Repository setup](../../prompts/leap-repo-setup-standard.md).
    - Learn or apply the user's own writing style -> the [`leap-writing-style`](../leap-writing-style/SKILL.md) Skill.

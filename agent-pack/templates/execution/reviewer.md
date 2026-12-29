@@ -8,6 +8,7 @@ This instruction overlay applies when the governing Prompt or project policy cal
 - Current applicable source truth, architectural invariants, permissions and scope boundaries.
 - Exact implementation diff/commit IDs and baseline revision.
 - Implementor evidence: checks actually executed, results, commands, environment, and checks not run.
+- The work item's dossier, which you may read. Start from the diff and the criteria, and record your first-pass findings before you read the implementor's notes or reasoning.
 
 Do not rely only on the implementor's narrative or unstated assumptions.
 
