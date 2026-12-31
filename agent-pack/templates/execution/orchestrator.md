@@ -32,7 +32,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 - Before a question goes to the user or another decision owner, get an [independent check](https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#independent-question-review) when acting on a wrong answer would be costly to undo. If no independent reviewer is available, hold the question and report why. Approval requests do not wait for this check.
 - Record each answer in the work item's dossier, and also in the tracker item or PR the question went out through.
 - Notify on the user's machine with a summary; off the machine, send no project content.
-- Mark each waiting item `answer-by: user` or `answer-by: any` ([Who may answer](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#notifications)). Approvals and hard stops are always `user`. Reject and report an automatic answer to a `user` item.
+- Mark each waiting item `answer-by: user` or `answer-by: any` ([Who may answer](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#notifications)). Approvals and hard stops are always `user`, except a local landing that meets every condition for [automatic landing](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#automatic-landing-optional). Reject and report an automatic answer to a `user` item.
 
 ## Between work items
 
@@ -53,6 +53,7 @@ When a role returns `User action needed`, park the item under [Waiting on the us
 - Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
 - When another process may also move the base branch, take the shared landing lock before you re-test and merge, and release it on every exit.
 - Under `landing: local` (requires `approval-signal: orchestrator`), merge the approved commits into the local base branch in the order you propose, re-testing after each. Never push the base branch: publishing is the user's step.
+- Accept an automatic answer to a landing only when `automatic-landing: local` is set and every [condition](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#automatic-landing-optional) holds. Record it as automatic, and list those landings before the user publishes. It never covers closeout, the tracker, a push or a hard stop.
 - Code-changing review comments go back through fix-up, review, and a new approval.
 - After merging, run the checks on the base branch; propose a revert on failure and wait for approval.
 

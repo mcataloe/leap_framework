@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.21.0 - 2026-12-31
+
+### Automatic answers for local landings
+
+- The orchestrator template accepts an automatic answer only for a local landing under `automatic-landing: local`, and the `AGENTS.md` templates carry the setting, off by default.
+
 ## 0.20.0 - 2026-12-31
 
 ### Lessons from two downstream projects
