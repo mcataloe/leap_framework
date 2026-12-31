@@ -2,6 +2,14 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.21.1 - 2026-12-31
+
+### Retired Agent Pack references
+
+To upgrade: nothing to do. If your project's files still name `mcataloe/leap_agent_pack` as their source, follow the [migration steps](agent-pack/docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack).
+
+- The standalone Agent Pack repository is retired. The guidance no longer offers it as a source for pins, rollbacks or validation, and points to the bundled `agent-pack/` instead. Changelog entries, import provenance and dated acceptance records still name it as history.
+
 ## 0.21.0 - 2026-12-31
 
 ### Automatic answers for local landings

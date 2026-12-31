@@ -3,7 +3,7 @@
 
 Usage:
     python tests/validate_execution_roles.py
-    python tests/validate_execution_roles.py --agent-pack ../leap_agent_pack
+    python tests/validate_execution_roles.py --agent-pack agent-pack
 
 This validates documentation and expected-case integrity, NOT native assistant
 behavior, real review independence, live permission boundaries or handoffs.

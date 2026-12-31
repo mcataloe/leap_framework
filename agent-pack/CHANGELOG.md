@@ -2,6 +2,12 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.21.1 - 2026-12-31
+
+### Retired Agent Pack references
+
+- The README and upgrade guide no longer send readers to the retired standalone repository. Migration and rollback need only the Framework and your own Git history.
+
 ## 0.21.0 - 2026-12-31
 
 ### Automatic answers for local landings

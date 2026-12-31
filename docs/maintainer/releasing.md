@@ -32,4 +32,4 @@ If a local version update leaves `.leap-release.lock/`, confirm the release comm
 
 ## Agent Pack
 
-The bundled command at `agent-pack/scripts/release.py` delegates to the shared tool. Use `scripts/release.py notes VERSION --agent-pack` to read the pack's notes for a specific version. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) keeps its independent release history and tags.
+The bundled command at `agent-pack/scripts/release.py` delegates to the shared tool. Use `scripts/release.py notes VERSION --agent-pack` to read the pack's notes for a specific version. The standalone Agent Pack repository is retired and gets no further releases.

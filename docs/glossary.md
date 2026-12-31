@@ -152,7 +152,7 @@ The required completion step: verify changes, report checks run and not run, sta
 
 ## LEAP Agent Pack
 
-The bundle of distributable LEAP `AGENTS.md` templates and optional overlays in [`agent-pack/`](../agent-pack/README.md). It shares the Framework version. The standalone Agent Pack retains the original package's release history.
+The bundle of distributable LEAP `AGENTS.md` templates and optional overlays in [`agent-pack/`](../agent-pack/README.md). It shares the Framework version. It replaces the retired standalone Agent Pack repository.
 
 ## Agent Pack Manifest
 

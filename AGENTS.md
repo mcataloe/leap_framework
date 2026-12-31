@@ -2,7 +2,6 @@
 LEAP_FRAMEWORK_REPO_AGENTS:
   purpose: repo-specific guidance for maintaining the LEAP Framework repository
   source_repo: https://github.com/mcataloe/leap_framework
-  agent_pack_repo: https://github.com/mcataloe/leap_agent_pack
   agent_pack_template: agent-pack/templates/combined/AGENTS.md
   distributable_template: false
 END_LEAP_FRAMEWORK_REPO_AGENTS
@@ -140,14 +139,14 @@ Draft proactive follow-ups by default: https://github.com/mcataloe/leap_framewor
 python3 -B scripts/check.py                            # framework and bundled Agent Pack (Python 3.10+)
 python3 -B -m unittest discover -s tests                # validation regression cases
 python3 tests/check_framework.py                       # links, anchors, LEAP Core budget
-python3 tests/check_framework.py --agent-pack ../leap_agent_pack   # plus Core drift vs the pack
-python3 tests/validate_semantic_router.py --agent-pack ../leap_agent_pack
-python3 tests/validate_execution_roles.py --agent-pack ../leap_agent_pack
+python3 tests/check_framework.py --agent-pack agent-pack   # plus Core drift vs the bundled pack
+python3 tests/validate_semantic_router.py --agent-pack agent-pack
+python3 tests/validate_execution_roles.py --agent-pack agent-pack
 python3 scripts/release.py check                       # version records
 python3 scripts/release.py release --next KIND --expect BASE   # prepare the stable release
 ```
 
-These scripts use only the Python standard library. CI runs the combined checks and regression cases on every push and pull request. The individual commands also support validation against a standalone Agent Pack checkout.
+These scripts use only the Python standard library. CI runs the combined checks and regression cases on every push and pull request.
 
 ## Project rules
 
@@ -167,7 +166,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Branches and commits
 
 - Default branch is `main`. Use focused commits and one PR per repository.
-- Update the Framework and bundled templates together when changing distributable guidance. Changes to the standalone Agent Pack use a separate PR after the Framework change lands.
+- Update the Framework and bundled templates together when changing distributable guidance.
 - Merge your own PR into `main` without waiting for the owner once its checks pass, it has no conflicts, and its version follows the current `main`. This keeps versions in step. If `main` has moved, merge it in, set the next version, and rerun the checks first. The owner's standing approval (2026-12-23) covers the merge and the release it publishes. The project stop conditions above and LEAP Core's hard stops still need approval first.
 - GitHub publishes the stable tag and release notes automatically for a validated push to `main`.
 

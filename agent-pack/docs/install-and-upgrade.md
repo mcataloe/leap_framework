@@ -42,10 +42,12 @@ To check it worked: `python3 .leap/framework/scripts/setup_repos.py check` in th
 
 ### Migrate from the standalone Agent Pack
 
+The standalone repository, `mcataloe/leap_agent_pack`, is retired and may not be readable. Its final content was imported here, so these steps need only the Framework.
+
 1. Record the standalone tag or commit you use today and pin a Framework release or reviewed commit containing `agent-pack/`. Save a downstream baseline in Git. Back up any global instruction files outside the repository separately.
 2. Point template references and copy commands at the pinned Framework checkout's `agent-pack/` directory. Keep the same combined or separated setup. Use the matching template and follow the upgrade steps above. In the separated setup, review both the repository and global files. The optional LEAP Skill still comes from `skills/leap/SKILL.md` at the Framework root.
 3. Review the diff for the managed sections, metadata, and source pin. Check that project rules, local overrides, and unrelated files match the baseline. Commit the migration separately.
-4. To roll back a committed migration, revert its commit on your downstream branch and restore any global files from their backups. If later edits overlap, resolve the revert conflicts before applying the rollback. Verify the original source pin and rerun your project checks. Keep the [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) ref available for that rollback.
+4. To roll back a committed migration, revert its commit on your downstream branch and restore any global files from their backups. If later edits overlap, resolve the revert conflicts before applying the rollback. Rerun your project checks. The rollback uses your own Git history and backups, not the retired repository.
 
 ### From 0.2.0-candidate.5 to 0.2.0-candidate.6
 
@@ -113,4 +115,4 @@ Keep the project section under about 800 words. Rules that are still `TBD` after
 
 The bundled pack follows the [Framework release process](../../docs/maintainer/releasing.md) and uses Framework release tags. The bundled `scripts/release.py` command delegates to the Framework tool and updates its manifest, template metadata, README, and changelog from the shared release version. From `agent-pack/`, run `python3 scripts/check_pack.py --framework ..` to validate the pack against the Framework.
 
-The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) keeps its earlier release history and `leap-agent-pack-vX.Y.Z` tags. Use the standalone checkout when working with those historical versions.
+The standalone Agent Pack repository is retired. The [changelog](../CHANGELOG.md) records its earlier versions, which used `leap-agent-pack-vX.Y.Z` tags.

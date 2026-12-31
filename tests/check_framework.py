@@ -3,7 +3,7 @@
 
 Usage:
     python3 tests/check_framework.py
-    python3 tests/check_framework.py --agent-pack ../leap_agent_pack
+    python3 tests/check_framework.py --agent-pack agent-pack
 
 Checks:
   - relative Markdown links and anchors resolve
@@ -202,7 +202,7 @@ def check_compiled_files() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--agent-pack", type=Path, help="path to a leap_agent_pack checkout")
+    parser.add_argument("--agent-pack", type=Path, help="path to the Agent Pack directory")
     args = parser.parse_args()
 
     check_links()
