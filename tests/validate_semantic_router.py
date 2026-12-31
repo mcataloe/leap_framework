@@ -3,7 +3,7 @@
 
 Usage:
     python tests/validate_semantic_router.py
-    python tests/validate_semantic_router.py --agent-pack ../leap_agent_pack
+    python tests/validate_semantic_router.py --agent-pack agent-pack
 
 This checks fixture integrity, metadata and local documentation, not native
 automatic Skill invocation or semantic routing accuracy.

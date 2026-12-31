@@ -12,7 +12,7 @@ Everything else in LEAP (Charter, Recon, Prompt, LHS, Cleanup, Skills, routing) 
 ## Current version
 
 ```text
-Agent Pack: 0.21.0 (released; tag leap-framework-v0.21.0)
+Agent Pack: 0.21.1 (released; tag leap-framework-v0.21.1)
 Compatible LEAP Framework: >=0.1.0 <1.0.0
 ```
 
@@ -39,7 +39,7 @@ Confirm the agent actually loaded the file (for example, `/context` in Claude Co
 
 ## Install
 
-Check out a Framework release or reviewed commit that contains `agent-pack/` and record that ref for future upgrades. Set the pack path to the `agent-pack/` directory within that checkout, then run the commands for your chosen setup. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) remains the source for existing standalone pins.
+Check out a Framework release or reviewed commit that contains `agent-pack/` and record that ref for future upgrades. Set the pack path to the `agent-pack/` directory within that checkout, then run the commands for your chosen setup. The standalone Agent Pack repository is retired: move an existing standalone pin with the [migration steps](docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack).
 
 macOS / Linux:
 

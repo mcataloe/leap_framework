@@ -1,7 +1,7 @@
 # LEAP Version
 
-Current version: 0.21.0
-Status: released; tag leap-framework-v0.21.0
+Current version: 0.21.1
+Status: released; tag leap-framework-v0.21.1
 Last updated: 2026-12-31
 
 Each qualifying push to `main` carries a stable version and publishes a Git tag named `leap-framework-vX.Y.Z` with a GitHub Release. [CHANGELOG.md](CHANGELOG.md) records the changes. See [Releasing](docs/maintainer/releasing.md) for release preparation and validation. Active files do not use versioned filenames.
@@ -14,4 +14,4 @@ The verified published GitHub prereleases are `v0.1.10-alpha` and `v.0.1.11-alph
 
 ## Agent Pack
 
-The bundled Agent Pack derives its version and date from this file. Its [manifest](agent-pack/manifests/latest.json) and templates carry those values, and its managed sections embed [LEAP Core](docs/leap-core.md) verbatim. The [standalone Agent Pack](https://github.com/mcataloe/leap_agent_pack) retains its independent version history, including the `leap-agent-pack-v0.2.0` tag.
+The bundled Agent Pack derives its version and date from this file. Its [manifest](agent-pack/manifests/latest.json) and templates carry those values, and its managed sections embed [LEAP Core](docs/leap-core.md) verbatim. The standalone Agent Pack repository is retired; its earlier versions are recorded in the [pack changelog](agent-pack/CHANGELOG.md).
