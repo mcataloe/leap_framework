@@ -2,6 +2,17 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.21.0 - 2026-12-31
+
+### Automatic answers for local landings
+
+To upgrade: nothing to do; the setting is off. To use it with `landing: local`, set `automatic-landing: local` in the project's `AGENTS.md` or the companion's `orchestration/bindings.md`. Any tool that answers hard stops, plan gates or other approvals automatically must stop doing so. If you copied the orchestrator template from `agent-pack/templates/execution/`, copy it again.
+
+- Add [Automatic landing](docs/agent-orchestration.md#automatic-landing-optional), the owner's decision of 2026-12-31. A tool the user controls may approve a merge into the local base branch when the review and local checks pass and nothing else is open. The user still publishes, and sees every automatic landing first.
+- Every other approval still comes from the user, one at a time. An automatic answer to a hard stop, plan gate, push, deploy, tracker write or deletion is rejected and reported.
+- A failed check after an automatic landing, or one the user undoes, stops them until the user turns the setting on again.
+- Add scenarios O91 to O93, all `not_tested`.
+
 ## 0.20.0 - 2026-12-31
 
 ### Lessons from two downstream projects

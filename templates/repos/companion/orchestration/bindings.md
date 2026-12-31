@@ -26,13 +26,14 @@ Where work items come from and how their status moves. Read the status names fro
 
 ## Branches and landing
 
-One `base-branch` line per project repository: `<host/owner/repo> <branch>`. `standing-grants` takes only `push-work-branch`, `open-draft-pr` or `push-parked-branch`, and only when the project's own rules say nothing about them.
+One `base-branch` line per project repository: `<host/owner/repo> <branch>`. `standing-grants` takes only `push-work-branch`, `open-draft-pr` or `push-parked-branch`, and only when the project's own rules say nothing about them. `automatic-landing: local` lets a tool you control approve merges into the local base branch, and nothing else; it needs `landing: local`.
 
 - base-branch: TBD
 - branch-pattern: <ISSUE-KEY>-<slug>
 - worktree-root: TBD
 - approval-signal: code-host
 - landing: merge-queue-if-available
+- automatic-landing: off
 - standing-grants: none
 - companion-push: ask
 

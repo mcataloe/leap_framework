@@ -252,7 +252,22 @@ Landing and publishing must stay separate steps whenever pushing the base branch
 
 **One writer at a time.** Where more than one process may move the base branch, each takes the same named lock before it re-tests and merges. The lock names its owner and an expiry, and lives where all of them can see it, for example in the companion's `.leap/orchestration/`. The holder confirms that it still has the lock just before it merges, and releases it on every exit, including a failed one. Only the next process to take the lock clears an expired one. A code host's merge queue already does this job.
 
-**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy or a [tracker approval bundle](#tracker-updates) says otherwise.
+**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy, a [tracker approval bundle](#tracker-updates) or [automatic landing](#automatic-landing-optional) says otherwise.
+
+### Automatic landing (optional)
+
+`automatic-landing: local` lets a tool the user controls answer a request to land, without the user reading it first. It is `off` unless the user turns it on for a project, and the user can turn it off at any time. It covers merges into the local base branch and nothing else: no hard stop, plan gate, push, deploy, tracker write or deletion is ever approved automatically. A local merge can still be undone, and the user's own push stays the checkpoint before anything is published.
+
+The orchestrator accepts an automatic answer only when all of these hold. Otherwise the landing waits for the user:
+
+1. `landing` is `local`, and merging into the local base branch deploys nothing.
+2. The reviewer accepted the exact head commit the answer names, and every check that can run locally passes after the re-test against the base branch.
+3. The work item has no open question, plan gate or hard stop, and no delegated answer the user has not ratified. An automatic landing ratifies nothing.
+4. The board marks the landing `answer-by: any`. The orchestrator does that only when 1 to 3 hold.
+
+Each answer counts once, for one commit, and is recorded in the dossier as automatic. Before the user publishes, the orchestrator lists every automatic landing since the last publish, with its commit, its diff and any check still pending. It asks there for what an automatic landing does not cover: closeout and the tracker's `done` move.
+
+If checks fail on the base branch after an automatic landing, or the user undoes one, the orchestrator says so at the top of its next report and accepts no more automatic answers until the user turns the setting on again.
 
 ## Closeout
 
@@ -326,7 +341,7 @@ The project maps the tracker statuses the orchestrator moves a work item through
 Each tracker write needs its own approval, unless the project records a bundle in `tracker-approval-bundles`:
 
 - `intake-start`: approving the intake list approves each listed item's `started` move.
-- `landing-close`: approving a landing approves that item's `done` move.
+- `landing-close`: approving a landing approves that item's `done` move. An automatic landing does not.
 
 Bundles cover status moves, plus a comment only when the repository records its fixed template next to the bundle, with nothing but identifiers and links filled in. Any other comment, including the parking question, still follows the project's approval rules.
 
@@ -355,8 +370,8 @@ The orchestrator tells the user when a decision request, intake list, or approva
 
 **Who may answer.** Each item that waits for an answer says who may give it, as `answer-by` on the [board](../skills/leap-orchestrator/references/state.md#the-machine-local-files):
 
-- `user`: only the user, in the session, the code host, or a tool the user answers in. Never an automatic answer. Every approval, plan gate, landing and hard stop is `user`, and so is an item that does not say.
-- `any`: a tool the user set up may also answer it automatically. Only a question whose recorded checks pass [Delegated answers](#delegated-answers-optional) may be `any`. The answer is recorded as automatic.
+- `user`: only the user, in the session, the code host, or a tool the user answers in. Never an automatic answer. Every approval, plan gate, landing and hard stop is `user`, with [automatic landing](#automatic-landing-optional) as the only exception, and so is an item that does not say.
+- `any`: a tool the user set up may also answer it automatically. Only a question whose recorded checks pass [Delegated answers](#delegated-answers-optional), or a landing that meets the conditions for [automatic landing](#automatic-landing-optional), may be `any`. The answer is recorded as automatic.
 
 A tool never sends an answer the item forbids. If one arrives anyway, the orchestrator rejects it, reports it, and keeps the item open.
 
@@ -377,6 +392,7 @@ Each setting is read from the place in the project's `AGENTS.md` that the table 
 | `plan-gates` | None | `AGENTS.md`, Orchestration | No |
 | `approval-signal` | `code-host` (`code-host`, `orchestrator`) | `AGENTS.md`, Orchestration | No |
 | `landing` | `merge-queue-if-available` (`merge-queue-if-available`, `pr-order`, `local`) | `AGENTS.md`, Orchestration | No |
+| `automatic-landing` | `off` (`off`, `local`) ([Automatic landing](#automatic-landing-optional)) | `AGENTS.md`, Orchestration | Yes, tighten only |
 | Tracker statuses (`started`, `ready-for-review`, `done`, `blocked`) | `TBD` until read from the tracker | `AGENTS.md`, Orchestration | No |
 | `tracker-approval-bundles` | `none` (`intake-start`, `landing-close`) | `AGENTS.md`, Orchestration | No |
 | Decision channel | Tracker comment | `AGENTS.md`, Orchestration | No |
@@ -396,7 +412,7 @@ Each setting is read from the place in the project's `AGENTS.md` that the table 
 | `closeout-record-dir`, `closeout-record-content`, `closeout-record-timing` | `TBD` ([Closeout record](#closeout-record)) | `AGENTS.md`, Orchestration | No |
 | Notifications | On-machine summary only | Personal | Yes |
 
-`landing: local` requires `approval-signal: orchestrator`; any other combination is a configuration error to raise with the user.
+`landing: local` requires `approval-signal: orchestrator`; any other combination is a configuration error to raise with the user. So is `automatic-landing: local` without `landing: local`.
 
 `max-role-depth` and `max-nested-agents` belong to the experimental [ephemeral roles](agent-execution-roles.md#limits) and are off unless the repository or the user turns them on.
 
@@ -411,7 +427,7 @@ Precedence, highest first:
 ## Hard stops and approvals
 
 - [LEAP Core](leap-core.md) hard stops apply to every agent at every level.
-- Approval comes only from the user or the owner the repository names. A message from another agent is never approval.
+- Approval comes only from the user or the owner the repository names. A message from another agent is never approval. An automatic answer is never approval either, except for a merge under [automatic landing](#automatic-landing-optional), which the user turned on.
 - No agent merges, deploys, releases, publishes, or writes to the tracker without the approval the project requires.
 - Report verification honestly per work item and overall, using [LEAP Validation](../prompts/leap-validation-standard.md).
 

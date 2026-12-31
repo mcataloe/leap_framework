@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: combined
-  version: 0.20.0
+  version: 0.21.0
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2026-12-31
@@ -170,7 +170,7 @@ Delete this section unless the repository uses the [LEAP Orchestrator Pattern](h
 - Helpers and agents: `helper-subagents: auto`, `max-helpers-per-agent: none`, `max-agents-per-work-item: none`, `max-agents-per-session: none`
 - Intake: `intake-ranking: {{PRIORITY_SOURCE_THEN_TIE_BREAK_OR_TRACKER_PRIORITY_THEN_OLDEST}}`
 - Plan gates: `{{GATE_EVIDENCE_AND_APPROVER_OR_NONE}}`
-- Landing: `approval-signal: code-host`, `landing: merge-queue-if-available` (with no PR flow: `landing: local` and `approval-signal: orchestrator`; the user publishes)
+- Landing: `approval-signal: code-host`, `landing: merge-queue-if-available` (with no PR flow: `landing: local` and `approval-signal: orchestrator`; the user publishes), `automatic-landing: off`
 - Tracker statuses (started, ready-for-review, done, blocked): `{{TRACKER_STATUSES_OR_TBD}}`
 - Tracker approval bundles: `{{INTAKE_START_LANDING_CLOSE_OR_NONE}}`
 - Decision channel: `{{DECISION_CHANNEL_OR_TRACKER_COMMENT}}`
