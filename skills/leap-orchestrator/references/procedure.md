@@ -20,15 +20,15 @@ How the [`leap-orchestrator`](../SKILL.md) Skill runs each command. The rules ar
 
 ## run
 
-1. **Resume first.** For each approved item and each item halted earlier, look for its dossier, branch, PR or MR, tracker status and worktree ([Intake](../../../docs/agent-orchestration.md#intake)). Resume what exists, after the stale-handoff check. Never start a second copy.
+1. **Resume first.** For each approved item and each item halted earlier, look for its dossier, branch, PR or MR, tracker status and worktree ([Intake](../../../docs/agent-orchestration.md#intake)). Resume what exists, after the stale-handoff check. Never start a second copy. Hold an item that a live session outside this run owns, and ask the user which branch to take over.
 2. **Intake.** Propose the ranked list. Start nothing that is not on the approved list. Propose an updated list when new work becomes ready or the order changes.
 3. **Fill free slots** in order, within the parallel limits and the coordinator's slot check when one is set. For each new item, open its dossier from the template, record its resources as they are created, and start its architect with the companion's absolute path and its dossier path.
 4. **Route handoffs** by the lifecycle table ([Work item lifecycle](../../../docs/agent-orchestration.md#work-item-lifecycle-and-handoff-routing)). Before routing each one, check that it is in the dossier, then commit the companion.
 5. **Plans.** Check each plan's claims against every active item ([Overlap claims](../../../docs/agent-orchestration.md#overlap-claims)). Order, serialize or separate overlapping items and record the decision in both dossiers. Then run the plan gates in order, each approval recorded with its plan revision.
 6. **Build and review.** The implementor builds in its own worktree or clone. The reviewer gets the frozen diff, the story and the criteria first, and the implementor's notes after its first pass. A second failed fix-up goes to the architect.
 7. **Questions.** Settle what evidence can. Send the rest as a round when no work item can continue without an answer. Send approvals to their approver without waiting for the round.
-8. **Waiting and parking.** An item waiting on the user frees its slot, within `max-waiting-on-user`. Park items waiting on someone else, or on the user's own action, as [Waiting, parking, and resuming](../../../docs/agent-orchestration.md#waiting-parking-and-resuming) says.
-9. **Landing.** Show the approved item's branch, diff and head commit, and ask for approval bound to that commit and naming its closeout. Land it as `landing` says. Run the checks on the base branch. Then each active item merges the base branch in at its next phase boundary.
+8. **Waiting and parking.** An item waiting on the user frees its slot, within `max-waiting-on-user`. Park items waiting on someone else, or on the user's own action (a role returns `User action needed`), as [Waiting, parking, and resuming](../../../docs/agent-orchestration.md#waiting-parking-and-resuming) says.
+9. **Landing.** Show the approved item's branch, diff and head commit, and ask for approval bound to that commit and naming its closeout. Take the landing lock when another process may also move the base branch. Land it as `landing` says. Run the checks on the base branch. Then each active item merges the base branch in at its next phase boundary.
 10. **Closeout.** Hand the item back to its architect when it is on the base branch and the shared remote, and its deploy is confirmed where there is one. Free the slot once closeout is recorded.
 
 Keep the other lanes working while some wait on the user. Report progress at each round, each approval request and each landing.

@@ -32,6 +32,8 @@ Perform each check against evidence, not memory of the implementation.
 9. **Regression evidence.** For a bug fix, show the regression test failing on the base revision and passing on the change. A regression test never run against the base proves only that it passes.
 10. **Program constants.** When the project has a [program profile](../docs/program-profile.md), list each constant whose scope the diff touches with its check and result. A constant check that did not run goes under Checks Not Run.
 
+**Never test against live state.** An instance started to test, debug or capture evidence builds its own configuration from scratch. It never reads or writes the configuration, journal, board or session records of a tool that is in use. A check that did is a finding, even when it passed.
+
 ## Verification state
 
 Report exactly one of the four [verification states](../docs/execution-routing.md#5-implementation-state-versus-verification-state): Execution verified, Partially verified, Implemented — execution unverified, or Failed. For Partially verified, name each pending check under Checks Not Run.

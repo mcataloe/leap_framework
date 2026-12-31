@@ -1,10 +1,10 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: combined
-  version: 0.19.0
+  version: 0.20.0
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
-  last_updated: 2026-12-27
+  last_updated: 2026-12-31
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE
 -->
@@ -175,6 +175,7 @@ Delete this section unless the repository uses the [LEAP Orchestrator Pattern](h
 - Tracker approval bundles: `{{INTAKE_START_LANDING_CLOSE_OR_NONE}}`
 - Decision channel: `{{DECISION_CHANNEL_OR_TRACKER_COMMENT}}`
 - Standing grants: `{{STANDING_GRANTS_OR_NONE}}`
+- Shared contracts, each with its consumers: `shared-contracts: {{CONTRACTS_AND_CONSUMERS_OR_NONE}}`
 
 <!-- LEAP_PROJECT_SECTION_END -->
 

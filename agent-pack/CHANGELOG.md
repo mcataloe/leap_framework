@@ -2,6 +2,15 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.20.0 - 2026-12-31
+
+### Lessons from two downstream projects
+
+- The architect, implementor and reviewer templates return `User action needed` for a step only the user can take. The architect also searches for every consumer of a shared contract, and the implementor keeps test instances away from live state.
+- The orchestrator template holds items a live session owns, marks who may answer each item, takes the landing lock, and has a bundle verified before unmerged commits are deleted.
+- The `AGENTS.md` templates add an optional `shared-contracts` line.
+- The native delegation adapters cover a Claude Code subagent that cannot switch into its worktree, and recovery after a context compaction.
+
 ## 0.19.0 - 2026-12-27
 
 ### Companion-first orchestration
