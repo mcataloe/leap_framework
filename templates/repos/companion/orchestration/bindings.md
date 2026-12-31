@@ -51,12 +51,13 @@ One `plan-gates` line per gate, in order: `<name> | <evidence> | <approver>`.
 - plan-gates: none
 - design-tool: none
 
-## Shared numbers and resources
+## Shared numbers, resources and contracts
 
-One line per sequence or resource. `number-sequences: <name> | <where it is recorded>`. `shared-resources: <name> | <how lanes share it>`, for example a port range, a single browser or a development database.
+One line per sequence, resource or contract. `number-sequences: <name> | <where it is recorded>`. `shared-resources: <name> | <how lanes share it>`, for example a port range, a single browser or a development database. `shared-contracts: <contract> | <consumers>`, for example a command's output that another tool reads.
 
 - number-sequences: none
 - shared-resources: none
+- shared-contracts: none
 
 ## Questions
 

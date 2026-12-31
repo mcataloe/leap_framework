@@ -17,12 +17,14 @@ Where a [`leap-orchestrator`](../SKILL.md) run keeps what it knows. The rules ar
 
 All four are optional and rebuildable. A run that finds one missing or unreadable rebuilds it from the dossiers and says so.
 
-- `board.json`: the board and lane index, one entry per work item: its key, dossier path, stage, lane, worktree, what it waits on and on whom, its next safe action, and its verification state.
+- `board.json`: the board and lane index, one entry per work item: its key, dossier path, stage, lane, worktree, what it waits on and on whom, who may answer it (`answer-by: user` or `answer-by: any`; without the field, `user`), its next safe action, and its verification state. The rule is [Who may answer](../../../docs/agent-orchestration.md#notifications).
 - `intake.json`: the queue, the approved intake list in order, with each held, paused or stopped item marked.
-- `inbox.jsonl`: the answers inbox, one line per answer or approval as it arrives, with the question it answers and the time. Copy each one into the dossier before any role acts on it.
+- `inbox.jsonl`: the answers inbox, one line per answer or approval as it arrives, with the question it answers, the time, and whether the user or a tool gave it. Copy each one into the dossier before any role acts on it.
 - `run-log.jsonl`: the journal, one line per action the orchestrator takes: the time, the work item, what it did and why. Append only.
 
-Write times in UTC with an offset. Never store secrets, credentials, or text from another person's session. Off-machine notices carry no project content.
+Where several processes may move the base branch, their [landing lock](../../../docs/agent-orchestration.md#landing) can live here too. It is not a cache: never rebuild it.
+
+Write times in UTC with an offset. Read each time from the clock when you write it, here and in dossiers, approvals and tracker comments. Never estimate a time or carry one over. Write `unknown` for a time you cannot read. Never store secrets, credentials, or text from another person's session. Off-machine notices carry no project content.
 
 ## Who writes what
 

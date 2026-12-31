@@ -2,6 +2,26 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.20.0 - 2026-12-31
+
+### Lessons from two downstream projects
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator, architect, implementor and reviewer files again. If a tool answers board items for you, have it read `answer-by` and send automatic answers only to items marked `any`; an item without the field accepts only your own answer. To list shared contracts, add `- shared-contracts: <contract> | <consumers>` lines to the companion's `orchestration/bindings.md`, or to the project's `AGENTS.md`; without them the setting is `none`.
+
+Each rule comes from a failure or measurement in one or two projects that use LEAP. None has had a recorded trial here.
+
+- [Who may answer](docs/agent-orchestration.md#notifications): each waiting item says whether only the user may answer it or a tool may too. Approvals and hard stops never take an automatic answer.
+- [Intake](docs/agent-orchestration.md#intake) holds an item that a live session outside the run owns, instead of resuming it. Before, the orchestrator could join a branch someone was working on.
+- [Landing](docs/agent-orchestration.md#landing): when more than one process may move the base branch, each takes one shared lock with an owner and an expiry.
+- [Shared contracts](docs/agent-orchestration.md#overlap-claims) name their consumers in the new optional `shared-contracts` setting, and the provider's change lands first.
+- Optional: tables that many work items append to are built at landing from one file per record.
+- [Validation](prompts/leap-validation-standard.md#required-checks): a test or debug instance never reads or writes the live state of a tool in use.
+- The architect, implementor and reviewer return `User action needed` for a step only the user can take. Only the orchestrator sets the parking label.
+- [Closeout](docs/agent-orchestration.md#closeout) saves and verifies a bundle before an approved deletion of commits that no remote has, and warns that `git worktree remove` deletes ignored files silently.
+- Orchestrator records take every time from the clock, or write `unknown`.
+- The Claude Code adapter covers a subagent that cannot switch into its worktree, and what an orchestrator session does after a context compaction.
+- Add scenarios O82 to O90, all `not_tested`.
+
 ## 0.19.0 - 2026-12-27
 
 ### Companion-first orchestration

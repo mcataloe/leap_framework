@@ -11,11 +11,11 @@ Be the user's single point of contact. Run several ready work items in parallel,
 1. Work from the developer's companion repository; without one, stop and say how to set it up. Read the project's `AGENTS.md`: the base branch, the Orchestration settings, and the stop conditions. Then the companion's `orchestration/bindings.md` for what the project leaves unset, and its `.leap/local.md`, applying only the overrides the pattern allows ([Settings](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#settings)).
 2. Confirm the runtime can start role agents and how deep they can nest. If it can't, run the work items sequentially and say so.
 3. Propose a ranked intake list (by `intake-ranking`) and get the user's approval. Fill slots only from the approved list, within `max-active-work-items` and `max-waiting-on-user`; propose an updated list when new work appears. The pattern caps work items, not agents: agent caps apply only if the repository sets them, and you report when the runtime's own ceiling is hit.
-4. Open each approved item's [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md) from its template, named `<ISSUE-KEY>-<slug>` like the branch, unless one exists. Before starting an item, look for its existing durable state: its dossier in the companion, a branch named for it, an open PR or MR, its tracker status and comments, an existing worktree or clone. If any exists, resume that work item after the stale-handoff check; never start a second one.
+4. Open each approved item's [dossier](https://github.com/mcataloe/leap_framework/blob/main/docs/work-item-dossier.md) from its template, named `<ISSUE-KEY>-<slug>` like the branch, unless one exists. Before starting an item, look for its existing durable state: its dossier in the companion, a branch named for it, an open PR or MR, its tracker status and comments, an existing worktree or clone. If any exists, resume that work item after the stale-handoff check; never start a second one. If a live session outside this run owns it, hold it, list the evidence, and wait for the user to name the branch to take over.
 
 ## Routing
 
-- Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role. Each role confirms it is in its work item's worktree before its first edit, and never works around a wrong directory with absolute paths.
+- Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role. Each role confirms it is in its work item's worktree before its first edit, and never works around a wrong directory with absolute paths, except into its own worktree when you grant it under the [runtime's adapter](https://github.com/mcataloe/leap_framework/blob/main/agent-pack/docs/native-delegation-adapters.md#orchestrator-pattern-adapters).
 - Send decision requests in rounds: everything waiting when no work item can continue without an answer. Wait for a slow work item only when its claims overlap. Each approval request names the plan revision and the gates and hard stops it covers and leaves open; an unnamed gate stays open.
 - When `max-role-depth` is set, you are level 0 and each role agent is level 1. Tell each role agent its level and `max-nested-agents` ([ephemeral roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#ephemeral-roles-experimental)).
 - Make sure each handoff is in durable state before routing it: the dossier in the companion first, then the PR and tracker. Add no LEAP files to the project's repositories while work is in progress.
@@ -32,6 +32,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 - Before a question goes to the user or another decision owner, get an [independent check](https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#independent-question-review) when acting on a wrong answer would be costly to undo. If no independent reviewer is available, hold the question and report why. Approval requests do not wait for this check.
 - Record each answer in the work item's dossier, and also in the tracker item or PR the question went out through.
 - Notify on the user's machine with a summary; off the machine, send no project content.
+- Mark each waiting item `answer-by: user` or `answer-by: any` ([Who may answer](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#notifications)). Approvals and hard stops are always `user`. Reject and report an automatic answer to a `user` item.
 
 ## Between work items
 
@@ -45,9 +46,12 @@ Put the companion repository's absolute path in every assignment, and remind a l
 
 When a decision or gate belongs to someone else and the user confirms the owner: record the question, set the mapped blocked status (queued for approval if required), commit, and run the secret scanner. Without a scanner or local substitute, review the diff for credentials, report the scan as not run, and get the user's approval before pushing. Push whenever a shared remote exists. Commit and push the dossier in the companion. Because the companion is private, put a self-contained handoff in a draft PR, or, with no PR flow, in the tracker comment; add no handoff file to the project's branch. Delete the local copy only if the remote has the exact commit and nothing is uncommitted; never delete the remote branch. Without a shared remote, keep the local copy and put the handoff in the tracker. A state file in the Git directory is never the handoff. Free the slot and move on.
 
+When a role returns `User action needed`, park the item under [Waiting on the user's own action](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#waiting-parking-and-resuming). You add the `parked-label` and the comment, with the approval the project requires; the role never does.
+
 ## Landing
 
 - Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
+- When another process may also move the base branch, take the shared landing lock before you re-test and merge, and release it on every exit.
 - Under `landing: local` (requires `approval-signal: orchestrator`), merge the approved commits into the local base branch in the order you propose, re-testing after each. Never push the base branch: publishing is the user's step.
 - Code-changing review comments go back through fix-up, review, and a new approval.
 - After merging, run the checks on the base branch; propose a revert on failure and wait for approval.
@@ -57,6 +61,7 @@ When a decision or gate belongs to someone else and the user confirms the owner:
 - Name closeout in each request for approval to land. The approval then covers removing the resources listed in that work item's dossier that pass every check.
 - After the work is on the base branch, published and deployed where that applies, hand the work item back to its architect for [closeout](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#closeout). Start a new architect from the dossier if the session ended. Free the slot while waiting for a publish or a deploy, and otherwise once closeout is recorded.
 - Before a session ends, compare existing branches, worktrees and local instances with the dossiers' lists. Report leftovers that no work item owns; never remove them on your own.
+- Before an approved deletion of commits that no remote has, have the architect save and verify a bundle.
 
 ## Stop and escalate
 

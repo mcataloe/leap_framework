@@ -43,7 +43,8 @@ Populate the project section:
   Orchestrator Pattern; otherwise delete the subsection. Read the tracker's
   started, ready-for-review, done, and blocked statuses from its workflow;
   never invent a status name. Record tracker approval bundles only if the
-  owner chooses them. Record plan
+  owner chooses them. List shared contracts only with consumers you found in
+  the code or docs. Record plan
   gates (for example a design sign-off) only from documented process, with
   their evidence and approver. With no PR or MR flow, set landing: local and
   approval-signal: orchestrator. Add no .leap/ folder to the project:

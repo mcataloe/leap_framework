@@ -46,6 +46,8 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 
 **Resume before starting.** Before starting any work item from the approved list, the orchestrator looks for existing durable state for it: the work item's [dossier](work-item-dossier.md) in the companion, a branch named for it, an open PR or MR, the tracker's status and comments, and an existing worktree or clone. Work started before 0.19.0 may also have a `.leap/handoffs/` file on a project branch; read it as history. If it finds any of these, it resumes that work item, running the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and never starts a second one for the same item.
 
+**Hold what a live session owns.** Another session, such as one the user runs by hand, may already be working on the item. The signs are a live session the runtime lists on it, or an item in progress with a branch or worktree that no dossier or handoff accounts for. The orchestrator then holds the item and lists the evidence. It neither resumes nor starts the item until the user names the branch to take over. A session outside the orchestrator makes the same check, including the orchestrator's dossiers and board, before it starts an item or writes to its tracker item. If the item is taken, it hands over what it has instead of joining in.
+
 ## Work item lifecycle and handoff routing
 
 | From | Outcome | Next |
@@ -57,6 +59,7 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 | Plan gate | Waiting on its approver | Waiting on the user, or parked when the approver is someone else |
 | Implementor | Report with evidence | Reviewer |
 | Implementor | Question or blocker | Its architect first; the user only through the orchestrator |
+| Any role | `User action needed`: a step only the user can take | Orchestrator parks it ([Waiting on the user's own action](#waiting-parking-and-resuming)) |
 | Reviewer | Needs fix-up | Implementor, with a bounded fix-up; the architect after a [second failed fix-up](#quiet-roles-and-repeated-fix-ups) |
 | Reviewer | Story and plan disagree, or a design question | Architect |
 | Architect | Fact, notice or overlap to raise with another work item | That work item's architect ([Between work items](#between-work-items)) |
@@ -186,7 +189,7 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 
 1. Do and commit everything agents can: code, a runbook, a check script.
 2. Record the user's part in the dossier's "Resume here": the steps, the exact commands, what done looks like, and what is already done.
-3. Add the project's `parked-label` to the tracker item, keeping its other labels, and comment with the same content. Leave the tracker status as it is. These writes follow the project's approval rules, like any tracker write.
+3. Add the project's `parked-label` to the tracker item, keeping its other labels, and comment with the same content. Leave the tracker status as it is. These writes follow the project's approval rules, like any tracker write. Only the orchestrator makes them: a role returns `User action needed` with step 2's content and never sets the label itself.
 4. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
 
 The work item resumes when the label is gone. Check what can be checked first. If the user's part is not done, put the label back with a comment saying what the check found. Otherwise comment that the work has resumed, run the stale-handoff check, merge the base branch, and continue.
@@ -216,6 +219,10 @@ The orchestrator compares the claims with every active work item:
 - Overlap: order or serialize the work items, or give each its own resource, and record the decision in both handoffs.
 - A change to a shared contract, API, schema, or path is a LEAP Core hard stop and needs approval whatever the order.
 
+**Shared contracts name their consumers.** A project may list each contract that other agents, Skills or services read, with its consumers, in `shared-contracts`. Before planning a change to a contract, the architect searches for every consumer, listed or not, and adds the ones the list missed. The provider goes first: a change that a consumer needs lands, and is installed or deployed, before the consumer's own change. When the provider's change would break the consumers now in use, plan it as separate work items in an order that keeps them working. Remove an old shape only after its last consumer has stopped using it.
+
+**Tables that many work items append to (optional).** Where parallel work items add rows to one table, such as decisions or known issues, keep one file per record and build the table from the files, only at landing. Until then a branch's copy of the table lacks its own new records, by design. Settle a conflict in the table by rebuilding it, never by hand. Add a check that fails when the table on the base branch differs from its records. New records still claim their numbers as above.
+
 ## Base branch
 
 Work starts from and lands on the base branch, set per repository:
@@ -243,6 +250,8 @@ The user's approval is always bound to the exact head commit. A merge must name 
 
 Landing and publishing must stay separate steps whenever pushing the base branch deploys something. After landing, run the project's checks on the base branch. On failure, propose a revert; the revert needs approval.
 
+**One writer at a time.** Where more than one process may move the base branch, each takes the same named lock before it re-tests and merges. The lock names its owner and an expiry, and lives where all of them can see it, for example in the companion's `.leap/orchestration/`. The holder confirms that it still has the lock just before it merges, and releases it on every exit, including a failed one. Only the next process to take the lock clears an expired one. A code host's merge queue already does this job.
+
 **Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy or a [tracker approval bundle](#tracker-updates) says otherwise.
 
 ## Closeout
@@ -264,7 +273,7 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
 1. Copy evidence worth keeping out of temporary places, and record any last [lessons](work-item-dossier.md#lessons).
 2. Check each listed resource, then remove it only if it passes:
    - **Created by this work item**, and no other work item uses it.
-   - **Nothing would be lost.** Every branch in the checkout is accounted for, nothing is uncommitted or stashed, and there are no untracked or ignored files that someone would miss.
+   - **Nothing would be lost.** Every branch in the checkout is accounted for, nothing is uncommitted or stashed, and there are no untracked or ignored files that someone would miss. Look for ignored files yourself (`git status --ignored`): `git worktree remove` refuses to delete modified or untracked files, but deletes ignored ones without a warning. Copy out what is worth keeping, and check that every file arrived.
    - **The work is in.** The branch tip is the exact commit that was approved and merged. After a squash or a batch merge, Git does not show the branch as merged, so compare the tip with the merged PR's head commit or compare the content. A deleted remote branch is not proof.
 3. Remove it with the project's own command where there is one. Use the narrowest command that names the resource. Never prune or reset shared resources.
 4. Confirm that it is gone. Then record in the dossier what was removed, and what was kept, why, and who acts next. Update "Resume here", so it does not describe things that no longer exist.
@@ -272,7 +281,7 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
 
 **What it may remove.** The request for approval to land names closeout, so approving the landing also approves removing the listed resources that pass every check. This includes the merged remote branch, unless the project keeps merged branches. A resource that fails a check, or that is not on the list, is kept and reported. Removing it needs the user's approval, naming that resource. An older work item without a list gets a proposed one, and nothing is removed until the user confirms it.
 
-**Abandoned work.** Unmerged commits are never deleted without the user's approval naming the branch and its last commit. Offer to push the branch first.
+**Abandoned work.** Unmerged commits are never deleted without the user's approval naming the branch and its last commit. Offer to push the branch first. Before deleting an approved branch whose last commit is not on a remote, save it as a bundle (`git bundle`), restore the bundle into a scratch repository, and confirm that the commit and its tree match. Keep the bundle where the project allows its code to be stored, and link it from the tracker item. If it leaves the machine, scan it for secrets first, as [parking](#waiting-parking-and-resuming) does.
 
 **The orchestrator's part.** It frees the slot once closeout is recorded; a kept resource with a reason does not hold the slot. Before a session ends, it compares the existing branches, worktrees and local instances with the dossiers' lists, and reports leftovers that no work item owns. It never removes those on its own.
 
@@ -344,6 +353,13 @@ The user may also hold, pause or stop one work item. A held item does not start;
 
 The orchestrator tells the user when a decision request, intake list, or approval is waiting. Full summaries appear only on the user's own machine. Anything sent off the machine carries no project content (for example "work item 3: one question waiting"). Channels are runtime adapter concerns.
 
+**Who may answer.** Each item that waits for an answer says who may give it, as `answer-by` on the [board](../skills/leap-orchestrator/references/state.md#the-machine-local-files):
+
+- `user`: only the user, in the session, the code host, or a tool the user answers in. Never an automatic answer. Every approval, plan gate, landing and hard stop is `user`, and so is an item that does not say.
+- `any`: a tool the user set up may also answer it automatically. Only a question whose recorded checks pass [Delegated answers](#delegated-answers-optional) may be `any`. The answer is recorded as automatic.
+
+A tool never sends an answer the item forbids. If one arrives anyway, the orchestrator rejects it, reports it, and keeps the item open.
+
 ## Settings
 
 Each setting is read from the place in the project's `AGENTS.md` that the table names. A setting the project leaves unset is read from the companion's `orchestration/bindings.md`, one `- <setting>: <value>` line each, so a project that has not adopted LEAP needs no change. Anything still unset takes the default, and a `TBD` default is a setting the orchestrator must not guess.
@@ -376,6 +392,7 @@ Each setting is read from the place in the project's `AGENTS.md` that the table 
 | `companion-push` | `ask` (`ask`, `after-commit`, `off`): `ask` asks before the first push of the companion in a run, and the yes covers that run | Companion bindings | Yes |
 | `design-tool` | `none`: the design tool a design gate uses, one lane at a time | `AGENTS.md`, Orchestration | No |
 | `number-sequences`, `shared-resources` | `none`: the [shared numbers and runtime resources](#overlap-claims) lanes claim | `AGENTS.md`, Orchestration | No |
+| `shared-contracts` | `none`: each [shared contract and its consumers](#overlap-claims) | `AGENTS.md`, Orchestration | No |
 | `closeout-record-dir`, `closeout-record-content`, `closeout-record-timing` | `TBD` ([Closeout record](#closeout-record)) | `AGENTS.md`, Orchestration | No |
 | Notifications | On-machine summary only | Personal | Yes |
 
