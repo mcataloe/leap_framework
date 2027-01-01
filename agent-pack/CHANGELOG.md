@@ -5,6 +5,7 @@ All notable LEAP Agent Pack changes are documented here.
 ## Unreleased - Two details for landing requests and instance checks
 
 - The reviewer and independent review templates name what would settle a reason to wait.
+- The implementor template has an instance check clear inherited environment settings first.
 
 ## 0.22.0 - 2027-01-01
 
