@@ -72,6 +72,13 @@ Rules that prevent a real failure in this repository: Architecture, data and mig
 - Base branch: `{{BASE_BRANCH_OR_TBD}}`
 - `{{BRANCH_PR_OR_COMMIT_RULE_OR_TBD}}`
 
+## Parking for user action (optional)
+
+Delete this section unless the repository uses [Parking for the user's own action](https://github.com/mcataloe/leap_framework/blob/main/docs/user-action-parking.md), with or without the orchestrator.
+
+- Parked label: `parked-label: {{PARKED_LABEL_OR_NONE}}`
+- Label and comment without asking: `park-for-user-action` in the standing grants, `{{GRANTED_OR_NOT_GRANTED}}`
+
 ## Orchestration (optional)
 
 Delete this section unless the repository uses the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). Settings this section leaves unset come from your companion repository's `orchestration/bindings.md`, and personal overrides go in the companion's git-ignored `.leap/local.md`. Work item material stays in the companion while work is in progress.

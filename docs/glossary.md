@@ -352,7 +352,7 @@ A question routed to the user or a decision owner as options followed by a recom
 
 ## Park
 
-To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch, keep the handoff in the companion dossier with a self-contained copy in the PR or tracker comment, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming).
+To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch, keep the handoff in the companion dossier with a self-contained copy in the PR or tracker comment, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming). Work waiting on the user's own action, such as an access request, follows [Parking for the user's own action](user-action-parking.md), with or without the orchestrator.
 
 ## Execution Environment Profile
 

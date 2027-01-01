@@ -2,6 +2,17 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Parking for the user's own action
+
+To upgrade: nothing is required. To use the pattern, set `parked-label`, and add `park-for-user-action` to the standing grants if the label and comment shouldn't wait for approval.
+
+### Parking for the user's own action, with or without the orchestrator
+
+- Added [Parking for the user's own action](docs/user-action-parking.md), an optional pattern a project turns on with `parked-label`. It covers work that reaches a step only the user can take: do the agent work first, record the user's steps and exact commands, label and comment on the tracker item, tell the user with no reply needed, and resume once the label is gone. It now covers a session of its own (it stops, keeping its branch and working copy) and work that is all user steps (it is started and parks at the plan stage).
+- Added the `park-for-user-action` standing grant, which lets the parking label and comment go without a per-write approval. It covers only those two writes.
+- The orchestration guide's *Waiting on the user's own action* now keeps only the orchestrator's part and links the pattern. The Agent Pack's repository templates gain an optional *Parking for user action* section.
+- Added scenarios R34, O103 and O104.
+
 ## Unreleased - LEAP Dream notes whether Core rules fire
 
 To upgrade: nothing to do. Dream runs on its pinned version; after you update it, LEAP proposals that start with `LEAP Core:` can appear in `candidates/`.
