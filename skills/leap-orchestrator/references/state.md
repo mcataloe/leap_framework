@@ -15,7 +15,7 @@ Where a [`leap-orchestrator`](../SKILL.md) run keeps what it knows. The rules ar
 
 ## The machine-local files
 
-All four are optional and rebuildable. A run that finds one missing or unreadable rebuilds it from the dossiers and says so.
+All four are optional and rebuildable. A run that finds one missing or unreadable rebuilds it from the durable facts and says so. None of them is ever evidence of what happened: [check the board against the facts](../../../docs/agent-orchestration.md#checking-the-board-against-the-facts), which also says which source to believe and what the user is shown.
 
 - `board.json`: the board and lane index, one entry per work item: its key, dossier path, stage, lane, worktree, what it waits on and on whom, who may answer it (`answer-by: user` or `answer-by: any`; without the field, `user`), its next safe action, and its verification state. The rule is [Who may answer](../../../docs/agent-orchestration.md#notifications).
 - `intake.json`: the queue, the approved intake list in order, with each held, paused or stopped item marked.

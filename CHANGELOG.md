@@ -7,6 +7,7 @@ Current and unreleased LEAP Framework changes are recorded here. Use Git history
 No rule here has had a recorded trial. The added scenarios are all `not_tested`.
 
 - [The request to land](docs/agent-orchestration.md#landing) is written for the decision. It gives the reviewer's confidence and strongest reason to wait, why the diff is its size, and the deciding check with its result. A request without its proof is not sent. The [reviewer's disposition](docs/agent-execution-roles.md#execution-and-review-boundaries) supplies the first and last of these. Add scenario O94.
+- The orchestrator's board is a view. It is [checked against the facts](docs/agent-orchestration.md#checking-the-board-against-the-facts) in a written order of which source to believe. A correction to the board is listed in the next report, and facts that disagree with each other are shown to the user. Before, the dossier won and the correction went only to the journal. Add scenarios O95 and O96.
 
 ## 0.21.1 - 2026-12-31
 

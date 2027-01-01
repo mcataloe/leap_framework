@@ -6,7 +6,7 @@ How the [`leap-orchestrator`](../SKILL.md) Skill runs each command. The rules ar
 
 1. **Preflight.** Run `scripts/preflight.py --json`. Note the companion, the project checkouts, and every `TBD` setting.
 2. **Read the settings** in the Skill's precedence order: the project's `AGENTS.md`, then `orchestration/bindings.md`, then `.leap/local.md`. Report a conflict between them instead of choosing.
-3. **Read the state** in `.leap/orchestration/` ([state.md](state.md)), then check it against the dossiers. The dossier wins when they disagree; correct the board and journal the correction.
+3. **Read the state** in `.leap/orchestration/` ([state.md](state.md)), then [check the board against the facts](../../../docs/agent-orchestration.md#checking-the-board-against-the-facts): the dossier, the branch, the worktree and the base branch. Correct a board that is behind, journal the correction, and list it in the next report. When the facts disagree with each other, change neither, hold that item, and show the user both.
 4. **Look for quiet roles** before you report or stop to wait ([Quiet roles](../../../docs/agent-orchestration.md#quiet-roles-and-repeated-fix-ups)).
 5. **Commit the companion** before you report or stop to wait, with only the dossiers and committed files that changed. Push it as `companion-push` says.
 
@@ -23,7 +23,7 @@ How the [`leap-orchestrator`](../SKILL.md) Skill runs each command. The rules ar
 1. **Resume first.** For each approved item and each item halted earlier, look for its dossier, branch, PR or MR, tracker status and worktree ([Intake](../../../docs/agent-orchestration.md#intake)). Resume what exists, after the stale-handoff check. Never start a second copy. Hold an item that a live session outside this run owns, and ask the user which branch to take over.
 2. **Intake.** Propose the ranked list. Start nothing that is not on the approved list. Propose an updated list when new work becomes ready or the order changes.
 3. **Fill free slots** in order, within the parallel limits and the coordinator's slot check when one is set. For each new item, open its dossier from the template, record its resources as they are created, and start its architect with the companion's absolute path and its dossier path.
-4. **Route handoffs** by the lifecycle table ([Work item lifecycle](../../../docs/agent-orchestration.md#work-item-lifecycle-and-handoff-routing)). Before routing each one, check that it is in the dossier, then commit the companion.
+4. **Route handoffs** by the lifecycle table ([Work item lifecycle](../../../docs/agent-orchestration.md#work-item-lifecycle-and-handoff-routing)). Before routing each one, check that it is in the dossier and that the board matches the facts, then commit the companion.
 5. **Plans.** Check each plan's claims against every active item ([Overlap claims](../../../docs/agent-orchestration.md#overlap-claims)). Order, serialize or separate overlapping items and record the decision in both dossiers. Then run the plan gates in order, each approval recorded with its plan revision.
 6. **Build and review.** The implementor builds in its own worktree or clone. The reviewer gets the frozen diff, the story and the criteria first, and the implementor's notes after its first pass. A second failed fix-up goes to the architect.
 7. **Questions.** Settle what evidence can. Send the rest as a round when no work item can continue without an answer. Send approvals to their approver without waiting for the round.
@@ -35,7 +35,7 @@ Keep the other lanes working while some wait on the user. Report progress at eac
 
 ## status
 
-Read only. For each work item: its stage, its lane, what it waits on and on whom, its next safe action, and its verification state. Then the open round, the pending approvals, the parked items with what resumes each, and leftovers no dossier owns. Update the board, and nothing else.
+Read only. For each work item: its stage, its lane, what it waits on and on whom, its next safe action, and its verification state. Then the open round, the pending approvals, the parked items with what resumes each, leftovers no dossier owns, and each correction to the board or disagreement between the facts. Update the board, and nothing else.
 
 ## stop
 

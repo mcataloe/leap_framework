@@ -103,6 +103,21 @@ Parallel lanes share one companion checkout ([Lessons between work items](agent-
 
 In this pattern, "the repository" means the companion for LEAP's own files and settings, and the project's repositories for code, checks and their own rules.
 
+### Checking the board against the facts
+
+The board, like any status file, is a view and never a source. At every command, before routing a handoff, and before reporting or stopping to wait, the orchestrator compares it with the durable facts. Where they differ, believe the first one listed:
+
+| Fact | Order |
+|---|---|
+| What code exists and what has landed | Base branch, work item's branch, its worktree, dossier |
+| Approval to land | The place `approval-signal` names, then the dossier |
+| Stage, decisions, answers, other approvals | Dossier, PR or MR, tracker |
+
+- **The board is wrong:** correct it, and list the correction in the next report: what it said, what is true, and the source.
+- **The facts disagree,** such as a dossier that says landed and a base branch without the commit: change neither. Hold that item's next step and show the user both. Evidence or the user's answer settles it, and the dossier records how.
+
+A branch ahead of its dossier while its role is still working is progress, not a disagreement.
+
 ## Quiet roles and repeated fix-ups
 
 **A role goes quiet** when its session ends, or it stops reporting, without a handoff, a question or a blocker. Silence is neither completion nor failure. The orchestrator looks for quiet roles whenever it routes a handoff, and before it reports progress or stops to wait.
