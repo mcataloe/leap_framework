@@ -2,7 +2,11 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
-## Unreleased - Clearer landing requests and checks against the facts
+## 0.22.0 - 2027-01-01
+
+### Clearer landing requests and checks against the facts
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator, implementor, reviewer and independent review files again. If a tool shows or answers what waits on you, have it keep each item's number and use the new order. If a script drives a running instance, add the refusals in [Validation](prompts/leap-validation-standard.md#required-checks).
 
 No rule here has had a recorded trial. The added scenarios are all `not_tested`.
 
