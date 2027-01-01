@@ -8,6 +8,7 @@ All notable LEAP Agent Pack changes are documented here.
 - The orchestrator template leaves project files to the role agents and checks the main checkout and base branch after every return. The Claude Code adapter describes an optional hook for it.
 - The orchestrator template orders what waits on the user by urgency and age, and each item keeps its number.
 - The orchestrator template reads CI results back after a local landing is published.
+- The implementor template has a check that drives a running instance refuse the live one.
 
 ## 0.21.1 - 2026-12-31
 

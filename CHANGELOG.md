@@ -12,6 +12,7 @@ No rule here has had a recorded trial. The added scenarios are all `not_tested`.
 - [What waits on the user](docs/agent-orchestration.md#questions-and-decision-requests) has one order: hard stops and landings, then other approvals and gates, then questions and the rest, oldest first in each. Each item keeps its number until it closes, and a [round](docs/question-rounds.md#round-limit) uses the same order and numbers. Add scenario O99.
 - Under `landing: local`, the [results only CI produces](docs/agent-orchestration.md#results-only-ci-produces) are read back into the dossier after the user publishes. A failure becomes a proposed work item of its own instead of reopening the landed one, and a result that can't be read is reported as unread. Before, nothing said to read them. Add scenarios O100 and O101.
 - The [governance pass](prompts/leap-governance-pass-standard.md#hand-kept-lists) compares hand-kept lists, such as commands, `shared-contracts` and routes, with the code in both directions, or recommends generating them.
+- [Validation](prompts/leap-validation-standard.md#required-checks): a check that drives a running instance refuses the live one itself, by port and data folder, and never reads the live configuration to find it. Before, this was only a rule to remember. Add scenario O102.
 
 ## 0.21.1 - 2026-12-31
 
