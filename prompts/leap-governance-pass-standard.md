@@ -27,10 +27,21 @@ You must:
 11. check Agent Pack metadata, managed/project/local markers, manifests, and distributed terminology
 12. check Baseline State and optional `leap.baseline.yaml` guidance
 13. check whether stale or obsolete artifacts require a dedicated LEAP Cleanup pass
-14. classify all drift found
-15. recommend updates, but do not rewrite files unless explicitly asked
+14. check each [hand-kept list](#hand-kept-lists) against the code it describes
+15. classify all drift found
+16. recommend updates, but do not rewrite files unless explicitly asked
 
 Governance may update baseline metadata only when the pass explicitly performs or confirms a full reconciliation or intentional baseline update.
+
+## Hand-kept lists
+
+Some lists describe the code but are kept by hand: commands, `shared-contracts` and their consumers, routes, and files that other tools rely on. For each one the repository has:
+
+1. Name what in the code decides it: the command definitions, the route table, or the code that reads the contract or file.
+2. Compare both ways. Report each entry that is in the code but not on the list, and each that is on the list but no longer in the code, with its path.
+3. Where the code can produce the list, recommend generating it, with a check that fails when the committed copy is out of date. Recommending it does not authorize building it.
+
+Report the results under Source-of-Truth and Repo-Reality Review. A list you could not compare is unchecked, not a match.
 
 ## Drift categories
 
@@ -40,6 +51,7 @@ Documentation drift — canonical and supporting docs disagree
 Planning-model drift — Initiative, Delivery Unit, Build Unit, Roadmap,
   Domain, Architecture, or legacy Layer meanings conflict
 Implementation drift — code or Prompt artifacts do not match methodology
+List drift — a hand-kept list and the code it describes disagree
 Branch drift — active branches, worktrees, or PRs conflict
 Prompt drift — Prompts assume stale files, decisions, scope, or execution settings
 Execution-routing drift — tool selection, capability requirements, validation, or provider-cost assumptions no longer match current environment
