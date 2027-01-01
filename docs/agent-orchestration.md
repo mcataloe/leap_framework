@@ -33,6 +33,11 @@ A **work item** is usually one tracker issue. It maps to a LEAP Delivery Unit an
 
 The orchestrator starts every role agent itself (flat dispatch). A role agent does not start the next role: it returns a handoff to the orchestrator. Flat dispatch keeps the orchestrator aware of every active agent and keeps role helpers within runtime nesting limits.
 
+**The orchestrator doesn't edit project files.** A change it wants goes to a role agent, however small. It only does what [Landing](#landing) and [parking](#waiting-parking-and-resuming) give it: merge an approved commit, rebuild a [generated table](#overlap-claims), and commit and push work a role left behind.
+
+- **After every agent returns,** it compares the main checkout (branch, commit, uncommitted changes) and the base branch's commit with what it recorded before starting that agent. Approved merges are expected, whoever made them. It reports anything else before routing the handoff, and never reverts it: it may be the user's own work.
+- **Before an edit,** a pre-tool hook can refuse it, where the [runtime](../agent-pack/docs/native-delegation-adapters.md#orchestrator-pattern-adapters) has one. The hook guards against slips and isn't a sandbox: shell commands and scripts can still write. LEAP ships none.
+
 ## Intake
 
 The user approves which work items run and in what order.
