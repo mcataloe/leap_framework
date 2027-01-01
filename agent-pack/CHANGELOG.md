@@ -2,18 +2,20 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## Unreleased - Parking for the user's own action
+## 0.23.0 - 2027-01-01
+
+### Parking for the user's own action
 
 To upgrade: nothing is required. Fill in or delete the new optional section when the template is next applied.
 
 - The orchestrator card names the `park-for-user-action` standing grant and links [Parking for the user's own action](https://github.com/mcataloe/leap_framework/blob/main/docs/user-action-parking.md).
 - The separated repository and combined templates gain an optional *Parking for user action* section: the parked label and whether the grant is recorded.
 
-## Unreleased - Working rules in LEAP Core
+### Working rules in LEAP Core
 
 - The managed section of the combined and global `AGENTS.md` templates carries the new LEAP Core rules: plan first, the smallest coherent change, error and security paths, local commits, debugging, and a hard stop before pushing or publishing without a recorded standing approval.
 
-## Unreleased - Justified Core rules instead of a fixed word cap
+### Justified Core rules instead of a fixed word cap
 
 - `scripts/check_pack.py` checks LEAP Core against a 1,000-word backstop ceiling, the same as the Framework's `docs/leap-core-rationale.md`, instead of a fixed 650-word cap.
 
