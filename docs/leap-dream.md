@@ -11,7 +11,7 @@ END_LEAP_DOC_METADATA
 
 LEAP Dream reads recent assistant sessions for one project, proposes what is worth remembering, and waits for a person to approve it. It runs from a [companion repository](../templates/leap-companion-repo-template.md), on demand or on a schedule. The [`leap-dream`](../skills/leap-dream/SKILL.md) Skill is the entry point, and [`scripts/leap_dream.py`](../scripts/leap_dream.py) does the work.
 
-It is not an audit of an assistant's instructions, and it never edits an assistant's own memory.
+It is not an audit of an assistant's instructions, and it never edits an assistant's own memory. One narrow exception: a session where a [LEAP Core](leap-core.md) rule was applied, broken, or got in the way becomes a LEAP proposal whose statement starts with `LEAP Core:`, which is how the [Core rationale register](leap-core-rationale.md#evidence-that-a-rule-fires) learns whether a rule fires.
 
 ## Stages
 

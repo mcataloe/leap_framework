@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: repo
-  version: 0.22.1
+  version: 0.23.0
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_framework/tree/main/agent-pack
   last_updated: 2027-01-01
@@ -71,6 +71,13 @@ Rules that prevent a real failure in this repository: Architecture, data and mig
 
 - Base branch: `{{BASE_BRANCH_OR_TBD}}`
 - `{{BRANCH_PR_OR_COMMIT_RULE_OR_TBD}}`
+
+## Parking for user action (optional)
+
+Delete this section unless the repository uses [Parking for the user's own action](https://github.com/mcataloe/leap_framework/blob/main/docs/user-action-parking.md), with or without the orchestrator.
+
+- Parked label: `parked-label: {{PARKED_LABEL_OR_NONE}}`
+- Label and comment without asking: `park-for-user-action` in the standing grants, `{{GRANTED_OR_NOT_GRANTED}}`
 
 ## Orchestration (optional)
 

@@ -59,13 +59,21 @@ Current code, tests, schemas, and migrations outrank docs. Canonical docs outran
 
 `LEAP help` lists commands: https://github.com/mcataloe/leap_framework/blob/main/docs/semantic-routing.md. Explicit commands win over inferred intent. Exploring, Recon, Charter, Discovery, and generating a Prompt never authorize changes.
 
+Beyond a tiny, obvious change, present a plan and wait for approval before editing files; for small work a Quick LEAP Brief is the plan. An approved Prompt, plan gate, or Build Unit already counts.
+
 ## Scope
 
 - Stay inside the stated scope. Respect non-goals and do-not-touch paths.
-- Extend the existing implementation; go greenfield only when none exists. Reuse existing patterns. No unrelated cleanup.
+- Inspect the existing code first and extend it; go greenfield only when none exists. Reuse existing patterns. Make the smallest coherent change. No unrelated cleanup or refactoring; preserve unrelated behavior and others' uncommitted work.
+- Handle error and security paths. Consider compatibility, deployment, and rollback.
 - Do not invent product rules or decisions. Mark unknowns `TBD` with the exact question for the owner.
 - Add or update tests for changed behavior. Never weaken or delete tests to make them pass.
+- Commit locally in small, coherent units.
 - Link the governing ticket, issue, or plan when one exists. Use the full LEAP planning model (Strategic Outcome, Initiative, Delivery Unit, Build Unit) only when the project already uses it.
+
+## Debugging
+
+Separate facts from hypotheses. Establish expected versus actual behavior, evidence, a reproduction, logs, data state, and boundaries. Trace the request or data path before changing code.
 
 ## Hard stops
 
@@ -78,6 +86,7 @@ Stop and ask before:
 - new dependencies, paid services, or major Architecture replacement
 - treating archived docs as current truth
 - irreversible Git operations or discarding work you do not own
+- pushing, publishing, or any other outward-facing action, unless a recorded standing approval covers it
 - any repository-specific stop condition
 
 Approval comes from the user or the owner the repository names.
@@ -151,7 +160,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Project rules
 
 - Keep each concept defined in one canonical place and link to it. Do not restate the planning hierarchy, lifecycle, or Layer guidance in other files.
-- Keep `docs/leap-core.md` under 650 words. A new Core rule must name the real failure it prevents.
+- Keep `docs/leap-core.md` short. Every Core rule has an entry in `docs/leap-core-rationale.md` naming the real failure it prevents. A change to the Core text updates the register, including its word count, and its PR records the register's independent pruning review.
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
 - Record every qualifying Framework change in `CHANGELOG.md`, with its `To upgrade:` line, and prepare its stable version with the change. Follow [Releasing](docs/maintainer/releasing.md) before landing on `main`.
@@ -160,7 +169,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Project stop conditions
 
 - Renaming or removing a public doc, Prompt, or template path: approver repository owner (mcataloe)
-- Changing `AGENTS.md` marker names or the LEAP Core text: approver repository owner, with a matching Agent Pack change
+- Changing `AGENTS.md` marker names, the LEAP Core text, or the Core word ceiling in `docs/leap-core-rationale.md`: approver repository owner, with a matching Agent Pack change
 - Adding a dependency, docs generator, or external service: approver repository owner
 
 ## Branches and commits

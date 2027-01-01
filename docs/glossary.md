@@ -8,7 +8,7 @@ One short definition per term. Follow the link for the full rules.
 
 ## LEAP Core
 
-The always-loaded LEAP rule set, kept under 650 words. Everything else loads on demand. See [LEAP Core](leap-core.md).
+The always-loaded LEAP rule set, kept short: each rule names the failure it prevents in the [Core rationale register](leap-core-rationale.md). Everything else loads on demand. See [LEAP Core](leap-core.md).
 
 ## Program Profile
 
@@ -352,7 +352,7 @@ A question routed to the user or a decision owner as options followed by a recom
 
 ## Park
 
-To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch, keep the handoff in the companion dossier with a self-contained copy in the PR or tracker comment, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming).
+To set aside a work item that waits on someone other than the user: record the question in the tracker, push the branch, keep the handoff in the companion dossier with a self-contained copy in the PR or tracker comment, and free its slot. See [Waiting, parking, and resuming](agent-orchestration.md#waiting-parking-and-resuming). Work waiting on the user's own action, such as an access request, follows [Parking for the user's own action](user-action-parking.md), with or without the orchestrator.
 
 ## Execution Environment Profile
 

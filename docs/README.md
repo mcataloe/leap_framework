@@ -23,7 +23,8 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 
 | Document | Purpose |
 |---|---|
-| [`leap-core.md`](leap-core.md) | The always-loaded rule set (under 650 words) |
+| [`leap-core.md`](leap-core.md) | The always-loaded rule set |
+| [`leap-core-rationale.md`](leap-core-rationale.md) | Why each LEAP Core rule is there, the pruning review for every Core change, and the word count and ceiling |
 | [`program-profile.md`](program-profile.md) | Optional tier above repositories: program constants (never relaxed) and defaults (overridable with a record) |
 | [`leap.md`](leap.md) | Framework reference: lifecycle, source truth, risk, Prompt behavior |
 | [`leap-charter.md`](leap-charter.md) | Greenfield and Brownfield Charter |
@@ -32,6 +33,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`execution-routing.md`](execution-routing.md) | Choosing the tool or surface; verification states; per-tool profiles |
 | [`agent-execution-roles.md`](agent-execution-roles.md) | Optional architect, implementor, reviewer, and human-approver roles; experimental ephemeral roles; context packets and handoffs |
 | [`agent-orchestration.md`](agent-orchestration.md) | Optional orchestrator pattern: one point of contact running several work items in parallel, with parking and landing |
+| [`user-action-parking.md`](user-action-parking.md) | Optional: parking work on a step only the user can take, with or without the orchestrator, and resuming it |
 | [`proactive-work-discovery.md`](proactive-work-discovery.md) | Draft-only recommendations during active work and how to opt out |
 | [`team-delivery-estimation.md`](team-delivery-estimation.md) | Advisory effort and delivery estimates; the work tracker stays the source of record |
 | [`team-read.md`](team-read.md) | Private, cited read of a team's decision rights, gray areas and working preferences |

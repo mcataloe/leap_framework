@@ -529,5 +529,11 @@ class DreamTests(unittest.TestCase):
         self.assertEqual((self.repo / ".leap/lock.json").read_bytes(), lock)
 
 
+class CoreRuleEvidenceTest(unittest.TestCase):
+    def test_extract_prompt_asks_for_core_rule_evidence(self) -> None:
+        self.assertIn('"LEAP Core:"', dream.EXTRACT_PROMPT)
+        self.assertIn("applied, broken, or got in the way", dream.EXTRACT_PROMPT)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -37,6 +37,13 @@ Work item / Prompt:
 - Stop conditions fired:
 - Hard-stop changes and approver:
 
+## LEAP Core changes
+
+<!-- Only when the change edits the text between the LEAP Core markers. Otherwise write "None". -->
+
+- [ ] The register in docs/leap-core-rationale.md is updated: an entry for every new or changed rule, and the current word count
+- [ ] Pruning review: who reviewed, and each rule's verdict (keep, cut, merge, move or shorten) with the author's answer
+
 ## Follow-up
 
 <!-- Docs still needed, deferred findings, recommended next work. Write "None" if there are none. -->

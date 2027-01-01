@@ -206,14 +206,12 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 
 **Resuming.** When the tracker item leaves its blocked status, the next agent to pick it up (the orchestrator or a person) checks the handoff and the base branch for staleness before continuing, as [stale handoffs](agent-execution-roles.md#changes-failures-and-stale-handoffs) require.
 
-**Waiting on the user's own action.** Some next steps only the user can take: an environment stand-up, an access request, a change in a system no agent may reach. A command the user can run in one sitting on this machine is not one; ask for it in a round, with the exact commands. For a step only the user can take:
+**Waiting on the user's own action.** Some next steps only the user can take: an environment stand-up, an access request, a change in a system no agent may reach. The procedure, with or without the orchestrator, is [Parking for the user's own action](user-action-parking.md), including when a command is not one and how the work resumes. Under the orchestrator:
 
-1. Do and commit everything agents can: code, a runbook, a check script.
-2. Record the user's part in the dossier's "Resume here": the steps, the exact commands, what done looks like, and what is already done.
-3. Add the project's `parked-label` to the tracker item, keeping its other labels, and comment with the same content. Leave the tracker status as it is. These writes follow the project's approval rules, like any tracker write. Only the orchestrator makes them: a role returns `User action needed` with step 2's content and never sets the label itself.
-4. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
-
-The work item resumes when the label is gone. Check what can be checked first. If the user's part is not done, put the label back with a comment saying what the check found. Otherwise comment that the work has resumed, run the stale-handoff check, merge the base branch, and continue.
+1. A role returns `User action needed` with the user's part (the steps, the exact commands, what done looks like, and what is already done) and never sets the label itself.
+2. The orchestrator records that part in the dossier's "Resume here", then adds the project's `parked-label` and the comment. These writes follow the project's approval rules, like any tracker write, unless the project records the `park-for-user-action` standing grant.
+3. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
+4. On resuming, the orchestrator runs the stale-handoff check and merges the base branch into the work item before its next role starts.
 
 ## Parallel limits
 
@@ -282,7 +280,7 @@ Landing and publishing must stay separate steps whenever pushing the base branch
 
 **One writer at a time.** Where more than one process may move the base branch, each takes the same named lock before it re-tests and merges. The lock names its owner and an expiry, and lives where all of them can see it, for example in the companion's `.leap/orchestration/`. The holder confirms that it still has the lock just before it merges, and releases it on every exit, including a failed one. Only the next process to take the lock clears an expired one. A code host's merge queue already does this job.
 
-**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch. The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy, a [tracker approval bundle](#tracker-updates) or [automatic landing](#automatic-landing-optional) says otherwise.
+**Standing grants** may cover only low-risk steps that can be undone: pushing a work item's branch, opening a draft PR, pushing a parked branch, and the label and comment that park a work item for the user's own action (`park-for-user-action`). The project's `AGENTS.md` records them, or the companion's bindings where the project's rules say nothing ([Settings](#settings)). Each merge, deploy, release, publish, and tracker write needs its own approval unless the project's own policy, a [tracker approval bundle](#tracker-updates) or [automatic landing](#automatic-landing-optional) says otherwise.
 
 ### Automatic landing (optional)
 
@@ -437,7 +435,7 @@ Each setting is read from the place in the project's `AGENTS.md` that the table 
 | `tracker-approval-bundles` | `none` (`intake-start`, `landing-close`) | `AGENTS.md`, Orchestration | No |
 | Decision channel | Tracker comment | `AGENTS.md`, Orchestration | No |
 | Standing grants | None | `AGENTS.md`, Orchestration | No |
-| `parked-label` | `TBD`: the label that marks a work item [waiting on the user's own action](#waiting-parking-and-resuming) | `AGENTS.md`, Orchestration | No |
+| `parked-label` | `TBD`: the label that marks a work item waiting on the user's own action ([Parking for the user's own action](user-action-parking.md)) | `AGENTS.md`, Orchestration | No |
 | `delegated-answers` | `off` (`off`, `shadow`, `on`) ([Delegated answers](#delegated-answers-optional)) | `AGENTS.md`, Orchestration | Yes, tighten only |
 | `delegation-ask-list` | Definitions the project's results depend on, record identity, data model changes, roles and permissions | `AGENTS.md`, Orchestration | Yes, add only |
 | `delegation-tripwire` | The first veto that causes rework (`<n> of <m>` to allow more); a veto on landed work always trips it | `AGENTS.md`, Orchestration | Yes, tighten only |

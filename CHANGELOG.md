@@ -2,6 +2,50 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.23.0 - 2027-01-01
+
+### Parking for the user's own action
+
+To upgrade: nothing is required. To use the pattern, set `parked-label`, and add `park-for-user-action` to the standing grants if the label and comment shouldn't wait for approval.
+
+- Added [Parking for the user's own action](docs/user-action-parking.md), an optional pattern a project turns on with `parked-label`. It covers work that reaches a step only the user can take: do the agent work first, record the user's steps and exact commands, label and comment on the tracker item, tell the user with no reply needed, and resume once the label is gone. It now covers a session of its own (it stops, keeping its branch and working copy) and work that is all user steps (it is started and parks at the plan stage).
+- Added the `park-for-user-action` standing grant, which lets the parking label and comment go without a per-write approval. It covers only those two writes.
+- The orchestration guide's *Waiting on the user's own action* now keeps only the orchestrator's part and links the pattern. The Agent Pack's repository templates gain an optional *Parking for user action* section.
+- Added scenarios R34, O103 and O104.
+
+### LEAP Dream notes whether Core rules fire
+
+To upgrade: nothing to do. Dream runs on its pinned version; after you update it, LEAP proposals that start with `LEAP Core:` can appear in `candidates/`.
+
+- LEAP Dream's extract step reports a session where a LEAP Core rule was applied, broken, or got in the way as a LEAP proposal whose statement starts with `LEAP Core:` and names the rule's section. It goes through the same approval as any LEAP proposal and is never sent anywhere.
+- The Framework maintainer uses accepted proposals to update each rule's *Seen* line in the Core rationale register, so the pruning review can tell rules that fire from rules that never do. This is the only place Dream looks at assistant instructions; it still never audits or edits them.
+
+### Working rules in LEAP Core
+
+To upgrade: copy the managed section of the combined or global `AGENTS.md` template into your project's `AGENTS.md` again, then run your Core drift check. If your repository grants a standing approval to push or publish (for example, pushing a branch after a local landing), record it in the repository section, so the new hard stop treats it as approved.
+
+The owner moved these rules into LEAP Core from personal operating instructions (2026-12-31), because they apply to all agent work, not to one person or tool. Each has an entry in the Core rationale register.
+
+- Plan first: beyond a tiny, obvious change, an agent presents a plan and waits for approval before editing files. For small work a Quick LEAP Brief is the plan, and an approved Prompt, plan gate or Build Unit already counts. Prevents edits the owner never agreed to, and the rework they cause.
+- Scope: inspect the existing code first, make the smallest coherent change, and preserve unrelated behavior and others' uncommitted work. Prevents scope creep and lost work in a shared tree.
+- Scope: handle error and security paths, and consider compatibility, deployment and rollback. Prevents changes that only work on the happy path, and releases that can't be backed out.
+- Scope: commit locally in small, coherent units. Prevents large commits that can't be reviewed or reverted on their own.
+- Debugging, a new section: separate facts from hypotheses, establish expected versus actual behavior, evidence, a reproduction, logs, data state and boundaries, and trace the request or data path before changing code. Prevents guessed fixes that treat a symptom.
+- Hard stops: pushing, publishing or any other outward-facing action, unless a recorded standing approval covers it. Prevents publication nobody asked for. A recorded standing approval is an approval, not a lower layer relaxing a hard stop.
+- Scenarios R31 to R33 (plan first, the push stop, debugging), all `not_tested`.
+
+### Justified Core rules instead of a fixed word cap
+
+To upgrade: nothing to do in adopting projects. Maintainers of the Framework: a change to the LEAP Core text now updates `docs/leap-core-rationale.md`, including its word count, and its pull request records a pruning review.
+
+The fixed 650-word cap only limited length; nothing checked that each rule earns its place. The owner replaced it on 2027-01-01.
+
+- Add the [LEAP Core rationale register](docs/leap-core-rationale.md): one entry per Core rule with the failure it prevents, the evidence for it, when its wording started, and when it was last seen firing. For rules already in Core, *Prevents* is read from the wording and the CHANGELOG, and *Evidence* is `not recorded` unless the CHANGELOG records why.
+- `tests/check_framework.py` fails when a Core rule has no entry, an entry names a rule that no longer exists or matches more than one, an entry lacks *Prevents* or *Evidence*, the recorded word count is wrong, Core is over the ceiling, or the Agent Pack check uses a different ceiling. Regression cases in `tests/test_core_rationale.py`.
+- Every Core change gets an independent pruning review: a reviewer who sees only the Core text, the register and the diff returns keep, cut, merge, move or shorten for each rule. The pull request template asks for it.
+- The word count is now a ratchet under a 1,000-word ceiling: any change records the new count, so growth shows next to the entries that justify it, and going over the ceiling needs the owner's approval. Changing the ceiling is a project stop condition.
+- The pruning review covers every rule, gets the load-tier table so a move can name its target, and is recorded in the commit or handoff where there is no pull request. *Seen* counts applied, broken and in the way separately, and neither a hard stop nor an unmeasured rule is proposed for cutting for lack of sightings.
+
 ## 0.22.1 - 2027-01-01
 
 ### Two details for landing requests and instance checks

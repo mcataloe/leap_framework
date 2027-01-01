@@ -55,7 +55,7 @@ tests/               dependency-free checks and routing evaluation cases
 
 ## Maintainer notes
 
-- Define each concept once and link to it. `docs/leap-core.md` stays under 650 words.
+- Define each concept once and link to it. Every rule in `docs/leap-core.md` is justified in `docs/leap-core-rationale.md`, which also holds its word count and ceiling.
 - Run `python3 -B scripts/check.py` before opening a PR. It runs the same Framework and bundled Agent Pack checks as CI.
 - Distributable `AGENTS.md` templates and [upgrade guidance](agent-pack/docs/install-and-upgrade.md) live in `agent-pack/`. They replace the retired standalone Agent Pack repository; a project that still points to it can follow the [migration steps](agent-pack/docs/install-and-upgrade.md#migrate-from-the-standalone-agent-pack).
 - Use Git history, release notes, and tags for older context.
