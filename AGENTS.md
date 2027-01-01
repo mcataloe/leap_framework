@@ -151,7 +151,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Project rules
 
 - Keep each concept defined in one canonical place and link to it. Do not restate the planning hierarchy, lifecycle, or Layer guidance in other files.
-- Keep `docs/leap-core.md` under 650 words. A new Core rule must name the real failure it prevents.
+- Keep `docs/leap-core.md` short. Every Core rule has an entry in `docs/leap-core-rationale.md` naming the real failure it prevents. A change to the Core text updates the register, including its word count, and its PR records the register's independent pruning review.
 - `Layer`: classify each use as framework name, LHS name, qualified Architecture term, Phase, legacy reference, historical example, or unresolved planning term. Never globally replace it. Guidance: `docs/maintainer/project-documentation-migration.md`.
 - Tool-specific detail (Codex, Claude Code, others) belongs in optional profiles, not in required Prompt fields.
 - Record every qualifying Framework change in `CHANGELOG.md`, with its `To upgrade:` line, and prepare its stable version with the change. Follow [Releasing](docs/maintainer/releasing.md) before landing on `main`.
@@ -160,7 +160,7 @@ These scripts use only the Python standard library. CI runs the combined checks 
 ## Project stop conditions
 
 - Renaming or removing a public doc, Prompt, or template path: approver repository owner (mcataloe)
-- Changing `AGENTS.md` marker names or the LEAP Core text: approver repository owner, with a matching Agent Pack change
+- Changing `AGENTS.md` marker names, the LEAP Core text, or the Core word ceiling in `docs/leap-core-rationale.md`: approver repository owner, with a matching Agent Pack change
 - Adding a dependency, docs generator, or external service: approver repository owner
 
 ## Branches and commits

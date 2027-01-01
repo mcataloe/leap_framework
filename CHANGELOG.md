@@ -2,6 +2,17 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Justified Core rules instead of a fixed word cap
+
+To upgrade: nothing to do in adopting projects. Maintainers of the Framework: a change to the LEAP Core text now updates `docs/leap-core-rationale.md`, including its word count, and its pull request records a pruning review.
+
+The fixed 650-word cap only limited length; nothing checked that each rule earns its place. The owner replaced it on 2027-01-01.
+
+- Add the [LEAP Core rationale register](docs/leap-core-rationale.md): one entry per Core rule with the failure it prevents, the evidence for it, when its wording started, and when it was last seen firing. For rules already in Core, *Prevents* is read from the wording and the CHANGELOG, and *Evidence* is `not recorded` unless the CHANGELOG records why.
+- `tests/check_framework.py` fails when a Core rule has no entry, an entry names a rule that no longer exists or matches more than one, an entry lacks *Prevents* or *Evidence*, the recorded word count is wrong, Core is over the ceiling, or the Agent Pack check uses a different ceiling. Regression cases in `tests/test_core_rationale.py`.
+- Every Core change gets an independent pruning review: a reviewer who sees only the Core text, the register and the diff returns keep, cut, merge, move or shorten for each rule. The pull request template asks for it.
+- The word count is now a ratchet under a 1,000-word ceiling: any change records the new count, so growth shows next to the entries that justify it, and going over the ceiling needs the owner's approval. Changing the ceiling is a project stop condition.
+
 ## 0.22.1 - 2027-01-01
 
 ### Two details for landing requests and instance checks

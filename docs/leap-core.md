@@ -2,7 +2,7 @@
 
 LEAP Core is the always-loaded part of LEAP. It is the short set of rules that keeps agent-assisted work on track. Everything else in the framework is loaded on demand when a workflow calls for it.
 
-The bundled [LEAP Agent Pack](../agent-pack/README.md) embeds the text below verbatim in the managed section of its global and combined `AGENTS.md` templates. Change it here first, then propagate. Keep it under 650 words: a new rule must name the real failure it prevents, and rules that never fire should be removed.
+The bundled [LEAP Agent Pack](../agent-pack/README.md) embeds the text below verbatim in the managed section of its global and combined `AGENTS.md` templates. Change it here first, then propagate. Keep it short: every rule has an entry in the [Core rationale register](leap-core-rationale.md) naming the failure it prevents, every change gets the register's pruning review, and rules that never fire should be removed. The register also holds the word count and its ceiling.
 
 | Load tier | Contents | When |
 |---|---|---|

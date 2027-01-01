@@ -7,7 +7,10 @@ Usage:
 
 Checks:
   - relative Markdown links and anchors resolve
-  - docs/leap-core.md has the LEAP Core text markers and stays within budget
+  - docs/leap-core.md has the LEAP Core text markers
+  - every LEAP Core rule has exactly one entry in docs/leap-core-rationale.md, and
+    the register's recorded word count and ceiling hold (the Agent Pack check uses
+    the same ceiling)
   - LEAP Core links use absolute URLs, because Core is copied into other repositories
   - AGENTS.md managed section carries the current LEAP Core text
   - define-once guard: the multi-line planning hierarchy block appears only in
@@ -31,7 +34,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE_MAX_WORDS = 650
+RATIONALE = "docs/leap-core-rationale.md"  # Core word count, ceiling and rule register.
 SKILL_MAX_WORDS = 900  # SKILL.md stays small; detail goes in references/.
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 HIERARCHY_ALLOWED = {
@@ -75,6 +78,102 @@ def fail(msg: str) -> None:
 def words(text: str) -> int:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
     return len(re.findall(r"[A-Za-z0-9][\w'’.-]*", text))
+
+
+def core_units(core: str) -> list[str]:
+    """Split LEAP Core into rule units: each bullet, paragraph, numbered list or table.
+
+    Headings are not units. A numbered list or a table is one unit, named by its first line.
+    """
+    units: list[str] = []
+    for block in re.split(r"\n\s*\n", core.strip()):
+        lines = [line.rstrip() for line in block.strip().splitlines() if line.strip()]
+        if not lines or lines[0].startswith("#"):
+            continue
+        if lines[0].startswith("|"):
+            units.append(" ".join(lines[0].split()))
+        elif re.match(r"\d+\.\s", lines[0]):
+            units.append(" ".join(re.sub(r"^\d+\.\s+", "", lines[0]).split()))
+        elif lines[0].startswith("- "):
+            item: list[str] = []
+            for line in lines:
+                if line.startswith("- ") and item:
+                    units.append(" ".join(" ".join(item).split()))
+                    item = []
+                item.append(line[2:] if line.startswith("- ") else line)
+            units.append(" ".join(" ".join(item).split()))
+        else:
+            units.append(" ".join(" ".join(lines).split()))
+    return units
+
+
+def read_rationale(text: str) -> tuple[dict[str, int], list[dict]]:
+    """Return the Size numbers and the register entries of docs/leap-core-rationale.md."""
+    size: dict[str, int] = {}
+    m = re.search(r"^- Core words: (\d+)\s*$", text, re.M)
+    if m:
+        size["words"] = int(m.group(1))
+    m = re.search(r"^- Ceiling: (\d+) words\b", text, re.M)
+    if m:
+        size["ceiling"] = int(m.group(1))
+    entries: list[dict] = []
+    register = text.split("\n## Register\n", 1)
+    for chunk in register[1].split("\n### ")[1:] if len(register) == 2 else []:
+        title, _, body = chunk.partition("\n")
+        entry: dict = {"title": title.strip(), "rules": re.findall(r'^- Rule: "(.+)"\s*$', body, re.M)}
+        for name in ("Prevents", "Evidence"):
+            f = re.search(rf"^- {name}: (.+)$", body, re.M)
+            entry[name.lower()] = f.group(1).strip() if f else ""
+        entries.append(entry)
+    return size, entries
+
+
+def rationale_problems(core: str, text: str, pack_ceiling: int | None) -> list[str]:
+    """Every Core rule has exactly one register entry, and the recorded size holds."""
+    where = RATIONALE
+    size, entries = read_rationale(text)
+    problems: list[str] = []
+    count = words(core)
+    if "words" not in size or "ceiling" not in size:
+        problems.append(f"{where}: Size section needs '- Core words: N' and '- Ceiling: N words'")
+    else:
+        if size["words"] != count:
+            problems.append(f"{where}: records {size['words']} Core words but LEAP Core is {count}; update the Size section")
+        if count > size["ceiling"]:
+            problems.append(f"docs/leap-core.md: LEAP Core is {count} words, over the {size['ceiling']}-word ceiling;"
+                            " going over needs the owner's approval")
+        if pack_ceiling is not None and pack_ceiling != size["ceiling"]:
+            problems.append(f"agent-pack/scripts/check_pack.py: CORE_CEILING_WORDS is {pack_ceiling},"
+                            f" but {where} sets {size['ceiling']}")
+    if not entries:
+        problems.append(f"{where}: no register entries")
+    units = core_units(core)
+    matched = {u: 0 for u in units}
+    for entry in entries:
+        if not entry["rules"]:
+            problems.append(f"{where}: entry '{entry['title']}' names no rule")
+        for name in ("prevents", "evidence"):
+            if not entry[name]:
+                problems.append(f"{where}: entry '{entry['title']}' has no {name.capitalize()} line")
+        for key in entry["rules"]:
+            hits = [u for u in units if u.startswith(key)]
+            if len(key.split()) < 2:
+                problems.append(f"{where}: rule '{key}' needs at least two opening words")
+            elif len(hits) != 1:
+                problems.append(f"{where}: rule '{key}' matches {len(hits)} Core rules; it must match exactly one")
+            for u in hits:
+                matched[u] += 1
+    for unit, n in matched.items():
+        if n == 0:
+            problems.append(f"docs/leap-core.md: rule without a register entry: '{unit[:70]}'")
+        elif n > 1:
+            problems.append(f"{where}: rule named by {n} entries: '{unit[:70]}'")
+    return problems
+
+
+def pack_ceiling() -> int | None:
+    m = re.search(r"^CORE_CEILING_WORDS = (\d+)", (ROOT / "agent-pack/scripts/check_pack.py").read_text(encoding="utf-8"), re.M)
+    return int(m.group(1)) if m else None
 
 
 def core_from_managed(text: str) -> str | None:
@@ -216,8 +315,9 @@ def main() -> int:
     core = m.group(1).strip() if m else ""
     if not core:
         fail("docs/leap-core.md: LEAP_CORE_TEXT markers missing or empty")
-    elif words(core) > CORE_MAX_WORDS:
-        fail(f"docs/leap-core.md: LEAP Core is {words(core)} words (> {CORE_MAX_WORDS})")
+    else:
+        for problem in rationale_problems(core, (ROOT / RATIONALE).read_text(encoding="utf-8"), pack_ceiling()):
+            fail(problem)
     for ref in CORE_RELATIVE_PATH.findall(core):
         fail(f"docs/leap-core.md: LEAP Core uses a repository-relative path {ref!r}; use an absolute URL")
 

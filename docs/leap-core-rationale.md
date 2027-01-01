@@ -1,0 +1,277 @@
+<!--
+LEAP_DOC_METADATA:
+  audience: maintainer, agent
+  doc_type: reference
+  authority: canonical
+  applies_to: leap-framework
+END_LEAP_DOC_METADATA
+-->
+
+# LEAP Core rationale register
+
+[LEAP Core](leap-core.md) is loaded into every request in every project that adopts LEAP, so each of its rules has to earn its place. This register records, for every rule, the failure it prevents and the evidence for it. It replaces a fixed word cap as the main control: the checker enforces the register, a review judges whether each rule still earns its place, and the word ceiling is only a backstop.
+
+For rules already in Core before this register (0.22.1), *Prevents* is read from the rule's wording and the CHANGELOG, and *Evidence* is `not recorded` unless the CHANGELOG records the failure or the rule's origin. *Wording since* is the first commit with the rule's current opening words.
+
+## Size
+
+- Core words: 650
+- Ceiling: 1000 words, set by the repository owner on 2027-01-01
+
+The Core word count is the count `tests/check_framework.py` reports, and it must match. Changing the count is a normal part of any Core change, so growth shows in the diff next to the entries that justify it. Going over the ceiling needs the owner's approval, recorded by changing the ceiling line. `agent-pack/scripts/check_pack.py` carries the same ceiling, and the framework check fails when they differ.
+
+## Reviewing a Core change
+
+Every change to the text between the LEAP Core markers includes, in the same change:
+
+1. **The register, updated.** An entry for each new rule, each changed rule's entry re-read, entries for removed rules deleted, and the Core word count set to the new count. The framework check fails when a rule has no entry, an entry's rule no longer exists, or the count is wrong.
+2. **An independent pruning review.** A reviewer, a person or an agent in a fresh session, gets only the new Core text, this register and the diff, not the author's reasoning. For each rule it returns one verdict: keep, cut, merge (with which rule), move (to which on-demand document), or shorten (with the shorter wording). It also names rules whose evidence is `not recorded` and rules that overlap. The pull request records the verdicts, and the author accepts or answers each one.
+3. **The owner's approval** when the change goes over the ceiling.
+
+Run the pruning review on the whole Core, not only the diff, whenever the ceiling changes.
+
+## Evidence that a rule fires
+
+A rule that never fires costs every session and prevents nothing. [LEAP Dream](leap-dream.md) notes sessions where a Core rule was applied, broken, or got in the way, as LEAP proposals whose statement starts with `LEAP Core:` and names the rule's section. When the maintainer accepts one, they update that rule's *Seen* line with the date and a running count. A pruning review proposes cutting a rule with no recorded evidence and no sightings; the owner decides.
+
+## Register
+
+Each entry names a rule by the opening words of its bullet, paragraph, numbered list or table, in the form `- Rule: "<opening words>"`. An entry can name several rules that share one reason. Every rule in Core matches exactly one entry.
+
+### Purpose
+
+- Rule: "Ground work in evidence"
+- Prevents: Work that isn't grounded in evidence, drifts out of scope, or carries more process than its risk needs.
+- Evidence: The goal recorded when Core was introduced: keep teams on track with sufficient guardrails and without ceremony (CHANGELOG 0.2.0).
+- Wording since: 2026-12-12 (f970d14)
+- Seen: not yet measured
+
+### Instruction order
+
+- Rule: "System, developer, and tool instructions."
+- Prevents: Conflicts between instruction sources resolved differently from one session to the next.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### No lower layer relaxes a hard stop
+
+- Rule: "Lower layers may add or tighten rules."
+- Prevents: A closer-scoped file weakening a hard stop or a program-wide requirement by being more specific.
+- Evidence: CHANGELOG 0.2.0: the earlier "prefer the more specific" tie-break allowed exactly this.
+- Wording since: 2026-12-06 (37c1f79)
+- Seen: not yet measured
+
+### Inspect before asking
+
+- Rule: "Inspect discoverable evidence"
+- Prevents: Asking the user what the code, tests, docs or history already answer.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Four outcomes for an open question
+
+- Rule: "For each open question:"
+- Prevents: Treating every open question as something to ask.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Ask only what changes the work
+
+- Rule: "Ask only when the answer would change the work."
+- Prevents: Floods of questions, and questions sent one at a time.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### No Gate
+
+- Rule: "`No Gate` means proceed"
+- Prevents: "No Gate" read as permission to cross a hard stop.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Stop investigating
+
+- Rule: "Stop investigating when"
+- Prevents: Open-ended investigation after the next safe decision is already clear.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Order of truth
+
+- Rule: "Current code, tests, schemas, and migrations outrank docs."
+- Prevents: Acting on stale docs or old plans, or silently picking one side of a conflict.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Workflow chooser
+
+- Rule: "| Situation | Use |"
+- Prevents: Heavy workflows on small work, and no Recon or Charter where the risk or direction is unclear.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Explicit commands
+
+- Rule: "`LEAP help` lists commands:"
+- Prevents: Inferred intent overriding an explicit command, and exploration taken as permission to change things.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Stay in scope
+
+- Rule: "Stay inside the stated scope."
+- Prevents: Changes outside the agreed scope or in do-not-touch paths.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Extend the existing implementation
+
+- Rule: "Extend the existing implementation"
+- Prevents: A brownfield task treated as greenfield, and unrelated cleanup riding along.
+- Evidence: Restored from the earlier global AGENTS.md (CHANGELOG 0.2.0); the failure behind it is not recorded.
+- Wording since: 2026-11-20 (0e7cb7b)
+- Seen: not yet measured
+
+### Don't invent product rules
+
+- Rule: "Do not invent product rules"
+- Prevents: Product rules or decisions made up by an agent.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Tests
+
+- Rule: "Add or update tests for changed behavior."
+- Prevents: Behavior changes without tests, and tests weakened to make them pass.
+- Evidence: Restored from the earlier global AGENTS.md (CHANGELOG 0.2.0); the failure behind it is not recorded.
+- Wording since: 2026-11-20 (0e7cb7b)
+- Seen: not yet measured
+
+### Link the governing item
+
+- Rule: "Link the governing ticket"
+- Prevents: Work that can't be traced to its ticket or plan, and the full planning model forced on projects that don't use it.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Who approves a hard stop
+
+- Rule: "Stop and ask before:"
+- Rule: "Approval comes from the user"
+- Prevents: Asking the wrong person, or no one, before a hard stop.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Data changes
+
+- Rule: "destructive or irreversible data changes"
+- Prevents: Data loss, and edits to migrations that have already run.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Security and identity
+
+- Rule: "auth, permission, security, privacy"
+- Prevents: Unreviewed changes to access control, security, privacy, billing or identity.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Public contracts
+
+- Rule: "changing public contracts"
+- Prevents: Consumers broken by a change that wasn't meant to break them.
+- Evidence: Restored from the earlier global AGENTS.md and widened from breaking to changing (CHANGELOG 0.2.0).
+- Wording since: 2026-11-20 (0e7cb7b)
+- Seen: not yet measured
+
+### Unclear business rules
+
+- Rule: "acting on a business rule that is unclear"
+- Prevents: Results built on a guessed business rule.
+- Evidence: Restored from the earlier global AGENTS.md (CHANGELOG 0.2.0); the failure behind it is not recorded.
+- Wording since: 2026-11-20 (0e7cb7b)
+- Seen: not yet measured
+
+### Dependencies and architecture
+
+- Rule: "new dependencies, paid services"
+- Prevents: Cost, licence and supply-chain exposure, and architecture replaced without a decision.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Archived docs
+
+- Rule: "treating archived docs as current truth"
+- Prevents: Acting on superseded guidance.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Git history and others' work
+
+- Rule: "irreversible Git operations"
+- Prevents: Lost history, and lost work that belongs to someone else.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Repository stop conditions
+
+- Rule: "any repository-specific stop condition"
+- Prevents: A project's own stop conditions skipped because Core doesn't list them.
+- Evidence: not recorded
+- Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Plan, Do, Check
+
+- Rule: "Use **Plan → Do → Check**"
+- Prevents: Delegated or unchecked work handed on as done.
+- Evidence: not recorded
+- Wording since: 2026-12-12 (f970d14)
+- Seen: not yet measured
+
+### Checks and verification states
+
+- Rule: "Run relevant repository checks"
+- Rule: "**Execution verified**"
+- Rule: "**Partially verified**"
+- Rule: "**Implemented — execution unverified**"
+- Rule: "**Failed**: a required check"
+- Rule: "Completion requires passing"
+- Prevents: Work reported as done or verified when required checks did not run or failed.
+- Evidence: not recorded
+- Wording since: 2026-12-12 (f970d14)
+- Seen: not yet measured
+
+### Handoff report
+
+- Rule: "Report changed files, deviations"
+- Prevents: Handoffs that hide deviations, skipped checks or stops.
+- Evidence: not recorded
+- Wording since: 2026-12-12 (f970d14)
+- Seen: not yet measured
+
+### Proactive follow-ups
+
+- Rule: "Draft proactive follow-ups by default:"
+- Prevents: Follow-up work noticed during a task and then lost.
+- Evidence: not recorded
+- Wording since: 2026-12-13 (7d2c4c9)
+- Seen: not yet measured

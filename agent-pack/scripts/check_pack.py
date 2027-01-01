@@ -11,7 +11,9 @@ Checks:
   - manifest entries exist, and every template/example file is listed
   - the LEAP Core text is identical in the global and combined templates
     (and matches the framework's docs/leap-core.md with --framework)
-  - word budgets: LEAP Core <= 650, project section template <= 800
+  - word limits: LEAP Core within CORE_CEILING_WORDS (a backstop; the framework's
+    docs/leap-core-rationale.md holds the register that justifies each rule),
+    project section template <= 800
   - relative Markdown links and same-repo anchors resolve
   - CHANGELOG.md has an entry for the manifest version
 """
@@ -22,7 +24,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE_MAX_WORDS = 650
+# Same ceiling as the framework's docs/leap-core-rationale.md; tests/check_framework.py fails when they differ.
+CORE_CEILING_WORDS = 1000
 PROJECT_MAX_WORDS = 800
 MARKERS = {
     "managed": ("<!-- LEAP_MANAGED_SECTION_BEGIN -->", "<!-- LEAP_MANAGED_SECTION_END -->"),
@@ -165,8 +168,8 @@ def main() -> int:
     if set(cores) == {"global", "combined"}:
         if cores["global"] != cores["combined"]:
             fail("LEAP Core differs between global and combined templates")
-        if words(cores["global"]) > CORE_MAX_WORDS:
-            fail(f"LEAP Core is {words(cores['global'])} words (> {CORE_MAX_WORDS})")
+        if words(cores["global"]) > CORE_CEILING_WORDS:
+            fail(f"LEAP Core is {words(cores['global'])} words, over the {CORE_CEILING_WORDS}-word ceiling")
         if args.framework:
             doc = (args.framework / "docs/leap-core.md").read_text(encoding="utf-8")
             m = re.search(r"<!-- LEAP_CORE_TEXT_BEGIN -->(.*?)<!-- LEAP_CORE_TEXT_END -->", doc, re.S)

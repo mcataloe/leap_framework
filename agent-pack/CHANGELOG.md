@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## Unreleased - Justified Core rules instead of a fixed word cap
+
+- `scripts/check_pack.py` checks LEAP Core against a 1,000-word backstop ceiling, the same as the Framework's `docs/leap-core-rationale.md`, instead of a fixed 650-word cap.
+
 ## 0.22.1 - 2027-01-01
 
 ### Two details for landing requests and instance checks

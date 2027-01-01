@@ -8,7 +8,7 @@ One short definition per term. Follow the link for the full rules.
 
 ## LEAP Core
 
-The always-loaded LEAP rule set, kept under 650 words. Everything else loads on demand. See [LEAP Core](leap-core.md).
+The always-loaded LEAP rule set, kept short: each rule names the failure it prevents in the [Core rationale register](leap-core-rationale.md). Everything else loads on demand. See [LEAP Core](leap-core.md).
 
 ## Program Profile
 

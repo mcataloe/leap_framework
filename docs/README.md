@@ -23,7 +23,8 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 
 | Document | Purpose |
 |---|---|
-| [`leap-core.md`](leap-core.md) | The always-loaded rule set (under 650 words) |
+| [`leap-core.md`](leap-core.md) | The always-loaded rule set |
+| [`leap-core-rationale.md`](leap-core-rationale.md) | Why each LEAP Core rule is there, the pruning review for every Core change, and the word count and ceiling |
 | [`program-profile.md`](program-profile.md) | Optional tier above repositories: program constants (never relaxed) and defaults (overridable with a record) |
 | [`leap.md`](leap.md) | Framework reference: lifecycle, source truth, risk, Prompt behavior |
 | [`leap-charter.md`](leap-charter.md) | Greenfield and Brownfield Charter |
