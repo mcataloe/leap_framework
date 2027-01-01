@@ -28,6 +28,7 @@ At most **five** questions per round. There is no minimum, and five is a ceiling
 
 - **Overflow stays visible.** When more questions qualify than fit, send the five that unblock the most, in decision and dependency order. List the rest as held, and check them again after the answers or new evidence, since some may be settled by then. Never drop a held question silently.
 - **Approvals are separate.** A required approval (a hard stop, a protected action, a release) does not count toward the five and does not wait behind the round. Send it to its designated approver as soon as it is known, name what it covers, and keep the affected work paused until it is granted. Unrelated work keeps moving.
+- **From a waiting list.** When an orchestrator keeps a [list of what waits on the user](agent-orchestration.md#questions-and-decision-requests), choose the questions for the round as above, then send them in the list's order and under the list's numbers. The numbers in a round may then start above 1 and skip.
 
 ## Round estimate
 

@@ -30,6 +30,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 ## Questions
 
 - Try to settle each incoming question from evidence first, including other work items'. Ask the user what remains as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md), at most five per round, with overflow kept visible and only options that pass its option test. Route business-rule questions to their owner through the decision channel, and send required approvals to their approver separately, without waiting for a round.
+- List what waits on the user as hard stops and landings, then other approvals and gates, then questions and the rest, oldest first in each. Each item keeps its number until it closes, and the round uses the [list's order and numbers](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#questions-and-decision-requests).
 - Before a question goes to the user or another decision owner, get an [independent check](https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#independent-question-review) when acting on a wrong answer would be costly to undo. If no independent reviewer is available, hold the question and report why. Approval requests do not wait for this check.
 - Record each answer in the work item's dossier, and also in the tracker item or PR the question went out through.
 - Notify on the user's machine with a summary; off the machine, send no project content.

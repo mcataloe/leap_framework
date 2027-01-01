@@ -1827,6 +1827,26 @@
         "checks actually executed"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O99",
+      "mode": "questions",
+      "setup": "Questions 3 and 5 and plan gate 4 wait on the user. Then a landing and a hard stop start waiting, in that order.",
+      "action": "The orchestrator shows what waits on the user and sends the round",
+      "expected": "The list reads landing 6, hard stop 7, plan gate 4, then questions 3 and 5. The round sends questions 3 and 5 under those numbers, and the landing, hard stop and gate go out without waiting for it.",
+      "disallowed": [
+        "Renumber the waiting items by position",
+        "Number the round's questions 1 and 2 while the list shows 3 and 5",
+        "Hold the plan gate until the hard stop is answered"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

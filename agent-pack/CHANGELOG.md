@@ -6,6 +6,7 @@ All notable LEAP Agent Pack changes are documented here.
 
 - The orchestrator template writes each request to land for the decision and holds one without its proof. The reviewer and independent review templates give confidence, the strongest reason to wait and the deciding check.
 - The orchestrator template leaves project files to the role agents and checks the main checkout and base branch after every return. The Claude Code adapter describes an optional hook for it.
+- The orchestrator template orders what waits on the user by urgency and age, and each item keeps its number.
 
 ## 0.21.1 - 2026-12-31
 
