@@ -37,6 +37,7 @@ Perform each check against evidence, not memory of the implementation.
 **Make the check refuse the live instance.** A check that drives or screenshots a running instance enforces this itself, so it doesn't depend on who runs it:
 
 - It starts its own instance, on its own port and with its own data folder, and connects only to that one. It has no default target.
+- Before it starts that instance, it clears inherited environment settings that could point it at another one, such as a data folder or an address.
 - It refuses the live instance's port and data folder before its first action. Those values are written in the check or in the project's settings. It never reads the live instance's configuration to find them.
 - When it can't confirm that the target is the one it started, it stops. Report the check as not run.
 

@@ -2,6 +2,15 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.22.1 - 2027-01-01
+
+### Two details for landing requests and instance checks
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the implementor, reviewer and independent review files again. If a script drives a running instance, have it clear the environment settings that name a data folder or address before it starts.
+
+- [The request to land](docs/agent-orchestration.md#landing) names the question or check that would settle it when the reviewer would wait. Before, it gave only the reason.
+- [Validation](prompts/leap-validation-standard.md#required-checks): a check that drives a running instance first clears inherited environment settings, which could quietly point it at the live instance's data.
+
 ## 0.22.0 - 2027-01-01
 
 ### Clearer landing requests and checks against the facts

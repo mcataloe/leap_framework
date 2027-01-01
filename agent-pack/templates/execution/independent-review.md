@@ -24,6 +24,7 @@
 - Outcome: Accepted for engineering review / Fix-up required / Blocked
 - Confidence, and why:
 - Strongest reason to wait (judgment call / regression risk / none found, after examining what):
+- If you would wait, the question or check that would settle it:
 - Deciding check (command, commit, result observed; what is only expected; gaps):
 - Required fix-up, owner, and validation:
 - Outstanding checks / approvals:
