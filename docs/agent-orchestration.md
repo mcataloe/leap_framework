@@ -237,6 +237,15 @@ Promotion between environments after the base branch is out of scope.
 
 The user's approval is always bound to the exact head commit. A merge must name the approved commit and is refused if the head has moved. User comments that change code go back through fix-up and review and need a new approval; comments that don't change code go into the merge or squash message, or a PR comment.
 
+**The request to land** is written for the user's decision. It gives:
+
+- **The work:** the branch, diff, head commit, and the closeout it covers.
+- **Confidence and the strongest reason to wait,** from the reviewer. Mark the reason as a judgment call (the work is sound, but someone could fairly choose otherwise) or a regression risk (something that works today could break).
+- **Size:** why the diff is as large as it is, and each change beyond the work item with who authorized it. One nobody authorized goes back for correction first.
+- **Proof:** the check that most decides whether the change works, with its command, commit and result. Keep observed apart from expected, and name each gap, including a deciding check that can run only after landing.
+
+A request without its proof is incomplete and isn't sent. The role that owes the missing part supplies it first.
+
 `approval-signal` decides how approval is recorded:
 
 - `code-host` (default): an approval in the code host by someone who is not the PR's author. Agents open PRs from an identity other than the approving user, because code hosts commonly block authors from approving their own PRs.

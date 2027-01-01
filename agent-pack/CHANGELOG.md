@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## Unreleased - Clearer landing requests and checks against the facts
+
+- The orchestrator template writes each request to land for the decision and holds one without its proof. The reviewer and independent review templates give confidence, the strongest reason to wait and the deciding check.
+
 ## 0.21.1 - 2026-12-31
 
 ### Retired Agent Pack references

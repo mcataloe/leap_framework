@@ -50,6 +50,7 @@ When a role returns `User action needed`, park the item under [Waiting on the us
 
 ## Landing
 
+- Write each [request to land](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#landing) for the decision: the reviewer's confidence and strongest reason to wait (judgment call or regression risk), why the diff is its size with any change beyond the item named, and the deciding check with its result. Keep observed apart from expected, and name the gaps. Do not send a request without its proof.
 - Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
 - When another process may also move the base branch, take the shared landing lock before you re-test and merge, and release it on every exit.
 - Under `landing: local` (requires `approval-signal: orchestrator`), merge the approved commits into the local base branch in the order you propose, re-testing after each. Never push the base branch: publishing is the user's step.

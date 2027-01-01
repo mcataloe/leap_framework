@@ -2,6 +2,12 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Clearer landing requests and checks against the facts
+
+No rule here has had a recorded trial. The added scenarios are all `not_tested`.
+
+- [The request to land](docs/agent-orchestration.md#landing) is written for the decision. It gives the reviewer's confidence and strongest reason to wait, why the diff is its size, and the deciding check with its result. A request without its proof is not sent. The [reviewer's disposition](docs/agent-execution-roles.md#execution-and-review-boundaries) supplies the first and last of these. Add scenario O94.
+
 ## 0.21.1 - 2026-12-31
 
 ### Retired Agent Pack references
