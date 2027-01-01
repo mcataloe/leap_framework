@@ -44,6 +44,7 @@ The fixed 650-word cap only limited length; nothing checked that each rule earns
 - `tests/check_framework.py` fails when a Core rule has no entry, an entry names a rule that no longer exists or matches more than one, an entry lacks *Prevents* or *Evidence*, the recorded word count is wrong, Core is over the ceiling, or the Agent Pack check uses a different ceiling. Regression cases in `tests/test_core_rationale.py`.
 - Every Core change gets an independent pruning review: a reviewer who sees only the Core text, the register and the diff returns keep, cut, merge, move or shorten for each rule. The pull request template asks for it.
 - The word count is now a ratchet under a 1,000-word ceiling: any change records the new count, so growth shows next to the entries that justify it, and going over the ceiling needs the owner's approval. Changing the ceiling is a project stop condition.
+- The pruning review covers every rule, gets the load-tier table so a move can name its target, and is recorded in the commit or handoff where there is no pull request. *Seen* counts applied, broken and in the way separately, and neither a hard stop nor an unmeasured rule is proposed for cutting for lack of sightings.
 
 ## 0.22.1 - 2027-01-01
 

@@ -18,21 +18,19 @@ For rules already in Core before this register (0.22.1), *Prevents* is read from
 - Core words: 760
 - Ceiling: 1000 words, set by the repository owner on 2027-01-01
 
-The Core word count is the count `tests/check_framework.py` reports, and it must match. Changing the count is a normal part of any Core change, so growth shows in the diff next to the entries that justify it. Going over the ceiling needs the owner's approval, recorded by changing the ceiling line. `agent-pack/scripts/check_pack.py` carries the same ceiling, and the framework check fails when they differ.
+The Core word count is the count `tests/check_framework.py` reports, and it must match: words and numbers, not Markdown markup or comments, so `wc` gives a higher figure. Changing the count is a normal part of any Core change, so growth shows in the diff next to the entries that justify it. Going over the ceiling needs the owner's approval, given on the change itself; the ceiling line then names who set it and the date. `agent-pack/scripts/check_pack.py` carries the same ceiling, because the pack's check runs without the framework, and the framework check fails when they differ.
 
 ## Reviewing a Core change
 
 Every change to the text between the LEAP Core markers includes, in the same change:
 
 1. **The register, updated.** An entry for each new rule, each changed rule's entry re-read, entries for removed rules deleted, and the Core word count set to the new count. The framework check fails when a rule has no entry, an entry's rule no longer exists, or the count is wrong.
-2. **An independent pruning review.** A reviewer, a person or an agent in a fresh session, gets only the new Core text, this register and the diff, not the author's reasoning. For each rule it returns one verdict: keep, cut, merge (with which rule), move (to which on-demand document), or shorten (with the shorter wording). It also names rules whose evidence is `not recorded` and rules that overlap. The pull request records the verdicts, and the author accepts or answers each one.
+2. **An independent pruning review.** A reviewer, a person or an agent in a fresh session, gets only the new Core text, this register, the diff, and the load-tier table in [LEAP Core](leap-core.md) so a move can name its target, not the author's reasoning. For every rule, not only the changed ones, it returns one verdict: keep, cut, merge (with which rule), move (to which on-demand document), or shorten (with the shorter wording). It also names rules whose evidence is `not recorded` and rules that overlap. The pull request records the verdicts, or the commit message or handoff where a change lands without one, and the author accepts or answers each one.
 3. **The owner's approval** when the change goes over the ceiling.
-
-Run the pruning review on the whole Core, not only the diff, whenever the ceiling changes.
 
 ## Evidence that a rule fires
 
-A rule that never fires costs every session and prevents nothing. [LEAP Dream](leap-dream.md) notes sessions where a Core rule was applied, broken, or got in the way, as LEAP proposals whose statement starts with `LEAP Core:` and names the rule's section. When the maintainer accepts one, they update that rule's *Seen* line with the date and a running count. A pruning review proposes cutting a rule with no recorded evidence and no sightings; the owner decides.
+A rule that never fires costs every session and prevents nothing. [LEAP Dream](leap-dream.md) notes sessions where a Core rule was applied, broken, or got in the way, as LEAP proposals whose statement starts with `LEAP Core:` and names the rule's section. When the maintainer accepts one, they update that rule's *Seen* line, which keeps a separate count for each of the three and the latest date: `applied n, broken n, in the way n (date)`. Broken and in the way point in opposite directions, so they are never added together. A pruning review proposes cutting a rule with no recorded evidence and no sightings; the owner decides. Two exceptions: a hard stop, which can work by the action never being attempted, and any rule still at *not yet measured*, since that means LEAP Dream hasn't run where the rule is used.
 
 ## Register
 
