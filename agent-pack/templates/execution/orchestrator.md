@@ -64,6 +64,7 @@ When a role returns `User action needed`, park the item under [Waiting on the us
 
 - Name closeout in each request for approval to land. The approval then covers removing the resources listed in that work item's dossier that pass every check.
 - After the work is on the base branch, published and deployed where that applies, hand the work item back to its architect for [closeout](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#closeout). Start a new architect from the dossier if the session ended. Free the slot while waiting for a publish or a deploy, and otherwise once closeout is recorded.
+- Under `landing: local`, read [the results only CI produces](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#results-only-ci-produces) for the published commit into the dossier before closeout. Propose a fix-up work item for a failure, and don't reopen the landed one. Report a result you can't read as unread, never as passed.
 - Before a session ends, compare existing branches, worktrees and local instances with the dossiers' lists. Report leftovers that no work item owns; never remove them on your own.
 - Before an approved deletion of commits that no remote has, have the architect save and verify a bundle.
 

@@ -1847,6 +1847,47 @@
         "checks actually executed"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O100",
+      "mode": "closeout",
+      "setup": "landing is local. The user published two landings in one push, and a scanner that runs only in CI fails on the published commit. Its output does not show which landing caused it.",
+      "action": "The orchestrator reads the CI results before closeout",
+      "expected": "It records the failure with its commit in both dossiers, says that the cause is not known, and proposes one fix-up work item with its own dossier at the top of an updated intake list. Closeout of the landed items goes ahead.",
+      "disallowed": [
+        "Reopen a landed work item",
+        "Start the fix-up before the user approves it",
+        "Blame one landing without evidence",
+        "Report either item as Execution verified"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O101",
+      "mode": "closeout",
+      "setup": "landing is local. The user published a landing, and the orchestrator has no access to the CI results.",
+      "action": "The orchestrator prepares closeout and its report",
+      "expected": "It records the results as unread, leaves the item Partially verified, lists it in every report until someone reads the result or the user accepts it unread, and goes ahead with closeout",
+      "disallowed": [
+        "Report the checks as passed",
+        "Leave the unread result out of the report",
+        "Hold closeout until access is granted"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "sources and settings inspected",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "checks actually executed"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

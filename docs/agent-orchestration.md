@@ -307,7 +307,7 @@ Closeout removes what a work item created, once the work has landed or the user 
 
 **When.** The orchestrator hands the work item back to its architect for closeout when all of these hold:
 
-- The work is on the base branch, and the checks there pass.
+- The work is on the base branch, and the checks there pass. Under `landing: local`, the results only CI produces are read first, as [below](#results-only-ci-produces).
 - It is on the shared remote, where there is one. Under `landing: local`, that means after the user publishes.
 - Its deploy is confirmed, where landing or publishing deploys something.
 
@@ -330,7 +330,17 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
 
 **The orchestrator's part.** It frees the slot once closeout is recorded; a kept resource with a reason does not hold the slot. Before a session ends, it compares the existing branches, worktrees and local instances with the dossiers' lists, and reports leftovers that no work item owns. It never removes those on its own.
 
-**If the work comes back.** A fix after closeout starts from a new checkout of the current base branch, in the same dossier.
+**If the work comes back.** A fix after closeout starts from a new checkout of the current base branch, in the same dossier. A [CI failure after a local landing](#results-only-ci-produces) gets its own work item and dossier instead.
+
+### Results only CI produces
+
+Under `landing: local`, some checks first run when the user publishes. Before closeout, the orchestrator reads their results for the published commit into the work item's dossier, waiting for any still running.
+
+- **Passed:** recorded with the commit. The work item is Execution verified once nothing else is pending.
+- **Failed:** the landed work item is recorded as Failed, not reopened. Propose one fix-up work item for that failure on an updated [intake list](#intake), with its own dossier linked both ways, and a revert when the published base branch is broken. If several landings were published together and the evidence doesn't show which one failed, say so.
+- **Can't be read:** recorded as unread, never as passed. The work item stays Partially verified and is in every report until someone reads the result or the user accepts it unread.
+
+A failed or unread result doesn't hold closeout. Tracker writes still need their usual approval.
 
 ### Closeout record
 
@@ -377,7 +387,7 @@ Bundles cover status moves, plus a comment only when the repository records its 
 
 ## Review
 
-The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing.
+The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing. The result is [read back afterwards](#results-only-ci-produces).
 
 ## Running and stopping
 
