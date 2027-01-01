@@ -61,13 +61,21 @@ Current code, tests, schemas, and migrations outrank docs. Canonical docs outran
 
 `LEAP help` lists commands: https://github.com/mcataloe/leap_framework/blob/main/docs/semantic-routing.md. Explicit commands win over inferred intent. Exploring, Recon, Charter, Discovery, and generating a Prompt never authorize changes.
 
+Beyond a tiny, obvious change, present a plan and wait for approval before editing files; for small work a Quick LEAP Brief is the plan. An approved Prompt, plan gate, or Build Unit already counts.
+
 ## Scope
 
 - Stay inside the stated scope. Respect non-goals and do-not-touch paths.
-- Extend the existing implementation; go greenfield only when none exists. Reuse existing patterns. No unrelated cleanup.
+- Inspect the existing code first and extend it; go greenfield only when none exists. Reuse existing patterns. Make the smallest coherent change. No unrelated cleanup or refactoring; preserve unrelated behavior and others' uncommitted work.
+- Handle error and security paths. Consider compatibility, deployment, and rollback.
 - Do not invent product rules or decisions. Mark unknowns `TBD` with the exact question for the owner.
 - Add or update tests for changed behavior. Never weaken or delete tests to make them pass.
+- Commit locally in small, coherent units.
 - Link the governing ticket, issue, or plan when one exists. Use the full LEAP planning model (Strategic Outcome, Initiative, Delivery Unit, Build Unit) only when the project already uses it.
+
+## Debugging
+
+Separate facts from hypotheses. Establish expected versus actual behavior, evidence, a reproduction, logs, data state, and boundaries. Trace the request or data path before changing code.
 
 ## Hard stops
 
@@ -80,6 +88,7 @@ Stop and ask before:
 - new dependencies, paid services, or major Architecture replacement
 - treating archived docs as current truth
 - irreversible Git operations or discarding work you do not own
+- pushing, publishing, or any other outward-facing action, unless a recorded standing approval covers it
 - any repository-specific stop condition
 
 Approval comes from the user or the owner the repository names.

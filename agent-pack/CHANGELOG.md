@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## Unreleased - Working rules in LEAP Core
+
+- The managed section of the combined and global `AGENTS.md` templates carries the new LEAP Core rules: plan first, the smallest coherent change, error and security paths, local commits, debugging, and a hard stop before pushing or publishing without a recorded standing approval.
+
 ## Unreleased - Justified Core rules instead of a fixed word cap
 
 - `scripts/check_pack.py` checks LEAP Core against a 1,000-word backstop ceiling, the same as the Framework's `docs/leap-core-rationale.md`, instead of a fixed 650-word cap.

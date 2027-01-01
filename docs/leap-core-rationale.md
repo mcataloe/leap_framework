@@ -15,7 +15,7 @@ For rules already in Core before this register (0.22.1), *Prevents* is read from
 
 ## Size
 
-- Core words: 650
+- Core words: 760
 - Ceiling: 1000 words, set by the repository owner on 2027-01-01
 
 The Core word count is the count `tests/check_framework.py` reports, and it must match. Changing the count is a normal part of any Core change, so growth shows in the diff next to the entries that justify it. Going over the ceiling needs the owner's approval, recorded by changing the ceiling line. `agent-pack/scripts/check_pack.py` carries the same ceiling, and the framework check fails when they differ.
@@ -126,6 +126,14 @@ Each entry names a rule by the opening words of its bullet, paragraph, numbered 
 - Wording since: 2026-11-19 (5151191)
 - Seen: not yet measured
 
+### Plan first
+
+- Rule: "Beyond a tiny, obvious change"
+- Prevents: Edits the owner never agreed to, and the rework they cause.
+- Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
+- Seen: not yet measured
+
 ### Stay in scope
 
 - Rule: "Stay inside the stated scope."
@@ -134,12 +142,20 @@ Each entry names a rule by the opening words of its bullet, paragraph, numbered 
 - Wording since: 2026-11-19 (5151191)
 - Seen: not yet measured
 
-### Extend the existing implementation
+### Extend, smallest change, preserve others' work
 
-- Rule: "Extend the existing implementation"
-- Prevents: A brownfield task treated as greenfield, and unrelated cleanup riding along.
-- Evidence: Restored from the earlier global AGENTS.md (CHANGELOG 0.2.0); the failure behind it is not recorded.
-- Wording since: 2026-11-20 (0e7cb7b)
+- Rule: "Inspect the existing code first"
+- Prevents: A brownfield task treated as greenfield, changes larger than needed, unrelated cleanup or refactoring, and lost uncommitted work in a shared tree.
+- Evidence: Extending and no unrelated cleanup: restored from the earlier global AGENTS.md (CHANGELOG 0.2.0). Inspecting first, the smallest change and preserving others' work: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
+- Seen: not yet measured
+
+### Error paths, compatibility, rollback
+
+- Rule: "Handle error and security paths."
+- Prevents: Changes that only work on the happy path, and releases that can't be backed out.
+- Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
 - Seen: not yet measured
 
 ### Don't invent product rules
@@ -158,12 +174,28 @@ Each entry names a rule by the opening words of its bullet, paragraph, numbered 
 - Wording since: 2026-11-20 (0e7cb7b)
 - Seen: not yet measured
 
+### Small local commits
+
+- Rule: "Commit locally in small, coherent units."
+- Prevents: Large commits that can't be reviewed or reverted on their own.
+- Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
+- Seen: not yet measured
+
 ### Link the governing item
 
 - Rule: "Link the governing ticket"
 - Prevents: Work that can't be traced to its ticket or plan, and the full planning model forced on projects that don't use it.
 - Evidence: not recorded
 - Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Debugging
+
+- Rule: "Separate facts from hypotheses."
+- Prevents: Guessed fixes that treat a symptom.
+- Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
 - Seen: not yet measured
 
 ### Who approves a hard stop
@@ -229,6 +261,14 @@ Each entry names a rule by the opening words of its bullet, paragraph, numbered 
 - Prevents: Lost history, and lost work that belongs to someone else.
 - Evidence: not recorded
 - Wording since: 2026-11-19 (5151191)
+- Seen: not yet measured
+
+### Outward-facing actions
+
+- Rule: "pushing, publishing, or any other outward-facing action"
+- Prevents: Publication nobody asked for. A recorded standing approval, such as a project's grant to push after a local landing, is an approval, not a lower layer relaxing the stop.
+- Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
+- Wording since: 2026-12-31 (0.23.0)
 - Seen: not yet measured
 
 ### Repository stop conditions

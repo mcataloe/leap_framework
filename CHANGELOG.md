@@ -2,6 +2,20 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Working rules in LEAP Core
+
+To upgrade: copy the managed section of the combined or global `AGENTS.md` template into your project's `AGENTS.md` again, then run your Core drift check. If your repository grants a standing approval to push or publish (for example, pushing a branch after a local landing), record it in the repository section, so the new hard stop treats it as approved.
+
+The owner moved these rules into LEAP Core from personal operating instructions (2026-12-31), because they apply to all agent work, not to one person or tool. Each has an entry in the Core rationale register.
+
+- Plan first: beyond a tiny, obvious change, an agent presents a plan and waits for approval before editing files. For small work a Quick LEAP Brief is the plan, and an approved Prompt, plan gate or Build Unit already counts. Prevents edits the owner never agreed to, and the rework they cause.
+- Scope: inspect the existing code first, make the smallest coherent change, and preserve unrelated behavior and others' uncommitted work. Prevents scope creep and lost work in a shared tree.
+- Scope: handle error and security paths, and consider compatibility, deployment and rollback. Prevents changes that only work on the happy path, and releases that can't be backed out.
+- Scope: commit locally in small, coherent units. Prevents large commits that can't be reviewed or reverted on their own.
+- Debugging, a new section: separate facts from hypotheses, establish expected versus actual behavior, evidence, a reproduction, logs, data state and boundaries, and trace the request or data path before changing code. Prevents guessed fixes that treat a symptom.
+- Hard stops: pushing, publishing or any other outward-facing action, unless a recorded standing approval covers it. Prevents publication nobody asked for. A recorded standing approval is an approval, not a lower layer relaxing a hard stop.
+- Scenarios R31 to R33 (plan first, the push stop, debugging), all `not_tested`.
+
 ## Unreleased - Justified Core rules instead of a fixed word cap
 
 To upgrade: nothing to do in adopting projects. Maintainers of the Framework: a change to the LEAP Core text now updates `docs/leap-core-rationale.md`, including its word count, and its pull request records a pruning review.
