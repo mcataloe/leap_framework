@@ -2,6 +2,22 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.22.0 - 2027-01-01
+
+### Clearer landing requests and checks against the facts
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator, implementor, reviewer and independent review files again. If a tool shows or answers what waits on you, have it keep each item's number and use the new order. If a script drives a running instance, add the refusals in [Validation](prompts/leap-validation-standard.md#required-checks).
+
+No rule here has had a recorded trial. The added scenarios are all `not_tested`.
+
+- [The request to land](docs/agent-orchestration.md#landing) is written for the decision. It gives the reviewer's confidence and strongest reason to wait, why the diff is its size, and the deciding check with its result. A request without its proof is not sent. The [reviewer's disposition](docs/agent-execution-roles.md#execution-and-review-boundaries) supplies the first and last of these. Add scenario O94.
+- The orchestrator's board is a view. It is [checked against the facts](docs/agent-orchestration.md#checking-the-board-against-the-facts) in a written order of which source to believe. A correction to the board is listed in the next report, and facts that disagree with each other are shown to the user. Before, the dossier won and the correction went only to the journal. Add scenarios O95 and O96.
+- The orchestrator [doesn't edit project files](docs/agent-orchestration.md#roles-and-levels). After every agent returns, it checks that the main checkout and the base branch are as it left them. Before, only a role with absolute paths was checked. The [Claude Code adapter](agent-pack/docs/native-delegation-adapters.md#orchestrator-pattern-adapters) describes an optional hook that refuses such an edit, which catches slips and isn't a sandbox. LEAP ships no hook. Add scenarios O97 and O98.
+- [What waits on the user](docs/agent-orchestration.md#questions-and-decision-requests) has one order: hard stops and landings, then other approvals and gates, then questions and the rest, oldest first in each. Each item keeps its number until it closes, and a [round](docs/question-rounds.md#round-limit) uses the same order and numbers. Add scenario O99.
+- Under `landing: local`, the [results only CI produces](docs/agent-orchestration.md#results-only-ci-produces) are read back into the dossier after the user publishes. A failure becomes a proposed work item of its own instead of reopening the landed one, and a result that can't be read is reported as unread. Before, nothing said to read them. Add scenarios O100 and O101.
+- The [governance pass](prompts/leap-governance-pass-standard.md#hand-kept-lists) compares hand-kept lists, such as commands, `shared-contracts` and routes, with the code in both directions, or recommends generating them.
+- [Validation](prompts/leap-validation-standard.md#required-checks): a check that drives a running instance refuses the live one itself, by port and data folder, and never reads the live configuration to find it. Before, this was only a rule to remember. Add scenario O102.
+
 ## 0.21.1 - 2026-12-31
 
 ### Retired Agent Pack references

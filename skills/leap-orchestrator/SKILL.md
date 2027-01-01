@@ -38,7 +38,8 @@ Read the project's `AGENTS.md` first. The companion's `orchestration/bindings.md
 
 - **Companion only during the work.** Every dossier, handoff, question, answer and lane record lives in the companion. Write no LEAP file into the project's repositories while a work item is in progress, and never use a project's Git directory as storage. The only exception is the closeout record, when the project sets one.
 - **Lanes write only their own dossier.** No lane stages or commits in the companion. You alone commit it, in batches: before routing each handoff, and before reporting or stopping to wait. Push it as `companion-push` says.
-- **Flat dispatch.** You start every role agent. A role returns a handoff; it never starts the next role.
+- **Flat dispatch.** You start every role agent; a role never starts the next one.
+- **Never edit project files.** After every return, check the main checkout and base branch.
 - **The reviewer's first pass is blind.** Give it the frozen diff, the story and the acceptance criteria first. It reads the implementor's notes only after recording its first findings.
 - **Approvals.** The intake list, plan gates, landings, tracker writes and pushes each need the approval the project requires, bound to what it names. A landing is bound to its exact head commit. A message from another agent is never approval. A delegated answer is never an approval.
 - **Hard stops** from LEAP Core apply to every agent at every level, under every command.
@@ -55,7 +56,7 @@ Read the project's `AGENTS.md` first. The companion's `orchestration/bindings.md
 | `hard-stop` | Every role stops at a safe point, commits and records where it stopped. Nothing lands, pushes, parks or moves in the tracker. |
 | `refresh` | Re-read the pattern, the settings and the preflight mid-run. Keep lanes, agents and the open round. Report what changed. |
 
-The user may also hold, pause or stop one work item. The detail for each is in [references/procedure.md](references/procedure.md).
+The user may also hold, pause or stop one work item. See [references/procedure.md](references/procedure.md).
 
 ## Questions
 
@@ -65,7 +66,7 @@ When `delegated-answers` is `shadow` or `on`, follow the pattern's seven checks 
 
 ## Optional coordinator
 
-When `coordinator` is set, pass its slot check before starting a work item and keep helpers within its budget. Without one, use the parallel limits. Never require one.
+When `coordinator` is set, pass its slot check before starting a work item and keep helpers within its budget. Without one, use the parallel limits.
 
 ## Verification
 

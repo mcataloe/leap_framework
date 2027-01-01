@@ -33,6 +33,11 @@ A **work item** is usually one tracker issue. It maps to a LEAP Delivery Unit an
 
 The orchestrator starts every role agent itself (flat dispatch). A role agent does not start the next role: it returns a handoff to the orchestrator. Flat dispatch keeps the orchestrator aware of every active agent and keeps role helpers within runtime nesting limits.
 
+**The orchestrator doesn't edit project files.** A change it wants goes to a role agent, however small. It only does what [Landing](#landing) and [parking](#waiting-parking-and-resuming) give it: merge an approved commit, rebuild a [generated table](#overlap-claims), and commit and push work a role left behind.
+
+- **After every agent returns,** it compares the main checkout (branch, commit, uncommitted changes) and the base branch's commit with what it recorded before starting that agent. Approved merges are expected, whoever made them. It reports anything else before routing the handoff, and never reverts it: it may be the user's own work.
+- **Before an edit,** a pre-tool hook can refuse it, where the [runtime](../agent-pack/docs/native-delegation-adapters.md#orchestrator-pattern-adapters) has one. The hook guards against slips and isn't a sandbox: shell commands and scripts can still write. LEAP ships none.
+
 ## Intake
 
 The user approves which work items run and in what order.
@@ -103,6 +108,21 @@ Parallel lanes share one companion checkout ([Lessons between work items](agent-
 
 In this pattern, "the repository" means the companion for LEAP's own files and settings, and the project's repositories for code, checks and their own rules.
 
+### Checking the board against the facts
+
+The board, like any status file, is a view and never a source. At every command, before routing a handoff, and before reporting or stopping to wait, the orchestrator compares it with the durable facts. Where they differ, believe the first one listed:
+
+| Fact | Order |
+|---|---|
+| What code exists and what has landed | Base branch, work item's branch, its worktree, dossier |
+| Approval to land | The place `approval-signal` names, then the dossier |
+| Stage, decisions, answers, other approvals | Dossier, PR or MR, tracker |
+
+- **The board is wrong:** correct it, and list the correction in the next report: what it said, what is true, and the source.
+- **The facts disagree,** such as a dossier that says landed and a base branch without the commit: change neither. Hold that item's next step and show the user both. Evidence or the user's answer settles it, and the dossier records how.
+
+A branch ahead of its dossier while its role is still working is progress, not a disagreement.
+
 ## Quiet roles and repeated fix-ups
 
 **A role goes quiet** when its session ends, or it stops reporting, without a handoff, a question or a blocker. Silence is neither completion nor failure. The orchestrator looks for quiet roles whenever it routes a handoff, and before it reports progress or stops to wait.
@@ -124,6 +144,7 @@ The orchestrator does not discard or redo a quiet role's work, finish it itself,
 - The answer is recorded in the work item's dossier, in its Discovery log, so every role reads the decision from one place. When the question went out through a tracker item or PR, the answer stays there too and the dossier links it.
 - Sort each question by who decides: a technical choice goes to the user; a business rule or the story's meaning goes to its owner (for example a business analyst) through the configured decision channel; a permission or access question is a hard stop for the user.
 - **Rounds.** Decision requests go out in rounds. A round holds every request waiting when the orchestrator stops, that is, when no work item can continue without an answer. The orchestrator does not hold a round back to wait for a slow work item, unless that item's claims overlap another waiting item's; then it waits for the overlapping evidence. If that evidence settles the waiting question, record the answer and close the owner request. Track any remaining implementation evidence separately. The [round limit](question-rounds.md#round-limit) applies: overflow stays visible and is checked again after answers, and approvals go to their approver separately, without waiting for the round.
+- **The list of what waits on the user** has one order: hard stops and landings, then other approvals and plan gates, then questions and the rest, oldest first in each. Each item gets a number when it starts waiting, recorded in its dossier, and keeps it until it closes. No number is reused in a run, so an answer such as `7b` still fits after the list changes. Every round and report uses this order and these numbers. The order never holds an approval back.
 
 ### Delegated answers (optional)
 
@@ -219,7 +240,7 @@ The orchestrator compares the claims with every active work item:
 - Overlap: order or serialize the work items, or give each its own resource, and record the decision in both handoffs.
 - A change to a shared contract, API, schema, or path is a LEAP Core hard stop and needs approval whatever the order.
 
-**Shared contracts name their consumers.** A project may list each contract that other agents, Skills or services read, with its consumers, in `shared-contracts`. Before planning a change to a contract, the architect searches for every consumer, listed or not, and adds the ones the list missed. The provider goes first: a change that a consumer needs lands, and is installed or deployed, before the consumer's own change. When the provider's change would break the consumers now in use, plan it as separate work items in an order that keeps them working. Remove an old shape only after its last consumer has stopped using it.
+**Shared contracts name their consumers.** A project may list each contract that other agents, Skills or services read, with its consumers, in `shared-contracts`. Before planning a change to a contract, the architect searches for every consumer, listed or not, and adds the ones the list missed. A [governance pass](../prompts/leap-governance-pass-standard.md#hand-kept-lists) compares the whole list with the code, both ways. The provider goes first: a change that a consumer needs lands, and is installed or deployed, before the consumer's own change. When the provider's change would break the consumers now in use, plan it as separate work items in an order that keeps them working. Remove an old shape only after its last consumer has stopped using it.
 
 **Tables that many work items append to (optional).** Where parallel work items add rows to one table, such as decisions or known issues, keep one file per record and build the table from the files, only at landing. Until then a branch's copy of the table lacks its own new records, by design. Settle a conflict in the table by rebuilding it, never by hand. Add a check that fails when the table on the base branch differs from its records. New records still claim their numbers as above.
 
@@ -236,6 +257,15 @@ Promotion between environments after the base branch is out of scope.
 ## Landing
 
 The user's approval is always bound to the exact head commit. A merge must name the approved commit and is refused if the head has moved. User comments that change code go back through fix-up and review and need a new approval; comments that don't change code go into the merge or squash message, or a PR comment.
+
+**The request to land** is written for the user's decision. It gives:
+
+- **The work:** the branch, diff, head commit, and the closeout it covers.
+- **Confidence and the strongest reason to wait,** from the reviewer. Mark the reason as a judgment call (the work is sound, but someone could fairly choose otherwise) or a regression risk (something that works today could break).
+- **Size:** why the diff is as large as it is, and each change beyond the work item with who authorized it. One nobody authorized goes back for correction first.
+- **Proof:** the check that most decides whether the change works, with its command, commit and result. Keep observed apart from expected, and name each gap, including a deciding check that can run only after landing.
+
+A request without its proof is incomplete and isn't sent. The role that owes the missing part supplies it first.
 
 `approval-signal` decides how approval is recorded:
 
@@ -277,7 +307,7 @@ Closeout removes what a work item created, once the work has landed or the user 
 
 **When.** The orchestrator hands the work item back to its architect for closeout when all of these hold:
 
-- The work is on the base branch, and the checks there pass.
+- The work is on the base branch, and the checks there pass. Under `landing: local`, the results only CI produces are read first, as [below](#results-only-ci-produces).
 - It is on the shared remote, where there is one. Under `landing: local`, that means after the user publishes.
 - Its deploy is confirmed, where landing or publishing deploys something.
 
@@ -300,7 +330,17 @@ While it waits for a publish or a deploy, the work item gives up its slot but st
 
 **The orchestrator's part.** It frees the slot once closeout is recorded; a kept resource with a reason does not hold the slot. Before a session ends, it compares the existing branches, worktrees and local instances with the dossiers' lists, and reports leftovers that no work item owns. It never removes those on its own.
 
-**If the work comes back.** A fix after closeout starts from a new checkout of the current base branch, in the same dossier.
+**If the work comes back.** A fix after closeout starts from a new checkout of the current base branch, in the same dossier. A [CI failure after a local landing](#results-only-ci-produces) gets its own work item and dossier instead.
+
+### Results only CI produces
+
+Under `landing: local`, some checks first run when the user publishes. Before closeout, the orchestrator reads their results for the published commit into the work item's dossier, waiting for any still running.
+
+- **Passed:** recorded with the commit. The work item is Execution verified once nothing else is pending.
+- **Failed:** the landed work item is recorded as Failed, not reopened. Propose one fix-up work item for that failure on an updated [intake list](#intake), with its own dossier linked both ways, and a revert when the published base branch is broken. If several landings were published together and the evidence doesn't show which one failed, say so.
+- **Can't be read:** recorded as unread, never as passed. The work item stays Partially verified and is in every report until someone reads the result or the user accepts it unread.
+
+A failed or unread result doesn't hold closeout. Tracker writes still need their usual approval.
 
 ### Closeout record
 
@@ -347,7 +387,7 @@ Bundles cover status moves, plus a comment only when the repository records its 
 
 ## Review
 
-The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing.
+The reviewer's contract, including the story check, the parallel security pass, and how to report scanners that run only in CI, is in [Agent Execution Roles](agent-execution-roles.md#execution-and-review-boundaries). In this pattern, the reviewer returns one combined review and one verdict to the orchestrator. Under `landing: local`, a CI-only check may not run before publishing; the work item stays Partially verified, and the user decides before publishing. The result is [read back afterwards](#results-only-ci-produces).
 
 ## Running and stopping
 

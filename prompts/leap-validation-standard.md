@@ -34,6 +34,14 @@ Perform each check against evidence, not memory of the implementation.
 
 **Never test against live state.** An instance started to test, debug or capture evidence builds its own configuration from scratch. It never reads or writes the configuration, journal, board or session records of a tool that is in use. A check that did is a finding, even when it passed.
 
+**Make the check refuse the live instance.** A check that drives or screenshots a running instance enforces this itself, so it doesn't depend on who runs it:
+
+- It starts its own instance, on its own port and with its own data folder, and connects only to that one. It has no default target.
+- It refuses the live instance's port and data folder before its first action. Those values are written in the check or in the project's settings. It never reads the live instance's configuration to find them.
+- When it can't confirm that the target is the one it started, it stops. Report the check as not run.
+
+A check without these refusals is a follow-up to report. An approved check of a deployed service, such as one after a release, follows the project's release process instead.
+
 ## Verification state
 
 Report exactly one of the four [verification states](../docs/execution-routing.md#5-implementation-state-versus-verification-state): Execution verified, Partially verified, Implemented — execution unverified, or Failed. For Partially verified, name each pending check under Checks Not Run.

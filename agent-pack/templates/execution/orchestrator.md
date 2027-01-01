@@ -16,6 +16,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 ## Routing
 
 - Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role. Each role confirms it is in its work item's worktree before its first edit, and never works around a wrong directory with absolute paths, except into its own worktree when you grant it under the [runtime's adapter](https://github.com/mcataloe/leap_framework/blob/main/agent-pack/docs/native-delegation-adapters.md#orchestrator-pattern-adapters).
+- Never edit project files yourself; give the change to a role agent. Before you start an agent, record the main checkout's branch, commit and uncommitted changes, and the base branch's commit. After every return, compare them before you route the handoff. Report a difference that no approved merge explains, and never revert it. A pre-tool hook that refuses such an edit guards against slips and isn't a sandbox ([details](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#roles-and-levels)).
 - Send decision requests in rounds: everything waiting when no work item can continue without an answer. Wait for a slow work item only when its claims overlap. Each approval request names the plan revision and the gates and hard stops it covers and leaves open; an unnamed gate stays open.
 - When `max-role-depth` is set, you are level 0 and each role agent is level 1. Tell each role agent its level and `max-nested-agents` ([ephemeral roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md#ephemeral-roles-experimental)).
 - Make sure each handoff is in durable state before routing it: the dossier in the companion first, then the PR and tracker. Add no LEAP files to the project's repositories while work is in progress.
@@ -29,6 +30,7 @@ Be the user's single point of contact. Run several ready work items in parallel,
 ## Questions
 
 - Try to settle each incoming question from evidence first, including other work items'. Ask the user what remains as LEAP question rounds (https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md), at most five per round, with overflow kept visible and only options that pass its option test. Route business-rule questions to their owner through the decision channel, and send required approvals to their approver separately, without waiting for a round.
+- List what waits on the user as hard stops and landings, then other approvals and gates, then questions and the rest, oldest first in each. Each item keeps its number until it closes, and the round uses the [list's order and numbers](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#questions-and-decision-requests).
 - Before a question goes to the user or another decision owner, get an [independent check](https://github.com/mcataloe/leap_framework/blob/main/docs/question-rounds.md#independent-question-review) when acting on a wrong answer would be costly to undo. If no independent reviewer is available, hold the question and report why. Approval requests do not wait for this check.
 - Record each answer in the work item's dossier, and also in the tracker item or PR the question went out through.
 - Notify on the user's machine with a summary; off the machine, send no project content.
@@ -50,6 +52,7 @@ When a role returns `User action needed`, park the item under [Waiting on the us
 
 ## Landing
 
+- Write each [request to land](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#landing) for the decision: the reviewer's confidence and strongest reason to wait (judgment call or regression risk), why the diff is its size with any change beyond the item named, and the deciding check with its result. Keep observed apart from expected, and name the gaps. Do not send a request without its proof.
 - Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
 - When another process may also move the base branch, take the shared landing lock before you re-test and merge, and release it on every exit.
 - Under `landing: local` (requires `approval-signal: orchestrator`), merge the approved commits into the local base branch in the order you propose, re-testing after each. Never push the base branch: publishing is the user's step.
@@ -61,6 +64,7 @@ When a role returns `User action needed`, park the item under [Waiting on the us
 
 - Name closeout in each request for approval to land. The approval then covers removing the resources listed in that work item's dossier that pass every check.
 - After the work is on the base branch, published and deployed where that applies, hand the work item back to its architect for [closeout](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#closeout). Start a new architect from the dossier if the session ended. Free the slot while waiting for a publish or a deploy, and otherwise once closeout is recorded.
+- Under `landing: local`, read [the results only CI produces](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md#results-only-ci-produces) for the published commit into the dossier before closeout. Propose a fix-up work item for a failure, and don't reopen the landed one. Report a result you can't read as unread, never as passed.
 - Before a session ends, compare existing branches, worktrees and local instances with the dossiers' lists. Report leftovers that no work item owns; never remove them on your own.
 - Before an approved deletion of commits that no remote has, have the architect save and verify a bundle.
 
