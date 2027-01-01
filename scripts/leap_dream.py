@@ -90,6 +90,7 @@ Scope is the narrowest place where the finding is true:
 - project: it depends on this project. Use this when unsure.
 - personal: it holds for this developer on any project and names nothing about this one.
 - framework: it would improve the LEAP Framework's own instructions or tools for every user, and names no project, person, company or product.
+  A session where a LEAP Core rule (the always-loaded LEAP rules) was applied, broken, or got in the way is a framework finding: start the statement with "LEAP Core:" and the rule's section, and say which of the three happened.
 
 Roles are the agent roles that need it. Use an empty list when everyone does.
 

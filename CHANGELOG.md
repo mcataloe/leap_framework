@@ -2,6 +2,13 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - LEAP Dream notes whether Core rules fire
+
+To upgrade: nothing to do. Dream runs on its pinned version; after you update it, LEAP proposals that start with `LEAP Core:` can appear in `candidates/`.
+
+- LEAP Dream's extract step reports a session where a LEAP Core rule was applied, broken, or got in the way as a LEAP proposal whose statement starts with `LEAP Core:` and names the rule's section. It goes through the same approval as any LEAP proposal and is never sent anywhere.
+- The Framework maintainer uses accepted proposals to update each rule's *Seen* line in the Core rationale register, so the pruning review can tell rules that fire from rules that never do. This is the only place Dream looks at assistant instructions; it still never audits or edits them.
+
 ## Unreleased - Working rules in LEAP Core
 
 To upgrade: copy the managed section of the combined or global `AGENTS.md` template into your project's `AGENTS.md` again, then run your Core drift check. If your repository grants a standing approval to push or publish (for example, pushing a branch after a local landing), record it in the repository section, so the new hard stop treats it as approved.
