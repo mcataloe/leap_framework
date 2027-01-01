@@ -2,6 +2,10 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## Unreleased - Two details for landing requests and instance checks
+
+- The reviewer and independent review templates name what would settle a reason to wait.
+
 ## 0.22.0 - 2027-01-01
 
 ### Clearer landing requests and checks against the facts

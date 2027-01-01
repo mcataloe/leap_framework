@@ -261,7 +261,7 @@ The user's approval is always bound to the exact head commit. A merge must name 
 **The request to land** is written for the user's decision. It gives:
 
 - **The work:** the branch, diff, head commit, and the closeout it covers.
-- **Confidence and the strongest reason to wait,** from the reviewer. Mark the reason as a judgment call (the work is sound, but someone could fairly choose otherwise) or a regression risk (something that works today could break).
+- **Confidence and the strongest reason to wait,** from the reviewer. Mark the reason as a judgment call (the work is sound, but someone could fairly choose otherwise) or a regression risk (something that works today could break). If the reviewer would wait, name the question or check that would settle it.
 - **Size:** why the diff is as large as it is, and each change beyond the work item with who authorized it. One nobody authorized goes back for correction first.
 - **Proof:** the check that most decides whether the change works, with its command, commit and result. Keep observed apart from expected, and name each gap, including a deciding check that can run only after landing.
 

@@ -2,6 +2,10 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## Unreleased - Two details for landing requests and instance checks
+
+- [The request to land](docs/agent-orchestration.md#landing) names the question or check that would settle it when the reviewer would wait. Before, it gave only the reason.
+
 ## 0.22.0 - 2027-01-01
 
 ### Clearer landing requests and checks against the facts
