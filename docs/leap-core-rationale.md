@@ -15,7 +15,7 @@ For rules already in Core before this register (0.22.1), *Prevents* is read from
 
 ## Size
 
-- Core words: 760
+- Core words: 816
 - Ceiling: 1000 words, set by the repository owner on 2027-01-01
 
 The Core word count is the count `tests/check_framework.py` reports, and it must match: words and numbers, not Markdown markup or comments, so `wc` gives a higher figure. Changing the count is a normal part of any Core change, so growth shows in the diff next to the entries that justify it. Going over the ceiling needs the owner's approval, given on the change itself; the ceiling line then names who set it and the date. `agent-pack/scripts/check_pack.py` carries the same ceiling, because the pack's check runs without the framework, and the framework check fails when they differ.
@@ -130,6 +130,14 @@ Each entry names a rule by the opening words of its bullet, paragraph, numbered 
 - Prevents: Edits the owner never agreed to, and the rework they cause.
 - Evidence: The owner's standing rule in personal operating instructions, moved into Core on 2026-12-31 (0.23.0); incidents not recorded.
 - Wording since: 2026-12-31 (0.23.0)
+- Seen: not yet measured
+
+### Check the plan
+
+- Rule: "Before building anything beyond a tiny"
+- Prevents: Plans built with a gap nobody looked for, and no record of whether anyone looked.
+- Evidence: Dedicated reviewers on two models found 81% and 77% of planted gaps with the risk table, 75% and 72% when asked only who the work affects, and 67% and 58% without either ([trials](../tests/plan-check-trials.md)). The gaps were chosen with the table in view. An implementor about to build, one agent checking its own plan, and a reviewer using the table on a finished change were not tested. It is in Core because no document Core linked to in 0.24.0 mentions the check.
+- Wording since: 2027-01-02 (0.25.0)
 - Seen: not yet measured
 
 ### Stay in scope

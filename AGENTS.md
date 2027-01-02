@@ -61,6 +61,8 @@ Current code, tests, schemas, and migrations outrank docs. Canonical docs outran
 
 Beyond a tiny, obvious change, present a plan and wait for approval before editing files; for small work a Quick LEAP Brief is the plan. An approved Prompt, plan gate, or Build Unit already counts.
 
+Before building anything beyond a tiny, obvious change, check the plan against the risk table (https://github.com/mcataloe/leap_framework/blob/main/docs/risk-taxonomy.md#check-the-plan-before-building) and record one `Checked plan:` line in the handoff or work notes, not in the plan. Whoever reviews the change checks it against the same table and records one `Checked change:` line.
+
 ## Scope
 
 - Stay inside the stated scope. Respect non-goals and do-not-touch paths.

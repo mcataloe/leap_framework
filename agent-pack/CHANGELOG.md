@@ -2,6 +2,14 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.25.0 - 2027-01-02
+
+### Plan check in LEAP Core
+
+To upgrade: copy the managed section of the combined or global template into your `AGENTS.md` again.
+
+- The combined and global templates carry the new LEAP Core sentence: before building anything beyond a tiny, obvious change, check the plan against the risk table and record it in one `Checked plan:` line; whoever reviews the change records `Checked change:`.
+
 ## 0.24.0 - 2027-01-02
 
 ### Check the plan before building
