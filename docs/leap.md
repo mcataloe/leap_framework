@@ -408,6 +408,8 @@ LEAP LHS stages execution. It does not define the project's strategic hierarchy.
 | Security / Privacy | Mandatory checkpoint |
 | AI behavior | Explicit behavior constraints and evaluation |
 | UX | Acceptance criteria and manual checks |
+| Operations | failure alert, safe retry, and a way to switch it off |
+| Public | approval of the final version by whoever owns the message |
 | Collaboration | ownership map, branch review, merge order |
 | Verification | concrete tests and evidence |
 

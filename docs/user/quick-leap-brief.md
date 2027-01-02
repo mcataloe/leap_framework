@@ -58,6 +58,10 @@ Planning traceability:       <Initiative / Delivery Unit / Build Unit, if the pr
 Branch / commit guidance:
 ```
 
+## Check the brief before building
+
+Before editing, [check the brief against the risk table](../risk-taxonomy.md#check-the-plan-before-building), and put the one-line [record](../risk-taxonomy.md#record-the-check) in the handoff. A tiny, obvious change skips both.
+
 ## Escalation rule
 
 If the brief starts needing product discovery, Architecture decisions, source-truth reconciliation, or more than one coherent change, stop and run Recon or Charter. If the work has several Build Units with dependency order or rollback risk, use [LHS](../leap-lhs.md).

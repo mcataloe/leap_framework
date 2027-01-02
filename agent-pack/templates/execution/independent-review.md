@@ -14,6 +14,7 @@
 - Checks rerun **by reviewer** (exact commands, commit, environment, observed results):
 - Checks *not* rerun and reason:
 - Risks, negative cases, compatibility, and material gaps assessed:
+- Checked change ([each risk table row that applied, and its result](https://github.com/mcataloe/leap_framework/blob/main/docs/risk-taxonomy.md#record-the-check)):
 
 ## Findings
 | Severity | Finding | Evidence | Required correction or acceptance rationale |

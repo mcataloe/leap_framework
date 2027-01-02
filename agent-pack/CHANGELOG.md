@@ -2,6 +2,16 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.24.0 - 2027-01-02
+
+### Check the plan before building
+
+To upgrade: if you copied the role templates, copy the implementor, reviewer, implementation report and independent review files again.
+
+- The implementor template checks the plan against the Framework's risk table before its first edit and records the result in one line.
+- The reviewer template matches the same table against the diff before it reads the implementor's line, and records its own.
+- The implementation report and independent review templates have a place for that line.
+
 ## 0.23.0 - 2027-01-01
 
 ### Parking for the user's own action

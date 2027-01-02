@@ -254,6 +254,9 @@ Include:
 - Dependency contract risk: low / medium / high / not applicable
 - Data/security/privacy risk: low / medium / high
 - AI behavior risk: low / medium / high / not applicable
+- UX risk: low / medium / high / not applicable
+- Operations risk: low / medium / high / not applicable
+- Public risk: low / medium / high / not applicable
 - Collaboration risk: low / medium / high
 - Verification risk: low / medium / high
 - Coding-agent risks: likely agent mistakes to guard against in the Prompt
