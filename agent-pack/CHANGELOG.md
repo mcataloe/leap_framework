@@ -2,6 +2,15 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.26.0 - 2027-01-02
+
+### Blocked work items give up their lane
+
+To upgrade: if you copied the role templates, copy the orchestrator and architect files again.
+
+- The orchestrator template looks for prerequisites before it fills lanes, and frees the lane of a work item that can't go on until another one lands.
+- The architect template names prerequisites with its claims, and returns `Blocked by <ISSUE-KEY>` instead of holding its lane.
+
 ## 0.25.0 - 2027-01-02
 
 ### Plan check in LEAP Core

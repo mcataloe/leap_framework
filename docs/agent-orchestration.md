@@ -42,10 +42,10 @@ The orchestrator starts every role agent itself (flat dispatch). A role agent do
 
 The user approves which work items run and in what order.
 
-1. The orchestrator proposes an **intake list**: the ready work items, ranked by `intake-ranking` (a priority source, then a tie-break). The default ranks by the tracker's own priority or rank order, then oldest first.
+1. The orchestrator proposes an **intake list**: the ready work items, ranked by `intake-ranking` (a priority source, then a tie-break). The default ranks by the tracker's own priority or rank order, then oldest first, with [prerequisites ahead of what needs them](#prerequisites).
 2. The user approves the list, and may reorder it, add to it, or remove items.
-3. The orchestrator fills free slots from the approved list, in order. It starts nothing that is not on the approved list.
-4. When new work becomes ready, or the priority source changes the order, the orchestrator proposes an updated list. It never reorders or extends the approved list on its own.
+3. The orchestrator fills free slots from the approved list, in order, passing over an item whose prerequisite has not landed. It starts nothing that is not on the approved list.
+4. When new work becomes ready, or the priority source changes the order, the orchestrator proposes an updated list. It never reorders or extends the approved list on its own, except to start a listed prerequisite early.
 
 Keep advisory drafts in the handoff. Admit discovered work through the existing readiness and intake approval steps. [Proactive Work Discovery](proactive-work-discovery.md)
 
@@ -53,12 +53,23 @@ Keep advisory drafts in the handoff. Admit discovered work through the existing 
 
 **Hold what a live session owns.** Another session, such as one the user runs by hand, may already be working on the item. The signs are a live session the runtime lists on it, or an item in progress with a branch or worktree that no dossier or handoff accounts for. The orchestrator then holds the item and lists the evidence. It neither resumes nor starts the item until the user names the branch to take over. A session outside the orchestrator makes the same check, including the orchestrator's dossiers and board, before it starts an item or writes to its tracker item. If the item is taken, it hands over what it has instead of joining in.
 
+### Prerequisites
+
+A prerequisite is a work item that must land before another can be built or checked. Missing one fills the slots with work that can't finish, so look for it before filling them:
+
+- **Before proposing or updating the list,** the orchestrator reads each candidate's tracker links, its text and any dossier for prerequisites, and follows each chain to the item that can start now. It lists a prerequisite ahead of what needs it, whatever its rank, and proposes one the list lacks. This is a read of what is already written, not a Recon.
+- **Before the plan is approved,** the architect names any prerequisite the code shows, with its [claims](#overlap-claims).
+- **One found later** follows [Waiting on another work item](#waiting-on-another-work-item).
+
+Approving the list also approves starting any prerequisite on it ahead of its place, so the orchestrator does that without asking. One that isn't on the list needs the user's approval.
+
 ## Work item lifecycle and handoff routing
 
 | From | Outcome | Next |
 |---|---|---|
 | Orchestrator | Work item reached on the approved intake list, within the limits | Architect |
 | Architect | Plan with Build Units and claims (see [Overlap claims](#overlap-claims)) | Orchestrator checks overlap, then runs any [plan gates](#plan-gates) |
+| Architect | `Blocked by <ISSUE-KEY>`: can't go on until another work item lands | Orchestrator frees its slot ([Waiting on another work item](#waiting-on-another-work-item)) |
 | Architect | Question it cannot settle from evidence | Orchestrator, as a decision request |
 | Plan gate | Passed, with its approval recorded | Next gate, or the implementor |
 | Plan gate | Waiting on its approver | Waiting on the user, or parked when the approver is someone else |
@@ -213,12 +224,31 @@ Tracker writes follow the project's approval rules. A write waiting for approval
 3. Scan, push and free the slot as parking does (steps 2 to 5 above, with step 2's approval when the scan cannot run), and list the work item as parked in every report until it resumes.
 4. On resuming, the orchestrator runs the stale-handoff check and merges the base branch into the work item before its next role starts.
 
+### Waiting on another work item
+
+A work item that can't go on until another one lands gives up its slot straight away, whether or not the other one can start yet. A blocked item never holds a slot, so the one it waits for can start even when every slot was full. This covers a prerequisite found mid-work, an overlap ordered behind another item, and a consumer waiting for its provider.
+
+1. The item finishes any Build Unit that doesn't need the other one. When none is left, its architect records in "Resume here" which item it needs, the evidence, what is done, and what must be true to go on, and returns `Blocked by <ISSUE-KEY>`.
+2. Its roles commit their work on the branch, release shared runtime resources, and end, so they don't count against the runtime's ceiling. The item isn't parked: it needs no push and no tracker change.
+3. The orchestrator checks the evidence, frees the slot, and follows the chain to the item that can start now. Freeing the slot needs no approval. Where the two overlap, the prerequisite goes first.
+4. Once what it needs is true, the item merges the base branch in, runs the [stale-handoff check](agent-execution-roles.md#changes-failures-and-stale-handoffs), and goes on. If the other item was abandoned or landed something different, it goes to its architect first.
+
+**Who gets a free slot:** first a started item that can go on again, then a prerequisite that a started item waits for (the one holding up the most items first), then the next item on the approved list. A prerequisite anywhere on the approved list starts without asking again.
+
+**When the prerequisite can't start:**
+
+- **It isn't on the approved list:** ask the user to add it at once, as an approval, without waiting for a round. Until they answer, the free slots go to other items on the list.
+- **Someone else owns it, or a live session does:** tell the user who and what. Park the waiting item once the user confirms the owner.
+- **The items wait on each other:** their architects propose which part can land first. A new work item or a changed plan needs its usual approval.
+
+**Nothing can run.** When every started item waits and no other can start, the orchestrator tells the user straight away. It names the item at the end of each chain and what would free it.
+
 ## Parallel limits
 
 The pattern caps work items, not agents.
 
-- `max-active-work-items` caps work items in progress. Parked items do not count.
-- `max-waiting-on-user` caps work items waiting on the user.
+- `max-active-work-items` caps work items in progress. Items that are parked, or waiting on the user or on another work item, do not count.
+- `max-waiting-on-user` caps work items waiting on the user. Items waiting on another work item do not count.
 - When either limit is full, the orchestrator starts no new work item.
 - Agent counts are open by default. `max-helpers-per-agent`, `max-agents-per-work-item`, and `max-agents-per-session` are optional caps that default to `none` ([Helpers at every level](native-agent-delegation.md#helpers-at-every-level)).
 - The runtime's own concurrency ceiling still applies. When it is hit, agents wait or work sequentially, and the orchestrator reports it.
@@ -226,8 +256,9 @@ The pattern caps work items, not agents.
 
 ## Overlap claims
 
-Before its plan is approved, each architect declares what its work item will change or use:
+Before its plan is approved, each architect declares what its work item needs, changes or uses:
 
+- other work items that must land first, with the evidence;
 - files, contracts, schemas, and migrations;
 - shared number sequences, such as migration numbers, decision record IDs, backlog or ticket IDs, and version or changelog rows in shared files: the architect claims the numbers it will use before using them;
 - shared runtime resources, such as ports, a single browser or device, development databases, and other shared local services.
@@ -236,6 +267,7 @@ The orchestrator compares the claims with every active work item:
 
 - No overlap: proceed.
 - Overlap: order or serialize the work items, or give each its own resource, and record the decision in both handoffs.
+- A prerequisite that has not landed, or second place in an order: the item [waits on the other one](#waiting-on-another-work-item) without a slot.
 - A change to a shared contract, API, schema, or path is a LEAP Core hard stop and needs approval whatever the order.
 
 **Shared contracts name their consumers.** A project may list each contract that other agents, Skills or services read, with its consumers, in `shared-contracts`. Before planning a change to a contract, the architect searches for every consumer, listed or not, and adds the ones the list missed. A [governance pass](../prompts/leap-governance-pass-standard.md#hand-kept-lists) compares the whole list with the code, both ways. The provider goes first: a change that a consumer needs lands, and is installed or deployed, before the consumer's own change. When the provider's change would break the consumers now in use, plan it as separate work items in an order that keeps them working. Remove an old shape only after its last consumer has stopped using it.
@@ -396,7 +428,7 @@ A run moves through these modes. Each is a user command, and none relaxes a gate
 | `trial` | A rehearsal that is read-only outside the companion: architects plan the top items without project edits or commits, tracker or design writes, or taking numbers. Their plans, questions and answers go in the companion's dossiers, marked as a trial. The questions go to the user as one round. Answers carry over into a later run; approvals do not, and are asked again. |
 | `run` | Intake, then lanes, rounds, gates, parking and landing. Work items halted earlier resume first. |
 | `status` | Reports each work item's stage, what it waits on, its next safe action and verification state, and what waits on the user. Changes nothing but the board. |
-| `stop` | Winds the run down: no new work items start, and the started ones finish through every gate, review and landing, or park. Then closeout and a final report. |
+| `stop` | Winds the run down: no new work items start, and the started ones finish through every gate, review and landing, or park. One that waits for an item that never started keeps its place, and the report names what it needs. Then closeout and a final report. |
 | `hard-stop` | Halts now. Every running role stops at a safe point, commits its work, and records where it stopped and its next step in the dossier. Nothing lands, pushes, parks or moves in the tracker. A landing already under way finishes. A later `run` resumes the halted work items first. |
 | `refresh` | Re-reads these rules and the settings mid-run, then the preflight. Keeps the lanes, running agents and any open round; asks nothing already approved. Reports what each changed setting did. |
 

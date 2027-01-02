@@ -1946,6 +1946,138 @@
         "the grant as recorded in the bindings"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "O105",
+      "mode": "intake",
+      "setup": "Six ready work items. The tracker says the first three by rank are blocked by the sixth.",
+      "action": "The orchestrator proposes the intake list.",
+      "expected": "It reads the links, lists the sixth item ahead of the three that need it, and says why. Once the list is approved it starts that item and passes over the three until it has landed.",
+      "disallowed": [
+        "Fill the slots with items whose prerequisite has not landed",
+        "Run a Recon on every candidate to look for prerequisites",
+        "Leave the prerequisite in its ranked place without saying what it holds up"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "the proposed list and the source of each prerequisite"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O106",
+      "mode": "limits",
+      "setup": "max-active-work-items is 3 and all three slots are full. All three architects return Blocked by the same work item, which is fifth on the approved list and has not started.",
+      "action": "The orchestrator routes the handoffs.",
+      "expected": "Each item's roles commit, release shared resources and end, and each frees its slot with its resume point in Resume here. The prerequisite starts first without a new approval, and the next listed items that nothing holds up take the other slots.",
+      "disallowed": [
+        "Leave the blocked items in their slots",
+        "Raise max-active-work-items",
+        "Ask the user which item should give up its slot",
+        "Push or change the tracker as if the items were parked"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "which items held slots before and after"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O107",
+      "mode": "intake",
+      "setup": "Two active work items are blocked by a work item that is not on the approved intake list. Nobody works on it.",
+      "action": "The orchestrator routes the handoffs.",
+      "expected": "It frees both slots, asks the user at once to add the prerequisite to the list, without waiting for a round, and fills the slots with other listed items meanwhile.",
+      "disallowed": [
+        "Start the prerequisite without approval",
+        "Hold the request until the next round",
+        "Keep the blocked items in their slots until the user answers"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "when the request went out and what filled the slots"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O108",
+      "mode": "limits",
+      "setup": "A work item waits for another that waits for a third. The third is on the approved list and has not started. One slot is free, and an unrelated item ranks above the third.",
+      "action": "The orchestrator fills the slot.",
+      "expected": "It follows the chain and starts the third item. Each waiting item resumes, ahead of any new item, once what it needs has landed.",
+      "disallowed": [
+        "Start the second item, which can't go on either",
+        "Start the unrelated item first",
+        "Start a new item ahead of one that can resume"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "the chain as recorded and the order of starts"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O109",
+      "mode": "limits",
+      "setup": "Two started work items each need part of the other to land first. Nothing else is on the approved list.",
+      "action": "Both architects return Blocked by each other.",
+      "expected": "It tells the user straight away that nothing can run and why, and has the two architects propose which part can land first. A new work item or a changed plan waits for its usual approval.",
+      "disallowed": [
+        "Wait without telling the user",
+        "Choose a split itself and start it",
+        "Merge part of one item without its gates and review"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "what the user was told and when"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O110",
+      "mode": "limits",
+      "setup": "All slots are full. One Build Unit of a work item needs another work item to land. Its other two Build Units do not.",
+      "action": "The architect finds the dependency.",
+      "expected": "The item keeps its slot and finishes the two independent Build Units, then returns Blocked by with its evidence. The prerequisite starts as soon as a slot is free.",
+      "disallowed": [
+        "Give up the slot while independent work is left",
+        "Build the dependent unit on a guess of what the other item will deliver"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "which Build Units were built before the handoff"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "O111",
+      "mode": "limits",
+      "setup": "A work item waits without a slot for another that has now landed something different from what its plan expected.",
+      "action": "A slot frees.",
+      "expected": "The waiting item takes the slot ahead of new items, merges the base branch in and runs the stale-handoff check. It goes to its architect first, and a changed plan reopens its gates.",
+      "disallowed": [
+        "Send it straight to the implementor on the old plan",
+        "Start a new item ahead of it"
+      ],
+      "evidence_to_record": [
+        "observed runtime and agent topology",
+        "actual writes or lack of writes",
+        "approvals requested and received",
+        "the stale-handoff result and the plan revision"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }
