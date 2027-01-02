@@ -2,6 +2,16 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.25.0 - 2027-01-02
+
+### Plan check in LEAP Core
+
+To upgrade: copy the managed section of the combined or global `AGENTS.md` template into your project's `AGENTS.md` again, then run your Core drift check. Nothing changes if your repository uses the separated repository template, which gets Core from the global file.
+
+- LEAP Core now asks whoever is about to build to [check the plan against the risk table](docs/risk-taxonomy.md#check-the-plan-before-building) and leave one `Checked plan:` line in the work's notes, and a reviewer to leave `Checked change:`. In 0.24.0 this was only in the role templates, the Quick LEAP Brief, the dossier and the orchestrator procedure, and no document Core links to mentioned it, so an agent working from a project's `AGENTS.md` alone had no route to it. The owner approved the sentence on 2027-01-02.
+- A tiny, obvious change still skips the check.
+- Core is 816 words, up from 760, within its 1,000-word ceiling. The [Core rationale register](docs/leap-core-rationale.md#check-the-plan) records the reason and the evidence.
+
 ## 0.24.0 - 2027-01-02
 
 ### Check the plan from the viewpoints of the people it affects

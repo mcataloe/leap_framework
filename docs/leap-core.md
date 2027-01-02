@@ -7,7 +7,7 @@ The bundled [LEAP Agent Pack](../agent-pack/README.md) embeds the text below ver
 | Load tier | Contents | When |
 |---|---|---|
 | 0 | LEAP Core, the constants of a [program profile](program-profile.md) when one exists, and the repository section of `AGENTS.md` | Always |
-| 1 | [Quick LEAP Brief](user/quick-leap-brief.md), [Recon Lite](../skills/leap-recon/references/lite-template.md), [Validation](../prompts/leap-validation-standard.md) | On demand |
+| 1 | [Quick LEAP Brief](user/quick-leap-brief.md), [Recon Lite](../skills/leap-recon/references/lite-template.md), [Plan check](risk-taxonomy.md#check-the-plan-before-building), [Validation](../prompts/leap-validation-standard.md) | On demand |
 | 2 | [Charter](leap-charter.md), [Recon](../skills/leap-recon/references/standard.md), [Prompt](../prompts/leap-prompt-standard.md), [LHS](leap-lhs.md), [Cleanup](repository-cleanup.md), [Dependency Recon](dependency-contract-recon.md), [Skills](leap-skills.md), [Execution routing](execution-routing.md), [Parking for user action](user-action-parking.md), [Delivery estimation](team-delivery-estimation.md), [Project documentation model](project-documentation-model.md) | When the work needs them |
 
 <!-- LEAP_CORE_TEXT_BEGIN -->
@@ -55,6 +55,8 @@ Current code, tests, schemas, and migrations outrank docs. Canonical docs outran
 `LEAP help` lists commands: https://github.com/mcataloe/leap_framework/blob/main/docs/semantic-routing.md. Explicit commands win over inferred intent. Exploring, Recon, Charter, Discovery, and generating a Prompt never authorize changes.
 
 Beyond a tiny, obvious change, present a plan and wait for approval before editing files; for small work a Quick LEAP Brief is the plan. An approved Prompt, plan gate, or Build Unit already counts.
+
+Before building anything beyond a tiny, obvious change, check the plan against the risk table (https://github.com/mcataloe/leap_framework/blob/main/docs/risk-taxonomy.md#check-the-plan-before-building) and record one `Checked plan:` line in the handoff or work notes, not in the plan. Whoever reviews the change checks it against the same table and records one `Checked change:` line.
 
 ## Scope
 
