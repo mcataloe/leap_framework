@@ -2,6 +2,19 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.26.0 - 2027-01-02
+
+### Blocked work items give up their lane
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the orchestrator and architect files again. A run already under way picks the rules up with `/leap-orchestrator refresh` once the companion's copy of the Framework is updated. No setting changes.
+
+- A work item that can't go on until [another one lands](docs/agent-orchestration.md#waiting-on-another-work-item) now gives up its slot straight away, with its work committed and its resume point recorded. Before, only items waiting on a person freed their slots. When every lane turned out to need the same unstarted ticket, that ticket could never get a lane and the run stalled.
+- The orchestrator looks for [prerequisites](docs/agent-orchestration.md#prerequisites) in the tracker links, the ticket text and the dossier before it proposes the intake list, and lists them ahead of what needs them. Architects name any the code shows with their claims.
+- A free slot goes first to a started item that can go on again, then to a prerequisite a started item waits for, then to the next item on the list. **Approving an intake list now also approves starting a prerequisite on it ahead of its place.** One that isn't on the list still needs approval, and is asked for at once.
+- The orchestrator says so straight away when nothing can run, including when items wait on each other.
+- In a simulation of 10,000 backlogs with half the prerequisites hidden until work starts, checking up front alone still stalled 20% of them, keeping one lane spare stalled 6%, and giving up the slot stalled none. Two models given the full-lane situations cleared them correctly in 6 of 20 written decisions under the old rules and 18 of 20 under these. No live orchestrator run has exercised them yet.
+- Added scenarios O105 to O111. LEAP Core is unchanged.
+
 ## 0.25.0 - 2027-01-02
 
 ### Plan check in LEAP Core
