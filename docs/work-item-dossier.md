@@ -46,7 +46,7 @@ Link the dossier from the tracker item and the PR description where their reader
 | Discovery | What the evidence sweep settled, Known / Assumed / Unknown / Contested / Needs Decision, and each question round with its answers. This is where every answer is recorded | Architect, or whoever runs Discovery or Recon; the orchestrator records answers |
 | Pressure Test | The proposal tested, the strongest challenges, the falsifier and the disposition | Whoever runs the Pressure Test |
 | Decisions | Date, decision, who decided, link to the authoritative record, and what would reverse it | Anyone, when a decision is made |
-| Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes | Each role, in its own subsection only |
+| Role notes | Architect, implementor and each reviewer, each in their own subsection, with Plan, Do and Check notes, and the implementor's and reviewer's [`Checked` line](risk-taxonomy.md#record-the-check) | Each role, in its own subsection only |
 | Work done | Commits, PRs and changed areas | Implementor |
 | Checks | Checks run with command, the commit they ran on and result; checks not run, with why and the risk | Implementor and reviewers |
 | Resources | What this work item created outside the repository's history, and what became of it ([Resources](#resources)) | Whoever creates or removes it |

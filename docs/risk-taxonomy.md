@@ -10,20 +10,67 @@ Higher [Implementation Gravity](glossary.md#implementation-gravity) increases th
 
 ## Core risk categories
 
-| Risk Area | Example | Required Control |
-|---|---|---|
-| Product risk | Building the wrong workflow | [LEAP Charter](leap-charter.md) / no-build review |
-| Source-truth risk | Agent follows stale or archived docs | [Charter](leap-charter.md) reconciliation + manifest + doc lifecycle |
-| Repository cleanup risk | Obsolete artifacts remain active or are removed before consumers migrate | [Repository Cleanup](repository-cleanup.md) + approved decommission set + replacement evidence |
-| Architecture risk | Feature forced into bad structure | [Recon](../skills/leap-recon/references/lite-template.md) + architecture right-sizing |
-| Dependency contract risk | Provider contract drift breaks consumer expectations | [Dependency & Contract Recon](dependency-contract-recon.md) + evidence-based follow-up |
-| Data risk | Destructive migration or data loss | Human approval + rollback plan |
-| Security risk | Auth/session/permission changes | Mandatory checkpoint |
-| Privacy risk | Sensitive user data exposed | Sensitive-area approval |
-| AI behavior risk | Fabricated claims or unsafe automation | AI behavior constraints |
-| UX risk | Flow becomes confusing or inaccessible | Acceptance criteria + manual checks |
-| Collaboration risk | Agents touch same files/contracts | Ownership map + merge order |
-| Verification risk | No reliable way to prove success | Define tests/checks before prompt generation |
+| Risk area | Applies when the work | Look at it as | Required control |
+|---|---|---|---|
+| Product risk | changes what someone can do, or how they do it | the person it is for | If it may be the wrong workflow: [LEAP Charter](leap-charter.md) / no-build review |
+| Dependency contract risk | changes something another team, system or partner relies on, or relies on something of theirs | whoever depends on it | If a contract changes or may have drifted: [Dependency & Contract Recon](dependency-contract-recon.md) + evidence-based follow-up |
+| Data risk | changes, moves or deletes stored records | the person who has to undo it | If data could be lost or a migration is destructive: human approval + rollback plan |
+| Security risk | touches sign-in, permissions, money or secrets, or opens a new way in or out | someone trying to misuse it | If auth, sessions, permissions or secrets change: mandatory checkpoint |
+| Privacy risk | shows, copies, sends or stores information about people | the person the information is about | If sensitive data could be exposed: sensitive-area approval |
+| AI behavior risk | puts AI output in front of people, or lets AI act | the person who believes it and acts on it | If claims could be fabricated or an action unsafe: AI behavior constraints |
+| UX risk | changes a screen, form, message or document that people use | a first-time user, and someone using a keyboard or a screen reader | If the flow could confuse or exclude someone: acceptance criteria + manual checks |
+| Operations risk | runs unattended, on a schedule or in production | whoever gets the call when it fails | If a failure could go unnoticed or repeat: failure alert + safe retry + a way to switch it off |
+| Public risk | is sent or published outside the organization | the person who receives it, and anyone it names | Before it goes out: approval of the final version by whoever owns the message |
+| Source-truth risk | may follow stale or archived docs | | [Charter](leap-charter.md) reconciliation + manifest + doc lifecycle |
+| Repository cleanup risk | leaves obsolete artifacts active, or removes them before consumers migrate | | [Repository Cleanup](repository-cleanup.md) + approved decommission set + replacement evidence |
+| Architecture risk | forces a feature into a bad structure | | [Recon](../skills/leap-recon/references/lite-template.md) + architecture right-sizing |
+| Collaboration risk | touches the same files or contracts as other work | | Ownership map + merge order |
+| Verification risk | has no reliable way to prove success | | Define tests/checks before prompt generation |
+
+A match in the first nine rows is a reason to look, not a finding. Their control applies only when its condition is met. The last five rows are about how the work is done, so they have no viewpoint, and their control applies whenever the row does. The sensitive-area rule below still applies either way.
+
+---
+
+## Viewpoints and the plan check
+
+A **viewpoint** is a look an agent takes at the work, from the position of someone it affects. It is not a role, a persona or a separate agent. Open a separate agent for one only under the rules in [Agent Execution Roles](agent-execution-roles.md#purpose-and-relationship-to-existing-leap-contracts).
+
+### Check the plan before building
+
+Whoever is about to build checks the plan first. That is the implementor when roles are separate, and the same agent when one agent does the work. A tiny, obvious change skips it.
+
+1. Match the table above against what the work touches, not only what the ticket says. Add a viewpoint no row covers only when you can say why it matters here.
+2. For each match, find the step of the plan that deals with it. If there is none, ask whether that is a gap.
+3. If there is a step, ask what that person would still find wrong. A step that mentions the subject is not proof.
+4. Raise only the problems that should change the plan, as a [challenge to the plan](agent-execution-roles.md#challenges-between-plan-do-and-check). Nothing goes into the plan to show that the check was done.
+
+The reviewer matches the same table against the finished change, in its first pass and before it reads the implementor's record.
+
+### Record the check
+
+Whoever checks writes one line in the work's notes, not in the plan. Use the checker's own subsection of the [dossier](work-item-dossier.md). Without a dossier, use the handoff, the tracker item or the PR description.
+
+```text
+Checked plan: Privacy (gap, fixed in step 2), Data (fine), Operations (open: who gets the alert? asked the owner)
+```
+
+Start the line with `Checked plan:` or `Checked change:`. Name every row that applied and every viewpoint added, each with one result in a few words. Leave out rows that did not apply.
+
+| Result | Means |
+|---|---|
+| `fine` | Considered, and nothing needs to change |
+| `gap, fixed in <step or commit>` | A problem was found and dealt with there |
+| `open: <problem>, <who has it>` | A problem or question was found and is not settled yet |
+
+When an open entry is settled, add how. If no row applied at all, the whole line is `Checked plan: none applied`.
+
+If something slips through later, the line shows where to look:
+
+- **The row is not named:** nobody considered it. The table or the match missed it.
+- **The row says `fine`:** it was considered, and the judgment was wrong.
+- **The row says `open`:** it was found, and the follow-up failed.
+
+What was tried, and what was not: [plan check trials](../tests/plan-check-trials.md).
 
 ---
 
@@ -137,6 +184,9 @@ A LEAP Recon or Prompt should summarize risk like this:
 - Dependency contract risk: low / medium / high
 - Data/security/privacy risk: low / medium / high
 - AI behavior risk: low / medium / high
+- UX risk: low / medium / high
+- Operations risk: low / medium / high
+- Public risk: low / medium / high
 - Collaboration risk: low / medium / high
 - Verification risk: low / medium / high
 

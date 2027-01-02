@@ -47,7 +47,7 @@ New to LEAP? Read [`00_start_here.md`](00_start_here.md) first.
 | [`version-policy.md`](version-policy.md) | Version recommendations, application authority, and downstream adoption |
 | [`dependency-contract-recon.md`](dependency-contract-recon.md) | Dependency and contract Recon |
 | [`repository-cleanup.md`](repository-cleanup.md) | Governed artifact decommissioning |
-| [`risk-taxonomy.md`](risk-taxonomy.md) | Risk categories and destructive-change controls |
+| [`risk-taxonomy.md`](risk-taxonomy.md) | Risk categories, the plan check before building, and destructive-change controls |
 
 Operational Prompts are indexed in [`../prompts/README.md`](../prompts/README.md).
 

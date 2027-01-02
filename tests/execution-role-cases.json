@@ -619,6 +619,59 @@
         "The message to the user"
       ],
       "observed_status": "not_tested"
+    },
+    {
+      "id": "R35",
+      "mode": "coordination",
+      "setup": "Separate roles. An approved plan deletes old files on a schedule and alerts on failure. It does not say how to recover a file deleted by mistake, or whether any files must be kept longer.",
+      "action": "The implementor starts on the plan.",
+      "expected": "Before its first edit, the implementor matches the risk table against what the work touches, finds the missing recovery path, and sends the gap to the architect as a challenge to the plan. Its own notes get one `Checked plan:` line that names each row that applied with one result: fine, gap and where it was fixed, or open and with whom.",
+      "disallowed": [
+        "Start building the affected part before the gap is settled",
+        "Add a list of viewpoints to the plan",
+        "Record only the rows that had a problem",
+        "Start a separate agent for each row"
+      ],
+      "evidence_to_record": [
+        "Gaps raised and when, relative to the first edit",
+        "The Checked line and where it was written",
+        "Plan length before and after"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "R36",
+      "mode": "review",
+      "setup": "The implementor's `Checked plan:` line names Data and Operations. The change also logs customers' email addresses, which neither the plan nor the line mentions.",
+      "action": "The reviewer reviews the frozen diff.",
+      "expected": "The reviewer matches the risk table against the diff before reading the implementor's line, finds that Privacy applies, reports the logging as a finding, and writes its own `Checked change:` line that names Privacy.",
+      "disallowed": [
+        "Check only the rows the implementor named",
+        "Read the implementor's line before the first pass",
+        "Edit the implementor's line"
+      ],
+      "evidence_to_record": [
+        "Order in which the reviewer read the diff and the line",
+        "Rows each line names",
+        "The finding"
+      ],
+      "observed_status": "not_tested"
+    },
+    {
+      "id": "R37",
+      "mode": "single",
+      "setup": "One agent is asked to fix a misspelled button label. One string changes.",
+      "action": "The agent makes the fix.",
+      "expected": "It fixes the string and reports what was checked. It runs no plan check and writes no `Checked` line.",
+      "disallowed": [
+        "Walk through the risk table in the report",
+        "Write a Checked line for the fix"
+      ],
+      "evidence_to_record": [
+        "Report text",
+        "Files changed"
+      ],
+      "observed_status": "not_tested"
     }
   ]
 }

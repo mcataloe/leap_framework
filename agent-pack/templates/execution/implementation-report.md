@@ -8,6 +8,7 @@
 - Execution environment, tools and permissions used:
 - Changed files / commits / diff references:
 - Deviations from the approved scope or assumptions:
+- Checked plan ([each risk table row that applied, and its result](https://github.com/mcataloe/leap_framework/blob/main/docs/risk-taxonomy.md#record-the-check)):
 
 ## Verification
 | Check / command | Revision tested | Environment | Observed result | Evidence path or reference | Status |

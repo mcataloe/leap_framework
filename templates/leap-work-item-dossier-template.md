@@ -69,12 +69,14 @@ Each role writes only in its own subsection. Add dated entries; do not edit earl
 ### Implementor
 
 - <date> Plan: <confirmed scope, baseline, checks>
+- <date> Checked plan: <each risk table row that applied> (<fine | gap, fixed in step n | open: problem, who has it>)
 - <date> Do: <what changed, deviations from plan>
 - <date> Check: <checks run on the integrated change, gaps>
 
 ### Reviewer: <name or pass, for example security>
 
 - <date> Plan: <revision and criteria reviewed>
+- <date> Checked change: <each risk table row that applied> (<fine | gap, fixed in commit | open: problem, who has it>)
 - <date> Do: <findings>
 - <date> Check: <disposition: accepted | fix-up required | blocked, with evidence>
 

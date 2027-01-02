@@ -394,6 +394,10 @@ When a Prompt assumes stale files, branch state, decisions, scope, or source tru
 
 A lightweight risk classification that sets clarification, approval, and verification depth. Unacknowledged risk blocks work. See [LEAP Risk Taxonomy](risk-taxonomy.md).
 
+## Viewpoint
+
+A look an agent takes at the work from the position of someone it affects, such as the person whose data it is. It is not an agent role. See [Viewpoints and the plan check](risk-taxonomy.md#viewpoints-and-the-plan-check).
+
 ## Destructive Change
 
 Anything that can break, delete, or rewrite existing state in a way that is not trivially reversible. Not allowed unless explicitly authorized.

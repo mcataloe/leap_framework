@@ -2,6 +2,19 @@
 
 Current and unreleased LEAP Framework changes are recorded here. Use Git history, release notes, and tags for older detail.
 
+## 0.24.0 - 2027-01-02
+
+### Check the plan from the viewpoints of the people it affects
+
+To upgrade: if you copied the role templates from `agent-pack/templates/execution/`, copy the implementor, reviewer, implementation report and independent review files again. If you keep your own copy of the dossier template, add the two `Checked` lines. Nothing else is required.
+
+- The [risk taxonomy](docs/risk-taxonomy.md) now says when each risk applies and whose viewpoint to check it from. It gains two risk areas: Operations, for work that runs unattended or in production, and Public, for anything sent or published outside the organization. A match is a reason to look. The control still applies only when the risk is real, so ordinary work does not pick up new approvals.
+- Whoever is about to build [checks the plan against that table first](docs/risk-taxonomy.md#check-the-plan-before-building): the implementor when roles are separate, and the same agent when one agent does the work. Before, no second agent was asked to check a plan before building. The reviewer uses the same table on the finished change. Plans get no extra line, no agent or stage is added, and a tiny, obvious change skips it.
+- Whoever checks [records it in one line](docs/risk-taxonomy.md#record-the-check) in the work's notes: each row that applied, and whether it was fine, a gap that was fixed, or still open and with whom. Triage can then tell a risk nobody considered from one judged fine and one found but not followed up.
+- In [trials on made-up plans](tests/plan-check-trials.md), reviewers with the table found 81% and 77% of planted gaps on two models, against 67% and 58% without it. An implementor checking before building, one agent checking its own plan, and whether the record helps triage were not tested.
+- Updated the Quick LEAP Brief, the dossier and its template, the orchestrator procedure, the Recon risk review and the glossary to match. LEAP Core is unchanged.
+- Added scenarios R35 to R37.
+
 ## 0.23.0 - 2027-01-01
 
 ### Parking for the user's own action
